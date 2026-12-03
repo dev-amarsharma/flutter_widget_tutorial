@@ -1,16 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'screens/performance_screen.dart';
 import 'services/interstitial_ad_service.dart';
 import 'services/performance_service.dart';
 import 'widget_catalog_page.dart';
+import 'theme/glow_theme.dart';
 import 'widget_preview_page.dart';
 import 'widgets/banner_ad_widget.dart';
 import 'widgets/custom_dialog.dart';
+import 'widgets/glow_widgets.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
+  // Dark, edge-to-edge system bars to match the night-forest theme.
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarColor: GlowColors.deepNight,
+      systemNavigationBarIconBrightness: Brightness.light,
+    ),
+  );
+
   // Initialize Performance Service
   await performanceService.init();
 
@@ -35,53 +48,12 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    // Custom color palette
-    const goldust = Color(0xFFFF8C00); // Dark Orange
-    const brown = Color(0xFF795548);
-    const gray = Color(0xFFBDBDBD);
-    const black = Colors.black;
-    const white = Colors.white;
-
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme(
-          brightness: Brightness.light,
-          primary: goldust,
-          onPrimary: black,
-          secondary: brown,
-          onSecondary: white,
-          error: Colors.red,
-          onError: white,
-          background: white,
-          onBackground: black,
-          surface: gray,
-          onSurface: black,
-        ),
-        scaffoldBackgroundColor: white,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: goldust,
-          foregroundColor: black,
-          iconTheme: IconThemeData(color: black),
-          titleTextStyle: TextStyle(
-            color: black,
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-          ),
-        ),
-        textTheme: const TextTheme(
-          bodyLarge: TextStyle(color: black),
-          bodyMedium: TextStyle(color: black),
-          bodySmall: TextStyle(color: brown),
-        ),
-        dividerColor: gray,
-        cardColor: goldust,
-        iconTheme: const IconThemeData(color: brown),
-        floatingActionButtonTheme: const FloatingActionButtonThemeData(
-          backgroundColor: brown,
-          foregroundColor: white,
-        ),
-      ),
+      title: 'Flutter Learning Catalog',
+      debugShowCheckedModeBanner: false,
+      theme: GlowTheme.build(),
+      darkTheme: GlowTheme.build(),
+      themeMode: ThemeMode.dark,
       home: const MyHomePage(title: 'Flutter Learning Catalog'),
     );
   }
@@ -96,87 +68,74 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  Set<String> _readAssets = {};
-
-  @override
-  void initState() {
-    super.initState();
-    _readAssets = performanceService.readAssets;
+  XpGain? _markAsRead(String path, {String? topicId}) {
+    final gain = performanceService.markAsRead(path, topicId: topicId);
+    if (mounted) setState(() {});
+    return gain;
   }
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
         final shouldExit = await showDialog<bool>(
           context: context,
           builder: (context) => CustomDialog(
-            title: 'Exit App?',
-            message: 'Are you sure you want to close the application?',
-            icon: Icons.exit_to_app_rounded,
-            iconColor: Colors.deepOrange,
-            primaryButtonText: 'Exit',
-            onPrimaryPressed: () => Navigator.of(context).pop(true),
-            secondaryButtonText: 'Cancel',
-            onSecondaryPressed: () => Navigator.of(context).pop(false),
+            title: 'Leaving already?',
+            message: performanceService.activeToday
+                ? 'Your streak is safe for today. See you tomorrow!'
+                : 'Finish one lesson today to keep your streak glowing.',
+            icon: Icons.nightlight_round,
+            iconColor: GlowColors.violet,
+            primaryButtonText: 'Stay',
+            onPrimaryPressed: () => Navigator.of(context).pop(false),
+            secondaryButtonText: 'Exit',
+            onSecondaryPressed: () => Navigator.of(context).pop(true),
           ),
         );
-
-        return shouldExit ?? false;
+        if (shouldExit == true) {
+          await SystemNavigator.pop();
+        }
       },
       child: Scaffold(
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const PerformanceScreen(),
-              ),
-            );
-          },
-          child: const Icon(Icons.bar_chart),
-          tooltip: 'My Performance',
-        ),
         bottomNavigationBar: const SafeArea(
           top: false,
           child: BannerAdWidget(),
         ),
-        body: Column(
-          children: [
-            Expanded(
-              child: WidgetCatalogPage(
-                  onOpenWidget: (item) async {
-                    await interstitialAdService.handleWidgetPageNavigation();
-                    await Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder:
-                            (_) => WidgetPreviewPage(
-                              assetPath: item.assetPath,
-                              quizAssetPath: item.quizAssetPath,
-                              topicId: item.topicId,
-                              title: item.name,
-                              onMarkAsRead: (path, {topicId}) {
-                                performanceService.markAsRead(
-                                  path,
-                                  topicId: topicId,
-                                );
-                                setState(() {
-                                  _readAssets = performanceService.readAssets;
-                                });
-                              },
-                            ),
-                      ),
-                    );
-                  },
-                  onClear: () async {
-                    await performanceService.clearAll();
-                    setState(() {
-                      _readAssets = performanceService.readAssets;
-                    });
-                  },
-                )
-            ),
-          ],
+        body: GlowBackground(
+          child: WidgetCatalogPage(
+            onOpenWidget: (item, accent) async {
+              await interstitialAdService.handleWidgetPageNavigation();
+              if (!context.mounted) return;
+              await Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => WidgetPreviewPage(
+                    assetPath: item.assetPath,
+                    quizAssetPath: item.quizAssetPath,
+                    topicId: item.topicId,
+                    title: item.name,
+                    accent: accent,
+                    onMarkAsRead: _markAsRead,
+                  ),
+                ),
+              );
+              if (mounted) setState(() {});
+            },
+            onOpenPerformance: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const PerformanceScreen(),
+                ),
+              );
+              if (mounted) setState(() {});
+            },
+            onClear: () async {
+              await performanceService.clearAll();
+              setState(() {});
+            },
+          ),
         ),
       ),
     );

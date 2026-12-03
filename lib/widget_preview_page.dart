@@ -12,22 +12,30 @@ import 'screens/quiz_screen.dart' show QuizScreen, QuizResult;
 import 'services/performance_service.dart';
 import 'services/app_share_service.dart';
 import 'services/topics_manifest_repository.dart';
+import 'theme/branch_style.dart';
+import 'theme/glow_theme.dart';
+import 'widgets/glow_widgets.dart';
+import 'widgets/rewards.dart';
 
 class WidgetPreviewPage extends StatefulWidget {
   final String assetPath;
   final String? quizAssetPath;
   final String? topicId;
   final String? title;
-  final void Function(String assetPath, {String? topicId}) onMarkAsRead;
+
+  /// Base colour of the branch this lesson belongs to.
+  final Color accent;
+  final XpGain? Function(String assetPath, {String? topicId}) onMarkAsRead;
 
   const WidgetPreviewPage({
-    Key? key,
+    super.key,
     required this.assetPath,
     this.quizAssetPath,
     this.topicId,
     this.title,
+    this.accent = GlowColors.glow,
     required this.onMarkAsRead,
-  }) : super(key: key);
+  });
 
   @override
   State<WidgetPreviewPage> createState() => _WidgetPreviewPageState();
@@ -80,8 +88,10 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
   Future<void> _loadMarkdown() async {
     try {
       final data = await rootBundle.loadString(widget.assetPath);
+      if (!mounted) return;
       setState(() => _markdownData = data);
     } catch (e) {
+      if (!mounted) return;
       setState(() => _markdownData = 'Error loading ${widget.assetPath}');
     }
   }
@@ -92,9 +102,11 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
       
       // Try to load the quiz file to check if it exists
       await rootBundle.loadString(quizPath);
+      if (!mounted) return;
       setState(() => _hasQuiz = true);
     } catch (e) {
       // Quiz file doesn't exist
+      if (!mounted) return;
       setState(() => _hasQuiz = false);
     }
   }
@@ -109,7 +121,6 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Please check your internet connection to attempt the quiz'),
-            backgroundColor: Colors.red,
           ),
         );
       }
@@ -126,7 +137,7 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
               SizedBox(
                 width: 20,
                 height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                child: CircularProgressIndicator(strokeWidth: 2, color: GlowColors.glow),
               ),
               SizedBox(width: 16),
               Text('Preparing quiz ...'),
@@ -188,6 +199,8 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
             questions: questions,
             timerDurationSeconds: 30,
             adShownAtStart: _adShownAtStart,
+            accent: widget.accent,
+            title: widget.title ?? _topicMetadata?.title,
           ),
         ),
       );
@@ -202,13 +215,14 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
           topicId: widget.topicId ?? _topicMetadata?.id,
         );
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Quiz completed! Score: ${result.score} (${result.correctAnswers}/${result.totalQuestions} correct)',
-            ),
-            duration: const Duration(seconds: 3),
-          ),
+        final gain = performanceService.awardQuizXp(result.score);
+        if (!mounted) return;
+        setState(() {});
+        await celebrateXp(
+          context,
+          gain,
+          reason: '${result.correctAnswers}/${result.totalQuestions} correct',
+          color: widget.accent,
         );
       }
     } catch (e) {
@@ -234,6 +248,34 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
           quizAssetPath: topic.quizAsset,
           topicId: topic.id,
           title: topic.title,
+          accent: widget.accent,
+          onMarkAsRead: widget.onMarkAsRead,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _markRead() async {
+    final gain = widget.onMarkAsRead(
+      widget.assetPath,
+      topicId: widget.topicId ?? _topicMetadata?.id,
+    );
+    setState(() {});
+    await celebrateXp(context, gain, reason: 'Lesson complete', color: widget.accent);
+  }
+
+  Future<void> _openLink(String href) async {
+    // Track navigation for interstitial ad
+    await interstitialAdService.handleWidgetPageNavigation();
+    if (!mounted) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => WidgetPreviewPage(
+          assetPath: href,
+          quizAssetPath: null,
+          topicId: null,
+          title: null,
+          accent: widget.accent,
           onMarkAsRead: widget.onMarkAsRead,
         ),
       ),
@@ -242,174 +284,219 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final effectiveTitle =
-        widget.title ?? _topicMetadata?.title ?? widget.assetPath.split('/').last.replaceAll('.md', '');
+    final accent = widget.accent;
+    final effectiveTitle = widget.title ??
+        _topicMetadata?.title ??
+        widget.assetPath.split('/').last.replaceAll('.md', '');
     final isRead = performanceService.isRead(
       topicId: widget.topicId ?? _topicMetadata?.id,
       assetPath: widget.assetPath,
     );
 
-    final styleSheet = MarkdownStyleSheet.fromTheme(theme).copyWith(
-      h1: TextStyle(
-        fontSize: 28,
-        fontWeight: FontWeight.bold,
-        color: theme.colorScheme.primary,
-      ),
-      h2: TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.bold,
-        color: theme.colorScheme.secondary,
-      ),
-      p: TextStyle(
-        fontSize: 16,
-        height: 1.6,
-        color: theme.textTheme.bodyLarge?.color,
-      ),
-      code: TextStyle(
+    final body = GlowText.body(size: 15, weight: FontWeight.w500, color: GlowColors.mist);
+    final styleSheet = MarkdownStyleSheet(
+      h1: GlowText.title(size: 26),
+      h2: GlowText.title(size: 21, color: accent),
+      h3: GlowText.title(size: 18),
+      h4: GlowText.title(size: 16),
+      h5: GlowText.title(size: 15),
+      h6: GlowText.title(size: 14),
+      p: body,
+      listBullet: body.copyWith(color: accent),
+      strong: body.copyWith(fontWeight: FontWeight.w800),
+      em: body.copyWith(fontStyle: FontStyle.italic),
+      a: body.copyWith(color: GlowColors.cyan, decoration: TextDecoration.underline),
+      code: const TextStyle(
         fontFamily: 'monospace',
-        fontSize: 12,
-        color: theme.colorScheme.secondary,
+        fontSize: 13,
+        color: GlowColors.cyan,
+        backgroundColor: Colors.transparent,
       ),
+      codeblockPadding: const EdgeInsets.all(14),
       codeblockDecoration: BoxDecoration(
-        color: theme.colorScheme.primary.withOpacity(0.08),
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
-        border: Border.all(color: theme.dividerColor),
+        color: GlowColors.deepNight.withValues(alpha: 0.75),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: accent.withValues(alpha: 0.25)),
       ),
-      a: TextStyle(
-        color: theme.colorScheme.secondary,
-        decoration: TextDecoration.underline,
+      blockquote: body.copyWith(color: GlowColors.mistMuted),
+      blockquotePadding: const EdgeInsets.all(12),
+      blockquoteDecoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border(left: BorderSide(color: accent, width: 3)),
       ),
+      tableHead: body.copyWith(fontWeight: FontWeight.w800),
+      tableBody: body.copyWith(fontSize: 14),
+      tableBorder: TableBorder.all(color: GlowColors.border),
+      tableCellsPadding: const EdgeInsets.all(8),
+      horizontalRuleDecoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: GlowColors.border)),
+      ),
+      h1Padding: const EdgeInsets.only(top: 8),
+      h2Padding: const EdgeInsets.only(top: 14),
+      blockSpacing: 12,
     );
 
     return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      bottomNavigationBar: const SafeArea(
+      bottomNavigationBar: SafeArea(
         top: false,
-        child: BannerAdWidget(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildActionBar(isRead),
+            const BannerAdWidget(),
+          ],
+        ),
       ),
-      appBar: AppBar(
-        title: Text(effectiveTitle),
-        backgroundColor:
-            theme.appBarTheme.backgroundColor ?? theme.colorScheme.primary,
-        titleTextStyle: theme.appBarTheme.titleTextStyle,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.share),
-            tooltip: 'Share app',
-            onPressed: () {
-              appShareService.shareApp(
-                context,
-                extraText: 'I am learning "$effectiveTitle" in the app.',
-              );
-            },
-          ),
-          IconButton(
-            icon: Icon(isRead ? Icons.check_circle : Icons.check),
-            tooltip: isRead ? 'Read' : 'Mark as read',
-            onPressed:
-                isRead
-                    ? null
-                    : () {
-                        widget.onMarkAsRead(
-                          widget.assetPath,
-                          topicId: widget.topicId ?? _topicMetadata?.id,
-                        );
-                        setState(() {});
-                      },
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          if (_topicMetadata != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-              child: _buildTopicOverview(theme),
-            ),
-          Expanded(
-            child: _markdownData == null
-                ? const Center(child: CircularProgressIndicator())
-                : Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Markdown(
-                    data: _markdownData!,
-                    styleSheet: styleSheet,
-                    onTapLink: (text, href, title) async {
-                      if (href != null &&
-                          href.startsWith('assets/') &&
-                          href.endsWith('.md')) {
-                        // Track navigation for interstitial ad
-                        await interstitialAdService.handleWidgetPageNavigation();
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder:
-                                (_) => WidgetPreviewPage(
-                                  assetPath: href,
-                                  quizAssetPath: null,
-                                  topicId: null,
-                                  title: null,
-                                  onMarkAsRead: widget.onMarkAsRead,
-                                ),
+      body: GlowBackground(
+        accent: accent,
+        child: SafeArea(
+          bottom: false,
+          child: CustomScrollView(
+            physics: const BouncingScrollPhysics(),
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([
+                    Row(
+                      children: [
+                        GlowIconButton(
+                          icon: Icons.chevron_left_rounded,
+                          tooltip: 'Back',
+                          onPressed: () => Navigator.of(context).maybePop(),
+                        ),
+                        const Spacer(),
+                        if (isRead)
+                          const Padding(
+                            padding: EdgeInsets.only(right: 8),
+                            child: GlowPill(
+                              text: 'Completed',
+                              icon: Icons.check_rounded,
+                              color: GlowColors.glow,
+                            ),
                           ),
-                        );
-                      } else if (href != null) {
-                        // ignore: avoid_print
-                        print('External link tapped: $href');
-                      }
-                    },
-                  ),
+                        GlowIconButton(
+                          icon: Icons.ios_share_rounded,
+                          tooltip: 'Share app',
+                          onPressed: () {
+                            appShareService.shareApp(
+                              context,
+                              extraText: 'I am learning "$effectiveTitle" in the app.',
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    EntranceAnimation(
+                      child: Text(effectiveTitle, style: GlowText.display(size: 30)),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      isRead
+                          ? 'You have finished this lesson'
+                          : 'Read to the end and claim +${PerformanceService.lessonXp} XP',
+                      style: GlowText.caption(size: 14),
+                    ),
+                    const SizedBox(height: 18),
+                    if (_topicMetadata != null) ...[
+                      EntranceAnimation(index: 1, child: _buildTopicOverview()),
+                      const SizedBox(height: 16),
+                    ],
+                  ]),
                 ),
-          ),
-          // Start Quiz button (if quiz exists)
-          if (_hasQuiz)
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16.0,
-                vertical: 12.0,
               ),
-              child: SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: _startQuiz,
-                  icon: const Icon(Icons.quiz, size: 20),
-                  label: const Text(
-                    'Start Quiz',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.deepOrange[400],
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 14,
-                      horizontal: 20,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    elevation: 4,
-                  ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(18, 0, 18, 28),
+                sliver: SliverToBoxAdapter(
+                  child: _markdownData == null
+                      ? Padding(
+                          padding: const EdgeInsets.all(40),
+                          child: Center(child: CircularProgressIndicator(color: accent)),
+                        )
+                      : EntranceAnimation(
+                          index: 2,
+                          child: GlassCard(
+                            accent: accent,
+                            padding: const EdgeInsets.fromLTRB(18, 14, 18, 20),
+                            child: MarkdownBody(
+                              data: _markdownData!,
+                              styleSheet: styleSheet,
+                              selectable: false,
+                              onTapLink: (text, href, title) {
+                                if (href != null &&
+                                    href.startsWith('assets/') &&
+                                    href.endsWith('.md')) {
+                                  _openLink(href);
+                                } else if (href != null) {
+                                  // ignore: avoid_print
+                                  print('External link tapped: $href');
+                                }
+                              },
+                            ),
+                          ),
+                        ),
                 ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActionBar(bool isRead) {
+    final accent = widget.accent;
+    final markButton = isRead
+        ? const GhostButton(
+            label: 'Completed',
+            icon: Icons.verified_rounded,
+            color: GlowColors.glow,
+          )
+        : _hasQuiz
+            ? GhostButton(
+                label: 'Claim +${PerformanceService.lessonXp} XP',
+                icon: Icons.bolt_rounded,
+                color: GlowColors.gold,
+                onPressed: _markRead,
+              )
+            : GlowButton(
+                label: 'Claim +${PerformanceService.lessonXp} XP',
+                icon: Icons.bolt_rounded,
+                color: accent,
+                onPressed: _markRead,
+              );
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 10),
+      decoration: BoxDecoration(
+        color: GlowColors.deepNight.withValues(alpha: 0.95),
+        border: const Border(top: BorderSide(color: GlowColors.border)),
+      ),
+      child: Row(
+        children: [
+          Expanded(child: markButton),
+          if (_hasQuiz) ...[
+            const SizedBox(width: 12),
+            Expanded(
+              child: GlowButton(
+                label: 'Quiz',
+                icon: Icons.sports_esports_rounded,
+                color: accent,
+                onPressed: _startQuiz,
               ),
             ),
+          ],
         ],
       ),
     );
   }
 
-  Widget _buildTopicOverview(ThemeData theme) {
+  Widget _buildTopicOverview() {
     final topic = _topicMetadata!;
-    return Container(
-      width: double.infinity,
+    return GlassCard(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.orange.shade50,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.orange.shade100),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -417,25 +504,19 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _buildInfoChip(topic.level, Colors.deepOrange),
-              _buildInfoChip(topic.category, Colors.brown),
-              _buildInfoChip(topic.type, Colors.teal),
-              _buildInfoChip(
-                '${topic.estimatedMinutes} min',
-                Colors.indigo,
+              GlowPill(text: topic.level, color: levelColor(topic.level)),
+              GlowPill(text: topic.category, color: widget.accent),
+              GlowPill(text: topic.type, color: GlowColors.violet),
+              GlowPill(
+                text: '${topic.estimatedMinutes} min',
+                icon: Icons.schedule_rounded,
+                color: GlowColors.cyan,
               ),
             ],
           ),
           if (_prerequisiteTopics.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Text(
-              'Prerequisites',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Colors.brown.shade700,
-              ),
-            ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 16),
+            const SectionLabel('Before this'),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -444,47 +525,27 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
                   topicId: prerequisite.id,
                   assetPath: prerequisite.lessonAsset,
                 );
-                return ActionChip(
-                  avatar: Icon(
-                    isCompleted ? Icons.check_circle : Icons.lock_open,
-                    size: 16,
-                    color: isCompleted
-                        ? Colors.green.shade700
-                        : Colors.orange.shade700,
-                  ),
-                  label: Text(prerequisite.title),
-                  backgroundColor: isCompleted
-                      ? Colors.green.shade50
-                      : Colors.orange.shade50,
-                  onPressed: () => _openTopic(prerequisite),
+                return _buildTopicChip(
+                  prerequisite,
+                  isCompleted ? Icons.check_circle_rounded : Icons.lock_open_rounded,
+                  isCompleted ? GlowColors.glow : GlowColors.gold,
                 );
               }).toList(),
             ),
           ],
           if (_relatedTopics.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Text(
-              'Related Topics',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Colors.brown.shade700,
-              ),
-            ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 16),
+            const SectionLabel('Related'),
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: _relatedTopics.map((related) {
-                return ActionChip(
-                  avatar: const Icon(
-                    Icons.auto_stories_rounded,
-                    size: 16,
-                  ),
-                  label: Text(related.title),
-                  backgroundColor: Colors.white,
-                  onPressed: () => _openTopic(related),
-                );
-              }).toList(),
+              children: _relatedTopics
+                  .map((related) => _buildTopicChip(
+                        related,
+                        Icons.auto_stories_rounded,
+                        GlowColors.cyan,
+                      ))
+                  .toList(),
             ),
           ],
         ],
@@ -492,19 +553,23 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
     );
   }
 
-  Widget _buildInfoChip(String value, MaterialColor color) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: color.shade50,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        value,
-        style: TextStyle(
-          color: color.shade700,
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
+  Widget _buildTopicChip(TopicMetadata topic, IconData icon, Color color) {
+    return Pressable(
+      onTap: () => _openTopic(topic),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          color: GlowColors.deepNight.withValues(alpha: 0.4),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color.withValues(alpha: 0.35)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: color),
+            const SizedBox(width: 6),
+            Text(topic.title, style: GlowText.caption(size: 13, color: GlowColors.mist)),
+          ],
         ),
       ),
     );

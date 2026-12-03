@@ -248,13 +248,26 @@ class CatalogService {
 
       final fallbackSections = _legacySectionsExcluding(manifestAssetPaths);
       if (manifestSections.isEmpty) {
-        return fallbackSections;
+        return _withColorIndexes(fallbackSections);
       }
 
-      return [...manifestSections, ...fallbackSections];
+      return _withColorIndexes([...manifestSections, ...fallbackSections]);
     } catch (_) {
-      return _legacySectionsExcluding(const <String>{});
+      return _withColorIndexes(_legacySectionsExcluding(const <String>{}));
     }
+  }
+
+  List<CatalogSection> _withColorIndexes(List<CatalogSection> sections) {
+    return [
+      for (var i = 0; i < sections.length; i++)
+        CatalogSection(
+          title: sections[i].title,
+          items: sections[i].items,
+          description: sections[i].description,
+          level: sections[i].level,
+          colorIndex: i,
+        ),
+    ];
   }
 
   List<CatalogSection> _legacySectionsExcluding(Set<String> excludedAssetPaths) {
