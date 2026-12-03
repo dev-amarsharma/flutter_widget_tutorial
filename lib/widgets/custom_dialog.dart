@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../theme/glow_theme.dart';
+import 'glow_widgets.dart';
+
+/// Glass dialog in the night-forest style.
+///
+/// [gradientColors] is kept for compatibility: its first colour tints the
+/// dialog's border and glow.
 class CustomDialog extends StatelessWidget {
   final String title;
   final String? message;
@@ -14,7 +21,7 @@ class CustomDialog extends StatelessWidget {
   final bool showCloseButton;
 
   const CustomDialog({
-    Key? key,
+    super.key,
     required this.title,
     this.message,
     this.icon,
@@ -26,136 +33,74 @@ class CustomDialog extends StatelessWidget {
     this.onSecondaryPressed,
     this.child,
     this.showCloseButton = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          gradient: gradientColors != null
-              ? LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: gradientColors!,
-                )
-              : const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Colors.white, Colors.white],
-                ),
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Icon
-            if (icon != null) ...[
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: (iconColor ?? Colors.orange).withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  icon,
-                  size: 48,
-                  color: iconColor ?? Colors.orange,
-                ),
-              ),
-              const SizedBox(height: 20),
-            ],
+    final accent = gradientColors?.first ??
+        (iconColor == null || iconColor == Colors.white ? GlowColors.glow : iconColor!);
 
-            // Title
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: gradientColors != null ? Colors.white : Colors.black87,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            
-            if (message != null) ...[
-              const SizedBox(height: 12),
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0.85, end: 1),
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.elasticOut,
+        builder: (context, s, child) => Transform.scale(scale: s, child: child),
+        child: GlassCard(
+          accent: accent,
+          glowing: true,
+          padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                IconTile(icon: icon, color: accent, size: 68, filled: true),
+                const SizedBox(height: 18),
+              ],
               Text(
-                message!,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: gradientColors != null ? Colors.white.withOpacity(0.9) : Colors.black54,
-                  height: 1.5,
-                ),
+                title,
+                style: GlowText.title(size: 26),
                 textAlign: TextAlign.center,
               ),
-            ],
-
-            if (child != null) ...[
-              const SizedBox(height: 20),
-              child!,
-            ],
-
-            const SizedBox(height: 24),
-
-            // Buttons
-            if (primaryButtonText != null && onPrimaryPressed != null)
-              Row(
-                children: [
-                  if (secondaryButtonText != null) ...[
+              if (message != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  message!,
+                  style: GlowText.body(color: GlowColors.mistMuted, size: 15),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+              if (child != null) ...[
+                const SizedBox(height: 20),
+                child!,
+              ],
+              if (primaryButtonText != null && onPrimaryPressed != null) ...[
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    if (secondaryButtonText != null) ...[
+                      Expanded(
+                        child: GhostButton(
+                          label: secondaryButtonText!,
+                          onPressed: onSecondaryPressed ??
+                              () => Navigator.of(context).pop(),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                    ],
                     Expanded(
-                      child: OutlinedButton(
-                        onPressed: onSecondaryPressed ?? () => Navigator.of(context).pop(),
-                        style: OutlinedButton.styleFrom(
-                          side: BorderSide(
-                            color: gradientColors != null ? Colors.white : Colors.grey.shade400,
-                            width: 2,
-                          ),
-                          foregroundColor: gradientColors != null ? Colors.white : Colors.grey.shade700,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: Text(
-                          secondaryButtonText!,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                      child: GlowButton(
+                        label: primaryButtonText!,
+                        onPressed: onPrimaryPressed,
                       ),
                     ),
-                    const SizedBox(width: 12),
                   ],
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: onPrimaryPressed,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: gradientColors != null ? Colors.white : (iconColor ?? Colors.deepOrange),
-                        foregroundColor: gradientColors != null ? (iconColor ?? Colors.deepOrange) : Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        elevation: 4,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Text(
-                        primaryButtonText!,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-          ],
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );

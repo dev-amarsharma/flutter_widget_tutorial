@@ -1,31 +1,40 @@
-import 'package:flutter/material.dart';
 import 'dart:async';
-import 'package:flutter/services.dart';
 import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'models/catalog_section.dart';
 import 'models/quiz_question.dart';
 import 'screens/quiz_screen.dart' show QuizScreen, QuizResult;
-import 'services/achievement_service.dart';
-import 'services/catalog_service.dart';
 import 'services/app_config_service.dart';
+import 'services/catalog_service.dart';
 import 'services/daily_challenge_service.dart';
-import 'services/performance_service.dart';
 import 'services/lesson_of_day_service.dart';
+import 'services/performance_service.dart';
 import 'services/rewarded_ad_service.dart';
-import 'widgets/custom_dialog.dart';
+import 'theme/branch_style.dart';
+import 'theme/glow_theme.dart';
+import 'widgets/glow_widgets.dart';
 import 'widgets/native_ad_widget.dart';
+import 'widgets/rewards.dart';
 
 class WidgetCatalogPage extends StatefulWidget {
-  final void Function(CatalogItem item) onOpenWidget;
+  /// Opens a lesson. [accent] is the base colour of the lesson's branch.
+  final void Function(CatalogItem item, Color accent) onOpenWidget;
   final VoidCallback onClear;
+  final VoidCallback onOpenSettings;
+  final VoidCallback onOpenPerformance;
 
   const WidgetCatalogPage({
-    Key? key,
+    super.key,
     required this.onOpenWidget,
     required this.onClear,
-  }) : super(key: key);
+    required this.onOpenSettings,
+    required this.onOpenPerformance,
+  });
 
   @override
   State<WidgetCatalogPage> createState() => _WidgetCatalogPageState();
@@ -42,7 +51,11 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
   bool _showBookmarksOnly = false;
   CatalogItem? _lessonOfDay;
   bool _dailyChallengeCompleted = false;
+  final Set<String> _expanded = {};
   static const _prefsScrollKey = 'catalog_scroll_offset';
+
+  /// Bonus XP for each correct answer in a branch challenge.
+  static const _branchChallengeXpPerAnswer = 2;
 
   /// Load all quiz questions from widgets in a category
   Future<List<QuizQuestion>> _loadCategoryQuizQuestions(
@@ -54,15 +67,13 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
       final quizPath = item.quizAssetPath;
 
       try {
-        // Try to load the quiz file
         final quizData = await rootBundle.loadString(quizPath);
         final List<dynamic> jsonList = jsonDecode(quizData);
         final questions = QuizQuestion.fromJsonList(jsonList);
         allQuestions.addAll(questions);
       } catch (e) {
         // Quiz file doesn't exist for this widget, skip it
-        // ignore: avoid_print
-        print('Quiz file not found: $quizPath');
+        debugPrint('Quiz file not found: $quizPath');
       }
     }
 
@@ -72,59 +83,53 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
   /// Check internet connectivity
   Future<bool> _checkConnectivity() async {
     try {
-      final connectivityResult = await Connectivity().checkConnectivity();
-      return connectivityResult != ConnectivityResult.none;
+      final result = await Connectivity().checkConnectivity();
+      return !result.contains(ConnectivityResult.none);
     } catch (e) {
-      print('Error checking connectivity: $e');
+      debugPrint('Error checking connectivity: $e');
       return false;
     }
   }
 
+  void _toast(String message, {IconData? icon, Color color = GlowColors.pink}) {
+    showGlowToast(
+      context,
+      message: message,
+      icon: icon ?? Icons.info_outline_rounded,
+      color: color,
+    );
+  }
+
+  void _showLoading(String title, String message) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => glowLoadingDialog(title, message),
+    );
+  }
+
   /// Start quiz for a category
-  Future<void> _startCategoryQuiz(
-    BuildContext context,
-    CatalogSection section,
-  ) async {
+  Future<void> _startCategoryQuiz(CatalogSection section) async {
     final items = section.items;
     final categoryName = section.title;
+    final accent = BranchStyle.of(section).color;
 
-    // Check internet connectivity first
     if (!mounted) return;
     final hasInternet = await _checkConnectivity();
 
     if (!hasInternet) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'No internet connection. Please check your connection and try again.',
-          ),
-          backgroundColor: Colors.red,
-          duration: Duration(seconds: 3),
-        ),
+      _toast(
+        'No internet connection. Please check your connection and try again.',
+        icon: Icons.wifi_off_rounded,
       );
       return;
     }
 
-    // Show loading indicator
     if (!mounted) return;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder:
-          (context) => const CustomDialog(
-            title: 'Loading Quiz',
-            message: 'Please wait while we prepare your questions...',
-            showCloseButton: false,
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
-              child: CircularProgressIndicator(color: Colors.deepOrange),
-            ),
-          ),
-    );
+    _showLoading('Loading quiz', 'Please wait while we prepare your questions...');
 
     try {
-      // Load rewarded ad before starting quiz
       String? adError;
 
       await rewardedAdService.loadRewardedAd(
@@ -136,93 +141,70 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
       // Wait a bit for ad to load
       await Future.delayed(const Duration(seconds: 2));
 
-      // Load all quiz questions from the category
       final questions = await _loadCategoryQuizQuestions(items);
 
       if (!mounted) return;
       Navigator.of(context).pop(); // Close loading dialog
 
       if (questions.isEmpty) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('No quiz questions available for $categoryName'),
-            backgroundColor: Colors.orange,
-            duration: const Duration(seconds: 3),
-          ),
+        _toast(
+          'No quiz questions available for $categoryName',
+          color: GlowColors.orange,
         );
         return;
       }
 
-      // Show ad loading error if applicable
-      if (adError != null && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: const Text(
-              'Content loading failed. Please try after some time.',
-            ),
-            backgroundColor: Colors.orange,
-            duration: const Duration(seconds: 3),
-          ),
+      if (adError != null) {
+        _toast(
+          'Content loading failed. Please try after some time.',
+          color: GlowColors.orange,
         );
       }
 
-      // Navigate to quiz screen
-      if (!mounted) return;
+      final before = XpSnapshot();
       final result = await Navigator.of(context).push<QuizResult>(
         MaterialPageRoute(
-          builder:
-              (context) => QuizScreen(
-                questions: questions,
-                timerDurationSeconds: 30,
-                quizTitle: categoryName,
-              ),
+          builder: (context) => QuizScreen(
+            questions: questions,
+            timerDurationSeconds: 30,
+            quizTitle: categoryName,
+            accent: accent,
+          ),
         ),
       );
 
-      // Show result summary
       if (result != null && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Quiz completed! Score: ${result.score} (${result.correctAnswers}/${result.totalQuestions} correct)',
-            ),
-            duration: const Duration(seconds: 3),
-            backgroundColor: Colors.green,
-          ),
+        final bonus = result.correctAnswers * _branchChallengeXpPerAnswer;
+        if (bonus > 0) await performanceService.addBonusXp(bonus);
+        if (!mounted) return;
+        await celebrateProgress(
+          context,
+          before,
+          reason:
+              '${result.correctAnswers}/${result.totalQuestions} correct',
+          color: accent,
         );
+        if (mounted) setState(() {});
       }
     } catch (e) {
       if (!mounted) return;
       Navigator.of(context).pop(); // Close loading dialog
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error loading quiz: $e'),
-          backgroundColor: Colors.red,
-          duration: const Duration(seconds: 3),
-        ),
-      );
+      _toast('Error loading quiz: $e');
     }
   }
 
-  Future<void> _startDailyChallenge(BuildContext context) async {
-    if (_dailyChallengeCompleted) return;
+  Future<void> _startDailyChallenge() async {
+    if (_dailyChallengeCompleted) {
+      _toast(
+        'Daily challenge done. Come back tomorrow!',
+        icon: Icons.check_circle_rounded,
+        color: GlowColors.glow,
+      );
+      return;
+    }
 
     if (!mounted) return;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder:
-          (context) => const CustomDialog(
-            title: 'Loading Challenge',
-            message: 'Preparing your daily questions...',
-            showCloseButton: false,
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
-              child: CircularProgressIndicator(color: Colors.deepOrange),
-            ),
-          ),
-    );
+    _showLoading('Loading challenge', 'Preparing your daily questions...');
 
     try {
       await rewardedAdService.loadRewardedAd(onAdFailed: (_) {});
@@ -236,82 +218,43 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
       Navigator.of(context).pop();
 
       if (questions.isEmpty) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No challenge questions available today.'),
-            backgroundColor: Colors.orange,
-            duration: Duration(seconds: 3),
-          ),
+        _toast(
+          'No challenge questions available today.',
+          color: GlowColors.orange,
         );
         return;
       }
 
-      if (!mounted) return;
+      final before = XpSnapshot();
       final result = await Navigator.of(context).push<QuizResult>(
         MaterialPageRoute(
-          builder:
-              (context) => QuizScreen(
-                questions: questions,
-                timerDurationSeconds: dailyChallengeTimerSeconds,
-                quizTitle: 'Daily Challenge',
-              ),
+          builder: (context) => QuizScreen(
+            questions: questions,
+            timerDurationSeconds: dailyChallengeTimerSeconds,
+            quizTitle: 'Daily Challenge',
+            accent: GlowColors.gold,
+          ),
         ),
       );
 
       if (result != null && mounted) {
         final bonusXp = await dailyChallengeService.markCompleted();
         await performanceService.addBonusXp(bonusXp);
-
-        final newly = await achievementService.checkAndUnlock(
-          readCount: performanceService.readAssets.length,
-          streakCount: performanceService.streakCount,
-          totalXp: performanceService.totalXp,
-          level: performanceService.level,
-          quizScores: performanceService.quizScores,
-          dailyChallengeCompleted: true,
-        );
-
         if (!mounted) return;
         setState(() => _dailyChallengeCompleted = true);
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Daily challenge done! +$bonusXp XP  '
-              '(${result.correctAnswers}/${result.totalQuestions} correct)',
-            ),
-            backgroundColor: Colors.green,
-            duration: const Duration(seconds: 4),
-          ),
+        await celebrateProgress(
+          context,
+          before,
+          reason: 'Daily challenge done!',
+          color: GlowColors.gold,
+          dailyChallengeCompleted: true,
         );
-
-        for (final a in newly) {
-          if (!mounted) break;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Row(
-                children: [
-                  Icon(a.icon, color: a.color, size: 20),
-                  const SizedBox(width: 8),
-                  Text('Achievement unlocked: ${a.name}!'),
-                ],
-              ),
-              duration: const Duration(seconds: 3),
-            ),
-          );
-        }
+        if (mounted) setState(() {});
       }
     } catch (e) {
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error loading daily challenge: $e'),
-          backgroundColor: Colors.red,
-          duration: const Duration(seconds: 3),
-        ),
-      );
+      _toast('Error loading daily challenge: $e');
     }
   }
 
@@ -339,6 +282,13 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
         _lessonOfDay = lotd;
         _dailyChallengeCompleted = dailyChallengeService.isCompletedToday;
         _isLoadingCatalog = false;
+        // Open the first branch that still has lessons to do.
+        for (final s in sections) {
+          if (_readCount(s) < s.items.length) {
+            _expanded.add(s.title);
+            break;
+          }
+        }
       });
     } catch (e) {
       if (!mounted) return;
@@ -351,9 +301,7 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
 
   void _onScroll() {
     _saveTimer?.cancel();
-    _saveTimer = Timer(const Duration(milliseconds: 400), () {
-      _saveScrollOffset();
-    });
+    _saveTimer = Timer(const Duration(milliseconds: 400), _saveScrollOffset);
   }
 
   Future<void> _loadScrollOffset() async {
@@ -364,24 +312,22 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (_scrollController.hasClients) {
             final max = _scrollController.position.maxScrollExtent;
-            final pos = offset.clamp(0.0, max);
-            _scrollController.jumpTo(pos);
+            _scrollController.jumpTo(offset.clamp(0.0, max));
           }
         });
       }
     } catch (e) {
-      // ignore: avoid_print
-      print('Error loading scroll offset: $e');
+      debugPrint('Error loading scroll offset: $e');
     }
   }
 
   Future<void> _saveScrollOffset() async {
+    if (!_scrollController.hasClients) return;
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setDouble(_prefsScrollKey, _scrollController.offset);
     } catch (e) {
-      // ignore: avoid_print
-      print('Error saving scroll offset: $e');
+      debugPrint('Error saving scroll offset: $e');
     }
   }
 
@@ -395,14 +341,25 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
     super.dispose();
   }
 
+  bool _isRead(CatalogItem item) => performanceService.isRead(
+        topicId: item.topicId,
+        assetPath: item.assetPath,
+      );
+
+  bool _isBookmarked(CatalogItem item) => performanceService.isBookmarked(
+        topicId: item.topicId,
+        assetPath: item.assetPath,
+      );
+
+  bool _prerequisitesMet(CatalogItem item) => item.prerequisites.every(
+        (topicId) => performanceService.isRead(topicId: topicId, assetPath: ''),
+      );
+
+  int _readCount(CatalogSection section) =>
+      section.items.where(_isRead).length;
+
   bool _matchesFilters(CatalogItem item) {
-    if (_showBookmarksOnly &&
-        !performanceService.isBookmarked(
-          topicId: item.topicId,
-          assetPath: item.assetPath,
-        )) {
-      return false;
-    }
+    if (_showBookmarksOnly && !_isBookmarked(item)) return false;
     final query = _searchQuery.trim().toLowerCase();
     return query.isEmpty ||
         item.name.toLowerCase().contains(query) ||
@@ -412,18 +369,26 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
         (item.description?.toLowerCase().contains(query) ?? false);
   }
 
-  List<CatalogSection> get _filteredSections {
-    return _catalogSections
-        .map(
-          (section) => CatalogSection(
-            title: section.title,
-            description: section.description,
-            level: section.level,
-            items: section.items.where(_matchesFilters).toList(),
-          ),
-        )
-        .where((section) => section.items.isNotEmpty)
-        .toList();
+  List<CatalogSection> get _filteredSections => _catalogSections
+      .map((s) => s.copyWithItems(s.items.where(_matchesFilters).toList()))
+      .where((s) => s.items.isNotEmpty)
+      .toList();
+
+  Map<String, CatalogSection> get _sectionByItemKey {
+    final map = <String, CatalogSection>{};
+    for (final s in _catalogSections) {
+      for (final item in s.items) {
+        map.putIfAbsent(item.topicId ?? item.assetPath, () => s);
+      }
+    }
+    return map;
+  }
+
+  BranchStyle _styleFor(CatalogItem item, Map<String, CatalogSection> byKey) {
+    final section = byKey[item.topicId ?? item.assetPath];
+    return section == null
+        ? const BranchStyle(GlowColors.glow, Icons.explore_rounded)
+        : BranchStyle.of(section);
   }
 
   List<CatalogItem> get _continueLearningItems {
@@ -433,18 +398,8 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
     for (final section in _catalogSections) {
       for (final item in section.items) {
         final key = item.topicId ?? item.assetPath;
-        if (!seenIds.add(key) || item.isLegacy) {
-          continue;
-        }
-        final isRead = performanceService.isRead(
-          topicId: item.topicId,
-          assetPath: item.assetPath,
-        );
-        final prerequisitesMet = item.prerequisites.every(
-          (topicId) =>
-              performanceService.isRead(topicId: topicId, assetPath: ''),
-        );
-        if (!isRead && prerequisitesMet && _matchesFilters(item)) {
+        if (!seenIds.add(key) || item.isLegacy) continue;
+        if (!_isRead(item) && _prerequisitesMet(item) && _matchesFilters(item)) {
           items.add(item);
         }
       }
@@ -453,917 +408,819 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
     return items.take(6).toList();
   }
 
+  Future<void> _toggleBookmark(CatalogItem item) async {
+    HapticFeedback.selectionClick();
+    final wasBookmarked = _isBookmarked(item);
+    await performanceService.toggleBookmark(
+      item.assetPath,
+      topicId: item.topicId,
+    );
+    if (!mounted) return;
+    setState(() {});
+    _toast(
+      wasBookmarked ? 'Removed from saved' : 'Saved for later',
+      icon: wasBookmarked
+          ? Icons.favorite_border_rounded
+          : Icons.favorite_rounded,
+      color: GlowColors.pink,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final filteredSections = _filteredSections;
     final continueLearning = _continueLearningItems;
-    final appConfig = appConfigService.config;
+    final byKey = _sectionByItemKey;
+    final isFiltering = _searchQuery.trim().isNotEmpty || _showBookmarksOnly;
+    final config = appConfigService.config;
 
-    return CustomScrollView(
-      controller: _scrollController,
-      slivers: [
-        SliverAppBar(
-          pinned: true,
-          expandedHeight: 140,
-          backgroundColor: Colors.deepOrange[400],
-          flexibleSpace: FlexibleSpaceBar(
-            titlePadding: const EdgeInsets.only(left: 24, bottom: 16),
-            title: Text(
-              appConfig.catalogTitle,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                letterSpacing: 1.1,
-                shadows: [
-                  Shadow(
-                    color: Colors.black.withOpacity(0.2),
-                    blurRadius: 6,
-                    offset: Offset(1, 2),
-                  ),
-                ],
-              ),
-            ),
-            background: Stack(
-              fit: StackFit.expand,
-              children: [
-                Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        Colors.deepOrange[400]!.withOpacity(0.85),
-                        Colors.orange[200]!.withOpacity(0.7),
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+    return SafeArea(
+      bottom: false,
+      child: CustomScrollView(
+        controller: _scrollController,
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+            sliver: SliverList(
+              delegate: SliverChildListDelegate([
+                _buildTopBar(),
+                const SizedBox(height: 22),
+                EntranceAnimation(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(config.catalogTitle, style: GlowText.display()),
+                      const SizedBox(height: 4),
+                      Text(
+                        config.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GlowText.caption(size: 14),
+                      ),
+                    ],
                   ),
                 ),
-              ],
+                const SizedBox(height: 20),
+                EntranceAnimation(index: 1, child: _buildPlayerCard()),
+                const SizedBox(height: 22),
+                if (!_isLoadingCatalog && _catalogLoadError == null) ...[
+                  const SectionLabel('Today'),
+                  EntranceAnimation(index: 2, child: _buildTodayRow(byKey)),
+                  const SizedBox(height: 22),
+                ],
+                EntranceAnimation(index: 3, child: _buildSearchRow()),
+                const SizedBox(height: 22),
+              ]),
             ),
-            stretchModes: const [
-              StretchMode.zoomBackground,
-              StretchMode.fadeTitle,
-            ],
           ),
-          stretch: true,
-        ),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TextField(
-                  controller: _searchController,
-                  onChanged: (value) {
-                    setState(() {
-                      _searchQuery = value;
-                    });
+          if (continueLearning.isNotEmpty) ...[
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              sliver: SliverToBoxAdapter(
+                child: SectionLabel(
+                  'Up next',
+                  trailing: Text(
+                    '+${PerformanceService.xpPerLesson} XP each',
+                    style: GlowText.caption(size: 12, color: GlowColors.gold),
+                  ),
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: 172,
+                child: ListView.separated(
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: continueLearning.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 12),
+                  itemBuilder: (context, index) {
+                    final item = continueLearning[index];
+                    return EntranceAnimation(
+                      index: index,
+                      child: _buildUpNextCard(
+                        item,
+                        _styleFor(item, byKey),
+                        isFirst: index == 0,
+                      ),
+                    );
                   },
-                  decoration: InputDecoration(
-                    hintText: 'Search topics, categories, or learning types',
-                    prefixIcon: const Icon(Icons.search),
-                    suffixIcon:
-                        _searchQuery.isEmpty
-                            ? null
-                            : IconButton(
-                              onPressed: () {
-                                _searchController.clear();
-                                setState(() {
-                                  _searchQuery = '';
-                                });
-                              },
-                              icon: const Icon(Icons.close),
-                            ),
-                    filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
                 ),
-                const SizedBox(height: 14),
-                Text(
-                  'Search by topic, category, level, or type.',
-                  style: TextStyle(fontSize: 12, color: Colors.brown[400]),
-                ),
-                if (performanceService.streakCount > 0) ...[
-                  const SizedBox(height: 10),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.deepOrange.shade400,
-                          Colors.orange.shade300,
-                        ],
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.local_fire_department,
-                          color: Colors.white,
-                          size: 18,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          performanceService.streakCount == 1
-                              ? '1 day streak — keep it up!'
-                              : '${performanceService.streakCount}-day streak — on fire!',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 10),
-                GestureDetector(
-                  onTap:
-                      () => setState(() {
-                        _showBookmarksOnly = !_showBookmarksOnly;
-                      }),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      color:
-                          _showBookmarksOnly
-                              ? Colors.pink.shade400
-                              : Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color:
-                            _showBookmarksOnly
-                                ? Colors.pink.shade400
-                                : Colors.pink.shade200,
-                        width: 1.5,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          _showBookmarksOnly
-                              ? Icons.favorite
-                              : Icons.favorite_border,
-                          color:
-                              _showBookmarksOnly
-                                  ? Colors.white
-                                  : Colors.pink.shade400,
-                          size: 18,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          'Bookmarks'
-                          '${performanceService.bookmarks.isEmpty ? '' : ' (${performanceService.bookmarks.length})'}',
-                          style: TextStyle(
-                            color:
-                                _showBookmarksOnly
-                                    ? Colors.white
-                                    : Colors.pink.shade400,
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-        ),
-        if (_lessonOfDay != null)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.auto_awesome,
-                        color: Color(0xFF7C3AED),
-                        size: 20,
-                      ),
-                      const SizedBox(width: 8),
-                      const Text(
-                        'Lesson of the Day',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF7C3AED),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  InkWell(
-                    borderRadius: BorderRadius.circular(18),
-                    onTap: () => widget.onOpenWidget(_lessonOfDay!),
-                    child: Ink(
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF7C3AED), Color(0xFF4F46E5)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFF7C3AED).withOpacity(0.3),
-                            blurRadius: 14,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(18),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  _buildMetaBadge(_lessonOfDay!.level),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    _lessonOfDay!.name,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    '${_lessonOfDay!.category} • ${_lessonOfDay!.type}',
-                                    style: TextStyle(
-                                      color: Colors.white.withOpacity(0.85),
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                  if (_lessonOfDay!.estimatedMinutes != null)
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 4),
-                                      child: Text(
-                                        '${_lessonOfDay!.estimatedMinutes} min lesson',
-                                        style: TextStyle(
-                                          color: Colors.white.withOpacity(0.9),
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 10,
-                                horizontal: 18,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: const Text(
-                                'Start',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+            const SliverToBoxAdapter(child: SizedBox(height: 26)),
+          ],
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            sliver: SliverToBoxAdapter(
+              child: SectionLabel(
+                _showBookmarksOnly ? 'Saved lessons' : 'Learning paths',
+                trailing: Text(
+                  '${filteredSections.length} branches',
+                  style: GlowText.caption(size: 12),
+                ),
               ),
             ),
           ),
-        if (!_isLoadingCatalog && _catalogLoadError == null)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.bolt,
-                        color: Color(0xFFFF6F00),
-                        size: 20,
-                      ),
-                      const SizedBox(width: 8),
-                      const Text(
-                        'Daily Challenge',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFFFF6F00),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  InkWell(
-                    borderRadius: BorderRadius.circular(18),
-                    onTap:
-                        _dailyChallengeCompleted
-                            ? null
-                            : () => _startDailyChallenge(context),
-                    child: Ink(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors:
-                              _dailyChallengeCompleted
-                                  ? [Colors.grey.shade400, Colors.grey.shade500]
-                                  : [
-                                    const Color(0xFFFF6F00),
-                                    const Color(0xFFFF8F00),
-                                  ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: [
-                          BoxShadow(
-                            color: (_dailyChallengeCompleted
-                                    ? Colors.grey
-                                    : const Color(0xFFFF6F00))
-                                .withOpacity(0.3),
-                            blurRadius: 14,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(18),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                _dailyChallengeCompleted
-                                    ? Icons.check_circle
-                                    : Icons.bolt,
-                                color: Colors.white,
-                                size: 26,
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    _dailyChallengeCompleted
-                                        ? 'Completed for today!'
-                                        : '5 Questions · 20s each',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    _dailyChallengeCompleted
-                                        ? 'Come back tomorrow for a new challenge'
-                                        : '+50 XP bonus · Resets at midnight',
-                                    style: TextStyle(
-                                      color: Colors.white.withOpacity(0.85),
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (!_dailyChallengeCompleted)
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 10,
-                                  horizontal: 18,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.2),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: const Text(
-                                  'Start',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        if (continueLearning.isNotEmpty)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Continue Learning',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF795548),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    height: 168,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: continueLearning.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 12),
-                      itemBuilder: (context, index) {
-                        final item = continueLearning[index];
-                        return SizedBox(
-                          width: 240,
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(18),
-                            onTap: () => widget.onOpenWidget(item),
-                            child: Ink(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Colors.deepOrange.shade300,
-                                    Colors.orange.shade200,
-                                  ],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
-                                borderRadius: BorderRadius.circular(18),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    _buildMetaBadge(item.level),
-                                    const SizedBox(height: 10),
-                                    Expanded(
-                                      child: Text(
-                                        item.name,
-                                        maxLines: 3,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18,
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      '${item.category} • ${item.type}',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        color: Colors.white.withOpacity(0.9),
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                    if (item.estimatedMinutes != null)
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 6),
-                                        child: Text(
-                                          '${item.estimatedMinutes} min lesson',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            color: Colors.white.withOpacity(
-                                              0.95,
-                                            ),
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-          sliver:
-              _isLoadingCatalog
-                  ? const SliverToBoxAdapter(
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 32),
+            sliver: _isLoadingCatalog
+                ? const SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.all(32),
                       child: Center(child: CircularProgressIndicator()),
                     ),
                   )
-                  : _catalogLoadError != null
-                  ? SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Center(
-                        child: Text(
-                          'Failed to load catalog: $_catalogLoadError',
-                          textAlign: TextAlign.center,
+                : _catalogLoadError != null
+                    ? SliverToBoxAdapter(
+                        child: GlassCard(
+                          child: Text(
+                            'Failed to load catalog: $_catalogLoadError',
+                            textAlign: TextAlign.center,
+                            style: GlowText.body(size: 14),
+                          ),
                         ),
-                      ),
-                    ),
-                  )
-                  : filteredSections.isEmpty
-                  ? const SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.all(24),
-                      child: Center(
-                        child: Text(
-                          'No topics match the current search and filters.',
-                        ),
-                      ),
-                    ),
-                  )
-                  : _buildCatalogSliver(filteredSections),
+                      )
+                    : filteredSections.isEmpty
+                        ? SliverToBoxAdapter(child: _buildEmptyState())
+                        : _buildCatalogSliver(
+                            filteredSections,
+                            forceExpanded: isFiltering,
+                          ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Branch cards with a native ad after every 3 branches.
+  Widget _buildCatalogSliver(
+    List<CatalogSection> sections, {
+    required bool forceExpanded,
+  }) {
+    final entries = <CatalogSection?>[];
+    for (int i = 0; i < sections.length; i++) {
+      entries.add(sections[i]);
+      if ((i + 1) % 3 == 0 && i + 1 < sections.length) entries.add(null);
+    }
+
+    return SliverList(
+      delegate: SliverChildBuilderDelegate(
+        (context, index) {
+          final section = entries[index];
+          if (section == null) {
+            return const Padding(
+              padding: EdgeInsets.only(bottom: 16),
+              child: NativeAdWidget(),
+            );
+          }
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: EntranceAnimation(
+              index: index,
+              child: _buildBranchCard(
+                section,
+                expanded: forceExpanded || _expanded.contains(section.title),
+              ),
+            ),
+          );
+        },
+        childCount: entries.length,
+      ),
+    );
+  }
+
+  Widget _buildTopBar() {
+    final streak = performanceService.streakCount;
+    return Row(
+      children: [
+        const IconTile(
+          icon: Icons.school_rounded,
+          color: GlowColors.glow,
+          filled: true,
+        ),
+        const Spacer(),
+        StatChip(
+          icon: Icons.local_fire_department_rounded,
+          value: '$streak',
+          color: streak > 0 ? GlowColors.orange : GlowColors.mistFaint,
+          tooltip: 'Daily streak',
+        ),
+        const SizedBox(width: 8),
+        StatChip(
+          icon: Icons.bolt_rounded,
+          value: '${performanceService.totalXp}',
+          color: GlowColors.gold,
+          tooltip: 'Total XP',
+        ),
+        const SizedBox(width: 8),
+        GlowIconButton(
+          icon: Icons.settings_rounded,
+          tooltip: 'Settings',
+          onPressed: widget.onOpenSettings,
         ),
       ],
     );
   }
 
-  /// Builds a flat list interleaving section cards with native ads every 3
-  /// sections. Returns a [SliverList] ready to drop into a [CustomScrollView].
-  Widget _buildCatalogSliver(List<CatalogSection> sections) {
-    // Build items: CatalogSection or null (ad slot)
-    final items = <Object?>[];
-    for (int i = 0; i < sections.length; i++) {
-      items.add(sections[i]);
-      if ((i + 1) % 3 == 0 && i + 1 < sections.length) {
-        items.add(null);
-      }
-    }
+  Widget _buildPlayerCard() {
+    final p = performanceService;
+    final total =
+        _catalogSections.fold<int>(0, (sum, s) => sum + s.items.length);
+    final read = _catalogSections.fold<int>(0, (sum, s) => sum + _readCount(s));
+    final maxLevel = p.level >= xpThresholds.length - 1;
 
-    return SliverList(
-      delegate: SliverChildBuilderDelegate((context, index) {
-        final item = items[index];
-        if (item == null) return const NativeAdWidget();
-
-        final section = item as CatalogSection;
-        final readCount =
-            section.items
-                .where(
-                  (item) => performanceService.isRead(
-                    topicId: item.topicId,
-                    assetPath: item.assetPath,
-                  ),
-                )
-                .length;
-        return Card(
-          color: Colors.orange[50],
-          elevation: 6,
-          margin: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+    return GlassCard(
+      accent: GlowColors.glow,
+      glowing: true,
+      onTap: widget.onOpenPerformance,
+      child: Row(
+        children: [
+          GlowRing(
+            value: maxLevel ? 1 : p.levelProgress,
+            size: 68,
+            stroke: 6,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'LV',
+                  style: GlowText.label(size: 9, color: GlowColors.mistMuted),
+                ),
+                Text('${p.level + 1}', style: GlowText.number(size: 22)),
+              ],
+            ),
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 20),
+          const SizedBox(width: 16),
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(p.levelName, style: GlowText.title(size: 20)),
+                const SizedBox(height: 2),
+                Text(
+                  maxLevel
+                      ? 'Max level reached!'
+                      : '${p.xpToNextLevel} XP to next level',
+                  style: GlowText.caption(),
+                ),
+                const SizedBox(height: 8),
+                GlowProgressBar(value: maxLevel ? 1 : p.levelProgress, height: 6),
+                const SizedBox(height: 8),
                 Row(
                   children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.deepOrange[400]!,
-                            Colors.orange[200]!,
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.deepOrange.withOpacity(0.18),
-                            blurRadius: 10,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      padding: const EdgeInsets.all(12),
-                      child: const Icon(
-                        Icons.category,
-                        color: Colors.white,
-                        size: 28,
-                      ),
-                    ),
-                    const SizedBox(width: 20),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            section.title,
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF795548),
-                              letterSpacing: 0.7,
-                            ),
-                          ),
-                          if (section.description != null &&
-                              section.description!.isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 4),
-                              child: Text(
-                                section.description!,
-                                style: TextStyle(
-                                  color: Colors.brown[400],
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                          if (section.level != null)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 6),
-                              child: _buildSectionBadge(section.level!),
-                            ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 4,
-                        horizontal: 12,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.orange[100],
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        '$readCount/${section.items.length} read',
-                        style: TextStyle(
-                          color: Colors.deepOrange[400],
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                        ),
-                      ),
+                    GlowPill(
+                      text: '$read/$total lessons',
+                      icon: Icons.menu_book_rounded,
+                      color: GlowColors.cyan,
                     ),
                   ],
-                ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 10,
-                  children:
-                      section.items.map<Widget>((item) {
-                        final isRead = performanceService.isRead(
-                          topicId: item.topicId,
-                          assetPath: item.assetPath,
-                        );
-                        final isBookmarked = performanceService.isBookmarked(
-                          topicId: item.topicId,
-                          assetPath: item.assetPath,
-                        );
-                        return InkWell(
-                          borderRadius: BorderRadius.circular(14),
-                          onTap: () => widget.onOpenWidget(item),
-                          child: Ink(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 10,
-                              horizontal: 12,
-                            ),
-                            decoration: BoxDecoration(
-                              color: isRead ? Colors.green[100] : Colors.white,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color:
-                                    isRead
-                                        ? Colors.green.shade200
-                                        : Colors.orange.shade100,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.04),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      isRead
-                                          ? Icons.check_circle
-                                          : Icons.menu_book_rounded,
-                                      color:
-                                          isRead
-                                              ? Colors.green
-                                              : Colors.deepOrange,
-                                      size: 18,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Flexible(
-                                      child: Text(
-                                        item.name,
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color:
-                                              isRead
-                                                  ? Colors.green[900]
-                                                  : Colors.brown[900],
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    GestureDetector(
-                                      behavior: HitTestBehavior.opaque,
-                                      onTap: () async {
-                                        await performanceService.toggleBookmark(
-                                          item.assetPath,
-                                          topicId: item.topicId,
-                                        );
-                                        setState(() {});
-                                      },
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(4),
-                                        child: Icon(
-                                          isBookmarked
-                                              ? Icons.favorite
-                                              : Icons.favorite_border,
-                                          color: Colors.pink.shade300,
-                                          size: 16,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 8),
-                                Wrap(
-                                  spacing: 6,
-                                  runSpacing: 6,
-                                  children: [
-                                    _buildTopicBadge(
-                                      item.level,
-                                      Colors.deepOrange,
-                                    ),
-                                    _buildTopicBadge(
-                                      item.category,
-                                      Colors.brown,
-                                    ),
-                                    _buildTopicBadge(item.type, Colors.teal),
-                                  ],
-                                ),
-                                if (item.estimatedMinutes != null)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 8),
-                                    child: Text(
-                                      '${item.estimatedMinutes} min',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.brown[400],
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: () => _startCategoryQuiz(context, section),
-                    icon: const Icon(Icons.quiz, size: 20),
-                    label: const Text(
-                      'Start Quiz (40 Questions)',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.deepOrange[400],
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 14,
-                        horizontal: 20,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      elevation: 4,
-                    ),
-                  ),
                 ),
               ],
             ),
           ),
-        );
-      }, childCount: items.length),
+          const SizedBox(width: 8),
+          const Icon(Icons.chevron_right_rounded, color: GlowColors.mistMuted),
+        ],
+      ),
     );
   }
 
-  Widget _buildMetaBadge(String value) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.18),
-        borderRadius: BorderRadius.circular(999),
+  Widget _buildTodayRow(Map<String, CatalogSection> byKey) {
+    final lesson = _lessonOfDay;
+    final lessonRead = lesson != null && _isRead(lesson);
+    final lessonStyle =
+        lesson == null ? null : _styleFor(lesson, byKey);
+    final done = _dailyChallengeCompleted;
+
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _TodayTile(
+              color: GlowColors.violet,
+              icon: lessonRead
+                  ? Icons.check_rounded
+                  : Icons.auto_stories_rounded,
+              label: 'LESSON OF THE DAY',
+              title: lesson?.name ?? 'All caught up!',
+              footer: lesson == null
+                  ? 'Every lesson read'
+                  : lessonRead
+                      ? 'Done · read again'
+                      : '+${PerformanceService.xpPerLesson} XP',
+              done: lessonRead,
+              onTap: lesson == null
+                  ? null
+                  : () => widget.onOpenWidget(lesson, lessonStyle!.color),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _TodayTile(
+              color: GlowColors.gold,
+              icon: done ? Icons.check_rounded : Icons.bolt_rounded,
+              label: 'DAILY CHALLENGE',
+              title: done ? 'Completed!' : '$dailyChallengeQuestionCount quick questions',
+              footer: done
+                  ? 'Back tomorrow'
+                  : '+$dailyChallengeBonusXp XP bonus',
+              done: done,
+              onTap: _startDailyChallenge,
+            ),
+          ),
+        ],
       ),
-      child: Text(
-        value,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
+    );
+  }
+
+  Widget _buildSearchRow() {
+    final saved = performanceService.bookmarks.length;
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: _searchController,
+            onChanged: (value) => setState(() => _searchQuery = value),
+            style: GlowText.body(size: 15),
+            decoration: InputDecoration(
+              hintText: 'Search topics, levels or types',
+              prefixIcon: const Icon(Icons.search_rounded),
+              suffixIcon: _searchQuery.isEmpty
+                  ? null
+                  : IconButton(
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _searchQuery = '');
+                      },
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Pressable(
+          onTap: () {
+            HapticFeedback.selectionClick();
+            setState(() => _showBookmarksOnly = !_showBookmarksOnly);
+          },
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            height: 54,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(
+              color: _showBookmarksOnly
+                  ? GlowColors.pink.withValues(alpha: 0.18)
+                  : GlowColors.moss,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(
+                color: _showBookmarksOnly
+                    ? GlowColors.pink
+                    : GlowColors.border,
+              ),
+              boxShadow: _showBookmarksOnly
+                  ? [
+                      BoxShadow(
+                        color: GlowColors.pink.withValues(alpha: 0.3),
+                        blurRadius: 14,
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  _showBookmarksOnly
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  color: GlowColors.pink,
+                  size: 20,
+                ),
+                const SizedBox(width: 6),
+                Text('$saved', style: GlowText.number(size: 15)),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildEmptyState() {
+    final bookmarks = _showBookmarksOnly;
+    return GlassCard(
+      child: Column(
+        children: [
+          IconTile(
+            icon: bookmarks
+                ? Icons.favorite_border_rounded
+                : Icons.search_off_rounded,
+            color: bookmarks ? GlowColors.pink : GlowColors.violet,
+            size: 56,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            bookmarks ? 'No saved lessons yet' : 'Nothing glows here',
+            style: GlowText.title(size: 18),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            bookmarks
+                ? 'Tap the heart on any lesson to save it for later.'
+                : 'No topics match your search. Try another word.',
+            textAlign: TextAlign.center,
+            style: GlowText.caption(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildUpNextCard(
+    CatalogItem item,
+    BranchStyle style, {
+    required bool isFirst,
+  }) {
+    return SizedBox(
+      width: 228,
+      child: GlassCard(
+        accent: style.color,
+        glowing: isFirst,
+        padding: const EdgeInsets.all(16),
+        onTap: () => widget.onOpenWidget(item, style.color),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                IconTile(icon: style.icon, color: style.color, size: 36),
+                const Spacer(),
+                GlowPill(text: item.level, color: levelColor(item.level)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: Text(
+                item.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: GlowText.title(size: 18),
+              ),
+            ),
+            Row(
+              children: [
+                const Icon(Icons.bolt_rounded, size: 16, color: GlowColors.gold),
+                const SizedBox(width: 2),
+                Text(
+                  '+${PerformanceService.xpPerLesson} XP',
+                  style: GlowText.caption(size: 12, color: GlowColors.gold),
+                ),
+                if (item.estimatedMinutes != null) ...[
+                  const SizedBox(width: 10),
+                  const Icon(
+                    Icons.schedule_rounded,
+                    size: 14,
+                    color: GlowColors.mistMuted,
+                  ),
+                  const SizedBox(width: 3),
+                  Text(
+                    '${item.estimatedMinutes} min',
+                    style: GlowText.caption(size: 12),
+                  ),
+                ],
+                const Spacer(),
+                Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: style.color,
+                    boxShadow: [
+                      BoxShadow(
+                        color: style.color.withValues(alpha: 0.5),
+                        blurRadius: 10,
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.play_arrow_rounded,
+                    size: 20,
+                    color: GlowColors.deepNight,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildSectionBadge(String value) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.orange.shade100,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        value,
-        style: TextStyle(
-          color: Colors.deepOrange.shade700,
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-        ),
+  Widget _buildBranchCard(CatalogSection section, {required bool expanded}) {
+    final style = BranchStyle.of(section);
+    final color = style.color;
+    final readCount = _readCount(section);
+    final total = section.items.length;
+    final progress = total == 0 ? 0.0 : readCount / total;
+    final complete = total > 0 && readCount == total;
+    final xpLeft = (total - readCount) * PerformanceService.xpPerLesson;
+
+    return GlassCard(
+      accent: color,
+      glowing: complete || expanded,
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Pressable(
+            pressedScale: 0.99,
+            onTap: () => setState(() {
+              if (!_expanded.remove(section.title)) {
+                _expanded.add(section.title);
+              }
+            }),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      IconTile(
+                        icon: complete ? Icons.emoji_events_rounded : style.icon,
+                        color: color,
+                        size: 50,
+                        filled: complete,
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(section.title, style: GlowText.title(size: 19)),
+                            if (section.description != null &&
+                                section.description!.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Text(
+                                  section.description!,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GlowText.caption(size: 12),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      GlowRing(
+                        value: progress,
+                        color: color,
+                        size: 50,
+                        stroke: 4,
+                        child: Text(
+                          '${(progress * 100).round()}%',
+                          style: GlowText.number(size: 12),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      if (section.level != null) ...[
+                        GlowPill(
+                          text: section.level!,
+                          color: levelColor(section.level!),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      GlowPill(
+                        text: '$readCount/$total',
+                        color: color,
+                        icon: Icons.menu_book_rounded,
+                      ),
+                      const SizedBox(width: 8),
+                      if (!complete)
+                        Flexible(
+                          child: Text(
+                            '+$xpLeft XP',
+                            overflow: TextOverflow.ellipsis,
+                            style: GlowText.caption(
+                              size: 12,
+                              color: GlowColors.gold,
+                            ),
+                          ),
+                        )
+                      else
+                        const GlowPill(
+                          text: 'Mastered',
+                          color: GlowColors.gold,
+                          icon: Icons.star_rounded,
+                        ),
+                      const Spacer(),
+                      AnimatedRotation(
+                        turns: expanded ? 0.5 : 0,
+                        duration: const Duration(milliseconds: 250),
+                        child: const Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          color: GlowColors.mistMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 320),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: !expanded
+                ? const SizedBox(width: double.infinity)
+                : Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
+                    child: Column(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            color: GlowColors.deepNight.withValues(alpha: 0.35),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: GlowColors.border),
+                          ),
+                          child: Column(
+                            children: [
+                              for (var i = 0; i < section.items.length; i++) ...[
+                                if (i > 0)
+                                  const Divider(
+                                    height: 1,
+                                    indent: 64,
+                                    endIndent: 12,
+                                  ),
+                                _buildLessonRow(section.items[i], i, color),
+                              ],
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        GlowButton(
+                          label: 'Branch challenge',
+                          icon: Icons.sports_esports_rounded,
+                          color: color,
+                          onPressed: () => _startCategoryQuiz(section),
+                        ),
+                      ],
+                    ),
+                  ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildTopicBadge(String value, MaterialColor color) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.shade50,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        value,
-        style: TextStyle(
-          color: color.shade700,
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
+  Widget _buildLessonRow(CatalogItem item, int index, Color color) {
+    final isRead = _isRead(item);
+    final bookmarked = _isBookmarked(item);
+    final locked = !isRead && !_prerequisitesMet(item);
+    final score = performanceService.getQuizScore(
+      topicId: item.topicId,
+      assetPath: item.assetPath,
+    );
+    final meta = [
+      if (!item.isLegacy) item.level,
+      item.type,
+      if (item.estimatedMinutes != null) '${item.estimatedMinutes} min',
+      if (score != null) 'Quiz $score%',
+    ].join(' · ');
+
+    return Pressable(
+      pressedScale: 0.98,
+      onTap: () => widget.onOpenWidget(item, color),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 11, 6, 11),
+        child: Row(
+          children: [
+            IconTile(
+              text: isRead || locked ? null : '${index + 1}',
+              icon: isRead
+                  ? Icons.check_rounded
+                  : locked
+                      ? Icons.lock_rounded
+                      : null,
+              color: locked ? GlowColors.mistFaint : color,
+              size: 40,
+              filled: isRead,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.name,
+                    style: GlowText.body(
+                      size: 15,
+                      weight: FontWeight.w700,
+                      color: locked ? GlowColors.mistMuted : GlowColors.mist,
+                    ),
+                  ),
+                  Text(
+                    locked ? 'Locked · finish earlier lessons' : meta,
+                    style: GlowText.caption(size: 12),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 6),
+            if (isRead)
+              Icon(Icons.verified_rounded, color: color, size: 22)
+            else
+              GlowPill(
+                text: '+${PerformanceService.xpPerLesson}',
+                icon: Icons.bolt_rounded,
+                color: locked ? GlowColors.mistFaint : GlowColors.gold,
+              ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              tooltip: bookmarked ? 'Remove from saved' : 'Save for later',
+              onPressed: () => _toggleBookmark(item),
+              icon: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                transitionBuilder: (child, anim) =>
+                    ScaleTransition(scale: anim, child: child),
+                child: Icon(
+                  bookmarked
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  key: ValueKey(bookmarked),
+                  color: bookmarked ? GlowColors.pink : GlowColors.mistFaint,
+                  size: 20,
+                ),
+              ),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+/// One of the two "Today" tiles (lesson of the day, daily challenge).
+class _TodayTile extends StatelessWidget {
+  final Color color;
+  final IconData icon;
+  final String label;
+  final String title;
+  final String footer;
+  final bool done;
+  final VoidCallback? onTap;
+
+  const _TodayTile({
+    required this.color,
+    required this.icon,
+    required this.label,
+    required this.title,
+    required this.footer,
+    required this.done,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      accent: color,
+      glowing: !done,
+      padding: const EdgeInsets.all(14),
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          IconTile(icon: icon, color: color, size: 38, filled: done),
+          const SizedBox(height: 10),
+          Text(label, style: GlowText.label(size: 10, color: color)),
+          const SizedBox(height: 2),
+          Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: GlowText.title(size: 16),
+          ),
+          const Spacer(),
+          const SizedBox(height: 8),
+          Text(
+            footer,
+            style: GlowText.caption(
+              size: 12,
+              color: done ? GlowColors.mistMuted : GlowColors.gold,
+            ),
+          ),
+        ],
       ),
     );
   }

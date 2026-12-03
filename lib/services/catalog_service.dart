@@ -256,16 +256,32 @@ class CatalogService {
           ? await _loadLegacySectionsExcluding(manifestAssetPaths)
           : const <CatalogSection>[];
       if (manifestSections.isEmpty) {
-        return fallbackSections;
+        return _withColorIndexes(fallbackSections);
       }
 
-      return [...manifestSections, ...fallbackSections];
+      return _withColorIndexes([...manifestSections, ...fallbackSections]);
     } catch (_) {
       if (appConfigService.config.features.enableLegacyCatalogFallback) {
-        return _loadLegacySectionsExcluding(const <String>{});
+        return _withColorIndexes(
+          await _loadLegacySectionsExcluding(const <String>{}),
+        );
       }
       return const <CatalogSection>[];
     }
+  }
+
+  /// Gives every branch a stable position, used to pick its base colour.
+  List<CatalogSection> _withColorIndexes(List<CatalogSection> sections) {
+    return [
+      for (var i = 0; i < sections.length; i++)
+        CatalogSection(
+          title: sections[i].title,
+          items: sections[i].items,
+          description: sections[i].description,
+          level: sections[i].level,
+          colorIndex: i,
+        ),
+    ];
   }
 
   Future<List<CatalogSection>> _loadLegacySectionsExcluding(

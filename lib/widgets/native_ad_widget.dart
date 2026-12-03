@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../services/purchase_service.dart';
 import '../config/ad_config.dart';
+import '../theme/glow_theme.dart';
 
 /// Renders a single native ad using the "listTile" factory registered in
 /// NativeAdFactory.kt. Manages its own ad lifecycle (load → display → dispose).
@@ -50,12 +51,14 @@ class _NativeAdWidgetState extends State<NativeAdWidget> {
     if (purchaseService.adsRemoved.value) return const SizedBox.shrink();
     if (!_loaded || _ad == null) return const SizedBox.shrink();
 
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      elevation: 3,
+    return Container(
+      decoration: BoxDecoration(
+        color: GlowColors.moss,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: GlowColors.border),
+      ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(24),
         child: SizedBox(
           height: 220,
           child: AdWidget(ad: _ad!),
