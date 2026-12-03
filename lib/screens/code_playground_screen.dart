@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
+import '../theme/glow_theme.dart';
+import '../widgets/glow_widgets.dart';
 
 class CodePlaygroundScreen extends StatefulWidget {
   final String? initialHtml;
@@ -93,117 +97,184 @@ ${_jsController.text}
 </body>
 </html>''';
 
-  void _runCode() => _webViewController.loadHtmlString(_buildHtmlPage());
+  void _runCode() {
+    HapticFeedback.lightImpact();
+    _webViewController.loadHtmlString(_buildHtmlPage());
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    const tabColors = [GlowColors.orange, GlowColors.cyan, GlowColors.gold];
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Code Playground'),
-        backgroundColor:
-            theme.appBarTheme.backgroundColor ?? theme.colorScheme.primary,
-        titleTextStyle: theme.appBarTheme.titleTextStyle,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.play_arrow_rounded),
-            tooltip: 'Run',
-            onPressed: _runCode,
-          ),
-        ],
-        bottom: TabBar(
-          controller: _tabController,
-          tabs: const [
-            Tab(text: 'HTML'),
-            Tab(text: 'CSS'),
-            Tab(text: 'JavaScript'),
-          ],
-        ),
-      ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final editorHeight = constraints.maxHeight * 0.42;
-          return Column(
+      body: GlowBackground(
+        child: SafeArea(
+          child: Column(
             children: [
-              SizedBox(
-                height: editorHeight,
-                child: TabBarView(
-                  controller: _tabController,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+                child: Row(
                   children: [
-                    _buildEditor(_htmlController, isDark),
-                    _buildEditor(_cssController, isDark),
-                    _buildEditor(_jsController, isDark),
+                    GlowIconButton(
+                      icon: Icons.chevron_left_rounded,
+                      tooltip: 'Back',
+                      onPressed: () => Navigator.of(context).maybePop(),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'SANDBOX',
+                            style: GlowText.label(size: 10),
+                          ),
+                          Text(
+                            'Code playground',
+                            style: GlowText.title(size: 19),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      width: 108,
+                      child: GlowButton(
+                        label: 'Run',
+                        icon: Icons.play_arrow_rounded,
+                        height: 44,
+                        onPressed: _runCode,
+                      ),
+                    ),
                   ],
                 ),
               ),
-              _buildPreviewBar(theme, isDark),
+              const SizedBox(height: 14),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18),
+                child: Container(
+                  height: 44,
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: GlowColors.moss,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: GlowColors.border),
+                  ),
+                  child: AnimatedBuilder(
+                    animation: _tabController,
+                    builder: (context, _) => TabBar(
+                      controller: _tabController,
+                      dividerColor: Colors.transparent,
+                      indicatorSize: TabBarIndicatorSize.tab,
+                      indicator: BoxDecoration(
+                        color: tabColors[_tabController.index]
+                            .withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: tabColors[_tabController.index],
+                        ),
+                      ),
+                      labelColor: GlowColors.mist,
+                      unselectedLabelColor: GlowColors.mistMuted,
+                      labelStyle: GlowText.body(size: 13, weight: FontWeight.w800),
+                      tabs: const [
+                        Tab(text: 'HTML'),
+                        Tab(text: 'CSS'),
+                        Tab(text: 'JS'),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               Expanded(
-                child: WebViewWidget(controller: _webViewController),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final editorHeight = constraints.maxHeight * 0.45;
+                    return Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: editorHeight,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(18),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: GlowColors.deepNight
+                                      .withValues(alpha: 0.85),
+                                  borderRadius: BorderRadius.circular(18),
+                                  border: Border.all(color: GlowColors.border),
+                                ),
+                                child: TabBarView(
+                                  controller: _tabController,
+                                  children: [
+                                    _buildEditor(_htmlController),
+                                    _buildEditor(_cssController),
+                                    _buildEditor(_jsController),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.preview_rounded,
+                                size: 16,
+                                color: GlowColors.mistMuted,
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                'PREVIEW',
+                                style: GlowText.label(
+                                  size: 10,
+                                  color: GlowColors.mistMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Expanded(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(18),
+                              child: WebViewWidget(
+                                controller: _webViewController,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ),
             ],
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildEditor(TextEditingController controller, bool isDark) {
-    return Container(
-      color: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFF6F8FA),
-      child: TextField(
-        controller: controller,
-        maxLines: null,
-        expands: true,
-        keyboardType: TextInputType.multiline,
-        style: TextStyle(
-          fontFamily: 'monospace',
-          fontSize: 13,
-          height: 1.5,
-          color: isDark ? Colors.white : Colors.black87,
-        ),
-        decoration: const InputDecoration(
-          contentPadding: EdgeInsets.all(12),
-          border: InputBorder.none,
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildPreviewBar(ThemeData theme, bool isDark) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      color: isDark ? Colors.grey.shade900 : Colors.grey.shade200,
-      child: Row(
-        children: [
-          Icon(
-            Icons.preview_rounded,
-            size: 15,
-            color: isDark ? Colors.white60 : Colors.black54,
-          ),
-          const SizedBox(width: 6),
-          Text(
-            'Preview',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: isDark ? Colors.white60 : Colors.black54,
-            ),
-          ),
-          const Spacer(),
-          TextButton.icon(
-            onPressed: _runCode,
-            icon: const Icon(Icons.play_arrow_rounded, size: 16),
-            label: const Text('Run', style: TextStyle(fontSize: 12)),
-            style: TextButton.styleFrom(
-              foregroundColor: Colors.deepOrange,
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-          ),
-        ],
+  Widget _buildEditor(TextEditingController controller) {
+    return TextField(
+      controller: controller,
+      maxLines: null,
+      expands: true,
+      keyboardType: TextInputType.multiline,
+      textAlignVertical: TextAlignVertical.top,
+      style: const TextStyle(
+        fontFamily: 'monospace',
+        fontSize: 13,
+        height: 1.5,
+        color: GlowColors.mist,
+      ),
+      decoration: const InputDecoration(
+        contentPadding: EdgeInsets.all(14),
+        filled: false,
+        border: InputBorder.none,
+        enabledBorder: InputBorder.none,
+        focusedBorder: InputBorder.none,
       ),
     );
   }

@@ -20,7 +20,8 @@ class PerformanceService {
   static const String _totalXpKey = 'total_xp';
   static const String _bookmarksKey = 'bookmarks_list';
 
-  static const int _xpPerLesson = 10;
+  /// XP for finishing a lesson.
+  static const int xpPerLesson = 10;
 
   // Singleton
   static final PerformanceService _instance = PerformanceService._internal();
@@ -169,7 +170,7 @@ class PerformanceService {
     final progressKey = topicId ?? assetPath;
     if (!_readAssets.contains(progressKey)) {
       _readAssets.add(progressKey);
-      _totalXp += _xpPerLesson;
+      _totalXp += xpPerLesson;
       await Future.wait([_saveReadAssets(), _saveXp()]);
     }
   }

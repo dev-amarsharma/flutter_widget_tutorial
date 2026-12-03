@@ -1,13 +1,18 @@
 import 'dart:async';
 import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
 import '../models/quiz_question.dart';
-import '../services/app_share_service.dart';
 import '../services/app_config_service.dart';
-import '../services/rewarded_ad_service.dart';
+import '../services/app_share_service.dart';
 import '../services/interstitial_ad_service.dart';
+import '../services/rewarded_ad_service.dart';
+import '../theme/glow_theme.dart';
 import '../widgets/banner_ad_widget.dart';
 import '../widgets/custom_dialog.dart';
+import '../widgets/glow_widgets.dart';
 
 /// Quiz result data class
 class QuizResult {
@@ -31,8 +36,8 @@ class QuizResult {
 /// Features:
 /// - Random selection of up to 40 questions from provided list
 /// - Per-question countdown timer (default 30 seconds)
-/// - 3 lives system (hearts/stars)
-/// - Answer handling with visual feedback
+/// - 3 lives system (hearts)
+/// - Streak bonus points, confetti on correct answers, shake on wrong ones
 /// - Reward video popup when lives are lost
 /// - Result screen on completion
 class QuizScreen extends StatefulWidget {
@@ -45,8 +50,12 @@ class QuizScreen extends StatefulWidget {
   /// Whether an ad was shown before starting the quiz
   final bool adShownAtStart;
 
-  /// Optional title used in the share message (e.g. category name)
+  /// Optional title shown in the header and used in the share message
+  /// (e.g. category name)
   final String? quizTitle;
+
+  /// Base colour of the branch this quiz belongs to.
+  final Color accent;
 
   const QuizScreen({
     super.key,
@@ -54,6 +63,7 @@ class QuizScreen extends StatefulWidget {
     this.timerDurationSeconds = 30,
     this.adShownAtStart = false,
     this.quizTitle,
+    this.accent = GlowColors.glow,
   });
 
   @override
@@ -80,7 +90,6 @@ class _QuizScreenState extends State<QuizScreen>
   bool _isAnswered = false;
   bool _isPaused = false;
   int? _selectedOptionIndex;
-  bool _lastAnswerCorrect = false;
 
   // Animation
   late AnimationController _entranceController;
@@ -128,6 +137,9 @@ class _QuizScreenState extends State<QuizScreen>
       setState(() {
         if (_timeRemaining > 0) {
           _timeRemaining--;
+          if (_timeRemaining <= 3 && _timeRemaining > 0) {
+            HapticFeedback.selectionClick();
+          }
         } else {
           // Time's up - treat as wrong answer
           _handleTimeout();
@@ -145,6 +157,7 @@ class _QuizScreenState extends State<QuizScreen>
     _wrongCount++;
     _lives--;
     _streak = 0;
+    HapticFeedback.heavyImpact();
 
     if (_lives <= 0) {
       await _showLivesLostDialog();
@@ -163,7 +176,6 @@ class _QuizScreenState extends State<QuizScreen>
 
     final question = _selectedQuestions[_currentQuestionIndex];
     final isCorrect = selectedIndex == question.ans;
-    _lastAnswerCorrect = isCorrect;
 
     setState(() {
       if (isCorrect) {
@@ -173,10 +185,12 @@ class _QuizScreenState extends State<QuizScreen>
         // Base points plus a small streak bonus to reward consecutive answers.
         final streakBonus = _streak >= 2 ? (_streak - 1) * 5 : 0;
         _score += 10 + streakBonus;
+        HapticFeedback.lightImpact();
       } else {
         _wrongCount++;
         _lives--;
         _streak = 0;
+        HapticFeedback.heavyImpact();
       }
     });
 
@@ -210,6 +224,15 @@ class _QuizScreenState extends State<QuizScreen>
     }
   }
 
+  void _adFailedToast() {
+    showGlowToast(
+      context,
+      message: 'Content loading failed. Please try after some time.',
+      icon: Icons.error_outline_rounded,
+      color: GlowColors.orange,
+    );
+  }
+
   /// Show dialog when all lives are lost
   Future<void> _showLivesLostDialog() async {
     _isPaused = true;
@@ -226,17 +249,14 @@ class _QuizScreenState extends State<QuizScreen>
     showDialog(
       context: context,
       barrierDismissible: false,
-      barrierColor: Colors.black54,
+      barrierColor: GlowColors.deepNight.withValues(alpha: 0.8),
       builder: (context) => CustomDialog(
-        title: 'Better Luck Next Time!',
-        message: 'You\'ve run out of lives!\nWatch a reward video to continue.',
-        icon: Icons.sentiment_dissatisfied,
-        iconColor: Colors.white,
-        gradientColors: [
-          Colors.red.shade400,
-          Colors.orange.shade400,
-        ],
-        primaryButtonText: 'Watch Ad',
+        title: 'Out of hearts!',
+        message:
+            'Watch a short video to get one heart back and keep your run going.',
+        icon: Icons.heart_broken_rounded,
+        iconColor: GlowColors.pink,
+        primaryButtonText: 'Revive',
         onPrimaryPressed: () {
           Navigator.of(context).pop();
           _watchRewardVideo();
@@ -261,28 +281,14 @@ class _QuizScreenState extends State<QuizScreen>
       await rewardedAdService.loadRewardedAd(
         onAdFailed: (error) {
           if (!mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content:
-                  Text('Content loading failed. Please try after some time.'),
-              backgroundColor: Colors.orange,
-              duration: Duration(seconds: 3),
-            ),
-          );
+          _adFailedToast();
         },
       );
       await Future.delayed(const Duration(seconds: 2));
 
       if (!rewardedAdService.isAdReady) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content:
-                Text('Content loading failed. Please try after some time.'),
-            backgroundColor: Colors.orange,
-            duration: Duration(seconds: 3),
-          ),
-        );
+        _adFailedToast();
         return;
       }
     }
@@ -295,6 +301,12 @@ class _QuizScreenState extends State<QuizScreen>
           _lives = 1; // Grant 1 life
           _isPaused = false;
         });
+        showGlowToast(
+          context,
+          message: 'Heart restored. Keep going!',
+          icon: Icons.favorite_rounded,
+          color: GlowColors.pink,
+        );
 
         // Resume quiz from next question
         _moveToNextQuestion();
@@ -308,14 +320,7 @@ class _QuizScreenState extends State<QuizScreen>
       },
       onAdFailed: (error) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content:
-                Text('Content loading failed. Please try after some time.'),
-            backgroundColor: Colors.orange,
-            duration: Duration(seconds: 3),
-          ),
-        );
+        _adFailedToast();
         if (_lives <= 0) {
           _exitQuiz();
         }
@@ -324,13 +329,7 @@ class _QuizScreenState extends State<QuizScreen>
 
     if (!adShown) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Content loading failed. Please try after some time.'),
-          backgroundColor: Colors.orange,
-          duration: Duration(seconds: 3),
-        ),
-      );
+      _adFailedToast();
     }
   }
 
@@ -372,32 +371,30 @@ class _QuizScreenState extends State<QuizScreen>
       score: _score,
     );
 
-    final percentage =
-        (result.correctAnswers / result.totalQuestions * 100).round();
-    final isExcellent = percentage >= 80;
-    final isGood = percentage >= 60;
+    final percentage = result.totalQuestions == 0
+        ? 0
+        : (result.correctAnswers / result.totalQuestions * 100).round();
+    final stars = percentage >= 80
+        ? 3
+        : percentage >= 60
+            ? 2
+            : percentage >= 30
+                ? 1
+                : 0;
+    HapticFeedback.mediumImpact();
+    if (stars == 3) _confettiController.forward(from: 0);
 
     showDialog(
       context: context,
       barrierDismissible: false,
-      barrierColor: Colors.black54,
+      barrierColor: GlowColors.deepNight.withValues(alpha: 0.8),
       builder: (context) => CustomDialog(
-        title: isExcellent
-            ? 'Excellent!'
-            : isGood
-                ? 'Good Job!'
-                : 'Quiz Complete!',
-        icon: isExcellent
-            ? Icons.emoji_events
-            : isGood
-                ? Icons.star
-                : Icons.thumb_up,
-        iconColor: Colors.white,
-        gradientColors: isExcellent
-            ? [Colors.green.shade400, Colors.teal.shade400]
-            : isGood
-                ? [Colors.blue.shade400, Colors.purple.shade400]
-                : [Colors.orange.shade400, Colors.pink.shade400],
+        title: stars == 3
+            ? 'Brilliant run!'
+            : stars == 2
+                ? 'Nice work!'
+                : 'Run complete',
+        iconColor: widget.accent,
         primaryButtonText: 'Done',
         onPrimaryPressed: () {
           Navigator.of(context).pop();
@@ -405,95 +402,83 @@ class _QuizScreenState extends State<QuizScreen>
         },
         child: Column(
           children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(3, (i) {
+                final on = i < stars;
+                return TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: Duration(milliseconds: 500 + i * 250),
+                  curve: Curves.elasticOut,
+                  builder: (context, t, child) =>
+                      Transform.scale(scale: on ? t : 1, child: child),
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: 4,
+                      right: 4,
+                      bottom: i == 1 ? 14 : 0,
+                    ),
+                    child: Icon(
+                      on ? Icons.star_rounded : Icons.star_outline_rounded,
+                      size: i == 1 ? 64 : 48,
+                      color: on ? GlowColors.gold : GlowColors.mistFaint,
+                      shadows: on
+                          ? [
+                              Shadow(
+                                color: GlowColors.gold.withValues(alpha: 0.7),
+                                blurRadius: 18,
+                              ),
+                            ]
+                          : null,
+                    ),
+                  ),
+                );
+              }),
+            ),
+            const SizedBox(height: 6),
+            Text('${result.score}', style: GlowText.display(size: 44)),
             Text(
-              'Score: ${result.score}',
-              style: const TextStyle(
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
+              'POINTS',
+              style: GlowText.label(size: 11, color: GlowColors.mistMuted),
             ),
-            const SizedBox(height: 24),
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.95),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Column(
-                children: [
-                  _buildResultRow(
-                    Icons.help_outline,
-                    'Total Questions',
-                    '${result.totalQuestions}',
-                    Colors.blue,
-                  ),
-                  const Divider(height: 24),
-                  _buildResultRow(
-                    Icons.check_circle,
-                    'Correct',
-                    '${result.correctAnswers}',
-                    Colors.green,
-                  ),
-                  const Divider(height: 24),
-                  _buildResultRow(
-                    Icons.cancel,
-                    'Wrong',
-                    '${result.wrongAnswers}',
-                    Colors.red,
-                  ),
-                  const Divider(height: 24),
-                  _buildResultRow(
-                    Icons.local_fire_department,
-                    'Best Streak',
-                    '$_bestStreak',
-                    Colors.deepOrange,
-                  ),
-                  const Divider(height: 24),
-                  _buildResultRow(
-                    Icons.favorite,
-                    'Remaining Lives',
-                    '${result.remainingLives}',
-                    Colors.pink,
-                  ),
-                  const Divider(height: 24),
-                  _buildResultRow(
-                    Icons.percent,
-                    'Accuracy',
-                    '$percentage%',
-                    Colors.purple,
-                  ),
-                ],
-              ),
+            const SizedBox(height: 18),
+            Row(
+              children: [
+                _buildResultTile(Icons.check_rounded,
+                    '${result.correctAnswers}', 'Correct', GlowColors.glow),
+                const SizedBox(width: 8),
+                _buildResultTile(Icons.close_rounded,
+                    '${result.wrongAnswers}', 'Wrong', GlowColors.pink),
+                const SizedBox(width: 8),
+                _buildResultTile(Icons.percent_rounded, '$percentage',
+                    'Accuracy', GlowColors.cyan),
+              ],
             ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Colors.white, width: 1.5),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                icon: const Icon(Icons.share, size: 18),
-                label: const Text(
-                  'Share Score',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-                ),
-                onPressed: () {
-                  final title = widget.quizTitle ??
-                      appConfigService.config.primaryTopic;
-                  appShareService.shareApp(
-                    context,
-                    extraText: 'I scored $percentage% on the $title quiz! '
-                        '(${result.correctAnswers}/${result.totalQuestions} correct) '
-                        'Can you beat my score?',
-                  );
-                },
-              ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                _buildResultTile(Icons.favorite_rounded,
+                    '${result.remainingLives}', 'Hearts left', GlowColors.pink),
+                const SizedBox(width: 8),
+                _buildResultTile(Icons.local_fire_department_rounded,
+                    'x$_bestStreak', 'Best streak', GlowColors.orange),
+              ],
+            ),
+            const SizedBox(height: 14),
+            GhostButton(
+              label: 'Share score',
+              icon: Icons.ios_share_rounded,
+              height: 48,
+              onPressed: () {
+                final title =
+                    widget.quizTitle ?? appConfigService.config.primaryTopic;
+                appShareService.shareApp(
+                  context,
+                  extraText: 'I scored $percentage% on the $title quiz! '
+                      '(${result.correctAnswers}/${result.totalQuestions} correct) '
+                      'Can you beat my score?',
+                );
+              },
             ),
           ],
         ),
@@ -501,37 +486,29 @@ class _QuizScreenState extends State<QuizScreen>
     );
   }
 
-  Widget _buildResultRow(IconData icon, String label, String value, Color color) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(icon, color: color, size: 20),
+  Widget _buildResultTile(
+    IconData icon,
+    String value,
+    String label,
+    Color color,
+  ) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+        decoration: BoxDecoration(
+          color: GlowColors.deepNight.withValues(alpha: 0.4),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color.withValues(alpha: 0.25)),
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            label,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-              color: Colors.black87,
-            ),
-          ),
+        child: Column(
+          children: [
+            Icon(icon, color: color, size: 18),
+            const SizedBox(height: 4),
+            Text(value, style: GlowText.number(size: 20)),
+            Text(label, style: GlowText.caption(size: 11), maxLines: 1),
+          ],
         ),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-      ],
+      ),
     );
   }
 
@@ -543,8 +520,16 @@ class _QuizScreenState extends State<QuizScreen>
     super.dispose();
   }
 
-  /// Builds a staggered fade+slide entrance for an item at [position] of [count].
-  Widget _staggered(int position, int count, Widget child) {
+  void _share() {
+    final topic = widget.quizTitle ?? appConfigService.config.primaryTopic;
+    appShareService.shareApp(
+      context,
+      extraText: 'Practice $topic quizzes in this learning app.',
+    );
+  }
+
+  /// Builds a staggered fade+slide entrance for an item at [position].
+  Widget _staggered(int position, Widget child) {
     final double start = (0.15 + position * 0.12).clamp(0.0, 0.8);
     final double end = (start + 0.5).clamp(0.0, 1.0);
     final curved = CurvedAnimation(
@@ -553,53 +538,67 @@ class _QuizScreenState extends State<QuizScreen>
     );
     return AnimatedBuilder(
       animation: curved,
-      builder: (context, c) {
-        return Opacity(
-          opacity: curved.value,
-          child: Transform.translate(
-            offset: Offset(0, 24 * (1 - curved.value)),
-            child: c,
-          ),
-        );
-      },
+      builder: (context, c) => Opacity(
+        opacity: curved.value,
+        child: Transform.translate(
+          offset: Offset(0, 24 * (1 - curved.value)),
+          child: c,
+        ),
+      ),
       child: child,
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final accent = widget.accent;
+
     if (_selectedQuestions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(
-          title: const Text('Quiz'),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.share),
-              tooltip: 'Share app',
-              onPressed: () {
-                appShareService.shareApp(
-                  context,
-                  extraText:
-                      'Practice ${appConfigService.config.primaryTopic} quizzes in this learning app.',
-                );
-              },
-            ),
-          ],
-        ),
         bottomNavigationBar: const SafeArea(
           top: false,
           child: BannerAdWidget(),
         ),
-        body: const Center(
-          child: Text('No questions available'),
+        body: GlowBackground(
+          accent: accent,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      GlowIconButton(
+                        icon: Icons.chevron_left_rounded,
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
+                      const Spacer(),
+                      GlowIconButton(
+                        icon: Icons.ios_share_rounded,
+                        onPressed: _share,
+                      ),
+                    ],
+                  ),
+                  Expanded(
+                    child: Center(
+                      child: Text(
+                        'No questions available',
+                        style: GlowText.title(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       );
     }
 
     final question = _selectedQuestions[_currentQuestionIndex];
     final progress = (_currentQuestionIndex + 1) / _selectedQuestions.length;
-    final primary = Theme.of(context).colorScheme.primary;
-    final bool lowTime = _timeRemaining <= 5;
+    final lowTime = _timeRemaining <= 5;
+    final timerColor = lowTime ? GlowColors.pink : accent;
 
     return PopScope(
       canPop: false,
@@ -612,17 +611,16 @@ class _QuizScreenState extends State<QuizScreen>
         // Show confirmation dialog before exiting
         final shouldExit = await showDialog<bool>(
           context: context,
-          barrierColor: Colors.black54,
+          barrierColor: GlowColors.deepNight.withValues(alpha: 0.8),
           builder: (context) => CustomDialog(
-            title: 'Quit Quiz?',
-            message:
-                'Are you sure you want to quit? You\'ll lose your current progress.',
-            icon: Icons.warning_amber_rounded,
-            iconColor: Colors.orange,
-            primaryButtonText: 'Quit',
-            onPrimaryPressed: () => Navigator.of(context).pop(true),
-            secondaryButtonText: 'Cancel',
-            onSecondaryPressed: () => Navigator.of(context).pop(false),
+            title: 'Leave this run?',
+            message: 'Your points from this run will be lost.',
+            icon: Icons.logout_rounded,
+            iconColor: GlowColors.orange,
+            primaryButtonText: 'Keep playing',
+            onPrimaryPressed: () => Navigator.of(context).pop(false),
+            secondaryButtonText: 'Quit',
+            onSecondaryPressed: () => Navigator.of(context).pop(true),
           ),
         );
 
@@ -632,438 +630,236 @@ class _QuizScreenState extends State<QuizScreen>
         }
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF4F5FB),
         bottomNavigationBar: const SafeArea(
           top: false,
           child: BannerAdWidget(),
         ),
-        appBar: AppBar(
-          elevation: 0,
-          title: Text(
-            'Question ${_currentQuestionIndex + 1}/${_selectedQuestions.length}',
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-            ),
-          ),
-          flexibleSpace: Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  primary,
-                  primary.withOpacity(0.8),
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.share, color: Colors.white),
-              tooltip: 'Share app',
-              onPressed: () {
-                appShareService.shareApp(
-                  context,
-                  extraText:
-                      'Practice ${appConfigService.config.primaryTopic} quizzes in this learning app.',
-                );
-              },
-            ),
-            // Lives display (hearts)
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 12.0),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: List.generate(3, (index) {
-                  final bool active = index < _lives;
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3.0),
-                    child: AnimatedScale(
-                      scale: active ? 1.0 : 0.85,
-                      duration: const Duration(milliseconds: 300),
-                      child: Icon(
-                        active ? Icons.favorite : Icons.favorite_border,
-                        color: active ? Colors.red.shade300 : Colors.white70,
-                        size: 22,
-                      ),
-                    ),
-                  );
-                }),
-              ),
-            ),
-          ],
-        ),
-        body: _isPaused
-            ? Center(
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(primary),
-                ),
-              )
-            : Stack(
-                children: [
-                  Column(
-                    children: [
-                      // Animated gradient progress bar
-                      TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: progress),
-                        duration: const Duration(milliseconds: 400),
-                        curve: Curves.easeOut,
-                        builder: (context, value, _) {
-                          return Container(
-                            height: 8,
-                            color: Colors.grey.shade200,
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: FractionallySizedBox(
-                                widthFactor: value.clamp(0.0, 1.0),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        primary,
-                                        primary.withOpacity(0.6),
-                                      ],
-                                    ),
-                                  ),
+        body: GlowBackground(
+          accent: accent,
+          child: Stack(
+            children: [
+              SafeArea(
+                bottom: false,
+                child: _isPaused
+                    ? Center(child: CircularProgressIndicator(color: accent))
+                    : Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+                            child: Row(
+                              children: [
+                                GlowIconButton(
+                                  icon: Icons.close_rounded,
+                                  tooltip: 'Quit',
+                                  onPressed: () =>
+                                      Navigator.of(context).maybePop(),
                                 ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-
-                      // Stats header: score | circular timer | streak
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Expanded(
-                              child: _StatChip(
-                                icon: Icons.stars_rounded,
-                                iconColor: Colors.amber.shade600,
-                                label: 'Score',
-                                child: TweenAnimationBuilder<double>(
-                                  tween: Tween(end: _score.toDouble()),
-                                  duration: const Duration(milliseconds: 500),
-                                  curve: Curves.easeOut,
-                                  builder: (context, value, _) => Text(
-                                    '${value.round()}',
-                                    style: const TextStyle(
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFF1F2233),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            _CircularTimer(
-                              timeRemaining: _timeRemaining,
-                              total: widget.timerDurationSeconds,
-                              lowTime: lowTime,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: _StatChip(
-                                icon: Icons.local_fire_department,
-                                iconColor: _streak >= 2
-                                    ? Colors.deepOrange
-                                    : Colors.grey.shade400,
-                                label: 'Streak',
-                                child: AnimatedScale(
-                                  scale: _streak >= 2 ? 1.15 : 1.0,
-                                  duration: const Duration(milliseconds: 300),
-                                  curve: Curves.easeOutBack,
-                                  child: Text(
-                                    '$_streak',
-                                    style: TextStyle(
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.bold,
-                                      color: _streak >= 2
-                                          ? Colors.deepOrange
-                                          : const Color(0xFF1F2233),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      // Question + options
-                      Expanded(
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Question card (animated swap between questions)
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 400),
-                                transitionBuilder: (child, animation) {
-                                  return FadeTransition(
-                                    opacity: animation,
-                                    child: SlideTransition(
-                                      position: Tween<Offset>(
-                                        begin: const Offset(0.15, 0),
-                                        end: Offset.zero,
-                                      ).animate(CurvedAnimation(
-                                        parent: animation,
-                                        curve: Curves.easeOutCubic,
-                                      )),
-                                      child: child,
-                                    ),
-                                  );
-                                },
-                                child: Container(
-                                  key: ValueKey(_currentQuestionIndex),
-                                  width: double.infinity,
-                                  padding: const EdgeInsets.all(22),
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                      colors: [
-                                        Colors.white,
-                                        Color(0xFFF7F8FE),
-                                      ],
-                                    ),
-                                    borderRadius: BorderRadius.circular(20),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: primary.withOpacity(0.08),
-                                        blurRadius: 16,
-                                        offset: const Offset(0, 6),
-                                      ),
-                                    ],
-                                  ),
+                                const SizedBox(width: 12),
+                                Expanded(
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 10, vertical: 4),
-                                        decoration: BoxDecoration(
-                                          color: primary.withOpacity(0.1),
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                        ),
-                                        child: Text(
-                                          'Q${_currentQuestionIndex + 1}',
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold,
-                                            color: primary,
-                                          ),
+                                      Text(
+                                        'QUESTION ${_currentQuestionIndex + 1} / ${_selectedQuestions.length}',
+                                        style: GlowText.label(
+                                          size: 10,
+                                          color: accent,
                                         ),
                                       ),
-                                      const SizedBox(height: 14),
                                       Text(
-                                        question.que,
-                                        style: const TextStyle(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold,
-                                          color: Color(0xFF1F2233),
-                                          height: 1.4,
-                                        ),
+                                        widget.quizTitle ?? 'Quiz',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: GlowText.title(size: 17),
                                       ),
                                     ],
                                   ),
                                 ),
-                              ),
-                              const SizedBox(height: 22),
-
-                              // Answer options (staggered entrance)
-                              ...List.generate(question.options.length, (index) {
-                                return _staggered(
-                                  index,
-                                  question.options.length,
-                                  Padding(
-                                    padding:
-                                        const EdgeInsets.only(bottom: 14.0),
-                                    child: _AnswerButton(
-                                      option: question.options[index],
-                                      index: index,
-                                      correctIndex: question.ans,
-                                      isAnswered: _isAnswered,
-                                      selectedOptionIndex: _selectedOptionIndex,
-                                      onTap: () => _handleAnswer(index),
+                                GlowIconButton(
+                                  icon: Icons.ios_share_rounded,
+                                  tooltip: 'Share app',
+                                  onPressed: _share,
+                                ),
+                                const SizedBox(width: 8),
+                                _buildHearts(),
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
+                            child: GlowProgressBar(
+                              value: progress,
+                              color: accent,
+                              height: 6,
+                              showKnob: false,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
+                            child: Row(
+                              children: [
+                                AnimatedScale(
+                                  scale: lowTime ? 1.08 : 1,
+                                  duration: const Duration(milliseconds: 250),
+                                  child: GlowRing(
+                                    value: _timeRemaining /
+                                        widget.timerDurationSeconds,
+                                    color: timerColor,
+                                    size: 62,
+                                    stroke: 5,
+                                    child: Text(
+                                      '$_timeRemaining',
+                                      style: GlowText.number(
+                                        size: 22,
+                                        color: timerColor,
+                                      ),
                                     ),
                                   ),
-                                );
-                              }),
-                            ],
+                                ),
+                                const Spacer(),
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 300),
+                                  transitionBuilder: (child, a) =>
+                                      ScaleTransition(scale: a, child: child),
+                                  child: _streak >= 2
+                                      ? StatChip(
+                                          key: ValueKey('streak$_streak'),
+                                          icon: Icons
+                                              .local_fire_department_rounded,
+                                          value: 'x$_streak',
+                                          color: GlowColors.orange,
+                                          tooltip: 'Answer streak',
+                                        )
+                                      : const SizedBox.shrink(),
+                                ),
+                                const SizedBox(width: 8),
+                                TweenAnimationBuilder<double>(
+                                  key: ValueKey(_score),
+                                  tween: Tween(begin: 1.25, end: 1),
+                                  duration: const Duration(milliseconds: 400),
+                                  curve: Curves.easeOutBack,
+                                  builder: (context, s, child) =>
+                                      Transform.scale(scale: s, child: child),
+                                  child: StatChip(
+                                    icon: Icons.bolt_rounded,
+                                    value: '$_score',
+                                    color: GlowColors.gold,
+                                    tooltip: 'Points',
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  // Confetti burst overlay (correct answers)
-                  if (_lastAnswerCorrect)
-                    Positioned.fill(
-                      child: IgnorePointer(
-                        child: AnimatedBuilder(
-                          animation: _confettiController,
-                          builder: (context, _) {
-                            if (_confettiController.isDismissed) {
-                              return const SizedBox.shrink();
-                            }
-                            return CustomPaint(
-                              painter: _ConfettiPainter(
-                                progress: _confettiController.value,
+                          Expanded(
+                            child: SingleChildScrollView(
+                              key: ValueKey(_currentQuestionIndex),
+                              padding:
+                                  const EdgeInsets.fromLTRB(18, 18, 18, 24),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _staggered(
+                                    0,
+                                    GlassCard(
+                                      accent: accent,
+                                      glowing: true,
+                                      padding: const EdgeInsets.all(20),
+                                      child: SizedBox(
+                                        width: double.infinity,
+                                        child: Text(
+                                          question.que,
+                                          style: GlowText.title(size: 20),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 18),
+                                  ...List.generate(question.options.length,
+                                      (index) {
+                                    return _staggered(
+                                      index + 1,
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(bottom: 10),
+                                        child: _AnswerButton(
+                                          option: question.options[index],
+                                          index: index,
+                                          correctIndex: question.ans,
+                                          isAnswered: _isAnswered,
+                                          selectedOptionIndex:
+                                              _selectedOptionIndex,
+                                          accent: accent,
+                                          onTap: () => _handleAnswer(index),
+                                        ),
+                                      ),
+                                    );
+                                  }),
+                                ],
                               ),
-                            );
-                          },
-                        ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                ],
               ),
-      ),
-    );
-  }
-}
-
-/// Circular animated countdown ring shown in the stats header.
-class _CircularTimer extends StatelessWidget {
-  final int timeRemaining;
-  final int total;
-  final bool lowTime;
-
-  const _CircularTimer({
-    required this.timeRemaining,
-    required this.total,
-    required this.lowTime,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final Color ringColor =
-        lowTime ? Colors.red.shade500 : Theme.of(context).colorScheme.primary;
-    final double target = total == 0 ? 0 : (timeRemaining / total);
-
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: target.clamp(0.0, 1.0)),
-      duration: const Duration(milliseconds: 950),
-      curve: Curves.linear,
-      builder: (context, value, _) {
-        return AnimatedScale(
-          scale: lowTime ? 1.06 : 1.0,
-          duration: const Duration(milliseconds: 300),
-          child: SizedBox(
-            width: 78,
-            height: 78,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                SizedBox(
-                  width: 78,
-                  height: 78,
-                  child: CircularProgressIndicator(
-                    value: value,
-                    strokeWidth: 7,
-                    backgroundColor: ringColor.withOpacity(0.15),
-                    valueColor: AlwaysStoppedAnimation<Color>(ringColor),
+              // Confetti burst on correct answers.
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: AnimatedBuilder(
+                    animation: _confettiController,
+                    builder: (context, _) {
+                      if (_confettiController.isDismissed ||
+                          _confettiController.isCompleted) {
+                        return const SizedBox.shrink();
+                      }
+                      return CustomPaint(
+                        painter: _ConfettiPainter(
+                          progress: _confettiController.value,
+                        ),
+                      );
+                    },
                   ),
-                ),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      '$timeRemaining',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                        height: 1.0,
-                        color: ringColor,
-                      ),
-                    ),
-                    Text(
-                      'sec',
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                        color: ringColor.withOpacity(0.7),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// Small rounded stat card used for Score and Streak.
-class _StatChip extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final String label;
-  final Widget child;
-
-  const _StatChip({
-    required this.icon,
-    required this.iconColor,
-    required this.label,
-    required this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 14, color: iconColor),
-              const SizedBox(width: 4),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade500,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 2),
-          child,
-        ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHearts() {
+    return Container(
+      height: 44,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        color: GlowColors.moss.withValues(alpha: 0.9),
+        border: Border.all(color: GlowColors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: List.generate(3, (index) {
+          final alive = index < _lives;
+          return AnimatedScale(
+            scale: alive ? 1 : 0.8,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.elasticOut,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: Icon(
+                alive ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                color: alive ? GlowColors.pink : GlowColors.mistFaint,
+                size: 20,
+              ),
+            ),
+          );
+        }),
       ),
     );
   }
 }
 
-/// Lightweight confetti burst painter (no external dependency).
 class _ConfettiPainter extends CustomPainter {
   final double progress; // 0..1
 
@@ -1073,15 +869,7 @@ class _ConfettiPainter extends CustomPainter {
 
   static List<_Particle> _buildParticles() {
     final rnd = Random(7);
-    const colors = [
-      Color(0xFFE53935),
-      Color(0xFF8E24AA),
-      Color(0xFF3949AB),
-      Color(0xFF00ACC1),
-      Color(0xFF43A047),
-      Color(0xFFFFB300),
-      Color(0xFFFF7043),
-    ];
+    final colors = [...GlowColors.branchColors, GlowColors.glow];
     return List.generate(48, (i) {
       final angle = rnd.nextDouble() * 2 * pi;
       final speed = 90 + rnd.nextDouble() * 230;
@@ -1105,13 +893,12 @@ class _ConfettiPainter extends CustomPainter {
     for (final p in _particles) {
       final t = progress;
       final dx = cos(p.angle) * p.speed * t;
-      final dy =
-          sin(p.angle) * p.speed * t + 0.5 * gravity * t * t;
+      final dy = sin(p.angle) * p.speed * t + 0.5 * gravity * t * t;
       final pos = origin + Offset(dx, dy);
 
       // Fade out in the last 35% of the animation.
       final opacity = progress < 0.65 ? 1.0 : (1 - (progress - 0.65) / 0.35);
-      paint.color = p.color.withOpacity(opacity.clamp(0.0, 1.0));
+      paint.color = p.color.withValues(alpha: opacity.clamp(0.0, 1.0));
 
       canvas.save();
       canvas.translate(pos.dx, pos.dy);
@@ -1154,14 +941,15 @@ class _Particle {
   });
 }
 
-/// Answer option button widget
-/// Shows visual feedback (green for correct, red for wrong)
+/// Answer option row.
+/// Lights up Glow for the right answer and Pink (with a shake) for a wrong pick.
 class _AnswerButton extends StatefulWidget {
   final String option;
   final int index;
   final int correctIndex;
   final bool isAnswered;
   final int? selectedOptionIndex;
+  final Color accent;
   final VoidCallback onTap;
 
   const _AnswerButton({
@@ -1170,6 +958,7 @@ class _AnswerButton extends StatefulWidget {
     required this.correctIndex,
     required this.isAnswered,
     required this.selectedOptionIndex,
+    required this.accent,
     required this.onTap,
   });
 
@@ -1179,7 +968,6 @@ class _AnswerButton extends StatefulWidget {
 
 class _AnswerButtonState extends State<_AnswerButton>
     with SingleTickerProviderStateMixin {
-  bool _pressed = false;
   late AnimationController _shakeController;
 
   @override
@@ -1210,134 +998,92 @@ class _AnswerButtonState extends State<_AnswerButton>
 
   @override
   Widget build(BuildContext context) {
-    final optionLetters = ['A', 'B', 'C', 'D'];
-    final primary = Theme.of(context).colorScheme.primary;
-    late Color backgroundColor;
-    late Color textColor;
-    late Color borderColor;
+    const optionLetters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    final isSelected = widget.index == widget.selectedOptionIndex;
+    final isCorrect = widget.index == widget.correctIndex;
+    final isAnswered = widget.isAnswered;
+
+    Color? stateColor;
     IconData? icon;
-
-    final bool isSelected = widget.index == widget.selectedOptionIndex;
-    final bool isCorrectOption = widget.index == widget.correctIndex;
-
-    if (widget.isAnswered && isSelected) {
-      if (isCorrectOption) {
-        backgroundColor = Colors.green.shade500;
-        textColor = Colors.white;
-        borderColor = Colors.green.shade600;
-        icon = Icons.check_circle;
-      } else {
-        backgroundColor = Colors.red.shade500;
-        textColor = Colors.white;
-        borderColor = Colors.red.shade600;
-        icon = Icons.cancel;
-      }
-    } else if (widget.isAnswered && isCorrectOption) {
-      backgroundColor = Colors.green.shade500;
-      textColor = Colors.white;
-      borderColor = Colors.green.shade600;
-      icon = Icons.check_circle;
-    } else {
-      backgroundColor = Colors.white;
-      textColor = const Color(0xFF1F2233);
-      borderColor = Colors.grey.shade200;
+    if (isAnswered && isCorrect) {
+      stateColor = GlowColors.glow;
+      icon = Icons.check_circle_rounded;
+    } else if (isAnswered && isSelected) {
+      stateColor = GlowColors.pink;
+      icon = Icons.cancel_rounded;
     }
+    final dimmed = isAnswered && stateColor == null;
+    final letter = widget.index < optionLetters.length
+        ? optionLetters[widget.index]
+        : '${widget.index + 1}';
 
-    // Correct answer gently pulses; wrong pick scales down slightly.
-    double scale = 1.0;
-    if (_pressed && !widget.isAnswered) scale = 0.97;
-    if (widget.isAnswered && isCorrectOption) scale = 1.03;
-
-    final Widget card = AnimatedScale(
-      scale: scale,
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeOut,
-      child: AnimatedContainer(
+    return AnimatedBuilder(
+      animation: _shakeController,
+      builder: (context, child) {
+        final t = _shakeController.value;
+        final dx = sin(t * pi * 6) * 10 * (1 - t);
+        return Transform.translate(offset: Offset(dx, 0), child: child);
+      },
+      child: AnimatedOpacity(
+        opacity: dimmed ? 0.45 : 1,
         duration: const Duration(milliseconds: 250),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: widget.isAnswered
-              ? [
-                  BoxShadow(
-                    color: (isCorrectOption
-                            ? Colors.green
-                            : isSelected
-                                ? Colors.red
-                                : Colors.grey)
-                        .withOpacity(0.25),
-                    blurRadius: 12,
-                    offset: const Offset(0, 5),
-                  ),
-                ]
-              : [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-        ),
-        child: Material(
-          color: backgroundColor,
-          borderRadius: BorderRadius.circular(16),
-          child: InkWell(
-            onTap: widget.isAnswered ? null : widget.onTap,
-            onTapDown: widget.isAnswered
-                ? null
-                : (_) => setState(() => _pressed = true),
-            onTapUp: widget.isAnswered
-                ? null
-                : (_) => setState(() => _pressed = false),
-            onTapCancel: () => setState(() => _pressed = false),
-            borderRadius: BorderRadius.circular(16),
-            child: Container(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 18, horizontal: 18),
+        child: AnimatedScale(
+          scale: stateColor != null ? 1.02 : 1,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOutBack,
+          child: Pressable(
+            onTap: isAnswered ? null : widget.onTap,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: borderColor, width: 2),
+                borderRadius: BorderRadius.circular(20),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: stateColor == null
+                      ? [
+                          GlowColors.mossLight.withValues(alpha: 0.8),
+                          GlowColors.moss.withValues(alpha: 0.85),
+                        ]
+                      : [
+                          Color.lerp(GlowColors.moss, stateColor, 0.35)!,
+                          Color.lerp(GlowColors.forest, stateColor, 0.12)!,
+                        ],
+                ),
+                border: Border.all(
+                  color: stateColor ?? GlowColors.border,
+                  width: stateColor == null ? 1 : 1.6,
+                ),
+                boxShadow: stateColor == null
+                    ? null
+                    : [
+                        BoxShadow(
+                          color: stateColor.withValues(alpha: 0.35),
+                          blurRadius: 20,
+                          spreadRadius: -4,
+                        ),
+                      ],
               ),
               child: Row(
                 children: [
-                  // Option letter badge
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: widget.isAnswered
-                          ? textColor.withOpacity(0.2)
-                          : primary.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Center(
-                      child: Text(
-                        optionLetters[widget.index],
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: widget.isAnswered ? textColor : primary,
-                        ),
-                      ),
-                    ),
+                  IconTile(
+                    text: letter,
+                    color: stateColor ?? widget.accent,
+                    size: 40,
+                    filled: stateColor != null,
                   ),
-                  const SizedBox(width: 16),
-                  // Option text
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Text(
                       widget.option,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: textColor,
-                        height: 1.4,
-                      ),
+                      style: GlowText.body(size: 15, weight: FontWeight.w700),
                     ),
                   ),
-                  // Icon indicator
-                  if (icon != null && widget.isAnswered)
+                  if (icon != null)
                     Padding(
-                      padding: const EdgeInsets.only(left: 12),
-                      child: Icon(icon, color: textColor, size: 24),
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Icon(icon, color: stateColor, size: 24),
                     ),
                 ],
               ),
@@ -1345,18 +1091,6 @@ class _AnswerButtonState extends State<_AnswerButton>
           ),
         ),
       ),
-    );
-
-    // Apply a horizontal shake when the user picks the wrong answer.
-    return AnimatedBuilder(
-      animation: _shakeController,
-      builder: (context, child) {
-        final dx = sin(_shakeController.value * pi * 4) *
-            12 *
-            (1 - _shakeController.value);
-        return Transform.translate(offset: Offset(dx, 0), child: child);
-      },
-      child: card,
     );
   }
 }

@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../services/app_config_service.dart';
+import '../theme/glow_theme.dart';
+import '../widgets/glow_widgets.dart';
 
 const String seenOnboardingKey = 'seen_onboarding';
 
@@ -16,22 +21,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const _pages = [
     _PageData(
-      icon: Icons.menu_book_rounded,
-      title: 'Browse Lessons',
+      icon: Icons.map_rounded,
+      color: GlowColors.cyan,
+      title: 'Pick a path',
       body:
-          'Structured HTML & JavaScript chapters\nyou can follow at your own pace.',
+          'Every learning branch has its own colour.\nFollow the lessons at your own pace.',
     ),
     _PageData(
-      icon: Icons.quiz_rounded,
-      title: 'Test Your Skills',
+      icon: Icons.sports_esports_rounded,
+      color: GlowColors.pink,
+      title: 'Play the quizzes',
       body:
-          'A quiz at the end of every lesson\nkeeps your knowledge sharp.',
+          'Beat the timer, keep your hearts\nand chain answers for streak bonus points.',
     ),
     _PageData(
-      icon: Icons.bar_chart_rounded,
-      title: 'Track Your Progress',
+      icon: Icons.emoji_events_rounded,
+      color: GlowColors.gold,
+      title: 'Level up',
       body:
-          'Build a daily streak, earn XP,\nand level up from Beginner to Master.',
+          'Earn XP, keep a daily streak,\nunlock achievements and become a Master.',
     ),
   ];
 
@@ -42,6 +50,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _next() {
+    HapticFeedback.selectionClick();
     if (_page < _pages.length - 1) {
       _controller.nextPage(
         duration: const Duration(milliseconds: 350),
@@ -60,61 +69,61 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
     final isLast = _page == _pages.length - 1;
+    final color = _pages[_page].color;
 
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Align(
-              alignment: Alignment.topRight,
-              child: TextButton(
-                onPressed: _finish,
-                child: Text('Skip', style: TextStyle(color: primary)),
-              ),
-            ),
-            Expanded(
-              child: PageView.builder(
-                controller: _controller,
-                onPageChanged: (i) => setState(() => _page = i),
-                itemCount: _pages.length,
-                itemBuilder: (_, i) => _PageContent(data: _pages[i]),
-              ),
-            ),
-            _DotIndicator(
-              count: _pages.length,
-              current: _page,
-              color: primary,
-            ),
-            const SizedBox(height: 24),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _next,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: primary,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+      body: GlowBackground(
+        accent: color,
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 12, 10, 0),
+                child: Row(
+                  children: [
+                    const IconTile(
+                      icon: Icons.school_rounded,
+                      color: GlowColors.glow,
+                      filled: true,
+                      size: 40,
                     ),
-                    elevation: 2,
-                  ),
-                  child: Text(
-                    isLast ? 'Get Started' : 'Next',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        appConfigService.config.appName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GlowText.title(size: 17),
+                      ),
                     ),
-                  ),
+                    TextButton(onPressed: _finish, child: const Text('Skip')),
+                  ],
                 ),
               ),
-            ),
-            const SizedBox(height: 32),
-          ],
+              Expanded(
+                child: PageView.builder(
+                  controller: _controller,
+                  onPageChanged: (i) => setState(() => _page = i),
+                  itemCount: _pages.length,
+                  itemBuilder: (_, i) => _PageContent(data: _pages[i]),
+                ),
+              ),
+              _DotIndicator(count: _pages.length, current: _page, color: color),
+              const SizedBox(height: 24),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: GlowButton(
+                  label: isLast ? 'Start playing' : 'Next',
+                  icon: isLast
+                      ? Icons.rocket_launch_rounded
+                      : Icons.arrow_forward_rounded,
+                  onPressed: _next,
+                ),
+              ),
+              const SizedBox(height: 28),
+            ],
+          ),
         ),
       ),
     );
@@ -123,9 +132,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
 class _PageData {
   final IconData icon;
+  final Color color;
   final String title;
   final String body;
-  const _PageData({required this.icon, required this.title, required this.body});
+  const _PageData({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.body,
+  });
 }
 
 class _PageContent extends StatelessWidget {
@@ -134,42 +149,48 @@ class _PageContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final primary = colorScheme.primary;
-    final onSurface = colorScheme.onSurface;
-
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40),
+      padding: const EdgeInsets.symmetric(horizontal: 28),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            padding: const EdgeInsets.all(32),
-            decoration: BoxDecoration(
-              color: primary.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0.6, end: 1),
+            duration: const Duration(milliseconds: 700),
+            curve: Curves.elasticOut,
+            builder: (context, s, child) =>
+                Transform.scale(scale: s, child: child),
+            child: GlowRing(
+              value: 1,
+              color: data.color,
+              size: 170,
+              stroke: 6,
+              child: IconTile(
+                icon: data.icon,
+                color: data.color,
+                size: 110,
+                filled: true,
+              ),
             ),
-            child: Icon(data.icon, size: 80, color: primary),
           ),
           const SizedBox(height: 40),
           Text(
             data.title,
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
-              color: onSurface,
-            ),
+            style: GlowText.display(size: 32),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
-          Text(
-            data.body,
-            style: TextStyle(
-              fontSize: 16,
-              color: onSurface.withValues(alpha: 0.65),
-              height: 1.6,
+          const SizedBox(height: 14),
+          GlassCard(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            child: Text(
+              data.body,
+              style: GlowText.body(
+                size: 15,
+                weight: FontWeight.w500,
+                color: GlowColors.mistMuted,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),
@@ -193,14 +214,18 @@ class _DotIndicator extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(count, (i) {
+        final active = i == current;
         return AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           margin: const EdgeInsets.symmetric(horizontal: 4),
-          width: i == current ? 24 : 8,
+          width: active ? 28 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: i == current ? color : color.withValues(alpha: 0.3),
+            color: active ? color : GlowColors.mistFaint.withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(4),
+            boxShadow: active
+                ? [BoxShadow(color: color.withValues(alpha: 0.6), blurRadius: 10)]
+                : null,
           ),
         );
       }),
