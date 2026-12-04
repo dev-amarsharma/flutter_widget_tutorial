@@ -1,52 +1,68 @@
 [
   {
-    "que": "Type Inference: which statement is most accurate?",
+    "que": "What type is inferred for `val x = 10L`?",
     "options": [
-      "It is unrelated to Android development",
-      "It is a core topic in this curriculum",
-      "It only applies to iOS",
-      "It replaces all other topics"
+      "Long",
+      "Int",
+      "Double",
+      "Number"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "The `L` suffix makes a Long literal."
   },
   {
-    "que": "What is the recommended learning level for Type Inference?",
+    "que": "What type is inferred for `val r = 0.5f`?",
     "options": [
-      "beginner",
-      "intermediate",
-      "advanced",
-      "expert"
+      "Double",
+      "Float",
+      "Number",
+      "Int"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "The `f` suffix makes a Float; without it the literal is a Double."
   },
   {
-    "que": "Which concept is directly associated with Type Inference?",
+    "que": "Does inference mean the type can change later?",
     "options": [
-      "compiler type inference",
-      "hardware drivers",
-      "game engine shaders",
-      "spreadsheet macros"
+      "Yes, like Python",
+      "Only for var",
+      "No, the type is fixed at compile time",
+      "Only for top-level variables"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Kotlin is statically typed; inference only saves typing."
   },
   {
-    "que": "After studying Type Inference, what should you do next?",
+    "que": "What is `7 / 2` in Kotlin?",
     "options": [
-      "Ignore practice",
-      "Apply it in a sample feature",
-      "Delete tests",
-      "Avoid documentation"
+      "3.5",
+      "4",
+      "3",
+      "Compile error"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "Int / Int is integer division and truncates."
   },
   {
-    "que": "Where is this topic mapped in this project?",
+    "que": "Why does `val list = emptyList()` fail?",
     "options": [
-      "assets/topics_manifest.json",
-      "README only",
-      "AndroidManifest.xml",
-      "pubspec.lock"
+      "emptyList does not exist",
+      "Lists must be mutable",
+      "The element type cannot be inferred",
+      "val cannot hold lists"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Write `emptyList<String>()` or declare the type."
+  },
+  {
+    "que": "Which type represents a function that never returns?",
+    "options": [
+      "Unit",
+      "Void",
+      "Nothing",
+      "Any"
+    ],
+    "ans": "c",
+    "explain": "`throw` and `TODO()` have type Nothing, which fits anywhere."
   }
 ]

@@ -1,102 +1,68 @@
 [
   {
-    "que": "How does Kotlin treat exceptions by default?",
+    "que": "Does Kotlin have checked exceptions?",
     "options": [
-      "As unchecked exceptions",
-      "As checked exceptions only",
-      "As compile-time warnings only",
-      "As annotations"
+      "Yes, like Java",
+      "Only for IOException",
+      "Only in suspend functions",
+      "No"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Use @Throws for Java callers."
   },
   {
-    "que": "Which keyword is used to throw an exception?",
+    "que": "What is the value of `try { \"x\".toInt() } catch (e: NumberFormatException) { 0 }`?",
     "options": [
-      "throw",
-      "emit",
-      "launch",
-      "yield"
+      "0",
+      "null",
+      "An exception",
+      "\"x\""
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "try is an expression; the catch value is used."
   },
   {
-    "que": "Which helper is intended for validating input arguments?",
+    "que": "`require(cond)` throws…",
     "options": [
-      "require()",
-      "check()",
-      "also()",
-      "map()"
+      "IllegalStateException",
+      "NullPointerException",
+      "IllegalArgumentException",
+      "Nothing"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "check() throws IllegalStateException."
   },
   {
-    "que": "Which helper is intended for validating object or program state?",
+    "que": "Which closes a resource automatically?",
     "options": [
-      "check()",
-      "require()",
-      "copy()",
-      "filter()"
+      "use { }",
+      "finally only",
+      "close { }",
+      "apply { }"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "use calls close() even on exceptions."
   },
   {
-    "que": "Can `try` be used as an expression in Kotlin?",
+    "que": "In coroutine code, what must you never swallow?",
     "options": [
-      "Yes",
-      "No",
-      "Only in Java interop",
-      "Only in tests"
+      "IOException",
+      "CancellationException",
+      "IllegalArgumentException",
+      "Throwable messages"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Rethrow it so cancellation works."
   },
   {
-    "que": "What is a common mistake in exception handling?",
+    "que": "What is the type of `throw`?",
     "options": [
-      "Using meaningful messages",
-      "Catching exceptions only where recovery is possible",
-      "Using exceptions for ordinary control flow",
-      "Defining custom exception types when needed"
+      "Unit",
+      "Nothing",
+      "Exception",
+      "Any"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "Why should broad blanket catches be used carefully?",
-    "options": [
-      "They can hide real problems and blur recovery logic",
-      "They improve type safety automatically",
-      "They replace tests",
-      "They prevent all crashes"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What can `finally` be used for?",
-    "options": [
-      "Cleanup that should run whether an exception occurs or not",
-      "Declaring enum entries",
-      "Creating a DAO",
-      "Building an APK"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "How do you create a custom exception in Kotlin?",
-    "options": [
-      "Define a class extending `Exception` or another throwable type",
-      "Use `@Composable`",
-      "Use `data object` only",
-      "Add it to the manifest"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which official docs best support this topic?",
-    "options": [
-      "Kotlin exceptions docs and exception specification",
-      "Only Espresso docs",
-      "Only fragment docs",
-      "Only app bundle docs"
-    ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "That is why `x ?: throw …` type-checks."
   }
 ]

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "What is the default visibility in Kotlin?",
+    "options": [
+      "internal",
+      "private",
+      "package-private",
+      "public"
+    ],
+    "ans": "d",
+    "explain": "Kotlin has no package-private."
+  },
+  {
+    "que": "`internal` means visible…",
+    "options": [
+      "Inside the same package",
+      "Inside the same file",
+      "To subclasses",
+      "Inside the same module"
+    ],
+    "ans": "d",
+    "explain": "A module is e.g. a Gradle module."
+  },
+  {
+    "que": "A top-level `private fun` is visible…",
+    "options": [
+      "Inside the class",
+      "Everywhere",
+      "In the package",
+      "Inside the same file"
+    ],
+    "ans": "d",
+    "explain": "Top-level private = file-private."
+  },
+  {
+    "que": "Does Kotlin's `protected` include the same package?",
+    "options": [
+      "Yes, like Java",
+      "No, only the class and subclasses",
+      "Only for interfaces",
+      "Only for internal classes"
+    ],
+    "ans": "b",
+    "explain": "Unlike Java."
+  },
+  {
+    "que": "Can local variables inside a function have visibility modifiers?",
+    "options": [
+      "No — they are already local to the block",
+      "Yes, private only",
+      "Yes, any",
+      "Only internal"
+    ],
+    "ans": "a",
+    "explain": "Modifiers apply to top-level declarations and members."
+  },
+  {
+    "que": "Recommended way to expose state from a ViewModel?",
+    "options": [
+      "private MutableStateFlow + public StateFlow",
+      "public MutableStateFlow",
+      "public var state",
+      "internal lateinit var"
+    ],
+    "ans": "a",
+    "explain": "Callers read but cannot write."
+  }
+]

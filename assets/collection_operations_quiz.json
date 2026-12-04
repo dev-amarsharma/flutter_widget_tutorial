@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Which keeps only matching items?",
+    "options": [
+      "filter",
+      "map",
+      "fold",
+      "forEach"
+    ],
+    "ans": "a",
+    "explain": "filter returns a new list of items that pass the predicate."
+  },
+  {
+    "que": "Difference between fold and reduce?",
+    "options": [
+      "They are identical",
+      "reduce takes an initial value",
+      "fold takes an initial value; reduce starts with the first element",
+      "fold only works on Ints"
+    ],
+    "ans": "c",
+    "explain": "reduce throws on an empty collection."
+  },
+  {
+    "que": "Shorter form of `.map { … }.filterNotNull()`?",
+    "options": [
+      "mapNotNull { … }",
+      "filterMap",
+      "flatMap",
+      "mapIndexed"
+    ],
+    "ans": "a",
+    "explain": "mapNotNull drops null results in one step."
+  },
+  {
+    "que": "Shorter form of `.filter { p }.first()`?",
+    "options": [
+      "find()",
+      "single()",
+      "any { p }",
+      "first { p }"
+    ],
+    "ans": "d",
+    "explain": "first(predicate) finds the first match directly."
+  },
+  {
+    "que": "When is asSequence() useful?",
+    "options": [
+      "Large collections or chains that stop early (take/first)",
+      "Always",
+      "For lists under 10 items",
+      "Only for Strings"
+    ],
+    "ans": "a",
+    "explain": "Sequences evaluate lazily, item by item."
+  },
+  {
+    "que": "What does `partition { it > 0 }` return?",
+    "options": [
+      "A Map",
+      "Only positive items",
+      "A Pair of (matching, non-matching) lists",
+      "A Boolean"
+    ],
+    "ans": "c",
+    "explain": "Destructure it: val (pos, rest) = list.partition { … }."
+  }
+]

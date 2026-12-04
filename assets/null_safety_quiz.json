@@ -1,122 +1,68 @@
 [
   {
-    "que": "What does `String?` mean in Kotlin?",
+    "que": "What does `String?` mean?",
     "options": [
-      "A string that cannot be empty",
-      "A nullable string type",
-      "A constant string",
-      "A private string"
+      "An optional parameter",
+      "An empty String",
+      "A String that may also be null",
+      "A platform type"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "The `?` makes the type nullable."
   },
   {
-    "que": "Which operator safely calls a member on a nullable value?",
+    "que": "What does `name?.length` return when name is null?",
     "options": [
-      "?.",
-      "!!",
-      "::",
-      "+="
+      "0",
+      "null",
+      "A NullPointerException",
+      "-1"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "The safe call stops and returns null."
   },
   {
-    "que": "What does the Elvis operator `?:` do?",
+    "que": "`val n = input ?: return` — what happens if input is null?",
     "options": [
-      "Throws an exception",
-      "Provides a fallback when the left side is null",
-      "Creates a list",
-      "Marks a type as nullable"
+      "n becomes \"return\"",
+      "Compile error",
+      "The function returns early",
+      "n becomes null"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "The right side of Elvis can be return or throw."
   },
   {
     "que": "Why is `!!` risky?",
     "options": [
-      "It can crash if the value is null",
-      "It removes all warnings permanently",
-      "It converts strings to ints",
-      "It makes types immutable"
+      "It is slow",
+      "It throws NullPointerException if the value is null",
+      "It converts null to \"\"",
+      "It disables smart casts"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "`!!` asserts non-null; a wrong assumption crashes."
   },
   {
-    "que": "What is a key benefit of Kotlin null safety?",
+    "que": "Which returns null instead of throwing for an empty list?",
     "options": [
-      "Compile-time help against null mistakes",
-      "Automatic UI theming",
-      "Smaller APK icons",
-      "No need for testing"
+      "firstOrNull()",
+      "first()",
+      "get(0)",
+      "single()"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "The *OrNull functions return null for missing values."
   },
   {
-    "que": "Which type cannot normally hold null?",
+    "que": "`List<String>?` means…",
     "options": [
-      "String",
-      "String?",
-      "Int?",
-      "User?"
+      "The list itself may be null",
+      "Items may be null",
+      "Both may be null",
+      "The list is empty"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a good null-safety practice?",
-    "options": [
-      "Use non-null types unless absence is valid",
-      "Make every value nullable",
-      "Use `!!` everywhere",
-      "Ignore API nullability"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What can `name?.length` return?",
-    "options": [
-      "Only Int",
-      "Int? because the result can be null",
-      "String only",
-      "Boolean only"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Where is null handling especially important in Android?",
-    "options": [
-      "When reading external or optional data",
-      "Only in XML colors",
-      "Only in Gradle wrappers",
-      "Never in Compose"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a common mistake?",
-    "options": [
-      "Modeling optional data clearly",
-      "Replacing `!!` with safe flow",
-      "Using `!!` too often",
-      "Using fallback values"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which statement is true?",
-    "options": [
-      "Nullability is part of Kotlin’s type system",
-      "Kotlin ignores null values completely",
-      "All Kotlin types are nullable by default",
-      "Safe calls are only for Java"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Why does null safety improve apps?",
-    "options": [
-      "It reduces crashes caused by unexpected nulls",
-      "It removes all runtime logic",
-      "It replaces architecture patterns",
-      "It avoids modules"
-    ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Compare with List<String?>, where items may be null."
   }
 ]

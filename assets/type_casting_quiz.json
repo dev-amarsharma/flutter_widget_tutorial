@@ -1,52 +1,68 @@
 [
   {
-    "que": "Type Casting: which statement is most accurate?",
+    "que": "What does `x as? String` return if x is an Int?",
     "options": [
-      "It is unrelated to Android development",
-      "It is a core topic in this curriculum",
-      "It only applies to iOS",
-      "It replaces all other topics"
+      "A ClassCastException",
+      "\"\"",
+      "null",
+      "The Int as text"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "`as?` is the safe cast."
   },
   {
-    "que": "What is the recommended learning level for Type Casting?",
+    "que": "After `if (x is String)`, inside the block x is…",
     "options": [
-      "beginner",
-      "intermediate",
-      "advanced",
-      "expert"
+      "Still Any",
+      "Converted to a new String",
+      "Smart-cast to String",
+      "Nullable String"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "The compiler knows the check succeeded and casts automatically."
   },
   {
-    "que": "Which concept is directly associated with Type Casting?",
+    "que": "Why may smart cast fail on a `var` class property?",
     "options": [
-      "safe and unsafe casts",
-      "hardware drivers",
-      "game engine shaders",
-      "spreadsheet macros"
+      "var cannot be checked with is",
+      "It could change between the check and the use",
+      "Smart casts only work for Int",
+      "Properties are always nullable"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Copy it to a local val first."
   },
   {
-    "que": "After studying Type Casting, what should you do next?",
+    "que": "How do you turn an Int into a Double?",
     "options": [
-      "Ignore practice",
-      "Apply it in a sample feature",
-      "Delete tests",
-      "Avoid documentation"
+      "i as Double",
+      "Double(i)",
+      "i.toDouble()",
+      "i as? Double"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "Number conversion is not casting; `as Double` throws."
   },
   {
-    "que": "Where is this topic mapped in this project?",
+    "que": "Which check is allowed on the JVM?",
     "options": [
-      "assets/topics_manifest.json",
-      "README only",
-      "AndroidManifest.xml",
-      "pubspec.lock"
+      "x is List<String>",
+      "x is T in a normal generic function",
+      "x is MutableList<Int>",
+      "x is List<*>"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Generic type arguments are erased; use star projection or reified."
+  },
+  {
+    "que": "`val z = 10; if (z is Int) …` — what is true?",
+    "options": [
+      "It smart casts z to Int",
+      "The check is always true and pointless",
+      "It fails to compile",
+      "It checks for null"
+    ],
+    "ans": "b",
+    "explain": "z is already declared Int; older tutorials show this as a demo, but it adds nothing."
   }
 ]

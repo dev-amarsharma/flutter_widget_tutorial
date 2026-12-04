@@ -1,52 +1,68 @@
 [
   {
-    "que": "Ranges: which statement is most accurate?",
+    "que": "Which values are in `1..10 step 3`?",
     "options": [
-      "It is unrelated to Android development",
-      "It is a core topic in this curriculum",
-      "It only applies to iOS",
-      "It replaces all other topics"
+      "1, 4, 7, 10",
+      "1, 3, 6, 9",
+      "3, 6, 9",
+      "1, 4, 7"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Start at 1 and add 3 while ≤ 10."
   },
   {
-    "que": "What is the recommended learning level for Ranges?",
+    "que": "`5..1` is…",
     "options": [
-      "beginner",
-      "intermediate",
-      "advanced",
-      "expert"
+      "An empty range",
+      "5, 4, 3, 2, 1",
+      "An error",
+      "1, 2, 3, 4, 5"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Ranges count up; use downTo for descending."
   },
   {
-    "que": "Which concept is directly associated with Ranges?",
+    "que": "Which is the same as `0 until 5`?",
     "options": [
-      "inclusive and stepped ranges",
-      "hardware drivers",
-      "game engine shaders",
-      "spreadsheet macros"
+      "0..5",
+      "0..<5",
+      "0 downTo 5",
+      "0..4 step 2"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Both exclude 5."
   },
   {
-    "que": "After studying Ranges, what should you do next?",
+    "que": "Is 6 in `5..8 step 2`?",
     "options": [
-      "Ignore practice",
-      "Apply it in a sample feature",
-      "Delete tests",
-      "Avoid documentation"
+      "Yes, 6 is between 5 and 8",
+      "No — the progression is 5, 7",
+      "Only with ..<",
+      "Compile error"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "`in` on a progression checks membership in its stepped values."
   },
   {
-    "que": "Where is this topic mapped in this project?",
+    "que": "How do you keep `x` between 0 and 100?",
     "options": [
-      "assets/topics_manifest.json",
-      "README only",
-      "AndroidManifest.xml",
-      "pubspec.lock"
+      "x.clamp(0..100)",
+      "x in 0..100",
+      "max(0, 100, x)",
+      "x.coerceIn(0, 100)"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "coerceIn returns the value limited to the range."
+  },
+  {
+    "que": "What is the safe range of indices of a list?",
+    "options": [
+      "list.indices",
+      "0..list.size",
+      "1..list.size",
+      "list.size downTo 0"
+    ],
+    "ans": "a",
+    "explain": "indices is 0..lastIndex; 0..size goes one past the end."
   }
 ]

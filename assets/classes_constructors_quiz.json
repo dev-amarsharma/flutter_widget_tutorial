@@ -1,0 +1,68 @@
+[
+  {
+    "que": "In `class Player(val name: String, level: Int)`, what is `level`?",
+    "options": [
+      "A read-only property",
+      "A constructor parameter, not a property",
+      "A mutable property",
+      "A compile error"
+    ],
+    "ans": "b",
+    "explain": "Only parameters marked val/var become properties."
+  },
+  {
+    "que": "In what order do property initialisers and init blocks run?",
+    "options": [
+      "All init blocks first",
+      "Top to bottom, in the order written",
+      "All properties first",
+      "Random"
+    ],
+    "ans": "b",
+    "explain": "They interleave as they appear in the class body."
+  },
+  {
+    "que": "Can a secondary constructor contain code?",
+    "options": [
+      "No, never",
+      "Yes, after delegating with : this(...)",
+      "Only println",
+      "Only in data classes"
+    ],
+    "ans": "b",
+    "explain": "An older cookbook says otherwise; secondary constructors may have a body."
+  },
+  {
+    "que": "What must every secondary constructor do if a primary exists?",
+    "options": [
+      "Delegate to it with this(...)",
+      "Call super()",
+      "Be private",
+      "Have no parameters"
+    ],
+    "ans": "a",
+    "explain": "Directly or through another secondary constructor."
+  },
+  {
+    "que": "`var balance = 0  private set` means…",
+    "options": [
+      "Nobody can read it",
+      "It is a constant",
+      "It is lateinit",
+      "Anyone can read it; only the class can change it"
+    ],
+    "ans": "d",
+    "explain": "private set restricts the setter."
+  },
+  {
+    "que": "In a custom setter, `field` refers to…",
+    "options": [
+      "The class",
+      "The property's backing field",
+      "The new value",
+      "The getter"
+    ],
+    "ans": "b",
+    "explain": "Assign `field = value` to store."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "`class A(b: Logger) : Logger by b` means…",
+    "options": [
+      "A extends b's class",
+      "A implements Logger by forwarding calls to b",
+      "A copies b",
+      "A logs b"
+    ],
+    "ans": "b",
+    "explain": "Class delegation: override only what you change."
+  },
+  {
+    "que": "Which delegate calls a callback when a property changes?",
+    "options": [
+      "lazy",
+      "notNull",
+      "vetoable",
+      "Delegates.observable"
+    ],
+    "ans": "d",
+    "explain": "vetoable can reject the change."
+  },
+  {
+    "que": "`private val vm: MyViewModel by viewModels()` uses…",
+    "options": [
+      "Inheritance",
+      "A companion object",
+      "An extension function",
+      "Property delegation"
+    ],
+    "ans": "d",
+    "explain": "The delegate creates or retrieves the ViewModel."
+  },
+  {
+    "que": "What must a custom property delegate provide?",
+    "options": [
+      "invoke()",
+      "operator getValue (and setValue for var)",
+      "A constructor only",
+      "toString()"
+    ],
+    "ans": "b",
+    "explain": "Or implement ReadOnlyProperty / ReadWriteProperty."
+  },
+  {
+    "que": "`var count by remember { mutableIntStateOf(0) }` needs which imports?",
+    "options": [
+      "kotlin.properties.*",
+      "None",
+      "kotlinx.coroutines.*",
+      "androidx.compose.runtime.getValue / setValue"
+    ],
+    "ans": "d",
+    "explain": "They provide getValue/setValue for State."
+  },
+  {
+    "que": "Main design idea behind delegation?",
+    "options": [
+      "Faster code",
+      "Multiple inheritance of state",
+      "Reflection",
+      "Composition over inheritance"
+    ],
+    "ans": "d",
+    "explain": "Reuse behaviour without deep class trees."
+  }
+]

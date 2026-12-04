@@ -1,122 +1,68 @@
 [
   {
-    "que": "What does a top-level `object` declaration create?",
+    "que": "`object ScoreKeeper { }` creates…",
     "options": [
-      "A singleton instance",
-      "A list",
-      "An interface only",
-      "A Gradle module"
+      "A data class",
+      "An abstract class",
+      "A new instance each use",
+      "A singleton"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "One instance, created lazily and thread-safely."
   },
   {
-    "que": "What is a common use of a companion object?",
-    "options": [
-      "Class-level factory methods or constants",
-      "Replacing all constructors",
-      "Creating layouts",
-      "Managing manifests"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is an anonymous object useful for?",
-    "options": [
-      "One-off implementations such as callbacks",
-      "APK signing only",
-      "Room migrations only",
-      "Theme XML generation"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Why use `object` for route constants?",
-    "options": [
-      "It groups shared values in one singleton place",
-      "It enables SQL queries",
-      "It removes navigation",
-      "It compiles XML"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a common mistake?",
-    "options": [
-      "Using `object` for intentional singleton logic",
-      "Making unnecessary global singletons",
-      "Using companion constants",
-      "Using factory helpers"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which keyword is used for Kotlin singleton declarations?",
-    "options": [
-      "object",
-      "class",
-      "fun",
-      "when"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Where does a companion object live?",
-    "options": [
-      "Inside a class",
-      "Only in Gradle files",
-      "Only in manifest tags",
-      "Only in XML resources"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Can an object contain functions and properties?",
+    "que": "Can an object declaration have a constructor with parameters?",
     "options": [
       "Yes",
-      "No, only constants",
-      "No, only constructors",
-      "Only in Java"
+      "Only private ones",
+      "Only in companion objects",
+      "No"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "It is created by the runtime, not by you."
   },
   {
-    "que": "What is a good Android use of companion objects?",
+    "que": "`object : View.OnClickListener { … }` is…",
     "options": [
-      "Creating screen route builders or factories",
-      "Replacing permissions",
-      "Drawing icons",
-      "Managing APK output folders"
+      "A singleton",
+      "An object expression (anonymous object)",
+      "A companion object",
+      "A data object"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Creates an instance of an unnamed class on the spot."
   },
   {
-    "que": "Which statement is accurate?",
+    "que": "Why is storing an Activity in an object dangerous?",
     "options": [
-      "`object` supports singleton-style declarations in Kotlin",
-      "`object` is only for Compose",
-      "`object` cannot hold functions",
-      "`object` replaces classes entirely"
+      "The object lives as long as the process, leaking the Activity",
+      "Objects cannot hold references",
+      "It is a compile error",
+      "It slows compilation"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Use applicationContext or DI-scoped objects."
   },
   {
-    "que": "What should guide using a singleton object?",
+    "que": "What does `data object` add?",
     "options": [
-      "Whether shared single-instance behavior really makes sense",
-      "Whether you want more globals",
-      "Whether XML is disabled",
-      "Whether Gradle sync is slow"
+      "Copy function",
+      "Multiple instances",
+      "Serialization",
+      "A readable toString and proper equals"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Prints \"Idle\" instead of Idle@1a2b."
   },
   {
-    "que": "How is a regular class different from an object declaration?",
+    "que": "For a single-method interface, prefer…",
     "options": [
-      "A class can create many instances, but an object is a single instance",
-      "A class cannot have methods",
-      "An object cannot have properties",
-      "They are always identical"
+      "A lambda (SAM conversion)",
+      "An object expression always",
+      "An enum",
+      "A companion object"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "setOnClickListener { … } is shorter."
   }
 ]

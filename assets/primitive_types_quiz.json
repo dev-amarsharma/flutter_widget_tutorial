@@ -1,52 +1,68 @@
 [
   {
-    "que": "Primitive Types: which statement is most accurate?",
+    "que": "Can you assign an `Int` to a `Long` variable directly?",
     "options": [
-      "It is unrelated to Android development",
-      "It is a core topic in this curriculum",
-      "It only applies to iOS",
-      "It replaces all other topics"
+      "Yes, it widens automatically",
+      "Only with `as Long`",
+      "Only for constants",
+      "No, you must call toLong()"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Kotlin has no implicit widening. Use explicit conversion functions."
   },
   {
-    "que": "What is the recommended learning level for Primitive Types?",
+    "que": "What does `Int.MAX_VALUE + 1` produce?",
     "options": [
-      "beginner",
-      "intermediate",
-      "advanced",
-      "expert"
+      "An exception",
+      "2147483648 as Long",
+      "-2147483648 (it overflows)",
+      "Infinity"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Integer overflow wraps silently on the JVM."
   },
   {
-    "que": "Which concept is directly associated with Primitive Types?",
+    "que": "Which type is best for money amounts?",
     "options": [
-      "numeric and boolean types",
-      "hardware drivers",
-      "game engine shaders",
-      "spreadsheet macros"
+      "Double",
+      "Float",
+      "Long cents or BigDecimal",
+      "Int"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Floating point is approximate: 0.1 + 0.2 != 0.3."
   },
   {
-    "que": "After studying Primitive Types, what should you do next?",
+    "que": "How should you compare two boxed numbers?",
     "options": [
-      "Ignore practice",
-      "Apply it in a sample feature",
-      "Delete tests",
-      "Avoid documentation"
+      "With ===",
+      "With compareTo only",
+      "With equalsIgnoreCase",
+      "With =="
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "`===` checks identity; boxed numbers above 127 are different objects."
   },
   {
-    "que": "Where is this topic mapped in this project?",
+    "que": "Which array avoids boxing each element?",
     "options": [
-      "assets/topics_manifest.json",
-      "README only",
-      "AndroidManifest.xml",
-      "pubspec.lock"
+      "Array<Int>",
+      "List<Int>",
+      "ArrayList<Int>",
+      "IntArray"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "IntArray compiles to a primitive int[]."
+  },
+  {
+    "que": "What does `'7'.digitToInt()` return?",
+    "options": [
+      "55",
+      "'7'",
+      "7",
+      "null"
+    ],
+    "ans": "c",
+    "explain": "`digitToInt()` converts a digit Char to its number; `.code` would give 55."
   }
 ]

@@ -1,102 +1,68 @@
 [
   {
-    "que": "Which keyword declares a function in Kotlin?",
+    "que": "Which declares a single-expression function?",
     "options": [
-      "fun",
-      "function",
-      "def",
-      "method"
+      "fun twice(x: Int) { x * 2 }",
+      "fun twice(x: Int) -> x * 2",
+      "fun twice = { x * 2 }",
+      "fun twice(x: Int) = x * 2"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Use `=` and drop braces and return."
   },
   {
-    "que": "How are Kotlin parameters declared?",
+    "que": "What does `fun f() = { 1 }` return?",
     "options": [
-      "name: Type",
-      "Type name",
-      "name -> Type",
-      "Type:name"
+      "A lambda of type () -> Int",
+      "1",
+      "Unit",
+      "Compile error"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "The braces after `=` form a lambda."
   },
   {
-    "que": "What is true about function parameters inside a Kotlin function body?",
+    "que": "What does `vararg` allow?",
     "options": [
-      "They are read-only",
-      "They are always mutable",
-      "They have no type",
-      "They are enums"
+      "Optional parameters",
+      "Nullable arguments",
+      "Named arguments only",
+      "Passing any number of arguments of a type"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Use the spread operator `*` to pass an array."
   },
   {
-    "que": "When can a Kotlin function omit an explicit return type?",
+    "que": "Which can be called like `10 pointsFor \"quiz\"`?",
     "options": [
-      "When using an expression body and the type is clear",
-      "Never",
-      "Only in Java interop",
-      "Only for suspend functions"
+      "Any extension function",
+      "An operator function",
+      "An infix function with one parameter",
+      "A vararg function"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "infix functions with a single parameter allow this syntax."
   },
   {
-    "que": "What does `Unit` represent in Kotlin functions?",
+    "que": "Two overloads: f(a, b = 1) and f(a). Which runs for f(5)?",
     "options": [
-      "No meaningful return value",
-      "A list of values",
-      "A nullable value",
-      "A coroutine scope"
+      "f(a) — the one needing no defaults",
+      "f(a, b = 1)",
+      "Compile error: ambiguous",
+      "Both"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Kotlin prefers the candidate without default arguments; avoid this confusing design."
   },
   {
-    "que": "Which example uses an expression body?",
+    "que": "What does `tailrec` do?",
     "options": [
-      "fun square(x: Int) = x * x",
-      "fun square { x * x }",
-      "function square(x) => x * x",
-      "fun square(x: Int): = x * x"
+      "Makes recursion parallel",
+      "Turns a tail-recursive call into a loop",
+      "Caches results",
+      "Inlines the function"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a good Kotlin function practice?",
-    "options": [
-      "Keep functions small and focused",
-      "Put unrelated logic in one large function",
-      "Avoid clear names",
-      "Always use block bodies even for one-line functions"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a common mistake with Kotlin functions?",
-    "options": [
-      "Using descriptive names",
-      "Treating parameters as reassignable variables",
-      "Returning values clearly",
-      "Using expression bodies selectively"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "What separates multiple parameters in a function declaration?",
-    "options": [
-      "Commas",
-      "Semicolons only",
-      "Pipes",
-      "Arrows"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which official doc best supports this topic?",
-    "options": [
-      "Kotlin functions documentation",
-      "Only Hilt docs",
-      "Only Espresso docs",
-      "Only app bundle docs"
-    ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "It prevents stack overflow for tail calls."
   }
 ]

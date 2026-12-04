@@ -1,102 +1,68 @@
 [
   {
-    "que": "What do Kotlin extensions allow you to do?",
+    "que": "How do you declare an extension function on String?",
     "options": [
-      "Add callable functionality to existing types without modifying them",
-      "Change the JVM bytecode of a class at runtime",
-      "Replace inheritance entirely",
-      "Store hidden fields in third-party classes"
+      "fun shout(String) = …",
+      "extension String.shout()",
+      "fun String.shout() = uppercase()",
+      "String.fun shout()"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Prefix the name with the receiver type."
   },
   {
-    "que": "Which are the two common forms of Kotlin extensions?",
+    "que": "Inside an extension function, `this` refers to…",
     "options": [
-      "Extension functions and extension properties",
-      "Extension fragments and extension manifests",
-      "Extension dispatchers and extension jobs",
-      "Extension enums and extension DAOs"
+      "The file",
+      "The receiver object",
+      "The companion object",
+      "Nothing"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "The receiver is the instance the function is called on."
   },
   {
-    "que": "Do Kotlin extensions actually modify the class they extend?",
+    "que": "Can an extension access private members of the receiver?",
     "options": [
-      "No",
       "Yes",
-      "Only for interfaces",
-      "Only for data classes"
+      "Only in the same file",
+      "Only with @Access",
+      "No"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Extensions are compiled to static functions outside the class."
   },
   {
-    "que": "How are extension functions resolved?",
+    "que": "`val s: Shape = Circle(); s.name()` with extensions on both. Which runs?",
     "options": [
-      "Statically at compile time",
-      "Dynamically like overridden virtual methods",
-      "Only through reflection",
-      "Only in debug builds"
+      "Circle.name()",
+      "Shape.name()",
+      "Both",
+      "Compile error"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Extensions are resolved by the declared (static) type."
   },
   {
-    "que": "If a class member and an extension have the same signature, which one wins?",
+    "que": "If a member and an extension have the same signature…",
     "options": [
-      "The member function",
-      "The extension function",
-      "Both run",
-      "The compiler always fails"
+      "The extension wins",
+      "The member wins",
+      "It does not compile",
+      "The most recent import wins"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Members always take precedence."
   },
   {
-    "que": "Can extension properties have backing fields?",
+    "que": "Can an extension property have a backing field?",
     "options": [
-      "No",
-      "Yes",
-      "Only if internal",
-      "Only on data classes"
+      "No, it must compute its value",
+      "Yes, with field",
+      "Only with lateinit",
+      "Only in objects"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "When are extensions especially useful?",
-    "options": [
-      "When working with third-party types you cannot modify",
-      "Only when creating app manifests",
-      "Only for enums",
-      "Only in tests"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a good extension practice?",
-    "options": [
-      "Check whether the standard library already provides what you need",
-      "Reimplement common standard functions automatically",
-      "Hide important business rules in random extension files",
-      "Assume all extensions are dynamic dispatch"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a common extension mistake?",
-    "options": [
-      "Using them for readable helpers",
-      "Assuming they truly modify the target class",
-      "Adding computed extension properties",
-      "Using them on existing interfaces"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which official doc best supports this topic?",
-    "options": [
-      "Kotlin extensions documentation",
-      "Only app startup docs",
-      "Only Firebase docs",
-      "Only fragment docs"
-    ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Extensions cannot add state to a class."
   }
 ]

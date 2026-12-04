@@ -4,15 +4,18 @@
 /// - que: The question text
 /// - options: List of 4 answer options (A, B, C, D)
 /// - ans: The index of the correct answer (0-based)
+/// - explain: Optional short explanation shown after answering
 class QuizQuestion {
   final String que;
   final List<String> options;
   final int ans; // 0-based index of correct answer
+  final String? explain;
 
   QuizQuestion({
     required this.que,
     required this.options,
     required this.ans,
+    this.explain,
   });
 
   /// Parse a QuizQuestion from JSON
@@ -36,6 +39,7 @@ class QuizQuestion {
       que: json['que'] as String,
       options: List<String>.from(json['options'] as List),
       ans: ansIndex,
+      explain: json['explain'] as String?,
     );
   }
 
@@ -50,6 +54,7 @@ class QuizQuestion {
       'que': que,
       'options': options,
       'ans': ans,
+      if (explain != null) 'explain': explain,
     };
   }
 }

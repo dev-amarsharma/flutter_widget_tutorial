@@ -1,102 +1,68 @@
 [
   {
-    "que": "Which loops does Kotlin support directly?",
+    "que": "What does `for (i in 0..<5)` iterate?",
     "options": [
-      "`for`, `while`, and `do-while`",
-      "`foreach`, `repeat-until`, and `loop`",
-      "`switch-loop` only",
-      "Only `for`"
+      "0 to 5",
+      "1 to 5",
+      "0, 1, 2, 3, 4",
+      "1 to 4"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "`..<` is open-ended: the end is excluded."
   },
   {
-    "que": "What is the most common loop for iterating over collections in idiomatic Kotlin?",
+    "que": "How many times does `for (i in 10..1)` run?",
     "options": [
-      "`for`",
-      "`do-while`",
-      "`goto`",
-      "`switch`"
+      "10 times",
+      "9 times",
+      "Zero times",
+      "Infinite"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "10..1 is an empty range; use `10 downTo 1`."
   },
   {
-    "que": "Which operator creates a closed range in Kotlin?",
+    "que": "Which gives index and value together?",
     "options": [
-      "`..`",
-      "`->`",
-      "`=>`",
-      "`::`"
+      "for (i, v in list)",
+      "list.forEach(i, v)",
+      "for (i in list.indexed)",
+      "for ((i, v) in list.withIndex())"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "withIndex() produces IndexedValue pairs you can destructure."
   },
   {
-    "que": "What does `downTo` help with?",
+    "que": "A `do-while` body runs at least…",
     "options": [
-      "Iterating in reverse order",
-      "Creating a nullable list",
-      "Declaring a sealed class",
-      "Starting a coroutine"
+      "Zero times",
+      "Twice",
+      "Once",
+      "As many times as items"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "The condition is checked after the body."
   },
   {
-    "que": "What does `step` do in a range loop?",
+    "que": "Which removes items while iterating safely?",
     "options": [
-      "Changes the increment between values",
-      "Adds padding to a layout",
-      "Starts a new function scope",
-      "Stops the loop immediately"
+      "list.removeAll { it.isBlank() }",
+      "for (x in list) list.remove(x)",
+      "list.forEach { list.remove(it) }",
+      "list.filter { }.remove()"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Modifying a list inside a for loop over it throws ConcurrentModificationException."
   },
   {
-    "que": "Which approach is commonly used when you need both index and value in a loop?",
+    "que": "What does `continue@outer` do?",
     "options": [
-      "`withIndex()`",
-      "`lazy`",
-      "`lateinit`",
-      "`when`"
+      "Skips to the next iteration of the loop labelled outer",
+      "Exits the program",
+      "Restarts the inner loop",
+      "Breaks only the inner loop"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "What is the key difference between `while` and `do-while`?",
-    "options": [
-      "`do-while` runs its body at least once before checking the condition",
-      "`while` always runs once even if false",
-      "`do-while` cannot use a condition",
-      "`while` only works with ranges"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What does `break` do in a loop?",
-    "options": [
-      "Terminates the nearest enclosing loop",
-      "Skips to the next iteration only",
-      "Restarts the loop",
-      "Returns a value from the file"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What does `continue` do in a loop?",
-    "options": [
-      "Skips to the next iteration",
-      "Ends the entire function",
-      "Creates a new iterator",
-      "Converts a range into a list"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a common mistake with loops in Kotlin?",
-    "options": [
-      "Using a more complex loop style when a clearer `for` loop would work",
-      "Iterating over a collection with `for`",
-      "Using `withIndex()` when needed",
-      "Using ranges for iteration"
-    ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Labels let break/continue target an outer loop."
   }
 ]

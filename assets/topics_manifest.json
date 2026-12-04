@@ -1,39 +1,45 @@
 {
-  "version": 1,
+  "version": 2,
   "tracks": [
     {
       "id": "kotlin_foundations",
       "title": "Kotlin Foundations",
-      "description": "Core Kotlin language concepts.",
+      "description": "Core Kotlin 2.x: basics, control flow, null safety, functions, collections, OOP and coroutines.",
       "level": "beginner",
       "topicIds": [
         "kotlin_variables",
         "val_vs_var",
         "type_inference",
         "primitive_types",
-        "null_safety",
-        "lateinit_lazy",
-        "type_casting",
+        "strings_templates",
         "operators_kotlin",
+        "type_casting",
         "if_when",
         "loops_kotlin",
         "ranges",
+        "null_safety",
+        "lateinit_lazy",
         "functions_kotlin",
         "default_named_args",
-        "higher_order_functions",
         "lambdas",
+        "higher_order_functions",
+        "extensions",
+        "scope_functions",
+        "inline_functions",
         "collections_list",
         "collections_set",
         "collections_map",
+        "collection_operations",
+        "classes_constructors",
+        "inheritance_interfaces",
+        "visibility_modifiers",
         "data_classes",
-        "sealed_classes",
         "enums_kotlin",
+        "sealed_classes",
         "object_keyword",
         "companion_object",
-        "extensions",
+        "delegation",
         "generics_kotlin",
-        "inline_functions",
-        "scope_functions",
         "exception_handling",
         "coroutines_intro",
         "suspend_functions"
@@ -122,9 +128,9 @@
         "context_usage",
         "resources_android",
         "configuration_changes",
-        "multimodule_setup",
         "gradle_basics",
         "build_variants",
+        "multimodule_setup",
         "proguard_r8"
       ]
     },
@@ -221,8 +227,8 @@
       "topicIds": [
         "app_startup",
         "baseline_profiles",
-        "memory_leaks",
         "profiling_android",
+        "memory_leaks",
         "battery_optimization",
         "apk_vs_aab",
         "play_store_release",
@@ -280,7 +286,700 @@
       "prerequisites": [
         "kotlin_variables"
       ],
-      "relatedTopicIds": [],
+      "relatedTopicIds": [
+        "collections_list"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "type_inference",
+      "title": "Type Inference",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 6,
+      "lessonAsset": "assets/type_inference.md",
+      "quizAsset": "assets/type_inference_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "val_vs_var"
+      ],
+      "relatedTopicIds": [
+        "generics_kotlin"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "primitive_types",
+      "title": "Basic Types",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/primitive_types.md",
+      "quizAsset": "assets/primitive_types_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "type_inference"
+      ],
+      "relatedTopicIds": [
+        "type_casting"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "strings_templates",
+      "category": "kotlin",
+      "type": "concept",
+      "lessonAsset": "assets/strings_templates.md",
+      "quizAsset": "assets/strings_templates_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "isPublished": true,
+      "title": "Strings & Templates",
+      "estimatedMinutes": 8,
+      "level": "beginner",
+      "prerequisites": [
+        "primitive_types"
+      ],
+      "relatedTopicIds": [
+        "null_safety"
+      ]
+    },
+    {
+      "id": "operators_kotlin",
+      "title": "Operators",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/operators_kotlin.md",
+      "quizAsset": "assets/operators_kotlin_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "primitive_types"
+      ],
+      "relatedTopicIds": [
+        "ranges"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "type_casting",
+      "title": "Type Checks & Casting",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/type_casting.md",
+      "quizAsset": "assets/type_casting_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "operators_kotlin"
+      ],
+      "relatedTopicIds": [
+        "sealed_classes"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "if_when",
+      "title": "if & when",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/if_when.md",
+      "quizAsset": "assets/if_when_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "operators_kotlin"
+      ],
+      "relatedTopicIds": [
+        "sealed_classes",
+        "enums_kotlin"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "loops_kotlin",
+      "title": "Loops",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/loops_kotlin.md",
+      "quizAsset": "assets/loops_kotlin_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "if_when"
+      ],
+      "relatedTopicIds": [
+        "collection_operations"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "ranges",
+      "title": "Ranges & Progressions",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 6,
+      "lessonAsset": "assets/ranges.md",
+      "quizAsset": "assets/ranges_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "loops_kotlin"
+      ],
+      "relatedTopicIds": [
+        "operators_kotlin"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "null_safety",
+      "title": "Null Safety",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/null_safety.md",
+      "quizAsset": "assets/null_safety_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "type_casting"
+      ],
+      "relatedTopicIds": [
+        "scope_functions"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "lateinit_lazy",
+      "title": "lateinit & lazy",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/lateinit_lazy.md",
+      "quizAsset": "assets/lateinit_lazy_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "null_safety"
+      ],
+      "relatedTopicIds": [
+        "delegation"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "functions_kotlin",
+      "title": "Functions",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/functions_kotlin.md",
+      "quizAsset": "assets/functions_kotlin_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "if_when"
+      ],
+      "relatedTopicIds": [
+        "lambdas"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "default_named_args",
+      "title": "Default & Named Arguments",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 6,
+      "lessonAsset": "assets/default_named_args.md",
+      "quizAsset": "assets/default_named_args_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "functions_kotlin"
+      ],
+      "relatedTopicIds": [
+        "data_classes"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "lambdas",
+      "title": "Lambdas",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/lambdas.md",
+      "quizAsset": "assets/lambdas_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "functions_kotlin"
+      ],
+      "relatedTopicIds": [
+        "collection_operations"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "higher_order_functions",
+      "title": "Higher-Order Functions",
+      "category": "kotlin",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/higher_order_functions.md",
+      "quizAsset": "assets/higher_order_functions_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "lambdas"
+      ],
+      "relatedTopicIds": [
+        "inline_functions"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "extensions",
+      "title": "Extensions",
+      "category": "kotlin",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/extensions.md",
+      "quizAsset": "assets/extensions_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "functions_kotlin"
+      ],
+      "relatedTopicIds": [
+        "companion_object"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "scope_functions",
+      "title": "Scope Functions",
+      "category": "kotlin",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 12,
+      "lessonAsset": "assets/scope_functions.md",
+      "quizAsset": "assets/scope_functions_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "lambdas",
+        "null_safety"
+      ],
+      "relatedTopicIds": [
+        "null_safety"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "inline_functions",
+      "title": "Inline Functions & reified",
+      "category": "kotlin",
+      "level": "advanced",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/inline_functions.md",
+      "quizAsset": "assets/inline_functions_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "higher_order_functions"
+      ],
+      "relatedTopicIds": [
+        "generics_kotlin"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "collections_list",
+      "title": "Lists & Arrays",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/collections_list.md",
+      "quizAsset": "assets/collections_list_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "loops_kotlin",
+        "val_vs_var"
+      ],
+      "relatedTopicIds": [
+        "collection_operations"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "collections_set",
+      "title": "Sets",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 6,
+      "lessonAsset": "assets/collections_set.md",
+      "quizAsset": "assets/collections_set_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "collections_list"
+      ],
+      "relatedTopicIds": [
+        "data_classes"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "collections_map",
+      "title": "Maps",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/collections_map.md",
+      "quizAsset": "assets/collections_map_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "collections_list"
+      ],
+      "relatedTopicIds": [
+        "data_classes"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "collection_operations",
+      "category": "kotlin",
+      "type": "concept",
+      "lessonAsset": "assets/collection_operations.md",
+      "quizAsset": "assets/collection_operations_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "isPublished": true,
+      "title": "Collection Operations",
+      "estimatedMinutes": 12,
+      "level": "intermediate",
+      "prerequisites": [
+        "collections_map",
+        "lambdas"
+      ],
+      "relatedTopicIds": [
+        "flow_operators"
+      ]
+    },
+    {
+      "id": "classes_constructors",
+      "category": "kotlin",
+      "type": "concept",
+      "lessonAsset": "assets/classes_constructors.md",
+      "quizAsset": "assets/classes_constructors_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "isPublished": true,
+      "title": "Classes & Constructors",
+      "estimatedMinutes": 12,
+      "level": "beginner",
+      "prerequisites": [
+        "functions_kotlin"
+      ],
+      "relatedTopicIds": [
+        "data_classes"
+      ]
+    },
+    {
+      "id": "inheritance_interfaces",
+      "category": "kotlin",
+      "type": "concept",
+      "lessonAsset": "assets/inheritance_interfaces.md",
+      "quizAsset": "assets/inheritance_interfaces_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "isPublished": true,
+      "title": "Inheritance & Interfaces",
+      "estimatedMinutes": 12,
+      "level": "intermediate",
+      "prerequisites": [
+        "classes_constructors"
+      ],
+      "relatedTopicIds": [
+        "delegation",
+        "repository_pattern"
+      ]
+    },
+    {
+      "id": "visibility_modifiers",
+      "category": "kotlin",
+      "type": "concept",
+      "lessonAsset": "assets/visibility_modifiers.md",
+      "quizAsset": "assets/visibility_modifiers_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "isPublished": true,
+      "title": "Visibility Modifiers",
+      "estimatedMinutes": 6,
+      "level": "beginner",
+      "prerequisites": [
+        "classes_constructors"
+      ],
+      "relatedTopicIds": [
+        "viewmodel_basics"
+      ]
+    },
+    {
+      "id": "data_classes",
+      "title": "Data Classes",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/data_classes.md",
+      "quizAsset": "assets/data_classes_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "classes_constructors"
+      ],
+      "relatedTopicIds": [
+        "sealed_classes",
+        "stateflow"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "enums_kotlin",
+      "title": "Enum Classes",
+      "category": "kotlin",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/enums_kotlin.md",
+      "quizAsset": "assets/enums_kotlin_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "data_classes"
+      ],
+      "relatedTopicIds": [
+        "sealed_classes"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "sealed_classes",
+      "title": "Sealed Classes",
+      "category": "kotlin",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/sealed_classes.md",
+      "quizAsset": "assets/sealed_classes_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "enums_kotlin",
+        "if_when"
+      ],
+      "relatedTopicIds": [
+        "mvvm_architecture"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "object_keyword",
+      "title": "object Keyword",
+      "category": "kotlin",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/object_keyword.md",
+      "quizAsset": "assets/object_keyword_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "classes_constructors"
+      ],
+      "relatedTopicIds": [
+        "dependency_injection_intro"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "companion_object",
+      "title": "Companion Objects",
+      "category": "kotlin",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/companion_object.md",
+      "quizAsset": "assets/companion_object_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "object_keyword"
+      ],
+      "relatedTopicIds": [
+        "extensions"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "delegation",
+      "category": "kotlin",
+      "type": "concept",
+      "lessonAsset": "assets/delegation.md",
+      "quizAsset": "assets/delegation_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "isPublished": true,
+      "title": "Delegation (by)",
+      "estimatedMinutes": 10,
+      "level": "intermediate",
+      "prerequisites": [
+        "inheritance_interfaces",
+        "lateinit_lazy"
+      ],
+      "relatedTopicIds": [
+        "remember"
+      ]
+    },
+    {
+      "id": "generics_kotlin",
+      "title": "Generics",
+      "category": "kotlin",
+      "level": "advanced",
+      "type": "concept",
+      "estimatedMinutes": 12,
+      "lessonAsset": "assets/generics_kotlin.md",
+      "quizAsset": "assets/generics_kotlin_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "inheritance_interfaces"
+      ],
+      "relatedTopicIds": [
+        "sealed_classes"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "exception_handling",
+      "title": "Exception Handling",
+      "category": "kotlin",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/exception_handling.md",
+      "quizAsset": "assets/exception_handling_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "null_safety"
+      ],
+      "relatedTopicIds": [
+        "error_handling_flow"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "coroutines_intro",
+      "title": "Coroutines Intro",
+      "category": "kotlin",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 12,
+      "lessonAsset": "assets/coroutines_intro.md",
+      "quizAsset": "assets/coroutines_intro_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "lambdas",
+        "exception_handling"
+      ],
+      "relatedTopicIds": [
+        "coroutines_basics",
+        "dispatcher_context"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "suspend_functions",
+      "title": "Suspend Functions",
+      "category": "kotlin",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/suspend_functions.md",
+      "quizAsset": "assets/suspend_functions_quiz.json",
+      "tags": [
+        "kotlin"
+      ],
+      "prerequisites": [
+        "coroutines_intro"
+      ],
+      "relatedTopicIds": [
+        "coroutines_basics",
+        "flow_basics"
+      ],
       "isPublished": true
     },
     {
@@ -484,510 +1183,6 @@
       "prerequisites": [
         "room_setup",
         "viewmodel_basics"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "type_inference",
-      "title": "Type Inference",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/type_inference.md",
-      "quizAsset": "assets/type_inference_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "val_vs_var"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "primitive_types",
-      "title": "Primitive Types",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/primitive_types.md",
-      "quizAsset": "assets/primitive_types_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "type_inference"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "null_safety",
-      "title": "Null Safety",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/null_safety.md",
-      "quizAsset": "assets/null_safety_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "primitive_types"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "lateinit_lazy",
-      "title": "Lateinit Lazy",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/lateinit_lazy.md",
-      "quizAsset": "assets/lateinit_lazy_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "null_safety"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "type_casting",
-      "title": "Type Casting",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/type_casting.md",
-      "quizAsset": "assets/type_casting_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "lateinit_lazy"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "operators_kotlin",
-      "title": "Operators Kotlin",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/operators_kotlin.md",
-      "quizAsset": "assets/operators_kotlin_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "type_casting"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "if_when",
-      "title": "If When",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/if_when.md",
-      "quizAsset": "assets/if_when_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "operators_kotlin"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "loops_kotlin",
-      "title": "Loops Kotlin",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/loops_kotlin.md",
-      "quizAsset": "assets/loops_kotlin_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "if_when"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "ranges",
-      "title": "Ranges",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/ranges.md",
-      "quizAsset": "assets/ranges_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "loops_kotlin"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "functions_kotlin",
-      "title": "Functions Kotlin",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/functions_kotlin.md",
-      "quizAsset": "assets/functions_kotlin_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "ranges"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "default_named_args",
-      "title": "Default Named Args",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/default_named_args.md",
-      "quizAsset": "assets/default_named_args_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "functions_kotlin"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "higher_order_functions",
-      "title": "Higher Order Functions",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/higher_order_functions.md",
-      "quizAsset": "assets/higher_order_functions_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "default_named_args"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "lambdas",
-      "title": "Lambdas",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/lambdas.md",
-      "quizAsset": "assets/lambdas_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "higher_order_functions"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "collections_list",
-      "title": "Collections List",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/collections_list.md",
-      "quizAsset": "assets/collections_list_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "lambdas"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "collections_set",
-      "title": "Collections Set",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/collections_set.md",
-      "quizAsset": "assets/collections_set_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "collections_list"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "collections_map",
-      "title": "Collections Map",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/collections_map.md",
-      "quizAsset": "assets/collections_map_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "collections_set"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "data_classes",
-      "title": "Data Classes",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/data_classes.md",
-      "quizAsset": "assets/data_classes_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "collections_map"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "sealed_classes",
-      "title": "Sealed Classes",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/sealed_classes.md",
-      "quizAsset": "assets/sealed_classes_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "data_classes"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "enums_kotlin",
-      "title": "Enums Kotlin",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/enums_kotlin.md",
-      "quizAsset": "assets/enums_kotlin_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "sealed_classes"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "object_keyword",
-      "title": "Object Keyword",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/object_keyword.md",
-      "quizAsset": "assets/object_keyword_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "enums_kotlin"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "companion_object",
-      "title": "Companion Object",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/companion_object.md",
-      "quizAsset": "assets/companion_object_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "object_keyword"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "extensions",
-      "title": "Extensions",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/extensions.md",
-      "quizAsset": "assets/extensions_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "companion_object"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "generics_kotlin",
-      "title": "Generics Kotlin",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/generics_kotlin.md",
-      "quizAsset": "assets/generics_kotlin_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "extensions"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "inline_functions",
-      "title": "Inline Functions",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/inline_functions.md",
-      "quizAsset": "assets/inline_functions_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "generics_kotlin"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "scope_functions",
-      "title": "Scope Functions",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/scope_functions.md",
-      "quizAsset": "assets/scope_functions_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "inline_functions"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "exception_handling",
-      "title": "Exception Handling",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/exception_handling.md",
-      "quizAsset": "assets/exception_handling_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "scope_functions"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "coroutines_intro",
-      "title": "Coroutines Intro",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/coroutines_intro.md",
-      "quizAsset": "assets/coroutines_intro_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "exception_handling"
-      ],
-      "relatedTopicIds": [],
-      "isPublished": true
-    },
-    {
-      "id": "suspend_functions",
-      "title": "Suspend Functions",
-      "category": "kotlin",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/suspend_functions.md",
-      "quizAsset": "assets/suspend_functions_quiz.json",
-      "tags": [
-        "kotlin"
-      ],
-      "prerequisites": [
-        "coroutines_intro"
       ],
       "relatedTopicIds": [],
       "isPublished": true

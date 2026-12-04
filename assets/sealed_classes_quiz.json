@@ -1,52 +1,68 @@
 [
   {
-    "que": "Sealed Classes: which statement is most accurate?",
+    "que": "Main benefit of a sealed type?",
     "options": [
-      "It is unrelated to Android development",
-      "It is a core topic in this curriculum",
-      "It only applies to iOS",
-      "It replaces all other topics"
+      "Faster code",
+      "Automatic JSON parsing",
+      "The compiler knows all subtypes, so when can be exhaustive",
+      "Multiple inheritance"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "Add a case and every incomplete when stops compiling."
   },
   {
-    "que": "What is the recommended learning level for Sealed Classes?",
+    "que": "Where must subtypes of a sealed type be declared?",
     "options": [
-      "beginner",
-      "intermediate",
-      "advanced",
-      "expert"
+      "In the same package and module",
+      "Anywhere",
+      "In the same function",
+      "In a companion object"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Usually the same file."
   },
   {
-    "que": "Which concept is directly associated with Sealed Classes?",
+    "que": "Best declaration for a stateless case like Loading?",
     "options": [
-      "restricted hierarchies",
-      "hardware drivers",
-      "game engine shaders",
-      "spreadsheet macros"
+      "class Loading",
+      "object Loading without data",
+      "enum Loading",
+      "data object Loading : UiState"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "data object gives a readable toString."
   },
   {
-    "que": "After studying Sealed Classes, what should you do next?",
+    "que": "Why avoid else in when over a sealed type?",
     "options": [
-      "Ignore practice",
-      "Apply it in a sample feature",
-      "Delete tests",
-      "Avoid documentation"
+      "It does not compile",
+      "It is slower",
+      "Sealed types forbid else",
+      "It hides newly added cases"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Exhaustiveness checking is the point."
   },
   {
-    "que": "Where is this topic mapped in this project?",
+    "que": "Sealed interface vs sealed class: choose interface when…",
     "options": [
-      "assets/topics_manifest.json",
-      "README only",
-      "AndroidManifest.xml",
-      "pubspec.lock"
+      "You need a constructor",
+      "You need fields",
+      "You need private members",
+      "Subtypes need no shared constructor state"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Interfaces also allow a subtype to belong to several hierarchies."
+  },
+  {
+    "que": "Why can `Failure : Outcome<Nothing>` be used as `Outcome<List<Lesson>>`?",
+    "options": [
+      "Nothing means Any",
+      "Outcome is covariant (out T) and Nothing is a subtype of every type",
+      "Kotlin ignores generics",
+      "Because Failure is an object"
+    ],
+    "ans": "b",
+    "explain": "Covariance plus Nothing makes one Failure fit every T."
   }
 ]

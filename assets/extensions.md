@@ -1,54 +1,135 @@
-# Kotlin Extensions
+# Extension Functions & Properties
 
-## Overview
-Kotlin extensions let you add new callable functionality to a class or interface without inheritance or modifying the original type. The Kotlin docs emphasize that extensions do not actually change the class; they only make new functions or properties callable with member-like syntax.
+> **In one line:** an extension adds a function or property to an existing type — even one you do not own, like `String` or `View` — without inheritance.
 
-Common forms:
+**Module 4 · Functions** · ⏱ 8 min
 
-- extension functions
-- extension properties
+## Why it matters
+Extensions replace Java "Utils" classes (`StringUtils.isEmail(s)` → `s.isEmail()`), make code read naturally, and are how Android KTX and Compose `Modifier` chains work.
 
-## Example
+## Declaring an extension function
+Prefix the name with the **receiver type**; inside, `this` is the receiver:
 ```kotlin
-fun String.truncate(maxLength: Int): String {
-  return if (length <= maxLength) this else take(maxLength - 3) + "..."
+fun String.isEmail(): Boolean = contains("@") && contains(".")
+
+"kai@example.com".isEmail()   // true
+```
+```kotlin
+fun MutableList<Int>.swap(i: Int, j: Int) {
+    val tmp = this[i]
+    this[i] = this[j]
+    this[j] = tmp
 }
 ```
-
-Usage:
-
+Make it generic to work for any element type:
 ```kotlin
-println("JetpackCompose".truncate(8))
+fun <T> MutableList<T>.swap(i: Int, j: Int) { val t = this[i]; this[i] = this[j]; this[j] = t }
 ```
 
-## Important rules
-From Kotlin docs:
+## Extension properties
+They cannot store state (no backing field) — they compute from the receiver:
+```kotlin
+val String.wordCount: Int
+    get() = trim().split(Regex("\\s+")).count { it.isNotEmpty() }
 
-- extensions are resolved statically
-- the receiver type is determined at compile time
-- if a class already has a member with the same signature, the member wins
-- extension properties cannot have backing fields
+val Int.dp: Float get() = this * Resources.getSystem().displayMetrics.density
+```
 
-This means extensions are powerful syntax tools, but they do not override real members dynamically like virtual methods.
+## Nullable receivers
+```kotlin
+fun String?.orDash(): String = if (this.isNullOrBlank()) "—" else this
 
-## Why they are useful
-Extensions are especially good for:
+val subtitle: String? = null
+println(subtitle.orDash())     // "—" — no ?. needed
+```
 
-- utility functions on existing types
-- third-party APIs you cannot modify
-- readable domain-specific helpers
-- transformations and display helpers
+## How they really work: statically resolved
+An extension is compiled to a static function that takes the receiver as its first parameter. It does **not** change the class, so:
+- it cannot access `private` members of the receiver;
+- it is chosen by the **declared** type, not the runtime type (no polymorphism);
+- a member function with the same signature always wins.
 
-## Best practices
-- Check the standard library first before writing your own extension.
-- Keep extensions focused and discoverable.
-- Avoid naming that conflicts confusingly with existing members.
-- Use extension properties only for computed values, not stored state.
+```kotlin
+open class Shape
+class Circle : Shape()
+fun Shape.name() = "Shape"
+fun Circle.name() = "Circle"
+
+val s: Shape = Circle()
+println(s.name())    // "Shape" — declared type decides
+```
+
+## Scope and imports
+Top-level extensions are visible in their package; import them elsewhere like functions:
+```kotlin
+import com.example.util.isEmail
+```
+Extensions declared inside a class are only usable inside that class.
+
+## Real Android examples
+```kotlin
+fun View.show() { visibility = View.VISIBLE }
+fun View.hide() { visibility = View.GONE }
+
+fun Context.toast(message: String) =
+    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+
+// Compose: your own Modifier
+fun Modifier.glowCard(): Modifier = this
+    .clip(RoundedCornerShape(16.dp))
+    .background(Color(0xFF0B2A3D))
+    .padding(16.dp)
+```
+
+## Companion object extensions
+```kotlin
+class Lesson { companion object }
+fun Lesson.Companion.sample() = Lesson()
+val l = Lesson.sample()
+```
 
 ## Common mistakes
-- Assuming extensions actually modify the target class.
-- Forgetting member functions take precedence over same-signature extensions.
-- Trying to use backing fields in extension properties.
+- Expecting override behaviour — extensions are static.
+- "Extension everything": `Int.calculateTaxForUserInIndia()` does not belong on `Int`. Keep extensions general and obvious.
+- Trying to add state with an extension property (`val String.cache = …` does not compile).
 
-## References
-- Kotlin extensions: https://kotlinlang.org/docs/extensions.html
+## Remember it
+> **"Bolt it on, don't break it open."** Extensions add behaviour from the outside; they never see inside.
+
+## Mind map
+```text
+Extensions
+├── fun Receiver.name() { this = receiver }
+├── val Receiver.prop get() = …  (no backing field)
+├── Nullable receiver: fun T?.x()
+├── Static dispatch
+│   ├── declared type decides
+│   ├── members win
+│   └── no private access
+├── Scope: package · import · class-local
+└── Uses: KTX · Modifier chains · replacing Utils
+```
+
+## Practice
+1. Write `fun Int.isEven(): Boolean`.
+2. Write an extension property `val List<Int>.average2: Double` returning `0.0` for an empty list.
+3. Write `fun String.initials(): String` so `"Kotlin Quest".initials()` returns `"KQ"`.
+
+**Solution**
+```kotlin
+fun Int.isEven() = this % 2 == 0
+
+val List<Int>.average2: Double
+    get() = if (isEmpty()) 0.0 else sum().toDouble() / size
+
+fun String.initials(): String =
+    split(" ").filter { it.isNotBlank() }.joinToString("") { it.first().uppercase() }
+```
+
+## Connects to
+- Previous: [Higher-order functions](assets/higher_order_functions.md)
+- Next: [Scope functions](assets/scope_functions.md)
+- Related: [Companion objects](assets/companion_object.md), [Generics](assets/generics_kotlin.md)
+
+## Reference
+- Kotlin docs, *Extensions*: https://kotlinlang.org/docs/extensions.html

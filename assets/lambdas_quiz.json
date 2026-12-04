@@ -1,102 +1,68 @@
 [
   {
-    "que": "What is a Kotlin lambda?",
+    "que": "What is the return value of a lambda?",
     "options": [
-      "An anonymous function that can be passed or stored as a value",
-      "A special kind of XML file",
-      "A Room migration strategy",
-      "A manifest permission"
+      "The value after return",
+      "Its last expression",
+      "Always Unit",
+      "The first expression"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "No return keyword needed."
   },
   {
-    "que": "What does it mean that functions are first-class in Kotlin?",
+    "que": "What is `it`?",
     "options": [
-      "They can be stored, passed, and returned like other values",
-      "They must always be top-level",
-      "They can only be used in classes",
-      "They cannot be assigned to variables"
+      "The receiver of a class",
+      "The current thread",
+      "The implicit name of a single lambda parameter",
+      "A keyword for iterators"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Only available when the lambda has exactly one parameter."
   },
   {
-    "que": "In the lambda `{ a, b -> a + b }`, what is returned?",
+    "que": "Which is idiomatic?",
     "options": [
-      "The value of the last expression, `a + b`",
-      "Only `a`",
-      "Nothing unless `return` is used",
-      "A Boolean"
+      "list.filter({ it > 0 })",
+      "list.filter(it > 0)",
+      "list.filter { it > 0 }",
+      "list.filter -> it > 0"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Trailing lambdas move outside the parentheses."
   },
   {
-    "que": "Which is a valid Kotlin function type for adding two integers?",
+    "que": "How do you return only from the lambda in forEach?",
     "options": [
-      "`(Int, Int) -> Int`",
-      "`Int -> Int -> Int ->`",
-      "`{Int, Int}`",
-      "`Function<Int>`"
+      "return",
+      "break",
+      "return@forEach",
+      "continue"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "A bare return would exit the enclosing function."
   },
   {
-    "que": "Where are lambdas commonly used in Kotlin?",
+    "que": "What is `String::length`?",
     "options": [
-      "Collection operations like `map` and `filter`",
-      "Only Android manifests",
-      "Only XML drawables",
-      "Only Gradle settings"
+      "A static field",
+      "A property reference usable as a function",
+      "A string template",
+      "A cast"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "words.map(String::length) gives the lengths."
   },
   {
-    "que": "What is a higher-order function?",
+    "que": "Can a lambda modify a var from the enclosing scope?",
     "options": [
-      "A function that takes or returns another function",
-      "A function with more than ten lines",
-      "A suspend function only",
-      "A private extension function"
+      "No, captured vars are read-only",
+      "Only in inline functions",
+      "Yes, lambdas capture variables (closures)",
+      "Only with @Mutable"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "What is the implicit single-parameter name often used in simple lambdas?",
-    "options": [
-      "`it`",
-      "`this`",
-      "`self`",
-      "`arg0`"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a good practice for lambdas?",
-    "options": [
-      "Keep them short and readable",
-      "Always make them as long as possible",
-      "Avoid them in collection operations",
-      "Use nested implicit `it` everywhere"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "When might a named function be better than a lambda?",
-    "options": [
-      "When the logic is large or reused",
-      "When adding two numbers",
-      "When using a single simple callback",
-      "When passing one short expression"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a common mistake with lambdas?",
-    "options": [
-      "Writing long nested lambdas that reduce readability",
-      "Using them with `map`",
-      "Passing behavior into APIs",
-      "Returning the last expression"
-    ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Kotlin closures can read and write outer vars."
   }
 ]

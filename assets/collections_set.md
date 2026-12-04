@@ -1,43 +1,105 @@
-# Kotlin Set
+# Sets
 
-## Overview
-Kotlin defines `Set<T>` as a collection of unique elements. Unlike a list, a set does not allow duplicates as part of its logical model.
+> **In one line:** a `Set` holds **unique** elements — adding a duplicate does nothing — and answers "is X in here?" very fast.
 
-This makes sets useful for:
+**Module 5 · Collections** · ⏱ 6 min
 
-- tags
-- unique IDs
-- membership checks
+## Why it matters
+Completed lesson IDs, unlocked achievements, selected filters, tags: whenever duplicates make no sense, a set expresses that rule in the type itself.
 
-## Core properties
-From Kotlin docs:
-
-- elements are unique
-- order usually has no semantic meaning
-- some implementations preserve insertion order, others do not
-
-Example:
-
+## Creating sets
 ```kotlin
-val ids = setOf(1, 2, 3, 3)
-println(ids) // duplicates collapse logically
+val tags = setOf("kotlin", "android", "kotlin")   // [kotlin, android]
+val done = mutableSetOf<String>()
+done.add("null_safety")       // true  — added
+done.add("null_safety")       // false — already present
+done.remove("python")         // false — removing a missing item is fine
+```
+Duplicates are decided with `equals()`/`hashCode()` — data classes get both for free.
+
+## Order
+| Function | Implementation | Order |
+|---|---|---|
+| `setOf`, `mutableSetOf` | `LinkedHashSet` | keeps insertion order |
+| `hashSetOf` | `HashSet` | no guaranteed order (slightly faster) |
+| `sortedSetOf` | `TreeSet` | sorted |
+
+## Membership is the superpower
+```kotlin
+val completed = setOf("variables", "loops")
+if ("loops" in completed) showCheckmark()
+```
+`in` on a `List` checks every item (O(n)); on a hash set it is O(1) on average. For large lookups, convert once: `val ids = list.toSet()`.
+
+## Set maths
+```kotlin
+val mine = setOf("kotlin", "compose", "flow")
+val friend = setOf("kotlin", "room")
+
+mine union friend         // [kotlin, compose, flow, room]
+mine intersect friend     // [kotlin]
+mine subtract friend      // [compose, flow]
+mine + "hilt"             // new set with hilt
+mine - "flow"             // new set without flow
 ```
 
-## Mutable sets
-Kotlin also provides `MutableSet<T>` when you need to add or remove items.
+## Removing duplicates from a list
+```kotlin
+val visits = listOf("home", "quiz", "home", "map")
+visits.toSet()            // [home, quiz, map]
+visits.distinct()         // List [home, quiz, map] — keeps it a List
+users.distinctBy { it.email }
+```
 
-Default mutable behavior typically preserves insertion order through `LinkedHashSet`, while `HashSet` does not guarantee predictable iteration order.
+## Mutable objects in sets — careful
+If you change a property that `hashCode()` depends on *after* inserting, the set can no longer find the object. Store immutable values (`val` properties) in sets.
 
-## Best practices
-- Use a set when uniqueness matters more than position.
-- Do not rely on iteration order unless the implementation guarantees it.
-- Prefer read-only `Set` when mutation is not required.
+## In Android
+```kotlin
+data class QuizUiState(val selectedAnswers: Set<Int> = emptySet())
+
+fun toggle(index: Int) = _state.update { s ->
+    val newSet = if (index in s.selectedAnswers) s.selectedAnswers - index
+                 else s.selectedAnswers + index
+    s.copy(selectedAnswers = newSet)
+}
+```
 
 ## Common mistakes
-- Expecting duplicates to be preserved.
-- Using a set when a list would better model ordered data.
-- Depending on element order without knowing the actual implementation.
+- Using a list and calling `contains` in a loop for big data — convert to a set.
+- Expecting `hashSetOf` to keep order.
+- Accessing by index — sets have no `[i]`; use `elementAt(i)` (slow) or a list.
 
-## References
-- Collections overview: https://kotlinlang.org/docs/collections-overview.html
-- Retrieve single elements: https://kotlinlang.org/docs/collection-elements.html
+## Remember it
+> **"A Set is a guest list: each name once, and the bouncer checks it instantly."**
+
+## Mind map
+```text
+Sets
+├── Unique elements (equals + hashCode)
+├── Create: setOf · mutableSetOf · hashSetOf · sortedSetOf
+├── Order: Linked (insertion) · Hash (none) · Tree (sorted)
+├── Fast: x in set
+├── Maths: union · intersect · subtract · + · -
+├── Dedupe: toSet() · distinct() · distinctBy{}
+└── Trap: mutating elements after insert
+```
+
+## Practice
+1. Find the tags two lessons share.
+2. Count unique words in `"to be or not to be"`.
+
+**Solution**
+```kotlin
+val shared = lessonA.tags.toSet() intersect lessonB.tags.toSet()
+
+val unique = "to be or not to be".split(" ").toSet().size   // 4
+```
+
+## Connects to
+- Previous: [Lists](assets/collections_list.md)
+- Next: [Maps](assets/collections_map.md)
+- Related: [Data classes](assets/data_classes.md) (`equals`/`hashCode`)
+
+## Reference
+- Kotlin docs, *Set-specific operations*: https://kotlinlang.org/docs/set-operations.html

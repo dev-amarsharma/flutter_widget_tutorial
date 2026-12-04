@@ -1,102 +1,68 @@
 [
   {
-    "que": "What is the main purpose of Kotlin's `inline` modifier?",
+    "que": "What does `inline` do to a higher-order function?",
     "options": [
-      "To reduce overhead in certain higher-order functions",
-      "To make a function private",
-      "To convert a function into a coroutine",
-      "To make any function recursive"
+      "Runs it on another thread",
+      "Caches its results",
+      "Copies its body and lambdas into the call site",
+      "Makes it private"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "No lambda object is created."
   },
   {
-    "que": "Why can higher-order functions introduce runtime overhead?",
+    "que": "What does `reified` enable?",
     "options": [
-      "They may create function objects and closures",
-      "They always block the main thread",
-      "They cannot return values",
-      "They disable smart casts"
+      "Variance",
+      "Null safety",
+      "Default arguments",
+      "Using T at runtime, e.g. T::class or is T"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Only in inline functions, because the real type is known at each call site."
   },
   {
-    "que": "What does inlining do conceptually?",
+    "que": "Inside `list.forEach { if (it == x) return it }` (forEach is inline), return…",
     "options": [
-      "Copies the function body and inlinable lambdas into the call site",
-      "Moves the function into a different file",
-      "Creates more wrapper objects",
-      "Forces the function to run on `Dispatchers.IO`"
+      "Returns from the lambda only",
+      "Returns from the enclosing function",
+      "Is a compile error",
+      "Breaks the loop"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Non-local return is allowed in inline lambdas."
   },
   {
-    "que": "Which kind of function benefits most from `inline`?",
+    "que": "When should a lambda parameter be `noinline`?",
     "options": [
-      "A small higher-order utility called often",
-      "A giant data class constructor",
-      "A JSON file in assets",
-      "An XML layout resource"
+      "When it is short",
+      "When it returns Unit",
+      "When it must be stored or passed as an object",
+      "Always for performance"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Inlined lambdas cannot be stored."
   },
   {
-    "que": "What is `noinline` used for?",
+    "que": "`crossinline` forbids…",
     "options": [
-      "To prevent a lambda parameter from being inlined",
-      "To prevent a function from compiling",
-      "To force recursion",
-      "To make a class immutable"
+      "Non-local returns from the lambda",
+      "Calling the lambda",
+      "Generic types",
+      "Default values"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Needed when the lambda is called from another context, like a Runnable."
   },
   {
-    "que": "What is `crossinline` mainly about?",
+    "que": "Which is a value class?",
     "options": [
-      "Restricting non-local returns from a lambda",
-      "Running a lambda on multiple threads",
-      "Making a lambda nullable",
-      "Serializing a lambda"
+      "inline class UserId",
+      "data value UserId",
+      "object UserId",
+      "@JvmInline value class UserId(val raw: String)"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a tradeoff of using `inline`?",
-    "options": [
-      "Generated code size can grow",
-      "The function stops returning values",
-      "It disables generics",
-      "It prevents testing"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a poor use of `inline`?",
-    "options": [
-      "Marking a large ordinary function inline without a clear reason",
-      "Using it for a small higher-order helper",
-      "Learning how it works",
-      "Measuring performance before optimizing"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which statement is true about `inline`?",
-    "options": [
-      "It is usually most relevant when lambdas are involved",
-      "It is required for all generic functions",
-      "It only works in Android apps",
-      "It replaces `suspend` functions"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What should guide the decision to use `inline` for optimization?",
-    "options": [
-      "Actual benefit and reasonable use, ideally backed by measurement",
-      "Adding it to every public function",
-      "Whether the file is short",
-      "Whether the function name is long"
-    ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Value classes wrap one value with no runtime allocation in most cases."
   }
 ]

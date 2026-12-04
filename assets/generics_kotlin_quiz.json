@@ -1,102 +1,68 @@
 [
   {
-    "que": "What do generics help you do in Kotlin?",
+    "que": "In `class Box<T>`, `Box<Int>` is…",
     "options": [
-      "Write reusable type-safe code across multiple types",
-      "Draw graphics",
-      "Create app manifests",
-      "Only run coroutines"
+      "A different class",
+      "A subclass of Box",
+      "Invalid",
+      "A type produced from the generic class"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Box is a class; Box<Int> is a type."
   },
   {
-    "que": "In `class Box<T>`, what is `T`?",
+    "que": "`out T` means T is used only…",
     "options": [
-      "A type parameter",
-      "A function body",
-      "A coroutine dispatcher",
-      "A package name"
+      "In return (output) positions — covariant",
+      "In parameters",
+      "Nowhere",
+      "As a constructor argument only"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Producer out, consumer in."
   },
   {
-    "que": "Can Kotlin functions be generic?",
+    "que": "Why is `List<Cat>` assignable to `List<Animal>`?",
     "options": [
-      "Yes",
-      "No",
-      "Only suspend functions",
-      "Only extension functions"
+      "Kotlin ignores generics",
+      "Cat extends List",
+      "Because of type erasure",
+      "List is declared List<out E> (covariant)"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "MutableList<T> is invariant, so it would not work."
   },
   {
-    "que": "What is one benefit of generics?",
+    "que": "Which declares an upper bound?",
     "options": [
-      "Reduced need for casts and duplicated logic",
-      "Automatic deep copies",
-      "Built-in UI rendering",
-      "Manifest generation"
+      "fun <T> max(a: T) where Comparable",
+      "fun <T : Comparable<T>> max(a: T, b: T)",
+      "fun max<T>(a: T > Comparable)",
+      "fun <T extends Comparable>"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Use : for a single bound, where for several."
   },
   {
-    "que": "What does `out` indicate in Kotlin variance?",
+    "que": "What is `List<*>`?",
     "options": [
-      "Producer position",
-      "Consumer position",
-      "Mutable only",
-      "Nullability"
+      "A list of Any?",
+      "A wildcard you can add to",
+      "A star projection: a list of some unknown type",
+      "A compile error"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "You can read items as Any? but not add."
   },
   {
-    "que": "What does `in` indicate in Kotlin variance?",
+    "que": "Why avoid naming a class `T`?",
     "options": [
-      "Consumer position",
-      "Producer position",
-      "Immutable only",
-      "A package import"
+      "T is a keyword",
+      "It cannot compile",
+      "Classes need 2+ letters",
+      "It is confusing next to type parameters named T"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "What is `List<*>` an example of?",
-    "options": [
-      "A star projection",
-      "A flow operator",
-      "A DI binding",
-      "A lazy grid"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a common generics mistake?",
-    "options": [
-      "Using generics only when behavior truly generalizes",
-      "Overcomplicating simple code with unnecessary type parameters",
-      "Learning variance",
-      "Using generic functions"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Why are generics valuable for API design?",
-    "options": [
-      "They preserve type safety while enabling reuse",
-      "They remove all compile errors",
-      "They replace inheritance completely",
-      "They disable nullability"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which official doc best supports this topic?",
-    "options": [
-      "Kotlin generics documentation",
-      "Only Hilt docs",
-      "Only Compose icon docs",
-      "Only Gradle docs"
-    ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "An old cookbook mixes a data class T with generic T."
   }
 ]

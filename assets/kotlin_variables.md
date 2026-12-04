@@ -1,124 +1,119 @@
-# Variables in Kotlin
+# Variables
 
-## Overview
-Kotlin declares variables with `val` and `var`.
+> **In one line:** a variable is a named box for a value. In Kotlin you declare it with `val` (read-only) or `var` (changeable), and the compiler always knows its type.
 
-- `val` declares a read-only reference. You assign it once, and you cannot reassign it later.
-- `var` declares a mutable variable. You can change its value after initialization.
+**Module 1 · Basics** · ⏱ 8 min · Start here
 
-This is one of the first concepts you need before writing Android UI state, function parameters, data classes, and Compose state holders.
+## Why it matters
+Every program stores data: a score, a user name, a list of lessons. How you declare that data decides who can change it and when. Kotlin pushes you towards safe, read-only values, which removes a whole family of bugs.
 
-## Core rules
-According to the official Kotlin syntax guide:
-
-- A variable declaration starts with `val` or `var`, followed by the name.
-- The type can be written explicitly, such as `val count: Int = 5`.
-- Kotlin often infers the type, so `val count = 5` is also valid.
-- If you declare a local variable without an initial value, you must specify its type before assigning it later.
-
-## `val` vs `var`
-Use `val` by default.
-
-- `val` improves readability because the reference cannot be reassigned.
-- `var` is appropriate when the value must change over time, such as a loop counter or mutable UI state.
-- In Android and Compose code, preferring `val` reduces accidental reassignment and makes data flow easier to follow.
-
-Important detail:
-
-- `val` means the reference is read-only.
-- It does not automatically make the object itself immutable.
-
-Example:
-
+## The syntax
 ```kotlin
-val items = mutableListOf("A", "B")
-items.add("C") // Valid: the list object is mutable.
-// items = mutableListOf("X") // Invalid: the reference cannot be reassigned.
+val appName: String = "Kotlin Quest"   // keyword  name  : Type = value
+var score = 0                          // type Int is inferred
+score += 10                            // OK, var can be reassigned
+// appName = "Other"                   // ❌ compile error: val cannot be reassigned
 ```
 
-## Type inference
-Kotlin can infer types from the assigned value:
+Read the declaration from left to right: **keyword → name → (optional) type → value**.
+
+## Where variables can live
+| Place | Example | Visible to |
+|---|---|---|
+| Local (inside a function) | `val total = a + b` | That block only |
+| Property (inside a class) | `class Player { var lives = 3 }` | Every instance of the class |
+| Top-level (in a file) | `val MAX_LIVES = 3` | The whole package (and others when imported) |
 
 ```kotlin
-val appName = "Compose Academy" // String
-val lessonCount = 12            // Int
-var progress = 0.35             // Double
-```
+const val MAX_LIVES = 3          // compile-time constant, top-level or in an object
 
-Write the type explicitly when it improves clarity, when no initial value exists yet, or when API design should be obvious to readers.
+class Player(val name: String) { // name is a property declared in the constructor
+    var lives = MAX_LIVES        // property with an initial value
+}
 
-## Initialization rules
-You can initialize variables immediately:
-
-```kotlin
-val language = "Kotlin"
-var completedLessons = 4
-```
-
-Or declare first and initialize later, as long as the type is explicit:
-
-```kotlin
-val totalLessons: Int
-totalLessons = 20
-```
-
-Trying to use a variable before it is initialized is not allowed.
-
-## Top-level properties
-Kotlin also allows top-level properties outside classes:
-
-```kotlin
-val appVersion = "1.0"
-var activeUsers = 0
-
-fun registerUser() {
-  activeUsers += 1
+fun main() {
+    val player = Player("Asha")  // local variable
+    player.lives--               // change the property, not the val
+    println("${player.name} has ${player.lives} lives")
 }
 ```
 
-This is useful for constants and shared state, but mutable top-level state should be used carefully because it can make code harder to reason about.
-
-## Android examples
-Example with local variables:
-
+## Declare now, assign later
+A local `val` may be assigned exactly once, even if not on the same line, as long as the compiler can prove it happens before use:
 ```kotlin
-fun formatWelcomeMessage(userName: String): String {
-  val prefix = "Welcome"
-  var message = "$prefix, $userName"
-  message += "!"
-  return message
+val message: String
+if (score > 50) {
+    message = "Great!"
+} else {
+    message = "Keep going"
 }
+println(message)
 ```
+Better still, use an expression: `val message = if (score > 50) "Great!" else "Keep going"`.
 
-Example in Compose:
+## `const val` vs `val`
+- `const val` is replaced at compile time. Only allowed for `String` and primitive types, at top level or inside an `object` / `companion object`.
+- `val` is computed at runtime and can hold any type, e.g. `val startedAt = System.currentTimeMillis()`.
 
-```kotlin
-@Composable
-fun CounterLabel(count: Int) {
-  val label = "Current count: $count"
-  Text(text = label)
-}
-```
-
-Here, `label` should be `val` because it is computed once in that scope and not reassigned.
-
-## Best practices
-- Prefer `val` unless you truly need reassignment.
-- Use descriptive names such as `userName`, `isLoading`, or `screenTitle`.
-- Rely on type inference when the type is obvious, but write the type explicitly when it makes the API easier to read.
-- Keep mutable state scoped as narrowly as possible.
+## Naming rules
+- Use **camelCase** for variables and properties: `userName`, `isLoggedIn`.
+- Use **SCREAMING_SNAKE_CASE** for constants: `MAX_RETRIES`.
+- Booleans read well with `is`, `has`, `can`: `isVisible`, `hasPermission`.
+- Names cannot start with a digit and cannot be keywords (wrap a keyword in back-ticks only for Java interop).
 
 ## Common mistakes
-- Using `var` by default everywhere.
-- Thinking `val` makes an entire object immutable.
-- Declaring a variable without initialization and forgetting that Kotlin requires an explicit type in that case.
-- Reusing the same mutable variable for unrelated purposes in a long function.
+- **Using `var` by default.** Start with `val` and switch to `var` only when the value really changes.
+- **Shadowing a parameter.** Some older tutorials write `fun test(x: Int) { var x = 3 }`. This creates a *new* local `x` that hides the parameter, and the compiler warns about it. Pick a different name.
+- **Expecting `val` to make an object immutable.** `val list = mutableListOf(1)` cannot be reassigned, but `list.add(2)` still works. See [val vs var](assets/val_vs_var.md).
+
+## Remember it
+> **"Val is a Vault, var is Variable."** Lock the box by default; unlock it only when you must.
+
+## Mind map
+```text
+Variables
+├── Keywords
+│   ├── val  → read-only reference (assign once)
+│   ├── var  → mutable reference
+│   └── const val → compile-time constant
+├── Parts: keyword · name · : Type · = value
+├── Scope
+│   ├── local (function / block)
+│   ├── property (class)
+│   └── top-level (file / package)
+└── Style: camelCase · CONSTANT_CASE · isX for Boolean
+```
 
 ## Practice
-1. Rewrite a small function using `val` everywhere possible.
-2. Identify one place where `var` is still appropriate.
-3. Create one example with type inference and one with an explicit type.
+1. Declare a constant for the maximum level (`10`) and a `var` for the current level that starts at `1`.
+2. Write a `val greeting` that is `"Good morning"` before 12 and `"Hello"` otherwise, using an `if` expression.
+3. Find the bug:
+```kotlin
+fun bonus(points: Int): Int {
+    var points = points * 2
+    return points
+}
+```
 
-## References
-- Kotlin official docs: https://kotlinlang.org/docs/basic-syntax.html#variables
-- Android Developers: https://developer.android.com/kotlin/common-patterns
+**Solution**
+```kotlin
+const val MAX_LEVEL = 10
+var currentLevel = 1
+
+val hour = 9
+val greeting = if (hour < 12) "Good morning" else "Hello"
+
+// 3: the local var shadows the parameter. Use a new name and a val.
+fun bonus(points: Int): Int {
+    val doubled = points * 2
+    return doubled
+}
+```
+
+## Connects to
+- Next: [val vs var](assets/val_vs_var.md) → [Type inference](assets/type_inference.md)
+- Later: [Null safety](assets/null_safety.md) adds the `?` to types.
+
+## Reference
+- Kotlin docs, *Basic syntax → Variables*: https://kotlinlang.org/docs/basic-syntax.html#variables
+- Kotlin docs, *Properties*: https://kotlinlang.org/docs/properties.html

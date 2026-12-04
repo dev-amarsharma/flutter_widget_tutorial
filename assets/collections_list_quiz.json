@@ -1,102 +1,68 @@
 [
   {
-    "que": "How does Kotlin define a `List`?",
+    "que": "Can you call `add` on a `List<String>` from listOf()?",
     "options": [
-      "An ordered collection with indexed access",
-      "A set of unique keys only",
-      "An unordered unique collection",
-      "A lifecycle owner"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Can a Kotlin `List` contain duplicate elements?",
-    "options": [
-      "No",
+      "No, List is read-only",
       "Yes",
-      "Only if nullable",
-      "Only in Java interop"
+      "Only for Strings",
+      "Only inside apply"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Use MutableList, or `+` to create a new list."
   },
   {
-    "que": "What is the index of the first element in a Kotlin list?",
+    "que": "What does `list.getOrNull(10)` return for a 3-item list?",
     "options": [
-      "1",
-      "-1",
-      "0",
-      "Depends on the list type"
+      "IndexOutOfBoundsException",
+      "The last item",
+      "An empty string",
+      "null"
     ],
-    "ans": "c"
+    "ans": "d",
+    "explain": "The *OrNull variants avoid exceptions."
   },
   {
-    "que": "Which type exposes write operations like add and remove?",
+    "que": "Difference between sorted() and sort()?",
     "options": [
-      "List<T>",
-      "MutableList<T>",
-      "Set<T>",
-      "Map<K, V>"
+      "They are identical",
+      "sort() returns a new list",
+      "sorted() returns a new list; sort() changes a MutableList in place",
+      "sorted() only works on Ints"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "Functions ending in -ed usually return a copy."
   },
   {
-    "que": "Which is a valid indexed access example?",
+    "que": "`countries.plus(\"Nepal\")` on an Array, result not stored — what changes?",
     "options": [
-      "names[0]",
-      "names.key(0)",
-      "names->0",
-      "names.valueAt(0)"
+      "The array grows",
+      "An exception is thrown",
+      "Nepal replaces the last item",
+      "Nothing; plus returns a new array"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Arrays have fixed size; plus builds a new one."
   },
   {
-    "que": "Which is a good practice with Kotlin lists?",
+    "que": "Do you need an explicit iterator to remove items from a MutableList?",
     "options": [
-      "Use read-only `List` when mutation is not needed",
-      "Always use `MutableList`",
-      "Avoid collection operations",
-      "Start indexing from 1"
+      "Yes, always",
+      "Only for Strings",
+      "No — use removeAll { } or filter",
+      "Only on Android"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "An old myth: removeAll, retainAll and replaceAll cover most cases."
   },
   {
-    "que": "What is a common mistake with lists?",
+    "que": "How do you compare two arrays' contents?",
     "options": [
-      "Remembering they are ordered",
-      "Assuming they allow indexed access",
-      "Assuming they prevent duplicates",
-      "Using `first()`"
+      "a == b",
+      "a.contentEquals(b)",
+      "a === b",
+      "a.equals(b)"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "Which operation is commonly associated with lists?",
-    "options": [
-      "indexOf()",
-      "put()",
-      "containsKey()",
-      "saveInstanceState()"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is the read-only collection type for ordered elements in Kotlin?",
-    "options": [
-      "List<T>",
-      "MutableMap<K,V>",
-      "Set<T>",
-      "ArrayDeque<T> only"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which official docs best support this topic?",
-    "options": [
-      "Kotlin collections overview and operations docs",
-      "Only Compose testing docs",
-      "Only app startup docs",
-      "Only Firebase docs"
-    ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Array equality is by identity; List equality is by content."
   }
 ]

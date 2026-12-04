@@ -1,102 +1,68 @@
 [
   {
-    "que": "What is a companion object in Kotlin commonly used for?",
+    "que": "How do you call a companion member?",
     "options": [
-      "Class-level functions and properties",
-      "Only list sorting",
-      "Only XML inflation",
-      "Only UI drawing"
+      "ClassName().member",
+      "Companion().member",
+      "static.member",
+      "ClassName.member"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Members are accessed through the class name."
   },
   {
-    "que": "How can companion object members usually be accessed?",
+    "que": "Can a companion access the class's private constructor?",
     "options": [
-      "Through the class name",
-      "Only through an instance",
-      "Only through reflection",
-      "Only in Java"
+      "Yes",
+      "No",
+      "Only if named",
+      "Only with @JvmStatic"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "That enables factory functions."
   },
   {
-    "que": "If a companion object has no explicit name, what default name does Kotlin use?",
+    "que": "Which annotation makes a companion function a real Java static?",
     "options": [
-      "Factory",
-      "Companion",
-      "Object",
-      "Static"
+      "@JvmField",
+      "@JvmStatic",
+      "@Static",
+      "@JvmOverloads"
     ],
-    "ans": "b"
-  },
-  {
-    "que": "Which is a common good use case for a companion object?",
-    "options": [
-      "Factory methods",
-      "Replacing all top-level functions",
-      "Managing every global concern in the app",
-      "Storing UI tree state"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which statement about companion objects is correct?",
-    "options": [
-      "They are singleton objects associated with the class",
-      "They are plain Java static blocks",
-      "They can only hold constants",
-      "They cannot implement interfaces"
-    ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "@JvmField exposes properties as static fields."
   },
   {
     "que": "Can a companion object implement an interface?",
     "options": [
       "Yes",
       "No",
-      "Only in Java",
-      "Only if unnamed"
+      "Only Serializable",
+      "Only in data classes"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "It is a real object."
   },
   {
-    "que": "What is a common mistake with companion objects?",
+    "que": "How do you add an extension to a class's companion?",
     "options": [
-      "Using them for class-tied factories",
-      "Treating them as dumping grounds for unrelated global behavior",
-      "Giving them clear responsibilities",
-      "Keeping related utilities together"
+      "fun User.static.guest()",
+      "fun User.Companion.guest() = …",
+      "companion fun User.guest()",
+      "It is impossible"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Then call User.guest()."
   },
   {
-    "que": "When might a top-level function be better than a companion object member?",
+    "que": "When is a top-level function better than a companion member?",
     "options": [
-      "When the behavior is not meaningfully tied to a specific class",
       "Never",
-      "Only in tests",
-      "Only for Android manifests"
+      "When it needs no private access to the class",
+      "Always",
+      "Only for constants"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "Which example is valid Kotlin?",
-    "options": [
-      "class User { companion object { fun create() = User() } }",
-      "class User { static fun create() = User() }",
-      "class User { companion create() = User() }",
-      "class User { object companion fun create() = User() }"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which official docs best support this topic?",
-    "options": [
-      "Kotlin object declarations and expressions docs",
-      "Only Compose testing docs",
-      "Only battery docs",
-      "Only app startup docs"
-    ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Kotlin does not need classes for helpers."
   }
 ]

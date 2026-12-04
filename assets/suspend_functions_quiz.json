@@ -1,52 +1,68 @@
 [
   {
-    "que": "Suspend Functions: which statement is most accurate?",
+    "que": "Where can a suspend function be called?",
     "options": [
-      "It is unrelated to Android development",
-      "It is a core topic in this curriculum",
-      "It only applies to iOS",
-      "It replaces all other topics"
+      "From a coroutine or another suspend function",
+      "Anywhere",
+      "Only from main()",
+      "Only from Java"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Calling it from a normal function is a compile error."
   },
   {
-    "que": "What is the recommended learning level for Suspend Functions?",
+    "que": "Does `suspend` move work to a background thread?",
     "options": [
-      "beginner",
-      "intermediate",
-      "advanced",
-      "expert"
+      "Yes, always",
+      "Only on Android",
+      "Only for I/O",
+      "No — use withContext to choose a dispatcher"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "suspend only allows pausing."
   },
   {
-    "que": "Which concept is directly associated with Suspend Functions?",
+    "que": "What makes a suspend function main-safe?",
     "options": [
-      "suspending APIs",
-      "hardware drivers",
-      "game engine shaders",
-      "spreadsheet macros"
+      "Marking it inline",
+      "Switching to the right dispatcher inside with withContext",
+      "Calling runBlocking",
+      "Using GlobalScope"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Then callers on Main never block."
   },
   {
-    "que": "After studying Suspend Functions, what should you do next?",
+    "que": "By default, two suspend calls written one after another run…",
     "options": [
-      "Ignore practice",
-      "Apply it in a sample feature",
-      "Delete tests",
-      "Avoid documentation"
+      "In parallel",
+      "Sequentially",
+      "In random order",
+      "On different threads always"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Use async inside coroutineScope for parallelism."
   },
   {
-    "que": "Where is this topic mapped in this project?",
+    "que": "Which returns null instead of throwing on timeout?",
     "options": [
-      "assets/topics_manifest.json",
-      "README only",
-      "AndroidManifest.xml",
-      "pubspec.lock"
+      "withTimeoutOrNull",
+      "withTimeout",
+      "delay",
+      "yield"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "withTimeout throws TimeoutCancellationException."
+  },
+  {
+    "que": "Which converts a callback API into a suspend function?",
+    "options": [
+      "runBlocking",
+      "launch",
+      "flowOf",
+      "suspendCancellableCoroutine"
+    ],
+    "ans": "d",
+    "explain": "Resume the continuation from the callbacks."
   }
 ]

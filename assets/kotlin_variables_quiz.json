@@ -1,102 +1,68 @@
 [
   {
-    "que": "In Kotlin Variables, what is the primary goal?",
+    "que": "Which keyword declares a read-only variable?",
     "options": [
-      "avoid understanding requirements",
-      "replace testing entirely",
-      "skip state/data modeling",
-      "store values with named identifiers"
+      "val",
+      "var",
+      "let",
+      "const"
     ],
-    "ans": "d"
+    "ans": "a",
+    "explain": "`val` can be assigned only once. `var` can be reassigned; `const val` is a compile-time constant."
   },
   {
-    "que": "Which API/concept is most central to Kotlin Variables?",
+    "que": "What happens when you reassign a `val`?",
     "options": [
-      "random utility class name",
-      "legacy XML-only patterns unrelated to this topic",
-      "val / var",
-      "manual polling loop for all tasks"
+      "A runtime exception",
+      "The value silently stays the same",
+      "A compile-time error",
+      "A warning only"
     ],
-    "ans": "c"
+    "ans": "c",
+    "explain": "Kotlin checks this at compile time: 'Val cannot be reassigned'."
   },
   {
-    "que": "What is a recommended best practice for Kotlin Variables?",
+    "que": "Where is `const val` allowed?",
     "options": [
-      "ignore edge/error states",
-      "mix unrelated responsibilities in one function",
-      "prefer clear immutable declarations",
-      "optimize before verifying correctness"
+      "Inside any function",
+      "Only inside data classes",
+      "At top level or inside an object / companion object",
+      "Anywhere a val is allowed"
     ],
-    "ans": "c"
+    "ans": "c",
+    "explain": "`const val` must be known at compile time and live at top level or in an object."
   },
   {
-    "que": "Which is a common mistake when implementing Kotlin Variables?",
+    "que": "Which types can a `const val` have?",
     "options": [
-      "write focused tests for behavior",
-      "follow official docs for API usage",
-      "using mutable globals for everything",
-      "keep boundaries clear"
+      "Any type",
+      "Only Int",
+      "Only types marked @Const",
+      "Primitive types and String"
     ],
-    "ans": "c"
+    "ans": "d",
+    "explain": "Compile-time constants are limited to primitives (Int, Double, Boolean…) and String."
   },
   {
-    "que": "For production code, which approach fits Kotlin Variables best?",
+    "que": "`fun f(x: Int) { var x = 3 }` — what does the inner declaration do?",
     "options": [
-      "Use Kotlin Variables while bypassing architecture boundaries",
-      "Use Kotlin Variables only as theory with no implementation",
-      "Use Kotlin Variables and suppress all warnings",
-      "Use Kotlin Variables with clear state flow and testable logic"
+      "Reassigns the parameter",
+      "Fails because parameters are var",
+      "Changes the caller's variable",
+      "Creates a new local x that shadows the parameter"
     ],
-    "ans": "d"
+    "ans": "d",
+    "explain": "Parameters are read-only. Declaring `var x` creates a new variable that hides the parameter, and the compiler warns."
   },
   {
-    "que": "A teammate asks where to start with Kotlin Variables. What is best advice?",
+    "que": "Which naming style is conventional for constants?",
     "options": [
-      "skip running the app after changes",
-      "copy an unknown snippet without context",
-      "Read official docs (https://developer.android.com/) and implement a small sample",
-      "avoid feedback from tests/review"
+      "camelCase",
+      "SCREAMING_SNAKE_CASE",
+      "PascalCase",
+      "kebab-case"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "Which statement about Kotlin Variables is most accurate?",
-    "options": [
-      "Kotlin Variables should be applied identically in every layer",
-      "Kotlin Variables is mainly about adding boilerplate",
-      "Kotlin Variables is most effective when paired with clear ownership of state/data",
-      "Kotlin Variables removes the need for any testing"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "In a code review for Kotlin Variables, what would you flag?",
-    "options": [
-      "traceable data flow between layers",
-      "small pure functions with clear names",
-      "Code that hides failures instead of handling them explicitly",
-      "explicit modeling of UI/data states"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which scenario is the strongest example of using Kotlin Variables correctly?",
-    "options": [
-      "a slide deck with no runnable code",
-      "a large refactor without tests",
-      "an implementation with no error states",
-      "A small, working feature that demonstrates val / var in context"
-    ],
-    "ans": "d"
-  },
-  {
-    "que": "To learn Kotlin Variables deeply, what should you do next?",
-    "options": [
-      "Build, test, profile (if needed), and iterate using Kotlin Variables patterns",
-      "avoid official references",
-      "skip verification to save time",
-      "memorize definitions only"
-    ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Constants like `MAX_LIVES` use upper case with underscores; variables use camelCase."
   }
 ]

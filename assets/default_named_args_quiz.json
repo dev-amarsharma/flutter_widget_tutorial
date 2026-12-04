@@ -1,102 +1,68 @@
 [
   {
-    "que": "What does a default argument do in Kotlin?",
+    "que": "How do you skip a middle parameter with a default?",
     "options": [
-      "Makes a parameter optional by providing a fallback value",
-      "Makes the function abstract",
-      "Turns the function into a coroutine",
-      "Prevents overloading completely"
+      "Pass null",
+      "Pass _",
+      "It is impossible",
+      "Use a named argument for the later one"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "f(\"Kotlin\", difficulty = \"hard\") skips the middle defaults."
   },
   {
-    "que": "Why are default arguments useful?",
-    "options": [
-      "They reduce the need for multiple overloads",
-      "They remove return types",
-      "They replace classes",
-      "They force named calls"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "When are named arguments especially helpful?",
-    "options": [
-      "When calls have many parameters or booleans and need clarity",
-      "Only for lists",
-      "Only for one-parameter functions",
-      "Only for Java APIs"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Can Kotlin named arguments usually be used when calling Java methods on the JVM?",
+    "que": "Can named arguments be in any order?",
     "options": [
       "No",
-      "Yes, always",
-      "Only in debug builds",
-      "Only with coroutines"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What happens after you skip some defaulted parameters in a call?",
-    "options": [
-      "Later arguments often need to be named",
-      "The function becomes invalid",
-      "All parameters become nullable",
-      "The compiler ignores the call"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which is a valid named-argument call style?",
-    "options": [
-      "reformat(str = \"Hello\", wordSeparator = '_')",
-      "reformat(str: \"Hello\")",
-      "reformat(name -> \"Hello\")",
-      "reformat(= \"Hello\")"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a good use case for named arguments per Kotlin conventions?",
-    "options": [
-      "When several parameters share the same primitive type or use booleans",
-      "Only when there is one argument",
+      "Only for Booleans",
       "Only in constructors",
-      "Only for Java interop"
+      "Yes"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Names make order irrelevant."
   },
   {
-    "que": "What is a common mistake with default and named arguments?",
+    "que": "Which annotation creates Java overloads for default arguments?",
     "options": [
-      "Using defaults to simplify APIs",
-      "Using named arguments where clarity helps",
-      "Assuming Java functions support Kotlin named arguments the same way",
-      "Reducing overloads"
+      "@JvmStatic",
+      "@JvmOverloads",
+      "@JvmDefault",
+      "@Overload"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "Java has no default arguments."
   },
   {
-    "que": "If a defaulted parameter comes before a required one, what often becomes necessary when skipping the default?",
+    "que": "Compose convention for the modifier parameter?",
     "options": [
-      "Naming the later argument",
-      "Converting the function to inline",
-      "Using a mutable list",
-      "Adding a coroutine scope"
+      "It must be the first parameter",
+      "It must be named mod",
+      "It must have no default",
+      "modifier: Modifier = Modifier as the first optional parameter"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "This lets callers omit or pass a Modifier."
   },
   {
-    "que": "Which official docs best support this topic?",
+    "que": "A default value can refer to…",
     "options": [
-      "Kotlin functions and coding conventions docs",
-      "Only dialog docs",
-      "Only app bundle docs",
-      "Only Firebase docs"
+      "Later parameters",
+      "Only constants",
+      "Nothing else",
+      "Earlier parameters"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "fun range(from: Int, to: Int = from + 10) is valid."
+  },
+  {
+    "que": "Why name Boolean arguments at call sites?",
+    "options": [
+      "It is required",
+      "show(animated = true) is clearer than show(true)",
+      "It is faster",
+      "Booleans cannot be positional"
+    ],
+    "ans": "b",
+    "explain": "Names explain what each value means."
   }
 ]

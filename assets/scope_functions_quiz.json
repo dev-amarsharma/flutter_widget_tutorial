@@ -1,52 +1,68 @@
 [
   {
-    "que": "Scope Functions: which statement is most accurate?",
+    "que": "Which scope functions return the object itself?",
     "options": [
-      "It is unrelated to Android development",
-      "It is a core topic in this curriculum",
-      "It only applies to iOS",
-      "It replaces all other topics"
+      "apply and also",
+      "let and run",
+      "with and run",
+      "let and also"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "apply/also return the receiver; let/run/with return the lambda result."
   },
   {
-    "que": "What is the recommended learning level for Scope Functions?",
+    "que": "Which uses `it` and returns the lambda result?",
     "options": [
-      "beginner",
-      "intermediate",
-      "advanced",
-      "expert"
+      "let",
+      "apply",
+      "run",
+      "with"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "let is ideal for ?.let { } null checks and transformations."
   },
   {
-    "que": "Which concept is directly associated with Scope Functions?",
+    "que": "Best choice to configure a new object's properties?",
     "options": [
-      "let, run, apply, also, with",
-      "hardware drivers",
-      "game engine shaders",
-      "spreadsheet macros"
+      "let",
+      "also",
+      "with",
+      "apply"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "apply gives `this` and returns the object."
   },
   {
-    "que": "After studying Scope Functions, what should you do next?",
+    "que": "Best choice to log a value in the middle of a chain?",
     "options": [
-      "Ignore practice",
-      "Apply it in a sample feature",
-      "Delete tests",
-      "Avoid documentation"
+      "apply",
+      "also",
+      "run",
+      "let"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "also runs a side effect and passes the object on unchanged."
   },
   {
-    "que": "Where is this topic mapped in this project?",
+    "que": "Which one cannot be called with `?.`?",
     "options": [
-      "assets/topics_manifest.json",
-      "README only",
-      "AndroidManifest.xml",
-      "pubspec.lock"
+      "let",
+      "with",
+      "run",
+      "apply"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "with(x) is a normal function, not an extension; use x?.run { } instead."
+  },
+  {
+    "que": "Why is `x?.let { … } ?: run { … }` risky as if-else?",
+    "options": [
+      "If the let block returns null, the run block also runs",
+      "It does not compile",
+      "run cannot be used after ?:",
+      "let ignores null"
+    ],
+    "ans": "a",
+    "explain": "Use if (x != null) … else … when both branches matter."
   }
 ]

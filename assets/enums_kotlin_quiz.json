@@ -1,102 +1,68 @@
 [
   {
-    "que": "What is the primary purpose of a Kotlin enum class?",
+    "que": "Preferred way to list all enum constants (Kotlin 1.9+)?",
     "options": [
-      "Represent a fixed set of type-safe constants",
-      "Store arbitrary database rows",
-      "Create navigation graphs",
-      "Render Compose UI"
+      "Difficulty.values()",
+      "Difficulty.all",
+      "enumList<Difficulty>()",
+      "Difficulty.entries"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "entries returns a pre-allocated list; values() creates a new array each call."
   },
   {
-    "que": "What is each enum constant in Kotlin?",
+    "que": "What does `valueOf(\"UNKNOWN\")` do for a missing name?",
     "options": [
-      "An object instance of the enum class",
-      "Only a string literal",
-      "Only an integer",
-      "Only a compiler keyword"
+      "Returns null",
+      "Returns the first constant",
+      "Creates a new constant",
+      "Throws IllegalArgumentException"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Use entries.firstOrNull { … } for safe parsing."
   },
   {
-    "que": "Which API lists enum entries in modern Kotlin?",
+    "que": "Why not store `ordinal` in a database?",
     "options": [
-      "EnumClass.entries",
-      "EnumClass.listAll()",
-      "EnumClass.constants()",
-      "EnumClass.getItems()"
+      "It is too large",
+      "Reordering constants changes ordinals",
+      "It is private",
+      "It is always 0"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Store name instead."
   },
   {
-    "que": "What does `valueOf()` do for an enum class?",
+    "que": "When is a semicolon required in an enum?",
     "options": [
-      "Gets an enum constant by name",
-      "Returns the ordinal list",
-      "Creates a new enum dynamically",
-      "Sorts enum entries"
+      "Never",
+      "After every constant",
+      "Only for private enums",
+      "Before members that follow the constant list"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "BRONZE(50, \"🥉\"); then the functions."
   },
   {
-    "que": "What happens if `valueOf()` receives a bad name?",
+    "que": "A `when` over an enum without else must…",
     "options": [
-      "It throws `IllegalArgumentException`",
-      "It returns null automatically",
-      "It creates a fallback enum",
-      "It returns ordinal 0"
+      "Have at least 2 branches",
+      "Use is checks",
+      "List every constant",
+      "Return Unit"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Then the compiler flags new constants."
   },
   {
-    "que": "Which property gives the declared position of an enum constant?",
+    "que": "Enum vs sealed: choose sealed when…",
     "options": [
-      "ordinal",
-      "entries",
-      "title",
-      "route"
+      "Options are fixed and identical",
+      "You need ordinal",
+      "You need valueOf",
+      "Each case carries different data"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "Why should you be careful with `ordinal`?",
-    "options": [
-      "It depends on declaration order and can change if entries are reordered",
-      "It is always random",
-      "It only works in Java",
-      "It cannot be read at runtime"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Can enum entries have constructor parameters or methods?",
-    "options": [
-      "Yes",
-      "No",
-      "Only in Java",
-      "Only if sealed"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "When is an enum a good modeling choice?",
-    "options": [
-      "When the valid values form a known, closed set",
-      "When values change from a server every minute",
-      "When you need arbitrary user-generated strings",
-      "When storing images"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which official doc best supports this topic?",
-    "options": [
-      "Kotlin enum classes documentation",
-      "Only Room docs",
-      "Only Compose dialog docs",
-      "Only app bundle docs"
-    ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Enums suit fixed identical-shaped options."
   }
 ]

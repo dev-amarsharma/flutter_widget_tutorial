@@ -1,0 +1,68 @@
+[
+  {
+    "que": "What does `\"Hi $name.length\"` print when name = \"Kai\"?",
+    "options": [
+      "Hi 3",
+      "Hi Kai3",
+      "Compile error",
+      "Hi Kai.length"
+    ],
+    "ans": "d",
+    "explain": "Without braces only the name is interpolated. Write `${name.length}`."
+  },
+  {
+    "que": "Strings in Kotlin are…",
+    "options": [
+      "Mutable",
+      "Immutable",
+      "Mutable inside buildString only",
+      "Mutable when declared with var"
+    ],
+    "ans": "b",
+    "explain": "Every operation returns a new string; `var` only lets you reassign the reference."
+  },
+  {
+    "que": "Which function safely parses user input to a number?",
+    "options": [
+      "toIntOrNull()",
+      "toInt()",
+      "parseInt()",
+      "as Int"
+    ],
+    "ans": "a",
+    "explain": "toIntOrNull returns null instead of throwing NumberFormatException."
+  },
+  {
+    "que": "What removes common indentation from a raw string?",
+    "options": [
+      "trim()",
+      "trimIndent()",
+      "strip()",
+      "dedent()"
+    ],
+    "ans": "b",
+    "explain": "trimIndent() removes the shared leading whitespace of all lines."
+  },
+  {
+    "que": "How do you compare two strings' content in Kotlin?",
+    "options": [
+      "a === b",
+      "a.compareTo(b) == 0 is required",
+      "a.same(b)",
+      "a == b"
+    ],
+    "ans": "d",
+    "explain": "`==` calls equals(). compareTo works but is only needed for ordering."
+  },
+  {
+    "que": "Which is best for building text in a loop?",
+    "options": [
+      "s = s + x in the loop",
+      "String.format each time",
+      "buildString { append(...) }",
+      "A MutableList<Char>"
+    ],
+    "ans": "c",
+    "explain": "buildString uses a StringBuilder, avoiding many temporary strings."
+  }
+]

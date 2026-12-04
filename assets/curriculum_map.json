@@ -1,0 +1,732 @@
+{
+  "version": 1,
+  "title": "Android with Kotlin",
+  "subtitle": "One map for the whole course: what to learn, in which order, and how it connects.",
+  "stages": [
+    {
+      "id": "s1",
+      "title": "Speak Kotlin",
+      "trackIds": [
+        "kotlin_foundations"
+      ],
+      "goal": "Read and write idiomatic Kotlin: types, null safety, functions, collections, classes and coroutines.",
+      "milestone": "You can model a small app's data and logic in pure Kotlin."
+    },
+    {
+      "id": "s2",
+      "title": "Draw screens",
+      "trackIds": [
+        "compose_basics"
+      ],
+      "goal": "Build static UIs with composables, modifiers, layouts, lists and Material 3.",
+      "milestone": "You can rebuild any simple screen from a design."
+    },
+    {
+      "id": "s3",
+      "title": "Make it alive",
+      "trackIds": [
+        "state_and_navigation",
+        "android_core"
+      ],
+      "goal": "Add state, ViewModels, side effects and navigation; understand the Android platform around your UI.",
+      "milestone": "A multi-screen app that survives rotation."
+    },
+    {
+      "id": "s4",
+      "title": "Connect to data",
+      "trackIds": [
+        "data_and_network"
+      ],
+      "goal": "Coroutines + Flow in depth, Retrofit, serialization, Room, DataStore, paging and offline-first.",
+      "milestone": "An app that loads, caches and syncs real data."
+    },
+    {
+      "id": "s5",
+      "title": "Build it right",
+      "trackIds": [
+        "architecture",
+        "testing"
+      ],
+      "goal": "Structure apps with MVVM / clean layers and Hilt, then prove they work with tests.",
+      "milestone": "A modular, tested codebase."
+    },
+    {
+      "id": "s6",
+      "title": "Polish & ship",
+      "trackIds": [
+        "advanced_compose",
+        "performance_and_release"
+      ],
+      "goal": "Animations, custom drawing and performance; then release, monitor and analyse.",
+      "milestone": "A fast, delightful app on the Play Store."
+    },
+    {
+      "id": "s7",
+      "title": "Boss levels",
+      "trackIds": [
+        "projects"
+      ],
+      "goal": "Combine everything in complete projects, from a todo list to a social app.",
+      "milestone": "A portfolio of real apps."
+    }
+  ],
+  "tracks": {
+    "kotlin_foundations": {
+      "label": "Kotlin",
+      "hook": "Values → Decisions → Nulls → Functions → Collections → Objects → Async",
+      "modules": [
+        {
+          "title": "Basics",
+          "summary": "Declare values and know their types.",
+          "topicIds": [
+            "kotlin_variables",
+            "val_vs_var",
+            "type_inference",
+            "primitive_types",
+            "strings_templates",
+            "operators_kotlin",
+            "type_casting"
+          ]
+        },
+        {
+          "title": "Control flow",
+          "summary": "Decide and repeat with expressions.",
+          "topicIds": [
+            "if_when",
+            "loops_kotlin",
+            "ranges"
+          ]
+        },
+        {
+          "title": "Null safety",
+          "summary": "Make missing values explicit and safe.",
+          "topicIds": [
+            "null_safety",
+            "lateinit_lazy"
+          ]
+        },
+        {
+          "title": "Functions",
+          "summary": "Name behaviour, pass it around, extend types.",
+          "topicIds": [
+            "functions_kotlin",
+            "default_named_args",
+            "lambdas",
+            "higher_order_functions",
+            "extensions",
+            "scope_functions",
+            "inline_functions"
+          ]
+        },
+        {
+          "title": "Collections",
+          "summary": "Store many values and transform them in pipelines.",
+          "topicIds": [
+            "collections_list",
+            "collections_set",
+            "collections_map",
+            "collection_operations"
+          ]
+        },
+        {
+          "title": "Classes & objects",
+          "summary": "Model data, states and contracts.",
+          "topicIds": [
+            "classes_constructors",
+            "inheritance_interfaces",
+            "visibility_modifiers",
+            "data_classes",
+            "enums_kotlin",
+            "sealed_classes",
+            "object_keyword",
+            "companion_object",
+            "delegation",
+            "generics_kotlin"
+          ]
+        },
+        {
+          "title": "Errors & concurrency",
+          "summary": "Fail safely and wait without blocking.",
+          "topicIds": [
+            "exception_handling",
+            "coroutines_intro",
+            "suspend_functions"
+          ]
+        }
+      ]
+    },
+    "compose_basics": {
+      "label": "Compose",
+      "hook": "Function → Element → Modifier → Layout → List → Input → Screen → Theme",
+      "modules": [
+        {
+          "title": "Getting started",
+          "summary": "What a composable is and how it reaches the screen.",
+          "topicIds": [
+            "compose_intro",
+            "setcontent",
+            "composable_basics",
+            "preview_compose"
+          ]
+        },
+        {
+          "title": "Elements",
+          "summary": "The basic building blocks.",
+          "topicIds": [
+            "text_compose",
+            "image_compose",
+            "icon_compose",
+            "button_compose"
+          ]
+        },
+        {
+          "title": "Modifiers",
+          "summary": "Size, spacing, look and interaction.",
+          "topicIds": [
+            "modifier_basics",
+            "padding_size",
+            "background_border",
+            "clickable",
+            "scrollable"
+          ]
+        },
+        {
+          "title": "Layouts",
+          "summary": "Place things in rows, columns and stacks.",
+          "topicIds": [
+            "column_compose",
+            "row_compose",
+            "box_compose",
+            "spacer"
+          ]
+        },
+        {
+          "title": "Lists",
+          "summary": "Lazy, efficient scrolling collections.",
+          "topicIds": [
+            "lazycolumn",
+            "lazyrow",
+            "grid_lazy"
+          ]
+        },
+        {
+          "title": "Input",
+          "summary": "Let users type, toggle, pick and confirm.",
+          "topicIds": [
+            "textfield_compose",
+            "checkbox_switch",
+            "radio_button",
+            "slider_compose",
+            "dialog_compose"
+          ]
+        },
+        {
+          "title": "Screen structure",
+          "summary": "Scaffold, app bars and navigation bars.",
+          "topicIds": [
+            "scaffold_compose",
+            "topappbar",
+            "bottom_navigation"
+          ]
+        },
+        {
+          "title": "Theming",
+          "summary": "Material 3 colours, type, shapes and dark mode.",
+          "topicIds": [
+            "material3_theme",
+            "dark_mode",
+            "typography_compose",
+            "shapes_compose",
+            "colors_compose"
+          ]
+        }
+      ]
+    },
+    "state_and_navigation": {
+      "label": "State & Nav",
+      "hook": "Remember → Hoist → ViewModel → Flow → Effects → Navigate",
+      "modules": [
+        {
+          "title": "Compose state",
+          "summary": "How UI reacts to changing values.",
+          "topicIds": [
+            "state_intro",
+            "remember",
+            "remember_saveable",
+            "mutable_state",
+            "derived_state",
+            "state_hoisting"
+          ]
+        },
+        {
+          "title": "ViewModel & flows",
+          "summary": "Keep state outside the UI and stream it in.",
+          "topicIds": [
+            "viewmodel_basics",
+            "livedata_vs_stateflow",
+            "stateflow",
+            "sharedflow",
+            "collect_as_state"
+          ]
+        },
+        {
+          "title": "Side effects",
+          "summary": "Run work tied to composition safely.",
+          "topicIds": [
+            "side_effects",
+            "launchedeffect",
+            "disposableeffect",
+            "remembercoroutinescope"
+          ]
+        },
+        {
+          "title": "Navigation",
+          "summary": "Move between screens with arguments and deep links.",
+          "topicIds": [
+            "navigation_compose",
+            "navhost",
+            "nav_arguments",
+            "deep_links",
+            "backstack",
+            "multiple_nav_graphs"
+          ]
+        }
+      ]
+    },
+    "android_core": {
+      "label": "Android",
+      "hook": "Lifecycle → Components → Context → Config → Build",
+      "modules": [
+        {
+          "title": "App components",
+          "summary": "Activities, fragments and intents.",
+          "topicIds": [
+            "activity_lifecycle",
+            "fragment_basics",
+            "intent_basics"
+          ]
+        },
+        {
+          "title": "Platform",
+          "summary": "Permissions, context, resources and config changes.",
+          "topicIds": [
+            "permissions_android",
+            "context_usage",
+            "resources_android",
+            "configuration_changes"
+          ]
+        },
+        {
+          "title": "Build system",
+          "summary": "Gradle, variants, modules and shrinking.",
+          "topicIds": [
+            "gradle_basics",
+            "build_variants",
+            "multimodule_setup",
+            "proguard_r8"
+          ]
+        }
+      ]
+    },
+    "data_and_network": {
+      "label": "Data",
+      "hook": "Async → Stream → Fetch → Parse → Store → Page → Sync",
+      "modules": [
+        {
+          "title": "Async in depth",
+          "summary": "Coroutines, dispatchers and Flow.",
+          "topicIds": [
+            "coroutines_basics",
+            "dispatcher_context",
+            "flow_basics",
+            "flow_operators",
+            "error_handling_flow"
+          ]
+        },
+        {
+          "title": "Networking",
+          "summary": "Call APIs with Retrofit and interceptors.",
+          "topicIds": [
+            "retrofit_setup",
+            "api_calls",
+            "interceptors"
+          ]
+        },
+        {
+          "title": "Serialization",
+          "summary": "Turn JSON into Kotlin objects.",
+          "topicIds": [
+            "serialization_kotlinx",
+            "moshi_gson",
+            "json_parsing"
+          ]
+        },
+        {
+          "title": "Paging",
+          "summary": "Load big lists page by page.",
+          "topicIds": [
+            "pagination_basics",
+            "paging3"
+          ]
+        },
+        {
+          "title": "Local storage",
+          "summary": "Room databases and DataStore.",
+          "topicIds": [
+            "room_setup",
+            "entity_dao",
+            "room_relations",
+            "datastore_preferences",
+            "datastore_proto"
+          ]
+        },
+        {
+          "title": "Sync strategies",
+          "summary": "Cache and work offline-first.",
+          "topicIds": [
+            "caching_strategies",
+            "offline_first"
+          ]
+        }
+      ]
+    },
+    "architecture": {
+      "label": "Architecture",
+      "hook": "Layers → Repository → Use case → Inject → Modularise",
+      "modules": [
+        {
+          "title": "Layers",
+          "summary": "Separate UI, domain and data.",
+          "topicIds": [
+            "mvvm_architecture",
+            "clean_architecture",
+            "usecases_domain",
+            "repository_pattern"
+          ]
+        },
+        {
+          "title": "Dependency injection",
+          "summary": "Provide dependencies instead of creating them.",
+          "topicIds": [
+            "dependency_injection_intro",
+            "hilt_setup",
+            "hilt_viewmodel"
+          ]
+        },
+        {
+          "title": "Scaling up",
+          "summary": "Split big apps into modules and features.",
+          "topicIds": [
+            "multi_module_architecture",
+            "feature_based_architecture",
+            "modularization"
+          ]
+        }
+      ]
+    },
+    "advanced_compose": {
+      "label": "Adv. Compose",
+      "hook": "Move → Touch → Draw → Optimise",
+      "modules": [
+        {
+          "title": "Animation",
+          "summary": "Animate values, states and transitions.",
+          "topicIds": [
+            "animation_basics",
+            "animate_state",
+            "transition_api",
+            "infinite_animation"
+          ]
+        },
+        {
+          "title": "Gestures",
+          "summary": "Handle taps, drags and pointers.",
+          "topicIds": [
+            "gesture_detection",
+            "pointer_input"
+          ]
+        },
+        {
+          "title": "Custom drawing",
+          "summary": "Layouts and pixels of your own.",
+          "topicIds": [
+            "custom_layout",
+            "canvas_compose",
+            "draw_scope",
+            "graphics_layer"
+          ]
+        },
+        {
+          "title": "Performance",
+          "summary": "Recompose less, render faster.",
+          "topicIds": [
+            "performance_compose",
+            "recomposition",
+            "remember_optimization"
+          ]
+        }
+      ]
+    },
+    "testing": {
+      "label": "Testing",
+      "hook": "Unit → Async → UI → Whole app → Measure",
+      "modules": [
+        {
+          "title": "Unit tests",
+          "summary": "Test logic with JUnit and MockK.",
+          "topicIds": [
+            "unit_testing",
+            "junit_basics",
+            "mockk_usage"
+          ]
+        },
+        {
+          "title": "Async tests",
+          "summary": "Test coroutines and flows deterministically.",
+          "topicIds": [
+            "coroutines_testing",
+            "flow_testing"
+          ]
+        },
+        {
+          "title": "UI tests",
+          "summary": "Test Compose and View screens.",
+          "topicIds": [
+            "compose_testing",
+            "ui_testing",
+            "espresso_basics"
+          ]
+        },
+        {
+          "title": "Big picture",
+          "summary": "Integration tests and coverage.",
+          "topicIds": [
+            "integration_testing",
+            "test_coverage"
+          ]
+        }
+      ]
+    },
+    "performance_and_release": {
+      "label": "Ship it",
+      "hook": "Fast → Lean → Packaged → Shipped → Watched",
+      "modules": [
+        {
+          "title": "Speed",
+          "summary": "Start fast and stay smooth.",
+          "topicIds": [
+            "app_startup",
+            "baseline_profiles",
+            "profiling_android"
+          ]
+        },
+        {
+          "title": "Resources",
+          "summary": "No leaks, no battery drain.",
+          "topicIds": [
+            "memory_leaks",
+            "battery_optimization"
+          ]
+        },
+        {
+          "title": "Release",
+          "summary": "Package and publish automatically.",
+          "topicIds": [
+            "apk_vs_aab",
+            "play_store_release",
+            "ci_cd_android"
+          ]
+        },
+        {
+          "title": "Monitoring",
+          "summary": "Know what happens in production.",
+          "topicIds": [
+            "crashlytics",
+            "analytics"
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "label": "Projects",
+      "hook": "Each project adds one big new skill",
+      "modules": [
+        {
+          "title": "Starter projects",
+          "summary": "Local data, lists and forms.",
+          "topicIds": [
+            "project_todo_app",
+            "project_notes_app",
+            "project_expense_tracker"
+          ]
+        },
+        {
+          "title": "Connected projects",
+          "summary": "Real-time data, payments and feeds.",
+          "topicIds": [
+            "project_chat_app",
+            "project_ecommerce_app",
+            "project_social_app"
+          ]
+        }
+      ]
+    }
+  },
+  "connections": [
+    {
+      "from": "lambdas",
+      "to": "composable_basics",
+      "label": "Composables take trailing lambdas"
+    },
+    {
+      "from": "default_named_args",
+      "to": "modifier_basics",
+      "label": "modifier: Modifier = Modifier"
+    },
+    {
+      "from": "extensions",
+      "to": "modifier_basics",
+      "label": "Modifier chains are extensions"
+    },
+    {
+      "from": "collections_list",
+      "to": "lazycolumn",
+      "label": "LazyColumn renders lists"
+    },
+    {
+      "from": "delegation",
+      "to": "remember",
+      "label": "var x by remember { }"
+    },
+    {
+      "from": "data_classes",
+      "to": "state_hoisting",
+      "label": "UI state = data class + copy()"
+    },
+    {
+      "from": "sealed_classes",
+      "to": "viewmodel_basics",
+      "label": "Loading / Success / Error states"
+    },
+    {
+      "from": "visibility_modifiers",
+      "to": "stateflow",
+      "label": "private Mutable, public read-only"
+    },
+    {
+      "from": "coroutines_intro",
+      "to": "launchedeffect",
+      "label": "Effects launch coroutines"
+    },
+    {
+      "from": "suspend_functions",
+      "to": "coroutines_basics",
+      "label": "Deep dive into coroutines"
+    },
+    {
+      "from": "collection_operations",
+      "to": "flow_operators",
+      "label": "Same operators, over time"
+    },
+    {
+      "from": "exception_handling",
+      "to": "error_handling_flow",
+      "label": "catch & retry in Flow"
+    },
+    {
+      "from": "generics_kotlin",
+      "to": "api_calls",
+      "label": "Response<T>, Result<T>"
+    },
+    {
+      "from": "inheritance_interfaces",
+      "to": "repository_pattern",
+      "label": "Repositories are interfaces"
+    },
+    {
+      "from": "object_keyword",
+      "to": "dependency_injection_intro",
+      "label": "From singletons to DI"
+    },
+    {
+      "from": "activity_lifecycle",
+      "to": "viewmodel_basics",
+      "label": "ViewModel outlives rotation"
+    },
+    {
+      "from": "configuration_changes",
+      "to": "remember_saveable",
+      "label": "Survive config changes"
+    },
+    {
+      "from": "stateflow",
+      "to": "collect_as_state",
+      "label": "Collect flows in UI"
+    },
+    {
+      "from": "room_setup",
+      "to": "offline_first",
+      "label": "Local DB as source of truth"
+    },
+    {
+      "from": "viewmodel_basics",
+      "to": "mvvm_architecture",
+      "label": "The VM in MVVM"
+    },
+    {
+      "from": "hilt_setup",
+      "to": "hilt_viewmodel",
+      "label": "Inject into ViewModels"
+    },
+    {
+      "from": "coroutines_basics",
+      "to": "coroutines_testing",
+      "label": "runTest & test dispatchers"
+    },
+    {
+      "from": "flow_basics",
+      "to": "flow_testing",
+      "label": "Test flows"
+    },
+    {
+      "from": "composable_basics",
+      "to": "compose_testing",
+      "label": "Test composables"
+    },
+    {
+      "from": "recomposition",
+      "to": "remember_optimization",
+      "label": "Skip needless work"
+    },
+    {
+      "from": "lazycolumn",
+      "to": "paging3",
+      "label": "Paged lists in LazyColumn"
+    },
+    {
+      "from": "memory_leaks",
+      "to": "context_usage",
+      "label": "Wrong Context = leak"
+    },
+    {
+      "from": "gradle_basics",
+      "to": "ci_cd_android",
+      "label": "Builds run in CI"
+    },
+    {
+      "from": "room_setup",
+      "to": "project_notes_app",
+      "label": "Notes are stored in Room"
+    },
+    {
+      "from": "api_calls",
+      "to": "project_ecommerce_app",
+      "label": "Product catalogue from an API"
+    },
+    {
+      "from": "sharedflow",
+      "to": "project_chat_app",
+      "label": "Live message events"
+    }
+  ]
+}

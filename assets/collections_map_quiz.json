@@ -1,102 +1,68 @@
 [
   {
-    "que": "What does a Kotlin `Map` store?",
+    "que": "What does `map[key]` return when the key is missing?",
     "options": [
-      "Key-value pairs",
-      "Only indexed numbers",
-      "Only unique values with no keys",
-      "Only database entities"
+      "An exception",
+      "0",
+      "null",
+      "An empty map"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Map.get returns V?."
   },
   {
-    "que": "What must be unique in a Kotlin map?",
+    "que": "Which reads a value or inserts a default?",
     "options": [
-      "Values",
-      "Keys",
-      "Both keys and values",
-      "Neither"
+      "getOrDefault",
+      "getOrPut(key) { default }",
+      "put",
+      "getValue"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "getOrPut stores the default if missing (MutableMap)."
   },
   {
-    "que": "Can values repeat in a Kotlin map?",
+    "que": "How do you iterate keys and values together?",
     "options": [
-      "No",
-      "Yes",
-      "Only when nullable",
-      "Only in mutable maps"
+      "for ((k, v) in map)",
+      "for (k, v in map)",
+      "map.each(k, v)",
+      "for (entry in map.keys)"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Map.Entry supports destructuring."
   },
   {
-    "que": "Which type allows writing new key-value pairs?",
+    "que": "Which builds `id → item` from a list?",
     "options": [
-      "Map<K,V>",
-      "MutableMap<K,V>",
-      "List<T>",
-      "Set<T>"
+      "groupBy { it.id }",
+      "mapKeys { it.id }",
+      "associateBy { it.id }",
+      "toMap()"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "groupBy would give id → List<item>."
   },
   {
-    "que": "How do you usually look up a value by key?",
+    "que": "Why avoid `MutableMap<String, Any>` for records?",
     "options": [
-      "scores[\"Asha\"]",
-      "scores.getAt(\"Asha\")",
-      "scores.value(\"Asha\")",
-      "scores.indexOf(\"Asha\")"
+      "Maps are slow",
+      "You lose type safety and need casts — use a data class",
+      "Any is not allowed",
+      "Maps cannot hold Booleans"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "A data class makes fields typed and named."
   },
   {
-    "que": "Which is a good use case for a map?",
+    "que": "`\"banana\".groupingBy { it }.eachCount()` gives…",
     "options": [
-      "Associating user IDs with profiles",
-      "Representing a simple ordered checklist",
-      "Drawing graphics",
-      "Scheduling work"
+      "{b, a, n}",
+      "[1, 3, 2]",
+      "{b=1, a=3, n=2}",
+      "6"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a common mistake with maps?",
-    "options": [
-      "Using them for key-based lookup",
-      "Assuming values must be unique",
-      "Reading by key",
-      "Using read-only maps when possible"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which statement about `Map` in Kotlin is correct?",
-    "options": [
-      "It is a core Kotlin collection type",
-      "It must inherit from `Collection` to be used",
-      "It cannot be read-only",
-      "It only works with strings"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which property gives all keys in a map?",
-    "options": [
-      "keys",
-      "items",
-      "entriesOnly",
-      "elements"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which official docs best support this topic?",
-    "options": [
-      "Kotlin collections overview",
-      "Only Compose testing docs",
-      "Only app bundle docs",
-      "Only navigation docs"
-    ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "groupingBy + eachCount counts occurrences."
   }
 ]

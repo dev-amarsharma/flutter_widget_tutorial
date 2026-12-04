@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models/catalog_section.dart';
 import 'models/quiz_question.dart';
+import 'screens/course_map_screen.dart';
 import 'screens/quiz_screen.dart' show QuizScreen, QuizResult;
 import 'services/app_config_service.dart';
 import 'services/catalog_service.dart';
@@ -23,7 +24,7 @@ import 'widgets/rewards.dart';
 
 class WidgetCatalogPage extends StatefulWidget {
   /// Opens a lesson. [accent] is the base colour of the lesson's branch.
-  final void Function(CatalogItem item, Color accent) onOpenWidget;
+  final Future<void> Function(CatalogItem item, Color accent) onOpenWidget;
   final VoidCallback onClear;
   final VoidCallback onOpenSettings;
   final VoidCallback onOpenPerformance;
@@ -469,9 +470,11 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
                 if (!_isLoadingCatalog && _catalogLoadError == null) ...[
                   const SectionLabel('Today'),
                   EntranceAnimation(index: 2, child: _buildTodayRow(byKey)),
+                  const SizedBox(height: 12),
+                  EntranceAnimation(index: 3, child: _buildCourseMapCard()),
                   const SizedBox(height: 22),
                 ],
-                EntranceAnimation(index: 3, child: _buildSearchRow()),
+                EntranceAnimation(index: 4, child: _buildSearchRow()),
                 const SizedBox(height: 22),
               ]),
             ),
@@ -619,11 +622,63 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
         ),
         const SizedBox(width: 8),
         GlowIconButton(
+          icon: Icons.hub_rounded,
+          tooltip: 'Course mind map',
+          onPressed: _openCourseMap,
+        ),
+        const SizedBox(width: 8),
+        GlowIconButton(
           icon: Icons.settings_rounded,
           tooltip: 'Settings',
           onPressed: widget.onOpenSettings,
         ),
       ],
+    );
+  }
+
+  Future<void> _openCourseMap() async {
+    if (_catalogSections.isEmpty) return;
+    HapticFeedback.selectionClick();
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CourseMapScreen(
+          sections: _catalogSections,
+          onOpenLesson: widget.onOpenWidget,
+        ),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  Widget _buildCourseMapCard() {
+    return GlassCard(
+      accent: GlowColors.violet,
+      padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+      onTap: _openCourseMap,
+      child: Row(
+        children: [
+          const IconTile(
+            icon: Icons.hub_rounded,
+            color: GlowColors.violet,
+            filled: true,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Course mind map', style: GlowText.title(size: 17)),
+                const SizedBox(height: 2),
+                Text(
+                  'See how every branch connects and follow the route.',
+                  style: GlowText.caption(size: 12.5),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded, color: GlowColors.mistMuted),
+        ],
+      ),
     );
   }
 

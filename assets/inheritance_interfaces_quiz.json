@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Kotlin classes are by default…",
+    "options": [
+      "open",
+      "abstract",
+      "final",
+      "sealed"
+    ],
+    "ans": "c",
+    "explain": "Mark a class open to allow subclasses."
+  },
+  {
+    "que": "What keyword is required to replace a superclass method?",
+    "options": [
+      "open",
+      "super",
+      "override",
+      "new"
+    ],
+    "ans": "c",
+    "explain": "Kotlin never overrides silently."
+  },
+  {
+    "que": "How many classes can a class extend?",
+    "options": [
+      "Two",
+      "One",
+      "Unlimited",
+      "None"
+    ],
+    "ans": "b",
+    "explain": "But it can implement many interfaces."
+  },
+  {
+    "que": "Can interfaces store state in fields?",
+    "options": [
+      "Yes",
+      "No — properties are abstract or computed",
+      "Only private ones",
+      "Only with lateinit"
+    ],
+    "ans": "b",
+    "explain": "Use an abstract class if you need state."
+  },
+  {
+    "que": "Two interfaces both define hello(). The class must…",
+    "options": [
+      "Override hello() and may call super<A>.hello()",
+      "Pick one automatically",
+      "Fail forever",
+      "Rename one"
+    ],
+    "ans": "a",
+    "explain": "Use super<Name> to choose."
+  },
+  {
+    "que": "Why not call open methods from a superclass init block?",
+    "options": [
+      "Subclass properties are not initialised yet",
+      "It is a syntax error",
+      "It is slower",
+      "init cannot call methods"
+    ],
+    "ans": "a",
+    "explain": "The superclass is constructed before the subclass."
+  }
+]

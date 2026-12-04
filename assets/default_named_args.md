@@ -1,55 +1,123 @@
-# Default and Named Arguments
+# Default & Named Arguments
 
-## Overview
-Kotlin functions can define default parameter values and support named arguments when calling them. The official Kotlin functions documentation presents these features as a way to reduce overloads and improve call-site clarity.
+> **In one line:** give parameters default values so callers can skip them, and name arguments at the call site so the call reads like a sentence.
 
-## Default arguments
-A parameter with a default value becomes optional:
+**Module 4 · Functions** · ⏱ 6 min
 
+## Why it matters
+Default and named arguments replace the "telescoping overloads" and Builder pattern common in Java. Every Jetpack Compose function relies on them: `Text(text = "Hi", fontSize = 18.sp)`.
+
+## Default values
 ```kotlin
-fun greet(name: String = "Android") {
-  println("Hello $name")
+fun startQuiz(
+    topic: String,
+    questions: Int = 10,
+    timed: Boolean = true,
+    difficulty: String = "normal",
+) {
+    println("$topic: $questions questions, timed=$timed, $difficulty")
 }
-```
 
-Calling `greet()` uses the default. Calling `greet("Asha")` overrides it.
+startQuiz("Kotlin")                       // 10, true, normal
+startQuiz("Kotlin", 5)                    // 5, true, normal
+```
+A default can use earlier parameters: `fun range(from: Int, to: Int = from + 10)`.
 
 ## Named arguments
-Named arguments make call sites clearer, especially when:
-
-- a function has many parameters
-- parameters are booleans
-- several parameters have the same type
-
-Example:
-
 ```kotlin
-reformat(
-  str = "Hello",
-  normalizeCase = false,
-  wordSeparator = '_'
+startQuiz("Kotlin", difficulty = "hard")  // skip the middle ones
+startQuiz(topic = "Compose", timed = false, questions = 3)  // any order
+```
+Rules:
+- Positional arguments first, then named ones (mixing is allowed when positions still match).
+- Names are especially valuable for `Boolean` and number parameters: `setVisible(true)` vs `setVisible(animated = true)`.
+
+## Trailing commas
+Allowed in parameter and argument lists — they make diffs cleaner:
+```kotlin
+startQuiz(
+    topic = "Flow",
+    questions = 8,
 )
 ```
 
-Kotlin lets named arguments appear in any order.
+## Compose uses this everywhere
+```kotlin
+@Composable
+fun XpBadge(
+    xp: Int,
+    modifier: Modifier = Modifier,          // convention: first optional parameter
+    color: Color = MaterialTheme.colorScheme.primary,
+) { /* … */ }
 
-## Important rules
-From the Kotlin docs:
+XpBadge(xp = 120)
+XpBadge(xp = 120, color = Color.Yellow)
+```
 
-- after you skip a defaulted parameter, following arguments generally need names
-- if a defaulted parameter appears before a non-defaulted one, you must name the later call-site argument when skipping the earlier one
-- named arguments are not supported when calling Java functions on the JVM because parameter names are not always preserved in bytecode
+## Java interop: `@JvmOverloads`
+Java has no default arguments. To let Java callers skip parameters, generate overloads:
+```kotlin
+class ScoreView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyle: Int = 0,
+) : View(context, attrs, defStyle)
+```
 
-## Best practices
-- Use default arguments to avoid unnecessary overloads.
-- Use named arguments when they significantly improve readability.
-- Prefer named arguments for booleans or repeated primitive types.
+## Defaults vs overloads
+| | Overloads | Defaults |
+|---|---|---|
+| Code to write | one function per combination | one function |
+| Call clarity | positional only | named args |
+| Risk | ambiguous calls | very low |
+
+Older tutorials sometimes declare **both** — `fun hof(msg, lf, m = "ok")` and `fun hof(msg, lf)`. A call with two arguments compiles, because Kotlin prefers the overload that needs no default values, but the second body is then only reachable by passing `m`. That hidden rule confuses readers — pick one approach.
 
 ## Common mistakes
-- Overusing named arguments when the call is already obvious.
-- Forgetting that Java methods do not generally support Kotlin named-argument syntax.
-- Misunderstanding which later parameters must be named after skipping earlier defaults.
+- Putting a required parameter after defaulted ones and then calling positionally — use names.
+- Changing the order of parameters in a public function — positional callers silently change meaning.
+- Long Boolean parameter lists without names: `show(true, false, true)`.
 
-## References
-- Kotlin functions: https://kotlinlang.org/docs/functions.html
-- Kotlin coding conventions: https://kotlinlang.org/docs/coding-conventions.html
+## Remember it
+> **"Defaults decide, names narrate."**
+
+## Mind map
+```text
+Default & named arguments
+├── Default: param: Type = value
+│   └── may use earlier params
+├── Named: f(name = value)
+│   ├── any order
+│   └── skip middle defaults
+├── Trailing commas
+├── Compose: modifier: Modifier = Modifier
+├── Java: @JvmOverloads
+└── Replace overloads (avoid ambiguity)
+```
+
+## Practice
+1. Write `fun notify(title: String, body: String = "", silent: Boolean = false)` and call it with only a title and `silent = true`.
+2. Which `send` runs, and why is this design a problem?
+```kotlin
+fun send(to: String, cc: String = "") {}
+fun send(to: String) {}
+send("me")
+```
+
+**Solution**
+```kotlin
+fun notify(title: String, body: String = "", silent: Boolean = false) { }
+notify("Level up!", silent = true)
+
+// 2: send(to: String) runs — Kotlin prefers the overload that needs no defaults.
+// Readers cannot easily tell which body runs, so remove the second overload.
+```
+
+## Connects to
+- Previous: [Functions](assets/functions_kotlin.md)
+- Next: [Lambdas](assets/lambdas.md)
+- Related: [Data classes](assets/data_classes.md) (`copy` uses named args)
+
+## Reference
+- Kotlin docs, *Functions → Default arguments*: https://kotlinlang.org/docs/functions.html#default-arguments
+- Kotlin docs, *Named arguments*: https://kotlinlang.org/docs/functions.html#named-arguments

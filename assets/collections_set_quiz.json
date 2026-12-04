@@ -1,102 +1,68 @@
 [
   {
-    "que": "What is the defining property of a Kotlin `Set`?",
+    "que": "What happens when you add a duplicate to a set?",
     "options": [
-      "Indexed access",
-      "Unique elements",
-      "Key-value storage",
-      "Guaranteed sorting"
+      "It throws",
+      "Nothing; add returns false",
+      "It is added twice",
+      "It replaces the set"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Sets keep unique elements."
   },
   {
-    "que": "Can a logical Kotlin set contain duplicate elements?",
+    "que": "Which set keeps insertion order?",
     "options": [
-      "Yes",
-      "No",
-      "Only in mutable sets",
-      "Only in sorted sets"
+      "setOf / mutableSetOf (LinkedHashSet)",
+      "hashSetOf",
+      "sortedSetOf",
+      "None of them"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "hashSetOf has no order; sortedSetOf sorts."
   },
   {
-    "que": "When is a set a better choice than a list?",
+    "que": "`setOf(1,2,3) intersect setOf(2,3,4)` is…",
     "options": [
-      "When uniqueness matters more than position",
-      "When you need ordered duplicates",
-      "When you need indexed access",
-      "When you need key-value lookup"
+      "[2, 3]",
+      "[1, 2, 3, 4]",
+      "[1, 4]",
+      "[1]"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "intersect keeps common elements."
   },
   {
-    "que": "Which Kotlin type allows adding and removing elements from a set?",
+    "que": "Why convert a big list to a set before many lookups?",
     "options": [
-      "Set<T>",
-      "MutableSet<T>",
-      "List<T>",
-      "Map<K,V>"
+      "Sets use less memory always",
+      "Lists cannot use in",
+      "Sets are sorted",
+      "`in` on a hash set is O(1) on average"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "List.contains checks each element."
   },
   {
-    "que": "What is a common mistake with sets?",
+    "que": "How do sets decide two elements are the same?",
     "options": [
-      "Using them for unique values",
-      "Expecting duplicates to be preserved",
-      "Reading membership",
-      "Using read-only sets"
+      "toString()",
+      "===",
+      "Their position",
+      "equals() and hashCode()"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Data classes generate both."
   },
   {
-    "que": "What should you be careful about with set iteration order?",
+    "que": "Which keeps a List but removes duplicates?",
     "options": [
-      "Some implementations preserve order, others do not",
-      "Order is always alphabetical",
-      "Order is always random",
-      "Sets cannot be iterated"
+      "distinct()",
+      "toSet()",
+      "unique()",
+      "filterNotNull()"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "Which default mutable set implementation in Kotlin often preserves insertion order?",
-    "options": [
-      "LinkedHashSet",
-      "TreeOnlySet",
-      "MutableList",
-      "ArrayMap"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which example fits a set well?",
-    "options": [
-      "Unique user roles",
-      "A ranked leaderboard",
-      "Ordered chat history",
-      "Navigation route stack"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which of the following is true about Kotlin sets?",
-    "options": [
-      "They are used for unique elements",
-      "They always provide index-based access",
-      "They require duplicate values",
-      "They are maps with hidden keys"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which official docs best support this topic?",
-    "options": [
-      "Kotlin collections overview and collection elements docs",
-      "Only Compose animation docs",
-      "Only app startup docs",
-      "Only Firebase docs"
-    ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "distinct returns a List; toSet returns a Set."
   }
 ]

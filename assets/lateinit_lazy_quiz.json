@@ -1,102 +1,68 @@
 [
   {
-    "que": "What is `lateinit` mainly used for in Kotlin?",
+    "que": "Which can `lateinit` be used with?",
     "options": [
-      "Deferring initialization of a non-null mutable property",
-      "Making a property compile faster",
-      "Creating a constant value",
-      "Replacing constructors"
+      "A non-null var of a non-primitive type",
+      "val",
+      "Int",
+      "Nullable types"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "lateinit needs var, non-null, non-primitive."
   },
   {
-    "que": "Which kind of property can use `lateinit`?",
+    "que": "When is a `by lazy` value computed?",
     "options": [
-      "`var` only",
-      "`val` only",
-      "Any primitive `val`",
-      "Only top-level `const`"
+      "At class creation",
+      "On first access, then cached",
+      "On every access",
+      "At compile time"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "The lambda runs once on first read."
   },
   {
-    "que": "Which type is not allowed with `lateinit`?",
+    "que": "What happens when you read a lateinit var before assignment?",
     "options": [
-      "Primitive types such as `Int`",
-      "Non-null reference types",
-      "Class properties",
-      "Top-level properties"
+      "It returns null",
+      "It returns a default value",
+      "Compile error",
+      "UninitializedPropertyAccessException"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Check with ::prop.isInitialized if unsure."
   },
   {
-    "que": "What happens if a `lateinit` property is accessed before initialization?",
+    "que": "`by lazy` is thread-safe by default because it uses…",
     "options": [
-      "Kotlin throws `UninitializedPropertyAccessException`",
-      "It returns a default value automatically",
-      "It becomes null",
-      "The compiler rewrites it as `lazy`"
+      "LazyThreadSafetyMode.SYNCHRONIZED",
+      "No locking",
+      "Coroutines",
+      "volatile only"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Use LazyThreadSafetyMode.NONE for single-threaded UI code."
   },
   {
-    "que": "What does `lazy` do?",
+    "que": "How do you defer initialisation of an Int property?",
     "options": [
-      "Computes a value on first access and caches it",
-      "Recomputes the value on every access",
-      "Makes a property mutable",
-      "Forces initialization at startup"
+      "lateinit var x: Int",
+      "val x: Int by lazy",
+      "var x: Int by Delegates.notNull()",
+      "var x: Int? = lateinit"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "lateinit does not support primitives."
   },
   {
-    "que": "Which property style is commonly paired with `lazy`?",
+    "que": "Best fit for an expensive Room database instance?",
     "options": [
-      "`val`",
-      "`lateinit var`",
-      "Primitive `var` only",
-      "`const var`"
+      "lateinit var db",
+      "var db: AppDatabase? = null",
+      "const val db",
+      "val db by lazy { … }"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "Which is a good use case for `lateinit`?",
-    "options": [
-      "A dependency initialized in test setup or lifecycle code",
-      "A compile-time constant",
-      "A value that should never change",
-      "A numeric primitive field"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which is a good use case for `lazy`?",
-    "options": [
-      "Deferring expensive one-time setup until first use",
-      "Resetting a property every frame",
-      "Making a property nullable",
-      "Declaring an enum"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is Kotlin's default behavior for `lazy` initialization regarding threads?",
-    "options": [
-      "It is synchronized by default",
-      "It is never thread-safe",
-      "It always runs on the main thread",
-      "It is recalculated by every thread"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is a common mistake with deferred initialization?",
-    "options": [
-      "Using `lateinit` when a read-only `lazy` property would express the intent better",
-      "Using `lazy` for expensive setup",
-      "Checking initialization state",
-      "Using a property delegate"
-    ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Created only when needed and never reassigned."
   }
 ]

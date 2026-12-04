@@ -1,46 +1,117 @@
-# Lateinit and Lazy
+# lateinit & lazy
 
-## Overview
-Kotlin gives you two different tools for deferred initialization: `lateinit` and `lazy`. They solve different problems. The Kotlin docs describe `lateinit` as a way to initialize a non-null `var` later, and `lazy` as a delegated property whose value is computed on first access and then cached.
+> **In one line:** `lateinit var` promises "I'll set this non-null value before I use it"; `val … by lazy` says "compute this the first time someone reads it, then remember it".
 
-## `lateinit`
-Use `lateinit` when a mutable property cannot be assigned in the constructor but will be initialized before first use.
+**Module 3 · Null safety** · ⏱ 8 min
 
+## Why it matters
+Some values cannot be created in the constructor (views, injected dependencies, test fixtures) or are expensive to create (database, parsers). Making them nullable would force `?.` everywhere; these two tools keep the type non-null.
+
+## `lateinit var`
 ```kotlin
-class UserRepositoryTest {
-  lateinit var repository: UserRepository
+class LessonActivity : AppCompatActivity() {
+    private lateinit var adapter: LessonAdapter      // no initial value
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        adapter = LessonAdapter()                    // set later
+    }
+
+    fun refresh() = adapter.notifyDataSetChanged()   // used as non-null
 }
 ```
+Rules:
+- only `var` (it is assigned later)
+- only non-null types, and not primitives (`Int`, `Boolean`…) — use `Delegates.notNull()` for those
+- reading it before assignment throws `UninitializedPropertyAccessException`
 
-Important rules from the docs:
-
-- it works only with `var`
-- the type must be non-nullable
-- it cannot be a primitive type
-- it cannot be declared in the primary constructor
-
-If you read it too early, Kotlin throws `UninitializedPropertyAccessException`.
-
-## `lazy`
-Use `lazy` for read-only values that should be created only when first needed.
-
+Check it when unsure:
 ```kotlin
-val config by lazy { loadConfig() }
+if (::adapter.isInitialized) adapter.notifyDataSetChanged()
 ```
 
-The first access runs the lambda. Later accesses return the same stored value.
+## `by lazy`
+```kotlin
+class Repository(private val context: Context) {
+    val database: AppDatabase by lazy {
+        println("Creating DB once")
+        Room.databaseBuilder(context, AppDatabase::class.java, "app.db").build()
+    }   // the last expression of the lambda is the value
+}
+```
+- only `val` (the value never changes once computed)
+- computed on first access, cached afterwards
+- thread-safe by default (`LazyThreadSafetyMode.SYNCHRONIZED`); use `lazy(LazyThreadSafetyMode.NONE) { }` for single-threaded UI code to skip locking
 
-By default, Kotlin uses synchronized initialization. The docs also describe `LazyThreadSafetyMode.PUBLICATION` and `LazyThreadSafetyMode.NONE` for different threading needs.
+## Side by side
+| | `lateinit var` | `val by lazy` |
+|---|---|---|
+| Mutability | `var` | `val` |
+| Who sets the value | you, any time later | the lambda, on first read |
+| Primitive types | ❌ | ✅ |
+| Nullable types | ❌ | ✅ (allowed but rarely useful) |
+| Thread-safety | none | synchronized by default |
+| Failure mode | exception if read too early | none (lambda runs on demand) |
+| Typical use | DI fields, views, test setup | expensive objects, derived config |
 
-## When to choose which
-- Use `lateinit` for mutable lifecycle- or test-driven initialization.
-- Use `lazy` for expensive read-only setup you want to defer until needed.
+## Other property delegates (preview)
+```kotlin
+import kotlin.properties.Delegates
+
+var retries: Int by Delegates.notNull()          // lateinit for primitives
+var theme: String by Delegates.observable("dark") { _, old, new ->
+    println("Theme $old → $new")
+}
+```
+More in [Delegation](assets/delegation.md).
+
+## Compose note
+In Compose you do not use `lateinit` for UI state. Use `remember { }` (similar idea to lazy, but per composition) and `mutableStateOf`.
 
 ## Common mistakes
-- Using `lateinit` for primitive or nullable types.
-- Using `lateinit` when `lazy` would better express one-time initialization.
-- Forgetting that `lazy` computes on first access, not at declaration time.
+- Using `lateinit` to dodge thinking about null — if the value can legitimately be missing, use `T?`.
+- `lateinit` on a value that is never re-assigned — `by lazy` or constructor injection is cleaner.
+- Heavy work inside `lazy` on the main thread at first access — it still blocks; it just happens later.
+- Referencing a `lazy` value that depends on a `lateinit` one before the latter is set.
 
-## References
-- Kotlin properties: https://kotlinlang.org/docs/properties.html
-- Kotlin delegated properties: https://kotlinlang.org/docs/delegated-properties.html
+## Remember it
+> **"lateinit = Later I'll set it. lazy = Let it make itself."**
+
+## Mind map
+```text
+Deferred initialisation
+├── lateinit var
+│   ├── non-null, non-primitive, var
+│   ├── set later (onCreate, DI, @Before)
+│   ├── ::x.isInitialized
+│   └── early read → UninitializedPropertyAccessException
+├── val by lazy { }
+│   ├── first read computes, then cached
+│   ├── synchronized by default · NONE for UI
+│   └── great for expensive objects
+└── Other delegates: notNull · observable · vetoable
+```
+
+## Practice
+1. Which one fits? (a) a `Retrofit` instance built once; (b) a view binding set in `onCreate`; (c) an `Int` max score loaded later.
+2. Write a lazy `val greeting` that prints `"computing"` once and returns `"Hi"`.
+
+**Solution**
+```kotlin
+// (a) by lazy   (b) lateinit var   (c) var maxScore: Int by Delegates.notNull()
+
+val greeting: String by lazy {
+    println("computing")
+    "Hi"
+}
+// println(greeting); println(greeting) → "computing" is printed only once
+```
+
+## Connects to
+- Previous: [Null safety](assets/null_safety.md)
+- Next: [Functions](assets/functions_kotlin.md)
+- Related: [Delegation](assets/delegation.md), [Classes & constructors](assets/classes_constructors.md)
+
+## Reference
+- Kotlin docs, *Properties → Late-initialized properties*: https://kotlinlang.org/docs/properties.html#late-initialized-properties-and-variables
+- Kotlin docs, *Delegated properties*: https://kotlinlang.org/docs/delegated-properties.html
