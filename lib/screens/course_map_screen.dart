@@ -383,13 +383,20 @@ class _TabSwitcher extends StatelessWidget {
                             : GlowColors.mistMuted,
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        labels[i],
-                        style: GlowText.label(
-                          size: 12,
-                          color: i == index
-                              ? GlowColors.mist
-                              : GlowColors.mistMuted,
+                      // Shrink instead of overflowing with large text sizes.
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            labels[i],
+                            maxLines: 1,
+                            style: GlowText.label(
+                              size: 12,
+                              color: i == index
+                                  ? GlowColors.mist
+                                  : GlowColors.mistMuted,
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -1217,144 +1224,141 @@ class _StageTile extends StatelessWidget {
     final current = state == _StageState.current;
     final done = state == _StageState.done;
     final dim = state == _StageState.ahead;
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            width: 48,
-            child: Column(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: done || current ? color : GlowColors.moss,
-                    border: Border.all(
-                      color: color.withValues(alpha: dim ? 0.35 : 1),
-                      width: 2,
-                    ),
-                    boxShadow: current
-                        ? [
-                            BoxShadow(
-                              color: color.withValues(alpha: 0.55),
-                              blurRadius: 18,
-                            ),
-                          ]
-                        : null,
+    return _RailRow(
+      children: [
+        SizedBox(
+          width: 48,
+          child: Column(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: done || current ? color : GlowColors.moss,
+                  border: Border.all(
+                    color: color.withValues(alpha: dim ? 0.35 : 1),
+                    width: 2,
                   ),
-                  child: done
-                      ? const Icon(
-                          Icons.check_rounded,
-                          color: GlowColors.deepNight,
-                        )
-                      : Text(
-                          '$number',
-                          style: GlowText.number(
-                            size: 18,
-                            color: current
-                                ? GlowColors.deepNight
-                                : GlowColors.mist,
+                  boxShadow: current
+                      ? [
+                          BoxShadow(
+                            color: color.withValues(alpha: 0.55),
+                            blurRadius: 18,
                           ),
-                        ),
+                        ]
+                      : null,
                 ),
-                if (!isLast)
-                  Expanded(
-                    child: CustomPaint(
-                      size: const Size(4, double.infinity),
-                      painter: _DashedLinePainter(
-                        color: color.withValues(alpha: done ? 0.8 : 0.35),
-                        solid: done,
+                child: done
+                    ? const Icon(
+                        Icons.check_rounded,
+                        color: GlowColors.deepNight,
+                      )
+                    : Text(
+                        '$number',
+                        style: GlowText.number(
+                          size: 18,
+                          color: current
+                              ? GlowColors.deepNight
+                              : GlowColors.mist,
+                        ),
                       ),
+              ),
+              if (!isLast)
+                Expanded(
+                  child: CustomPaint(
+                    size: const Size(4, double.infinity),
+                    painter: _DashedLinePainter(
+                      color: color.withValues(alpha: done ? 0.8 : 0.35),
+                      solid: done,
                     ),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 18),
-              child: Opacity(
-                opacity: dim ? 0.75 : 1,
-                child: GlassCard(
-                  accent: color,
-                  glowing: current,
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'STAGE $number',
-                              style: GlowText.label(size: 10, color: color),
-                            ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 18),
+            child: Opacity(
+              opacity: dim ? 0.75 : 1,
+              child: GlassCard(
+                accent: color,
+                glowing: current,
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'STAGE $number',
+                            style: GlowText.label(size: 10, color: color),
                           ),
-                          if (current)
-                            GlowPill(
-                              text: 'You are here',
-                              color: color,
-                              icon: Icons.my_location_rounded,
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(stage.title, style: GlowText.title(size: 19)),
-                      const SizedBox(height: 4),
-                      Text(stage.goal, style: GlowText.caption(size: 13)),
-                      const SizedBox(height: 12),
-                      for (final trackId in stage.trackIds)
-                        _RouteTrackRow(
-                          title: data.trackTitles[trackId] ?? trackId,
-                          icon: data.iconOf(trackId),
-                          color: data.colorOf(trackId),
-                          progress:
-                              data.progressOf(data.topicsOfTrack(trackId)),
-                          count: data.topicsOfTrack(trackId).length,
-                          onTap: () => onOpenTrack(trackId),
                         ),
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.emoji_events_rounded,
-                            size: 16,
-                            color: GlowColors.gold.withValues(alpha: 0.9),
+                        if (current)
+                          GlowPill(
+                            text: 'You are here',
+                            color: color,
+                            icon: Icons.my_location_rounded,
                           ),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              stage.milestone,
-                              style: GlowText.caption(
-                                size: 12,
-                                color: GlowColors.mistMuted,
-                              ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(stage.title, style: GlowText.title(size: 19)),
+                    const SizedBox(height: 4),
+                    Text(stage.goal, style: GlowText.caption(size: 13)),
+                    const SizedBox(height: 12),
+                    for (final trackId in stage.trackIds)
+                      _RouteTrackRow(
+                        title: data.trackTitles[trackId] ?? trackId,
+                        icon: data.iconOf(trackId),
+                        color: data.colorOf(trackId),
+                        progress:
+                            data.progressOf(data.topicsOfTrack(trackId)),
+                        count: data.topicsOfTrack(trackId).length,
+                        onTap: () => onOpenTrack(trackId),
+                      ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.emoji_events_rounded,
+                          size: 16,
+                          color: GlowColors.gold.withValues(alpha: 0.9),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            stage.milestone,
+                            style: GlowText.caption(
+                              size: 12,
+                              color: GlowColors.mistMuted,
                             ),
                           ),
-                        ],
-                      ),
-                      if (nextTopic != null) ...[
-                        const SizedBox(height: 12),
-                        GlowButton(
-                          label: 'Continue: ${data.titleOf(nextTopic!)}',
-                          icon: Icons.play_arrow_rounded,
-                          color: color,
-                          height: 46,
-                          onPressed: () => onOpenTopic(nextTopic!),
                         ),
                       ],
+                    ),
+                    if (nextTopic != null) ...[
+                      const SizedBox(height: 12),
+                      GlowButton(
+                        label: 'Continue: ${data.titleOf(nextTopic!)}',
+                        icon: Icons.play_arrow_rounded,
+                        color: color,
+                        height: 46,
+                        onPressed: () => onOpenTopic(nextTopic!),
+                      ),
                     ],
-                  ),
+                  ],
                 ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -1425,6 +1429,35 @@ class _RouteTrackRow extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// A row whose first child is a fixed-width rail (badge, line or twig) that
+/// stretches to the full height of the rest of the row.
+///
+/// Built with a Stack instead of IntrinsicHeight, because some children
+/// (such as GlowProgressBar's LayoutBuilder) cannot report intrinsic sizes.
+class _RailRow extends StatelessWidget {
+  const _RailRow({required this.children});
+
+  /// The first child must be a SizedBox with a width: it becomes the rail.
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final rail = children.first as SizedBox;
+    return Stack(
+      children: [
+        Positioned(left: 0, top: 0, bottom: 0, child: rail),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(width: rail.width),
+            ...children.skip(1),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -1865,91 +1898,88 @@ class _ModuleBranch extends StatelessWidget {
   Widget build(BuildContext context) {
     final progress = data.progressOf(module.topicIds);
     final done = progress >= 1;
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // The trunk of the tree, running through every module.
-          SizedBox(
-            width: 40,
-            child: Column(
-              children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: done ? color : GlowColors.moss,
-                    border: Border.all(color: color, width: 2),
-                  ),
-                  child: done
-                      ? const Icon(
-                          Icons.check_rounded,
-                          size: 20,
-                          color: GlowColors.deepNight,
-                        )
-                      : Text(
-                          '${index + 1}',
-                          style: GlowText.number(size: 15),
-                        ),
+    return _RailRow(
+      children: [
+        // The trunk of the tree, running through every module.
+        SizedBox(
+          width: 40,
+          child: Column(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: done ? color : GlowColors.moss,
+                  border: Border.all(color: color, width: 2),
                 ),
-                if (!isLast)
-                  Expanded(
-                    child: Container(
-                      width: 3,
-                      margin: const EdgeInsets.symmetric(vertical: 2),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(2),
-                        color: color.withValues(alpha: 0.4),
+                child: done
+                    ? const Icon(
+                        Icons.check_rounded,
+                        size: 20,
+                        color: GlowColors.deepNight,
+                      )
+                    : Text(
+                        '${index + 1}',
+                        style: GlowText.number(size: 15),
+                      ),
+              ),
+              if (!isLast)
+                Expanded(
+                  child: Container(
+                    width: 3,
+                    margin: const EdgeInsets.symmetric(vertical: 2),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(2),
+                      color: color.withValues(alpha: 0.4),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        module.title,
+                        style: GlowText.title(size: 18),
                       ),
                     ),
+                    GlowPill(
+                      text:
+                          '${module.topicIds.where(data.isDone).length}/${module.topicIds.length}',
+                      color: color,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(module.summary, style: GlowText.caption(size: 12.5)),
+                const SizedBox(height: 10),
+                for (var i = 0; i < module.topicIds.length; i++)
+                  _LeafRow(
+                    topicId: module.topicIds[i],
+                    isLast: i == module.topicIds.length - 1,
+                    color: color,
+                    data: data,
+                    isNext: module.topicIds[i] == nextTopic,
+                    currentTrack: currentTrack,
+                    onOpenTopic: onOpenTopic,
                   ),
               ],
             ),
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          module.title,
-                          style: GlowText.title(size: 18),
-                        ),
-                      ),
-                      GlowPill(
-                        text:
-                            '${module.topicIds.where(data.isDone).length}/${module.topicIds.length}',
-                        color: color,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(module.summary, style: GlowText.caption(size: 12.5)),
-                  const SizedBox(height: 10),
-                  for (var i = 0; i < module.topicIds.length; i++)
-                    _LeafRow(
-                      topicId: module.topicIds[i],
-                      isLast: i == module.topicIds.length - 1,
-                      color: color,
-                      data: data,
-                      isNext: module.topicIds[i] == nextTopic,
-                      currentTrack: currentTrack,
-                      onOpenTopic: onOpenTopic,
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -2002,98 +2032,95 @@ class _LeafRow extends StatelessWidget {
       statusColor = GlowColors.mistMuted;
     }
 
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Twig from the module's spine to this leaf.
-          SizedBox(
-            width: 18,
-            child: CustomPaint(
-              painter: _TwigPainter(
-                color: color.withValues(alpha: 0.45),
-                isLast: isLast,
-              ),
+    return _RailRow(
+      children: [
+        // Twig from the module's spine to this leaf.
+        SizedBox(
+          width: 18,
+          child: CustomPaint(
+            painter: _TwigPainter(
+              color: color.withValues(alpha: 0.45),
+              isLast: isLast,
             ),
           ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Pressable(
-                onTap: () => onOpenTopic(topicId),
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(10, 9, 10, 9),
-                  decoration: BoxDecoration(
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Pressable(
+              onTap: () => onOpenTopic(topicId),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(10, 9, 10, 9),
+                decoration: BoxDecoration(
+                  color: isNext
+                      ? GlowColors.gold.withValues(alpha: 0.1)
+                      : GlowColors.moss.withValues(alpha: done ? 0.45 : 0.7),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
                     color: isNext
-                        ? GlowColors.gold.withValues(alpha: 0.1)
-                        : GlowColors.moss.withValues(alpha: done ? 0.45 : 0.7),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: isNext
-                          ? GlowColors.gold.withValues(alpha: 0.7)
-                          : GlowColors.border,
-                    ),
+                        ? GlowColors.gold.withValues(alpha: 0.7)
+                        : GlowColors.border,
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(statusIcon, size: 20, color: statusColor),
-                          const SizedBox(width: 10),
-                          Expanded(
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(statusIcon, size: 20, color: statusColor),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            data.titleOf(topicId),
+                            style: GlowText.body(
+                              size: 14.5,
+                              color: locked
+                                  ? GlowColors.mistMuted
+                                  : GlowColors.mist,
+                            ),
+                          ),
+                        ),
+                        if (isNext)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 6),
                             child: Text(
-                              data.titleOf(topicId),
-                              style: GlowText.body(
-                                size: 14.5,
-                                color: locked
-                                    ? GlowColors.mistMuted
-                                    : GlowColors.mist,
+                              'NEXT',
+                              style: GlowText.label(
+                                size: 10,
+                                color: GlowColors.gold,
                               ),
                             ),
                           ),
-                          if (isNext)
-                            Padding(
-                              padding: const EdgeInsets.only(right: 6),
-                              child: Text(
-                                'NEXT',
-                                style: GlowText.label(
-                                  size: 10,
-                                  color: GlowColors.gold,
-                                ),
-                              ),
-                            ),
-                          if (minutes > 0)
-                            Text(
-                              '$minutes min',
-                              style: GlowText.caption(size: 11.5),
+                        if (minutes > 0)
+                          Text(
+                            '$minutes min',
+                            style: GlowText.caption(size: 11.5),
+                          ),
+                      ],
+                    ),
+                    if (bridges.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          for (final b in bridges)
+                            _BridgeTag(
+                              data: data,
+                              otherTopic: b.from == topicId ? b.to : b.from,
+                              outgoing: b.from == topicId,
+                              onTap: onOpenTopic,
                             ),
                         ],
                       ),
-                      if (bridges.isNotEmpty) ...[
-                        const SizedBox(height: 6),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: [
-                            for (final b in bridges)
-                              _BridgeTag(
-                                data: data,
-                                otherTopic: b.from == topicId ? b.to : b.from,
-                                outgoing: b.from == topicId,
-                                onTap: onOpenTopic,
-                              ),
-                          ],
-                        ),
-                      ],
                     ],
-                  ),
+                  ],
                 ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
