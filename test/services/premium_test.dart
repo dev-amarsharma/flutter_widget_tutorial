@@ -110,6 +110,46 @@ void main() {
     });
   });
 
+  group('closing the Play sheet', () {
+    PurchaseDetails emptyUpdate(PurchaseStatus status) => PurchaseDetails(
+          purchaseID: '',
+          productID: '',
+          verificationData: PurchaseVerificationData(
+            localVerificationData: '',
+            serverVerificationData: '',
+            source: 'google_play',
+          ),
+          transactionDate: null,
+          status: status,
+        );
+
+    test('a cancel without a product ID is reported as cancelled', () async {
+      purchaseService.lastEvent.value =
+          const PurchaseEvent(PurchaseOutcome.purchasing);
+      await purchaseService.debugHandleUpdates(
+        [emptyUpdate(PurchaseStatus.canceled)],
+        buying: 'pro_yearly',
+      );
+      final event = purchaseService.lastEvent.value!;
+      expect(event.outcome, PurchaseOutcome.canceled);
+      expect(event.productId, 'pro_yearly');
+    });
+
+    test('a failure without a product ID is reported as an error', () async {
+      final failed = emptyUpdate(PurchaseStatus.error)
+        ..error = IAPError(
+          source: 'google_play',
+          code: 'purchase_error',
+          message: 'BillingResponse.error',
+        );
+      await purchaseService.debugHandleUpdates(
+        [failed],
+        buying: 'pro_day_pass',
+      );
+      expect(purchaseService.lastEvent.value!.outcome, PurchaseOutcome.error);
+    });
+  });
+
   group('day pass', () {
     test('unlocks Pro for 24 hours from the purchase', () async {
       final bought = DateTime.now().subtract(const Duration(hours: 1));

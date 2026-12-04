@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -68,15 +70,18 @@ class PaywallScreen extends StatefulWidget {
   State<PaywallScreen> createState() => _PaywallScreenState();
 }
 
-class _PaywallScreenState extends State<PaywallScreen> {
+class _PaywallScreenState extends State<PaywallScreen>
+    with WidgetsBindingObserver {
   late Future<OffersResult> _offers;
   ProPlan _selected = ProPlan.yearly;
   bool _busy = false;
   String? _pendingMessage;
+  Timer? _unstick;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     purchaseService.lastEvent.value = null;
     purchaseService.lastEvent.addListener(_onPurchaseEvent);
     purchaseService.isPro.addListener(_onProChanged);
@@ -85,7 +90,23 @@ class _PaywallScreenState extends State<PaywallScreen> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Safety net: if the Play sheet closed and no result arrived shortly
+    // after coming back, let the user tap the button again.
+    if (state != AppLifecycleState.resumed || !_busy) return;
+    _unstick?.cancel();
+    _unstick = Timer(const Duration(seconds: 3), () {
+      final last = purchaseService.lastEvent.value?.outcome;
+      if (mounted && _busy && last == PurchaseOutcome.purchasing) {
+        setState(() => _busy = false);
+      }
+    });
+  }
+
+  @override
   void dispose() {
+    _unstick?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     purchaseService.lastEvent.removeListener(_onPurchaseEvent);
     purchaseService.isPro.removeListener(_onProChanged);
     super.dispose();

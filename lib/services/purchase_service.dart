@@ -85,6 +85,10 @@ class PurchaseService {
   /// Latest purchase flow update, for the paywall to react to.
   final ValueNotifier<PurchaseEvent?> lastEvent = ValueNotifier(null);
 
+  /// The product whose Google Play sheet is open, if any. Play reports a
+  /// cancelled or failed sheet without a product ID, so this names it.
+  String? _buyingProductId;
+
   StreamSubscription<List<PurchaseDetails>>? _subscription;
   Set<String> _owned = {};
 
@@ -272,6 +276,25 @@ class PurchaseService {
   Future<void> _onPurchaseUpdate(List<PurchaseDetails> purchases) async {
     for (final purchase in purchases) {
       final id = purchase.productID;
+      if (id.isEmpty &&
+          (purchase.status == PurchaseStatus.canceled ||
+              purchase.status == PurchaseStatus.error)) {
+        // Closing the sheet (or a failure before Play knew the product)
+        // comes back with an empty product ID.
+        final buying = _buyingProductId;
+        _buyingProductId = null;
+        lastEvent.value = purchase.status == PurchaseStatus.canceled
+            ? PurchaseEvent(PurchaseOutcome.canceled, productId: buying)
+            : PurchaseEvent(
+                PurchaseOutcome.error,
+                productId: buying,
+                message: _friendlyError(purchase.error),
+              );
+        continue;
+      }
+      if (id == _buyingProductId && purchase.status != PurchaseStatus.pending) {
+        _buyingProductId = null;
+      }
       if (!_knownProductIds.contains(id)) {
         if (purchase.pendingCompletePurchase) {
           await InAppPurchase.instance.completePurchase(purchase);
@@ -393,6 +416,7 @@ class PurchaseService {
   /// Starts buying [offer]. Switching between monthly and yearly replaces
   /// the current subscription instead of adding a second one.
   Future<bool> buy(PlanOffer offer) async {
+    _buyingProductId = offer.product.id;
     lastEvent.value = PurchaseEvent(
       PurchaseOutcome.purchasing,
       productId: offer.product.id,
@@ -422,6 +446,7 @@ class PurchaseService {
           : await InAppPurchase.instance
               .buyNonConsumable(purchaseParam: param);
       if (!started) {
+        _buyingProductId = null;
         lastEvent.value = PurchaseEvent(
           PurchaseOutcome.error,
           productId: offer.product.id,
@@ -430,6 +455,7 @@ class PurchaseService {
       }
       return started;
     } catch (e) {
+      _buyingProductId = null;
       lastEvent.value = PurchaseEvent(
         PurchaseOutcome.error,
         productId: offer.product.id,
@@ -470,6 +496,16 @@ class PurchaseService {
   /// Test and preview hook: sets what the user owns without a store.
   @visibleForTesting
   Future<void> debugSetOwned(Set<String> owned) => _saveOwned(owned);
+
+  /// Test hook: feeds purchase updates as if Google Play sent them.
+  @visibleForTesting
+  Future<void> debugHandleUpdates(
+    List<PurchaseDetails> purchases, {
+    String? buying,
+  }) {
+    _buyingProductId = buying;
+    return _onPurchaseUpdate(purchases);
+  }
 
   /// Test and preview hook: sets the day pass end without a store.
   @visibleForTesting
