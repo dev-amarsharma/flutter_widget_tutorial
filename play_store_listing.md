@@ -42,7 +42,7 @@ If you want a practical Android learning companion with lessons, quizzes, and pr
 
 ## **Graphics Assets Requirements (For your reference)**
 
-*   **App Icon:** 512 x 512 px, 32-bit PNG.
+*   **App Icon:** 512 x 512 px, 32-bit PNG. Ready to upload: `docs/play_store_icon_512.png`.
 *   **Feature Graphic:** 1024 x 500 px, JPG or 24-bit PNG.
 *   **Phone Screenshots:** At least 2 screenshots (1080 x 1920 px recommended).
 *   **7-inch Tablet Screenshots:** At least 1 screenshot.
