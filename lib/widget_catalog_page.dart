@@ -157,8 +157,10 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
         },
       );
 
-      // Wait a bit for ad to load
-      await Future.delayed(const Duration(seconds: 2));
+      // Wait a bit for ad to load (Pro users get no ads).
+      if (!purchaseService.isPro.value) {
+        await Future.delayed(const Duration(seconds: 2));
+      }
 
       final questions = await _loadCategoryQuizQuestions(items);
 
@@ -227,7 +229,9 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
 
     try {
       await rewardedAdService.loadRewardedAd(onAdFailed: (_) {});
-      await Future.delayed(const Duration(seconds: 1));
+      if (!purchaseService.isPro.value) {
+        await Future.delayed(const Duration(seconds: 1));
+      }
 
       final questions = await dailyChallengeService.loadQuestions(
         _catalogSections,

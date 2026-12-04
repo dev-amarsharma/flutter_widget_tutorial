@@ -1,5 +1,6 @@
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../config/ad_config.dart';
+import 'purchase_service.dart';
 
 /// Service class for managing rewarded ads
 /// Follows AdMob policies for rewarded ad implementation
@@ -18,6 +19,8 @@ class RewardedAdService {
     Function()? onAdDismissed,
     Function(String)? onAdFailed,
   }) async {
+    // Pro users revive without watching ads, so don't download any.
+    if (purchaseService.isPro.value) return false;
     if (_isLoading || _isAdReady) {
       return false;
     }
