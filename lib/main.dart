@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
@@ -14,6 +15,7 @@ import 'models/app_config.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/paywall_screen.dart';
 import 'screens/performance_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/achievement_service.dart';
 import 'services/analytics_service.dart';
 import 'services/app_config_service.dart';
@@ -50,6 +52,12 @@ void main() async {
     ),
   );
 
+  runApp(const BootApp());
+}
+
+/// Everything the app needs before the home screen can show. Runs behind
+/// the animated splash.
+Future<void> bootstrap() async {
   await performanceService.init();
   await achievementService.init();
   await dailyChallengeService.init();
@@ -70,19 +78,52 @@ void main() async {
     // Firebase not configured yet — analytics, notifications, and crash reporting will be silently skipped.
   }
 
-  await MobileAds.instance.initialize();
+  // Ads load over the network, so they start in the background instead of
+  // holding the splash.
+  unawaited(_initAds());
+}
 
-  final requestConfiguration = RequestConfiguration(
-    testDeviceIds: ['B4B7D2919335B10A2648BC0F5DF2296C'],
-  );
-  MobileAds.instance.updateRequestConfiguration(requestConfiguration);
+Future<void> _initAds() async {
+  try {
+    await MobileAds.instance.initialize();
+    MobileAds.instance.updateRequestConfiguration(
+      RequestConfiguration(testDeviceIds: ['B4B7D2919335B10A2648BC0F5DF2296C']),
+    );
+    await interstitialAdService.loadInterstitialAd();
+    // Pre-load the App Open ad so it is ready on first resume.
+    appOpenAdService.loadAd();
+  } catch (_) {
+    // Ads are optional; the app works without them.
+  }
+}
 
-  await interstitialAdService.loadInterstitialAd();
+/// Shows the splash while [bootstrap] runs, then fades into the app.
+class BootApp extends StatefulWidget {
+  const BootApp({super.key});
 
-  // Pre-load App Open ad during startup so it is ready on first resume.
-  appOpenAdService.loadAd();
+  @override
+  State<BootApp> createState() => _BootAppState();
+}
 
-  runApp(const MyApp());
+class _BootAppState extends State<BootApp> {
+  bool _ready = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 450),
+      child: _ready
+          ? const MyApp()
+          : MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: GlowTheme.build(),
+              home: SplashScreen(
+                boot: bootstrap,
+                onReady: () => setState(() => _ready = true),
+              ),
+            ),
+    );
+  }
 }
 
 class MyApp extends StatelessWidget {
