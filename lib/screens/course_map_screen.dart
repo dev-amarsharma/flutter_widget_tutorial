@@ -467,8 +467,56 @@ class _RadialLayout {
   static const double moduleRadius = 282;
   static const double moduleLabelLength = 162;
 
+  static const double labelHeight = 28;
+  static const double labelBoxWidth = 220;
+  static const double _labelGap = 6;
+
   final _CourseData data;
   final Map<String, double> trackAngle = {};
+  Map<String, Offset>? _labelCenters;
+
+  /// Where each track's name pill goes: under its node, or above it when the
+  /// spot below would cover another node or an earlier label.
+  Map<String, Offset> labelCenters() {
+    final cached = _labelCenters;
+    if (cached != null) return cached;
+    const r = trackNodeRadius;
+    const dy = r + _labelGap + labelHeight / 2;
+    final nodes = [
+      (center, centerRadius),
+      for (final id in data.trackIds) (trackPos(id), r),
+    ];
+    final placed = <Rect>[];
+    final result = <String, Offset>{};
+    for (final id in data.trackIds) {
+      final pos = trackPos(id);
+      // Rough text width: enough to test for overlaps, not to lay out text.
+      final width = data.labelOf(id).length * 10.0 + 24;
+      Rect rectAt(Offset c) =>
+          Rect.fromCenter(center: c, width: width, height: labelHeight);
+      bool clear(Rect rect) =>
+          placed.every((p) => !p.overlaps(rect)) &&
+          nodes.every((n) => n.$1 == pos || !_circleHits(n.$1, n.$2, rect));
+      final below = pos + const Offset(0, dy);
+      final above = pos - const Offset(0, dy);
+      final choice = clear(rectAt(below))
+          ? below
+          : clear(rectAt(above))
+              ? above
+              : below;
+      result[id] = choice;
+      placed.add(rectAt(choice));
+    }
+    return _labelCenters = result;
+  }
+
+  static bool _circleHits(Offset c, double radius, Rect rect) {
+    final nearest = Offset(
+      c.dx.clamp(rect.left, rect.right),
+      c.dy.clamp(rect.top, rect.bottom),
+    );
+    return (nearest - c).distance < radius;
+  }
   final Map<String, List<double>> moduleAngles = {};
 
   static Offset polar(double radius, double angle) =>
@@ -615,12 +663,26 @@ class _OverviewMapState extends State<_OverviewMap>
                         _layout.trackPos(id),
                         _RadialLayout.trackNodeRadius,
                         _TrackNode(
-                          title: data.labelOf(id),
                           icon: data.iconOf(id),
                           color: data.colorOf(id),
                           progress: data.progressOf(data.topicsOfTrack(id)),
                           highlighted: id == nextTrack,
                           onTap: () => widget.onOpenTrack(id),
+                        ),
+                      ),
+                    // Labels go last so no node is painted over them.
+                    for (final entry in _layout.labelCenters().entries)
+                      Positioned(
+                        left: entry.value.dx - _RadialLayout.labelBoxWidth / 2,
+                        top: entry.value.dy - _RadialLayout.labelHeight / 2,
+                        width: _RadialLayout.labelBoxWidth,
+                        height: _RadialLayout.labelHeight,
+                        child: Center(
+                          child: _TrackLabel(
+                            title: data.labelOf(entry.key),
+                            color: data.colorOf(entry.key),
+                            onTap: () => widget.onOpenTrack(entry.key),
+                          ),
                         ),
                       ),
                   ],
@@ -648,11 +710,11 @@ class _OverviewMapState extends State<_OverviewMap>
   }
 
   Widget _positionedAt(Offset center, double radius, Widget child) {
-    // Track labels sit under the circle, so give the node extra room.
     return Positioned(
-      left: center.dx - radius - 30,
+      left: center.dx - radius,
       top: center.dy - radius,
-      width: radius * 2 + 60,
+      width: radius * 2,
+      height: radius * 2,
       child: child,
     );
   }
@@ -710,7 +772,6 @@ class _CenterNode extends StatelessWidget {
 
 class _TrackNode extends StatelessWidget {
   const _TrackNode({
-    required this.title,
     required this.icon,
     required this.color,
     required this.progress,
@@ -718,7 +779,6 @@ class _TrackNode extends StatelessWidget {
     required this.onTap,
   });
 
-  final String title;
   final IconData icon;
   final Color color;
   final double progress;
@@ -730,44 +790,60 @@ class _TrackNode extends StatelessWidget {
     const r = _RadialLayout.trackNodeRadius;
     return Pressable(
       onTap: onTap,
-      child: Column(
-        children: [
-          Container(
-            width: r * 2,
-            height: r * 2,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: GlowColors.forest,
-              boxShadow: [
-                BoxShadow(
-                  color: color.withValues(alpha: highlighted ? 0.6 : 0.3),
-                  blurRadius: highlighted ? 30 : 18,
-                ),
-              ],
+      child: Container(
+        width: r * 2,
+        height: r * 2,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: GlowColors.forest,
+          boxShadow: [
+            BoxShadow(
+              color: color.withValues(alpha: highlighted ? 0.6 : 0.3),
+              blurRadius: highlighted ? 30 : 18,
             ),
-            child: GlowRing(
-              value: progress,
-              color: color,
-              size: r * 2,
-              stroke: 6,
-              child: Icon(icon, color: color, size: 32),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: GlowColors.forest.withValues(alpha: 0.85),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              style: GlowText.title(size: 17, color: color),
-            ),
-          ),
-        ],
+          ],
+        ),
+        child: GlowRing(
+          value: progress,
+          color: color,
+          size: r * 2,
+          stroke: 6,
+          child: Icon(icon, color: color, size: 32),
+        ),
+      ),
+    );
+  }
+}
+
+class _TrackLabel extends StatelessWidget {
+  const _TrackLabel({
+    required this.title,
+    required this.color,
+    required this.onTap,
+  });
+
+  final String title;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Pressable(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: GlowColors.forest.withValues(alpha: 0.92),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: color.withValues(alpha: 0.35)),
+        ),
+        child: Text(
+          title,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          softWrap: false,
+          style: GlowText.title(size: 17, color: color),
+        ),
       ),
     );
   }
