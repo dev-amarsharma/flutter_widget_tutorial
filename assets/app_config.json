@@ -8,6 +8,24 @@
   "features": {
     "enableLegacyCatalogFallback": false
   },
+  "premium": {
+    "enabled": true,
+    "monthlyProductId": "pro_monthly",
+    "yearlyProductId": "pro_yearly",
+    "lifetimeProductId": "pro_lifetime",
+    "removeAdsProductId": "remove_ads",
+    "freeTrackIds": [
+      "kotlin_foundations",
+      "compose_basics",
+      "state_and_navigation",
+      "android_core"
+    ],
+    "freePreviewLessonsPerTrack": 1,
+    "lockCodePlayground": true,
+    "manageSubscriptionsUrl": "https://play.google.com/store/account/subscriptions",
+    "privacyPolicyUrl": "",
+    "termsUrl": ""
+  },
   "theme": {
     "primary": "#EA2027",
     "onPrimary": "#FFFFFF",

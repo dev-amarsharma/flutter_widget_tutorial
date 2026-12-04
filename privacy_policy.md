@@ -39,7 +39,9 @@ The app stores some data locally on your device, such as:
 
 - completed or read lesson markers,
 - quiz scores and performance history,
-- certain app counters used to manage ad display behavior.
+- certain app counters used to manage ad display behavior,
+- the IDs of plans you have bought (for example "pro_yearly"), so Pro
+  features work offline.
 
 This information is stored locally and is not intended to identify you personally.
 
@@ -101,6 +103,10 @@ We take reasonable steps to limit unnecessary data handling. However, no method 
 The app may rely on third-party services, including:
 
 - Google Mobile Ads / AdMob
+- Google Play Billing, for in-app purchases and subscriptions. Payments are
+  handled entirely by Google Play; the app never receives your card or
+  payment details. The app asks Google Play which plans you own to unlock
+  Pro features.
 - Platform sharing tools provided by Android or other device software
 
 These third-party services have their own terms and privacy policies.

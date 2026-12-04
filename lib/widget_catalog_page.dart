@@ -9,17 +9,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'models/catalog_section.dart';
 import 'models/quiz_question.dart';
 import 'screens/course_map_screen.dart';
+import 'screens/paywall_screen.dart';
 import 'screens/quiz_screen.dart' show QuizScreen, QuizResult;
 import 'services/app_config_service.dart';
 import 'services/catalog_service.dart';
 import 'services/daily_challenge_service.dart';
 import 'services/lesson_of_day_service.dart';
 import 'services/performance_service.dart';
+import 'services/premium_access.dart';
+import 'services/purchase_service.dart';
 import 'services/rewarded_ad_service.dart';
 import 'theme/branch_style.dart';
 import 'theme/glow_theme.dart';
 import 'widgets/glow_widgets.dart';
 import 'widgets/native_ad_widget.dart';
+import 'widgets/pro_widgets.dart';
 import 'widgets/rewards.dart';
 
 class WidgetCatalogPage extends StatefulWidget {
@@ -472,6 +476,19 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
                   EntranceAnimation(index: 2, child: _buildTodayRow(byKey)),
                   const SizedBox(height: 12),
                   EntranceAnimation(index: 3, child: _buildCourseMapCard()),
+                  if (premiumAccess.enabled &&
+                      !purchaseService.isPro.value) ...[
+                    const SizedBox(height: 12),
+                    EntranceAnimation(
+                      index: 3,
+                      child: GoProCard(
+                        onTap: () async {
+                          await showPaywall(context);
+                          if (mounted) setState(() {});
+                        },
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 22),
                 ],
                 EntranceAnimation(index: 4, child: _buildSearchRow()),
@@ -1142,7 +1159,11 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
   Widget _buildLessonRow(CatalogItem item, int index, Color color) {
     final isRead = _isRead(item);
     final bookmarked = _isBookmarked(item);
-    final locked = !isRead && !_prerequisitesMet(item);
+    final proLocked = premiumAccess.isTopicLocked(
+      topicId: item.topicId,
+      assetPath: item.assetPath,
+    );
+    final locked = !isRead && !proLocked && !_prerequisitesMet(item);
     final score = performanceService.getQuizScore(
       topicId: item.topicId,
       assetPath: item.assetPath,
@@ -1162,13 +1183,19 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
         child: Row(
           children: [
             IconTile(
-              text: isRead || locked ? null : '${index + 1}',
+              text: isRead || locked || proLocked ? null : '${index + 1}',
               icon: isRead
                   ? Icons.check_rounded
+                  : proLocked
+                      ? Icons.workspace_premium_rounded
+                      : locked
+                          ? Icons.lock_rounded
+                          : null,
+              color: proLocked
+                  ? GlowColors.gold
                   : locked
-                      ? Icons.lock_rounded
-                      : null,
-              color: locked ? GlowColors.mistFaint : color,
+                      ? GlowColors.mistFaint
+                      : color,
               size: 40,
               filled: isRead,
             ),
@@ -1186,7 +1213,11 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
                     ),
                   ),
                   Text(
-                    locked ? 'Locked · finish earlier lessons' : meta,
+                    proLocked
+                        ? 'Pro lesson · free preview'
+                        : locked
+                            ? 'Locked · finish earlier lessons'
+                            : meta,
                     style: GlowText.caption(size: 12),
                   ),
                 ],
@@ -1195,6 +1226,8 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
             const SizedBox(width: 6),
             if (isRead)
               Icon(Icons.verified_rounded, color: color, size: 22)
+            else if (proLocked)
+              const ProBadge()
             else
               GlowPill(
                 text: '+${PerformanceService.xpPerLesson}',

@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'models/app_config.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/paywall_screen.dart';
 import 'screens/performance_screen.dart';
 import 'services/achievement_service.dart';
 import 'services/analytics_service.dart';
@@ -22,6 +23,7 @@ import 'services/daily_challenge_service.dart';
 import 'services/interstitial_ad_service.dart';
 import 'services/notification_service.dart';
 import 'services/performance_service.dart';
+import 'services/premium_access.dart';
 import 'services/purchase_service.dart';
 import 'theme/glow_theme.dart';
 import 'widget_catalog_page.dart';
@@ -53,6 +55,7 @@ void main() async {
   await dailyChallengeService.init();
   await appConfigService.loadConfig();
   await purchaseService.init();
+  await premiumAccess.init();
 
   try {
     await Firebase.initializeApp();
@@ -234,6 +237,21 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
           children: [
             Text('Settings', style: GlowText.display(size: 28)),
             const SizedBox(height: 18),
+            if (premiumAccess.enabled)
+              _SettingsRow(
+                icon: Icons.workspace_premium_rounded,
+                color: GlowColors.gold,
+                title: purchaseService.isPro.value
+                    ? 'Pro is active'
+                    : 'Go Pro',
+                subtitle: purchaseService.isPro.value
+                    ? 'Manage your plan'
+                    : 'All tracks, no ads, unlimited revives',
+                onTap: () {
+                  close();
+                  showPaywall(context);
+                },
+              ),
             _SettingsRow(
               icon: Icons.insights_rounded,
               color: GlowColors.cyan,
@@ -339,6 +357,7 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    purchaseService.isPro.addListener(_refresh);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final prefs = await SharedPreferences.getInstance();
       final seen = prefs.getBool(seenOnboardingKey) ?? false;
@@ -358,6 +377,7 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    purchaseService.isPro.removeListener(_refresh);
     super.dispose();
   }
 
@@ -365,6 +385,8 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       appOpenAdService.showAdIfAvailable();
+      // Picks up renewals, cancellations and refunds made outside the app.
+      purchaseService.refreshEntitlements();
     }
   }
 

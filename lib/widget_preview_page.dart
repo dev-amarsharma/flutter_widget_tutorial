@@ -11,18 +11,22 @@ import 'package:markdown/markdown.dart' as md;
 import 'models/quiz_question.dart';
 import 'models/topic_manifest.dart';
 import 'screens/code_playground_screen.dart';
+import 'screens/paywall_screen.dart';
 import 'screens/quiz_screen.dart' show QuizScreen, QuizResult;
 import 'services/analytics_service.dart';
 import 'services/app_config_service.dart';
 import 'services/app_share_service.dart';
 import 'services/interstitial_ad_service.dart';
 import 'services/performance_service.dart';
+import 'services/premium_access.dart';
+import 'services/purchase_service.dart';
 import 'services/rewarded_ad_service.dart';
 import 'services/topics_manifest_repository.dart';
 import 'theme/branch_style.dart';
 import 'theme/glow_theme.dart';
 import 'widgets/banner_ad_widget.dart';
 import 'widgets/glow_widgets.dart';
+import 'widgets/pro_widgets.dart';
 import 'widgets/rewards.dart';
 
 class WidgetPreviewPage extends StatefulWidget {
@@ -61,6 +65,7 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
   @override
   void initState() {
     super.initState();
+    purchaseService.isPro.addListener(_onProChanged);
     _loadTopicMetadata();
     _loadMarkdown();
     _checkQuizExists();
@@ -129,6 +134,32 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
 
   String? get _topicId => widget.topicId ?? _topicMetadata?.id;
 
+  /// True when this is a Pro lesson and the user has no Pro plan: only the
+  /// opening of the lesson is shown.
+  bool get _locked => premiumAccess.isTopicLocked(
+        topicId: _topicId,
+        assetPath: widget.assetPath,
+      );
+
+  void _onProChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    purchaseService.isPro.removeListener(_onProChanged);
+    super.dispose();
+  }
+
+  Future<void> _unlock() async {
+    final title = widget.title ?? _topicMetadata?.title;
+    await showPaywall(
+      context,
+      trigger: PaywallTrigger.lesson,
+      lockedTitle: title,
+    );
+  }
+
   void _toast(String message, {IconData? icon, Color color = GlowColors.pink}) {
     showGlowToast(
       context,
@@ -139,6 +170,7 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
   }
 
   Future<void> _markRead() async {
+    if (_locked) return _unlock();
     final before = XpSnapshot();
     await widget.onMarkAsRead(widget.assetPath, topicId: _topicId);
     if (!mounted) return;
@@ -152,6 +184,7 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
   }
 
   Future<void> _startQuiz() async {
+    if (_locked) return _unlock();
     // Check internet connection
     final connectivityResult = await Connectivity().checkConnectivity();
     if (connectivityResult.contains(ConnectivityResult.none)) {
@@ -268,8 +301,13 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
       );
 
   void _openPlayground() {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const CodePlaygroundScreen()),
+    requirePro(
+      context,
+      locked: premiumAccess.isPlaygroundLocked,
+      trigger: PaywallTrigger.playground,
+      action: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const CodePlaygroundScreen()),
+      ),
     );
   }
 
@@ -435,11 +473,15 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
                         )
                       : EntranceAnimation(
                           index: 2,
-                          child: GlassCard(
+                          child: Column(
+                            children: [
+                          GlassCard(
                             accent: accent,
                             padding: const EdgeInsets.fromLTRB(18, 14, 18, 20),
                             child: MarkdownBody(
-                              data: _markdownData!,
+                              data: _locked
+                                  ? lessonPreview(_markdownData!)
+                                  : _markdownData!,
                               styleSheet: styleSheet,
                               builders: {
                                 'pre': _CodeBlockBuilder(accent: accent),
@@ -455,6 +497,12 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
                               },
                             ),
                           ),
+                          if (_locked) ...[
+                            const SizedBox(height: 16),
+                            ProLessonLockCard(onUnlock: _unlock),
+                          ],
+                            ],
+                          ),
                         ),
                 ),
               ),
@@ -467,6 +515,21 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
 
   Widget _buildActionBar(bool isRead) {
     final accent = widget.accent;
+    if (_locked) {
+      return Container(
+        padding: const EdgeInsets.fromLTRB(18, 12, 18, 10),
+        decoration: BoxDecoration(
+          color: GlowColors.deepNight.withValues(alpha: 0.95),
+          border: const Border(top: BorderSide(color: GlowColors.border)),
+        ),
+        child: GlowButton(
+          label: 'Unlock with Pro',
+          icon: Icons.workspace_premium_rounded,
+          color: GlowColors.gold,
+          onPressed: _unlock,
+        ),
+      );
+    }
     final claimLabel = 'Claim +${PerformanceService.xpPerLesson} XP';
     final markButton = isRead
         ? const GhostButton(
@@ -660,6 +723,10 @@ class _CopyableCodeBlockState extends State<_CopyableCodeBlock> {
 
   void _openPlayground(BuildContext context) {
     final lang = widget.language.toLowerCase();
+    if (premiumAccess.isPlaygroundLocked) {
+      showPaywall(context, trigger: PaywallTrigger.playground);
+      return;
+    }
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => CodePlaygroundScreen(

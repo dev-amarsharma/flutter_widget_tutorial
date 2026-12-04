@@ -7,10 +7,12 @@ import '../models/catalog_section.dart';
 import '../models/curriculum_map.dart';
 import '../models/topic_manifest.dart';
 import '../services/performance_service.dart';
+import '../services/premium_access.dart';
 import '../services/topics_manifest_repository.dart';
 import '../theme/branch_style.dart';
 import '../theme/glow_theme.dart';
 import '../widgets/glow_widgets.dart';
+import '../widgets/pro_widgets.dart';
 
 typedef OpenLesson = Future<void> Function(CatalogItem item, Color accent);
 
@@ -1315,6 +1317,8 @@ class _StageTile extends StatelessWidget {
                     for (final trackId in stage.trackIds)
                       _RouteTrackRow(
                         title: data.trackTitles[trackId] ?? trackId,
+                        pro: premiumAccess.isProTrack(trackId) &&
+                            !premiumAccess.hasPro,
                         icon: data.iconOf(trackId),
                         color: data.colorOf(trackId),
                         progress:
@@ -1366,6 +1370,7 @@ class _StageTile extends StatelessWidget {
 class _RouteTrackRow extends StatelessWidget {
   const _RouteTrackRow({
     required this.title,
+    this.pro = false,
     required this.icon,
     required this.color,
     required this.progress,
@@ -1374,6 +1379,9 @@ class _RouteTrackRow extends StatelessWidget {
   });
 
   final String title;
+
+  /// Shows a PRO tag: the track needs Pro beyond its free preview.
+  final bool pro;
   final IconData icon;
   final Color color;
   final double progress;
@@ -1404,6 +1412,10 @@ class _RouteTrackRow extends StatelessWidget {
                           style: GlowText.body(size: 14),
                         ),
                       ),
+                      if (pro) ...[
+                        const ProBadge(compact: true),
+                        const SizedBox(width: 6),
+                      ],
                       Text(
                         '${(progress * count).round()}/$count',
                         style: GlowText.caption(size: 12),
@@ -2016,11 +2028,15 @@ class _LeafRow extends StatelessWidget {
         })
         .toList();
 
+    final proLocked = premiumAccess.isTopicLocked(topicId: topicId);
     final IconData statusIcon;
     final Color statusColor;
     if (done) {
       statusIcon = Icons.check_circle_rounded;
       statusColor = color;
+    } else if (proLocked) {
+      statusIcon = Icons.workspace_premium_rounded;
+      statusColor = GlowColors.gold;
     } else if (isNext) {
       statusIcon = Icons.play_circle_fill_rounded;
       statusColor = GlowColors.gold;
@@ -2080,6 +2096,11 @@ class _LeafRow extends StatelessWidget {
                             ),
                           ),
                         ),
+                        if (proLocked)
+                          const Padding(
+                            padding: EdgeInsets.only(right: 6),
+                            child: ProBadge(compact: true),
+                          ),
                         if (isNext)
                           Padding(
                             padding: const EdgeInsets.only(right: 6),

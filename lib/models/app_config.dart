@@ -8,6 +8,7 @@ class AppConfig {
   final String description;
   final String playStoreUrl;
   final AppFeatures features;
+  final PremiumConfig premium;
   final AppThemeConfig theme;
   final AppThemeConfig darkTheme;
 
@@ -19,6 +20,7 @@ class AppConfig {
     required this.description,
     required this.playStoreUrl,
     required this.features,
+    this.premium = const PremiumConfig(),
     required this.theme,
     required this.darkTheme,
   });
@@ -41,6 +43,9 @@ class AppConfig {
       playStoreUrl: json['playStoreUrl'] as String? ?? '',
       features: AppFeatures.fromJson(
         json['features'] as Map<String, dynamic>? ?? const {},
+      ),
+      premium: PremiumConfig.fromJson(
+        json['premium'] as Map<String, dynamic>? ?? const {},
       ),
       theme: AppThemeConfig.fromJson(
         json['theme'] as Map<String, dynamic>? ?? const {},
@@ -65,6 +70,77 @@ class AppFeatures {
           json['enableLegacyCatalogFallback'] as bool? ?? false,
     );
   }
+}
+
+/// In-app purchase plans and which content they unlock.
+///
+/// Product IDs must match the products created in Google Play Console
+/// (see docs/in_app_purchases.md).
+class PremiumConfig {
+  /// When false, nothing is locked and the Pro screens are hidden.
+  final bool enabled;
+  final String monthlyProductId;
+  final String yearlyProductId;
+  final String lifetimeProductId;
+
+  /// Older one-time purchase that only removes ads.
+  final String removeAdsProductId;
+
+  /// Tracks everyone can study. All other tracks need Pro.
+  final List<String> freeTrackIds;
+
+  /// How many lessons at the start of each Pro track stay free as a preview.
+  final int freePreviewLessonsPerTrack;
+  final bool lockCodePlayground;
+  final String manageSubscriptionsUrl;
+  final String privacyPolicyUrl;
+  final String termsUrl;
+
+  const PremiumConfig({
+    this.enabled = false,
+    this.monthlyProductId = 'pro_monthly',
+    this.yearlyProductId = 'pro_yearly',
+    this.lifetimeProductId = 'pro_lifetime',
+    this.removeAdsProductId = 'remove_ads',
+    this.freeTrackIds = const [],
+    this.freePreviewLessonsPerTrack = 1,
+    this.lockCodePlayground = false,
+    this.manageSubscriptionsUrl =
+        'https://play.google.com/store/account/subscriptions',
+    this.privacyPolicyUrl = '',
+    this.termsUrl = '',
+  });
+
+  factory PremiumConfig.fromJson(Map<String, dynamic> json) {
+    const d = PremiumConfig();
+    return PremiumConfig(
+      enabled: json['enabled'] as bool? ?? d.enabled,
+      monthlyProductId:
+          json['monthlyProductId'] as String? ?? d.monthlyProductId,
+      yearlyProductId: json['yearlyProductId'] as String? ?? d.yearlyProductId,
+      lifetimeProductId:
+          json['lifetimeProductId'] as String? ?? d.lifetimeProductId,
+      removeAdsProductId:
+          json['removeAdsProductId'] as String? ?? d.removeAdsProductId,
+      freeTrackIds: List<String>.from(
+        json['freeTrackIds'] as List<dynamic>? ?? const <String>[],
+      ),
+      freePreviewLessonsPerTrack:
+          json['freePreviewLessonsPerTrack'] as int? ??
+              d.freePreviewLessonsPerTrack,
+      lockCodePlayground:
+          json['lockCodePlayground'] as bool? ?? d.lockCodePlayground,
+      manageSubscriptionsUrl: json['manageSubscriptionsUrl'] as String? ??
+          d.manageSubscriptionsUrl,
+      privacyPolicyUrl:
+          json['privacyPolicyUrl'] as String? ?? d.privacyPolicyUrl,
+      termsUrl: json['termsUrl'] as String? ?? d.termsUrl,
+    );
+  }
+
+  /// Every product that grants Pro.
+  Set<String> get proProductIds =>
+      {monthlyProductId, yearlyProductId, lifetimeProductId};
 }
 
 class AppThemeConfig {

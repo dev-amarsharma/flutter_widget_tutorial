@@ -8,6 +8,8 @@ import '../models/quiz_question.dart';
 import '../services/app_config_service.dart';
 import '../services/app_share_service.dart';
 import '../services/interstitial_ad_service.dart';
+import '../services/premium_access.dart';
+import '../services/purchase_service.dart';
 import '../services/rewarded_ad_service.dart';
 import '../theme/glow_theme.dart';
 import '../widgets/banner_ad_widget.dart';
@@ -262,20 +264,30 @@ class _QuizScreenState extends State<QuizScreen>
 
     if (!mounted) return;
 
+    final pro = purchaseService.isPro.value;
     showDialog(
       context: context,
       barrierDismissible: false,
       barrierColor: GlowColors.deepNight.withValues(alpha: 0.8),
       builder: (context) => CustomDialog(
         title: 'Out of hearts!',
-        message:
-            'Watch a short video to get one heart back and keep your run going.',
+        message: pro
+            ? 'Pro revive: get one heart back and keep your run going.'
+            : premiumAccess.enabled
+                ? 'Watch a short video to get one heart back. Pro members '
+                    'revive instantly, without ads.'
+                : 'Watch a short video to get one heart back and keep your '
+                    'run going.',
         icon: Icons.heart_broken_rounded,
         iconColor: GlowColors.pink,
         primaryButtonText: 'Revive',
         onPrimaryPressed: () {
           Navigator.of(context).pop();
-          _watchRewardVideo();
+          if (pro) {
+            _grantRevive();
+          } else {
+            _watchRewardVideo();
+          }
         },
         secondaryButtonText: 'Exit',
         onSecondaryPressed: () {
@@ -284,6 +296,22 @@ class _QuizScreenState extends State<QuizScreen>
         },
       ),
     );
+  }
+
+  /// Gives one heart back and resumes with the next question.
+  void _grantRevive() {
+    if (!mounted) return;
+    setState(() {
+      _lives = 1;
+      _isPaused = false;
+    });
+    showGlowToast(
+      context,
+      message: 'Heart restored. Keep going!',
+      icon: Icons.favorite_rounded,
+      color: GlowColors.pink,
+    );
+    _moveToNextQuestion();
   }
 
   /// Watch reward video and grant +1 life
@@ -311,22 +339,7 @@ class _QuizScreenState extends State<QuizScreen>
 
     // Show rewarded ad with callbacks
     final adShown = await rewardedAdService.showRewardedAd(
-      onRewardEarned: (reward) {
-        if (!mounted) return;
-        setState(() {
-          _lives = 1; // Grant 1 life
-          _isPaused = false;
-        });
-        showGlowToast(
-          context,
-          message: 'Heart restored. Keep going!',
-          icon: Icons.favorite_rounded,
-          color: GlowColors.pink,
-        );
-
-        // Resume quiz from next question
-        _moveToNextQuestion();
-      },
+      onRewardEarned: (reward) => _grantRevive(),
       onAdDismissed: () {
         // Ad was dismissed without reward
         if (!mounted) return;
