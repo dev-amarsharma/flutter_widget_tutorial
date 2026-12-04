@@ -1,19 +1,25 @@
 import '../models/app_config.dart';
 import '../models/topic_manifest.dart';
 import 'app_config_service.dart';
+import 'performance_service.dart';
 import 'purchase_service.dart';
 import 'topics_manifest_repository.dart';
 
-/// Decides which content needs Pro.
+/// Decides which lessons a user can open.
 ///
-/// Rules come from `premium` in assets/app_config.json: tracks listed in
-/// `freeTrackIds` are free; in every other track the first
-/// `freePreviewLessonsPerTrack` lessons are a free preview and the rest
-/// need Pro.
+/// Two rules apply:
+/// * **Pro**, from `premium` in assets/app_config.json: tracks listed in
+///   `freeTrackIds` are free; in every other track the first
+///   `freePreviewLessonsPerTrack` lessons are a free preview and the rest
+///   need Pro.
+/// * **Order**: a lesson opens only after its prerequisites (from
+///   topics_manifest.json) are finished, for free and Pro users alike.
 class PremiumAccess {
   final Map<String, String> _trackOfTopic = {};
   final Map<String, int> _positionInTrack = {};
   final Map<String, String> _topicOfAsset = {};
+  final Map<String, String> _assetOfTopic = {};
+  final Map<String, List<String>> _prerequisites = {};
   bool _ready = false;
 
   Future<void> init() async {
@@ -26,6 +32,8 @@ class PremiumAccess {
     _trackOfTopic.clear();
     _positionInTrack.clear();
     _topicOfAsset.clear();
+    _assetOfTopic.clear();
+    _prerequisites.clear();
     for (final track in manifest.tracks) {
       for (var i = 0; i < track.topicIds.length; i++) {
         _trackOfTopic[track.topicIds[i]] = track.id;
@@ -34,6 +42,8 @@ class PremiumAccess {
     }
     for (final topic in manifest.topics) {
       _topicOfAsset[topic.lessonAsset] = topic.id;
+      _assetOfTopic[topic.id] = topic.lessonAsset;
+      _prerequisites[topic.id] = topic.prerequisites;
     }
     _ready = true;
   }
@@ -73,6 +83,34 @@ class PremiumAccess {
   /// Whether the user must buy Pro to open this lesson.
   bool isTopicLocked({String? topicId, String? assetPath}) =>
       !hasPro && isProTopic(topicId: topicId, assetPath: assetPath);
+
+  bool _isDone(String topicId) => performanceService.isRead(
+        topicId: topicId,
+        assetPath: _assetOfTopic[topicId] ?? '',
+      );
+
+  /// Prerequisites still to finish before this lesson opens, in manifest
+  /// order. Empty when the lesson is open or was already finished.
+  List<String> missingPrerequisites({String? topicId, String? assetPath}) {
+    final id = resolveTopicId(topicId: topicId, assetPath: assetPath);
+    if (id == null) return const [];
+    if (performanceService.isRead(
+      topicId: id,
+      assetPath: assetPath ?? _assetOfTopic[id] ?? '',
+    )) {
+      return const [];
+    }
+    return [
+      for (final p in _prerequisites[id] ?? const <String>[])
+        if (!_isDone(p)) p,
+    ];
+  }
+
+  /// Whether the lesson can be opened right now: not behind Pro and not
+  /// waiting for earlier lessons.
+  bool isOpen({String? topicId, String? assetPath}) =>
+      !isTopicLocked(topicId: topicId, assetPath: assetPath) &&
+      missingPrerequisites(topicId: topicId, assetPath: assetPath).isEmpty;
 
   bool get isPlaygroundLocked {
     final c = _config;

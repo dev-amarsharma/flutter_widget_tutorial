@@ -241,12 +241,16 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
               _SettingsRow(
                 icon: Icons.workspace_premium_rounded,
                 color: GlowColors.gold,
-                title: purchaseService.isPro.value
+                title: purchaseService.hasLastingPro
                     ? 'Pro is active'
-                    : 'Go Pro',
-                subtitle: purchaseService.isPro.value
+                    : purchaseService.passUntil != null
+                        ? 'Day pass active'
+                        : 'Go Pro',
+                subtitle: purchaseService.hasLastingPro
                     ? 'Manage your plan'
-                    : 'All tracks, no ads, unlimited revives',
+                    : purchaseService.passUntil != null
+                        ? 'Until ${formatPassEnd(purchaseService.passUntil!)}'
+                        : 'Try a day pass, or unlock everything',
                 onTap: () {
                   close();
                   showPaywall(context);

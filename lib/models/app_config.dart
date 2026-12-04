@@ -83,6 +83,11 @@ class PremiumConfig {
   final String yearlyProductId;
   final String lifetimeProductId;
 
+  /// One-time purchase that unlocks Pro for [dayPassHours], so people can
+  /// try everything before committing to a plan. Can be bought again.
+  final String dayPassProductId;
+  final int dayPassHours;
+
   /// Older one-time purchase that only removes ads.
   final String removeAdsProductId;
 
@@ -101,6 +106,8 @@ class PremiumConfig {
     this.monthlyProductId = 'pro_monthly',
     this.yearlyProductId = 'pro_yearly',
     this.lifetimeProductId = 'pro_lifetime',
+    this.dayPassProductId = 'pro_day_pass',
+    this.dayPassHours = 24,
     this.removeAdsProductId = 'remove_ads',
     this.freeTrackIds = const [],
     this.freePreviewLessonsPerTrack = 1,
@@ -120,6 +127,9 @@ class PremiumConfig {
       yearlyProductId: json['yearlyProductId'] as String? ?? d.yearlyProductId,
       lifetimeProductId:
           json['lifetimeProductId'] as String? ?? d.lifetimeProductId,
+      dayPassProductId:
+          json['dayPassProductId'] as String? ?? d.dayPassProductId,
+      dayPassHours: json['dayPassHours'] as int? ?? d.dayPassHours,
       removeAdsProductId:
           json['removeAdsProductId'] as String? ?? d.removeAdsProductId,
       freeTrackIds: List<String>.from(
@@ -138,7 +148,8 @@ class PremiumConfig {
     );
   }
 
-  /// Every product that grants Pro.
+  /// Products that grant Pro for as long as they are owned. The day pass
+  /// is not one of them: it grants Pro for a fixed time.
   Set<String> get proProductIds =>
       {monthlyProductId, yearlyProductId, lifetimeProductId};
 }

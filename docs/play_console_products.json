@@ -1,0 +1,175 @@
+{
+  "_notes": [
+    "Google Play Developer API (androidpublisher v3) request bodies for every product the app sells. Package: digimonk.compose.tutorial.",
+    "IDs must match `premium` in assets/app_config.json. Do not rename them.",
+    "Prices are suggestions. Change them freely; the app shows whatever Play returns.",
+    "Subscriptions: POST https://androidpublisher.googleapis.com/androidpublisher/v3/applications/digimonk.compose.tutorial/subscriptions?productId=<productId>&regionsVersion.version=2022/02, then activate each base plan with POST .../subscriptions/<productId>/basePlans/<basePlanId>:activate.",
+    "Free-trial offer: POST .../subscriptions/pro_yearly/basePlans/yearly/offers?offerId=free-trial-7d&regionsVersion.version=2022/02, then :activate it.",
+    "One-time products: POST .../applications/digimonk.compose.tutorial/inappproducts?autoConvertMissingPrices=true. defaultPrice must be in the developer account's default currency (INR assumed here).",
+    "pro_day_pass is a normal one-time (managed) product in Play Console. The app consumes it after granting 24 hours of Pro, so it can be bought again. Do NOT mark it as non-consumable anywhere; there is no such setting for in-app products.",
+    "Google Play subscriptions cannot be shorter than 1 week, which is why the 1-day plan is a one-time product.",
+    "remove_ads already exists and is left unchanged."
+  ],
+  "packageName": "digimonk.compose.tutorial",
+  "subscriptions": [
+    {
+      "packageName": "digimonk.compose.tutorial",
+      "productId": "pro_monthly",
+      "listings": [
+        {
+          "languageCode": "en-US",
+          "title": "Pro Monthly",
+          "description": "All advanced Kotlin & Compose tracks, playground, no ads.",
+          "benefits": [
+            "Every advanced lesson and quiz",
+            "Code playground",
+            "No ads",
+            "Instant quiz revives"
+          ]
+        }
+      ],
+      "basePlans": [
+        {
+          "basePlanId": "monthly",
+          "autoRenewingBasePlanType": {
+            "billingPeriodDuration": "P1M",
+            "gracePeriodDuration": "P7D",
+            "accountHoldDuration": "P30D",
+            "resubscribeState": "RESUBSCRIBE_STATE_ACTIVE",
+            "prorationMode": "SUBSCRIPTION_PRORATION_MODE_CHARGE_ON_NEXT_BILLING_DATE",
+            "legacyCompatible": true
+          },
+          "regionalConfigs": [
+            {
+              "regionCode": "IN",
+              "newSubscriberAvailability": true,
+              "price": { "currencyCode": "INR", "units": "199", "nanos": 0 }
+            },
+            {
+              "regionCode": "US",
+              "newSubscriberAvailability": true,
+              "price": { "currencyCode": "USD", "units": "2", "nanos": 990000000 }
+            }
+          ],
+          "otherRegionsConfig": {
+            "newSubscriberAvailability": true,
+            "usdPrice": { "currencyCode": "USD", "units": "2", "nanos": 990000000 },
+            "eurPrice": { "currencyCode": "EUR", "units": "2", "nanos": 990000000 }
+          }
+        }
+      ]
+    },
+    {
+      "packageName": "digimonk.compose.tutorial",
+      "productId": "pro_yearly",
+      "listings": [
+        {
+          "languageCode": "en-US",
+          "title": "Pro Yearly",
+          "description": "A full year of Pro: every track, playground, no ads.",
+          "benefits": [
+            "Every advanced lesson and quiz",
+            "Code playground",
+            "No ads",
+            "Best value: about 37% off monthly"
+          ]
+        }
+      ],
+      "basePlans": [
+        {
+          "basePlanId": "yearly",
+          "autoRenewingBasePlanType": {
+            "billingPeriodDuration": "P1Y",
+            "gracePeriodDuration": "P7D",
+            "accountHoldDuration": "P30D",
+            "resubscribeState": "RESUBSCRIBE_STATE_ACTIVE",
+            "prorationMode": "SUBSCRIPTION_PRORATION_MODE_CHARGE_ON_NEXT_BILLING_DATE",
+            "legacyCompatible": true
+          },
+          "regionalConfigs": [
+            {
+              "regionCode": "IN",
+              "newSubscriberAvailability": true,
+              "price": { "currencyCode": "INR", "units": "1499", "nanos": 0 }
+            },
+            {
+              "regionCode": "US",
+              "newSubscriberAvailability": true,
+              "price": { "currencyCode": "USD", "units": "19", "nanos": 990000000 }
+            }
+          ],
+          "otherRegionsConfig": {
+            "newSubscriberAvailability": true,
+            "usdPrice": { "currencyCode": "USD", "units": "19", "nanos": 990000000 },
+            "eurPrice": { "currencyCode": "EUR", "units": "19", "nanos": 990000000 }
+          }
+        }
+      ]
+    }
+  ],
+  "subscriptionOffers": [
+    {
+      "packageName": "digimonk.compose.tutorial",
+      "productId": "pro_yearly",
+      "basePlanId": "yearly",
+      "offerId": "free-trial-7d",
+      "phases": [
+        {
+          "recurrenceCount": 1,
+          "duration": "P7D",
+          "regionalConfigs": [
+            { "regionCode": "IN", "free": {} },
+            { "regionCode": "US", "free": {} }
+          ],
+          "otherRegionsConfig": { "free": {} }
+        }
+      ],
+      "targeting": {
+        "acquisitionRule": {
+          "scope": { "anySubscriptionInApp": {} }
+        }
+      },
+      "regionalConfigs": [
+        { "regionCode": "IN", "newSubscriberAvailability": true },
+        { "regionCode": "US", "newSubscriberAvailability": true }
+      ],
+      "otherRegionsConfig": { "otherRegionsNewSubscriberAvailability": true }
+    }
+  ],
+  "inAppProducts": [
+    {
+      "packageName": "digimonk.compose.tutorial",
+      "sku": "pro_day_pass",
+      "status": "active",
+      "purchaseType": "managedUser",
+      "defaultLanguage": "en-US",
+      "defaultPrice": { "priceMicros": "29000000", "currency": "INR" },
+      "prices": {
+        "US": { "priceMicros": "990000", "currency": "USD" }
+      },
+      "listings": {
+        "en-US": {
+          "title": "Pro Day Pass",
+          "description": "24 hours of full Pro access. One-time payment, no renewal. Buy again to add 24 hours."
+        }
+      }
+    },
+    {
+      "packageName": "digimonk.compose.tutorial",
+      "sku": "pro_lifetime",
+      "status": "active",
+      "purchaseType": "managedUser",
+      "defaultLanguage": "en-US",
+      "defaultPrice": { "priceMicros": "2999000000", "currency": "INR" },
+      "prices": {
+        "US": { "priceMicros": "39990000", "currency": "USD" }
+      },
+      "listings": {
+        "en-US": {
+          "title": "Pro Lifetime",
+          "description": "Unlock Pro forever with a single payment: every track, the code playground, no ads."
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Pro plans: Play Console setup
 
 The app sells **Pro**, which unlocks the advanced tracks, removes ads, gives
-instant quiz revives and opens the code playground. Pro is offered three
+instant quiz revives and opens the code playground. Pro is offered four
 ways. The product IDs below must match `premium` in
 `assets/app_config.json` exactly.
 
@@ -10,6 +10,12 @@ ways. The product IDs below must match `premium` in
 | Monthly | Subscription | `pro_monthly` | auto-renewing, billing period 1 month |
 | Yearly | Subscription | `pro_yearly` | auto-renewing, billing period 1 year |
 | Lifetime | One-time product (in-app) | `pro_lifetime` | — |
+| Day pass (24 h) | One-time product (in-app), consumed by the app | `pro_day_pass` | — |
+
+**Fast setup:** `docs/play_console_products.json` holds every product as a
+Google Play Developer API request body (listings, base plans, prices,
+the 7-day yearly trial). Paste it to an automation agent or use it with the
+API directly. Its `_notes` list the endpoints.
 
 The older `remove_ads` one-time product keeps working for people who bought
 it (it removes ads only, it does not unlock Pro). See
@@ -36,6 +42,21 @@ Package: `digimonk.compose.tutorial`
 
 1. **Monetize with Play → Products → In-app products → Create product**.
 2. Product ID `pro_lifetime`, name "Pro Lifetime", set a price, **Activate**.
+
+## 2b. Day pass (one-time product)
+
+Google Play subscriptions are at least one week long, so the "try it for a
+day" plan is a one-time product:
+
+1. **Monetize with Play → Products → In-app products → Create product**.
+2. Product ID `pro_day_pass`, name "Pro Day Pass", a low price (e.g. ₹29),
+   **Activate**.
+
+The app consumes the purchase after recording 24 hours of Pro on the
+device, so the user can buy it again; buying during an active pass adds 24
+hours. The length comes from `dayPassHours` in `app_config.json`. Because it
+is consumed, a day pass is not restored after reinstalling the app or on
+another device.
 
 ## 3. Pricing guidance
 
@@ -81,7 +102,13 @@ Edit `premium` in `assets/app_config.json`:
 | `freeTrackIds` | Tracks everyone can study (IDs from `topics_manifest.json`) |
 | `freePreviewLessonsPerTrack` | First lessons of each Pro track that stay free |
 | `lockCodePlayground` | Whether the code playground needs Pro |
+| `dayPassProductId`, `dayPassHours` | The day pass product and how long it lasts |
 | `privacyPolicyUrl`, `termsUrl` | Shown as links on the paywall when set |
 
 Locked lessons still show their title and overview as a free preview, then
 ask the user to unlock.
+
+Separately, every lesson opens only after its `prerequisites` (in
+`topics_manifest.json`) are finished, for free and Pro users alike. Lesson of
+the Day, the daily challenge and track quizzes only use lessons the user can
+open.

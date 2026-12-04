@@ -34,13 +34,18 @@ class DailyChallengeService {
 
   /// Loads 5 questions from non-legacy catalog items, seeded by day-of-year
   /// so the same 5 questions are offered all day.
+  /// Picks today's questions from the lessons [include] allows (all
+  /// lessons when it is null).
   Future<List<QuizQuestion>> loadQuestions(
-      List<CatalogSection> sections) async {
+    List<CatalogSection> sections, {
+    bool Function(CatalogItem item)? include,
+  }) async {
     final allQuestions = <QuizQuestion>[];
 
     for (final section in sections) {
       for (final item in section.items) {
         if (item.isLegacy) continue;
+        if (include != null && !include(item)) continue;
         try {
           final data = await rootBundle.loadString(item.quizAssetPath);
           final list = jsonDecode(data) as List<dynamic>;

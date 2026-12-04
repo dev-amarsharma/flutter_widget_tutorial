@@ -13,6 +13,8 @@
     "monthlyProductId": "pro_monthly",
     "yearlyProductId": "pro_yearly",
     "lifetimeProductId": "pro_lifetime",
+    "dayPassProductId": "pro_day_pass",
+    "dayPassHours": 24,
     "removeAdsProductId": "remove_ads",
     "freeTrackIds": [
       "kotlin_foundations",

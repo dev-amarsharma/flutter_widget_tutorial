@@ -14,9 +14,11 @@ const String removeAdsProductId = 'remove_ads';
 
 const String _ownedKey = 'owned_product_ids';
 const String _legacyAdsRemovedKey = 'ads_removed';
+const String _passUntilKey = 'pro_pass_until_ms';
+const String _passPurchasesKey = 'pro_pass_purchase_ids';
 
 /// The plans offered on the paywall.
-enum ProPlan { monthly, yearly, lifetime }
+enum ProPlan { monthly, yearly, lifetime, dayPass }
 
 /// A plan with its store price, ready to show and buy.
 class PlanOffer {
@@ -41,7 +43,8 @@ class PlanOffer {
     this.trialLabel,
   });
 
-  bool get isSubscription => plan != ProPlan.lifetime;
+  bool get isSubscription =>
+      plan == ProPlan.monthly || plan == ProPlan.yearly;
 }
 
 /// Result of asking the store for the plans.
@@ -85,6 +88,14 @@ class PurchaseService {
   StreamSubscription<List<PurchaseDetails>>? _subscription;
   Set<String> _owned = {};
 
+  /// End of the current day pass, if one was bought.
+  DateTime? _passUntil;
+  Timer? _passTimer;
+
+  /// Day-pass purchases already turned into time, so a purchase that is
+  /// delivered twice is not counted twice.
+  List<String> _passPurchaseIds = [];
+
   /// The active Google Play subscription, needed to switch plans.
   GooglePlayPurchaseDetails? _activeSubscription;
 
@@ -93,19 +104,31 @@ class PurchaseService {
   bool get _storeSupported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
-  /// The Pro plan the user currently owns, strongest first.
+  /// The Pro plan the user currently has, strongest first.
   ProPlan? get activePlan {
     final c = _config;
     if (_owned.contains(c.lifetimeProductId)) return ProPlan.lifetime;
     if (_owned.contains(c.yearlyProductId)) return ProPlan.yearly;
     if (_owned.contains(c.monthlyProductId)) return ProPlan.monthly;
+    if (passUntil != null) return ProPlan.dayPass;
     return null;
   }
+
+  /// End of the active day pass, or null when there is none.
+  DateTime? get passUntil {
+    final until = _passUntil;
+    return until != null && until.isAfter(DateTime.now()) ? until : null;
+  }
+
+  /// True for subscriptions and lifetime, false for a day pass alone.
+  bool get hasLastingPro =>
+      _config.enabled && _owned.any(_config.proProductIds.contains);
 
   String productIdOf(ProPlan plan) => switch (plan) {
         ProPlan.monthly => _config.monthlyProductId,
         ProPlan.yearly => _config.yearlyProductId,
         ProPlan.lifetime => _config.lifetimeProductId,
+        ProPlan.dayPass => _config.dayPassProductId,
       };
 
   Future<void> init() async {
@@ -114,6 +137,10 @@ class PurchaseService {
     if (prefs.getBool(_legacyAdsRemovedKey) ?? false) {
       _owned.add(_config.removeAdsProductId);
     }
+    final passMs = prefs.getInt(_passUntilKey);
+    _passUntil =
+        passMs == null ? null : DateTime.fromMillisecondsSinceEpoch(passMs);
+    _passPurchaseIds = prefs.getStringList(_passPurchasesKey) ?? [];
     _apply();
 
     if (!_storeSupported) return;
@@ -127,8 +154,58 @@ class PurchaseService {
 
   void _apply() {
     final c = _config;
-    isPro.value = c.enabled && _owned.any(c.proProductIds.contains);
+    final pass = passUntil;
+    isPro.value = hasLastingPro || (c.enabled && pass != null);
     adsRemoved.value = isPro.value || _owned.contains(c.removeAdsProductId);
+
+    // Turn Pro off by itself when the day pass runs out.
+    _passTimer?.cancel();
+    if (pass != null) {
+      _passTimer = Timer(
+        pass.difference(DateTime.now()) + const Duration(seconds: 1),
+        _apply,
+      );
+    }
+  }
+
+  /// Adds [_config.dayPassHours] of Pro for a day-pass purchase. Time is
+  /// counted from the purchase, or from the end of a pass that is still
+  /// running, so buying again while active extends it.
+  Future<void> _grantPass(PurchaseDetails purchase) async {
+    final key = purchase.purchaseID ??
+        purchase.verificationData.serverVerificationData;
+    if (_passPurchaseIds.contains(key)) return;
+
+    final now = DateTime.now();
+    final boughtMs = int.tryParse(purchase.transactionDate ?? '');
+    var start = boughtMs == null
+        ? now
+        : DateTime.fromMillisecondsSinceEpoch(boughtMs);
+    if (start.isAfter(now)) start = now;
+    final running = passUntil;
+    if (running != null && running.isAfter(start)) start = running;
+
+    _passUntil = start.add(Duration(hours: _config.dayPassHours));
+    _passPurchaseIds = [..._passPurchaseIds, key];
+    if (_passPurchaseIds.length > 50) {
+      _passPurchaseIds = _passPurchaseIds.sublist(_passPurchaseIds.length - 50);
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_passUntilKey, _passUntil!.millisecondsSinceEpoch);
+    await prefs.setStringList(_passPurchasesKey, _passPurchaseIds);
+    _apply();
+  }
+
+  /// Consumes a day pass so it can be bought again. Consuming also
+  /// acknowledges it, so Google does not refund it.
+  Future<void> _consume(PurchaseDetails purchase) async {
+    try {
+      await InAppPurchase.instance
+          .getPlatformAddition<InAppPurchaseAndroidPlatformAddition>()
+          .consumePurchase(purchase);
+    } catch (e) {
+      debugPrint('Could not consume day pass: $e');
+    }
   }
 
   Future<void> _saveOwned(Set<String> owned) async {
@@ -142,8 +219,11 @@ class PurchaseService {
     );
   }
 
-  Set<String> get _knownProductIds =>
-      {..._config.proProductIds, _config.removeAdsProductId};
+  Set<String> get _knownProductIds => {
+        ..._config.proProductIds,
+        _config.removeAdsProductId,
+        _config.dayPassProductId,
+      };
 
   /// Asks Google Play what the user owns right now. Returns null when the
   /// store could not answer (offline, no Play account); the cache is kept.
@@ -163,6 +243,13 @@ class PurchaseService {
         if (wrapper.purchaseState != PurchaseStateWrapper.purchased) continue;
         final ids = wrapper.products.where(_knownProductIds.contains);
         if (ids.isEmpty) continue;
+        if (ids.contains(_config.dayPassProductId)) {
+          // A pass that was paid for but not consumed yet (for example the
+          // app closed mid-purchase): grant it now, then consume it.
+          await _grantPass(purchase);
+          await _consume(purchase);
+          continue;
+        }
         owned.addAll(ids);
         if (ids.any((id) =>
             id == _config.monthlyProductId || id == _config.yearlyProductId)) {
@@ -189,6 +276,11 @@ class PurchaseService {
         if (purchase.pendingCompletePurchase) {
           await InAppPurchase.instance.completePurchase(purchase);
         }
+        continue;
+      }
+
+      if (id == _config.dayPassProductId) {
+        await _onPassUpdate(purchase);
         continue;
       }
 
@@ -222,6 +314,32 @@ class PurchaseService {
       if (purchase.pendingCompletePurchase) {
         await InAppPurchase.instance.completePurchase(purchase);
       }
+    }
+  }
+
+  Future<void> _onPassUpdate(PurchaseDetails purchase) async {
+    final id = purchase.productID;
+    switch (purchase.status) {
+      case PurchaseStatus.pending:
+        lastEvent.value = PurchaseEvent(
+          PurchaseOutcome.pending,
+          productId: id,
+          message: 'Payment pending. Your day pass starts as soon as Google '
+              'Play confirms it.',
+        );
+      case PurchaseStatus.purchased:
+      case PurchaseStatus.restored:
+        await _grantPass(purchase);
+        await _consume(purchase);
+        lastEvent.value = PurchaseEvent(PurchaseOutcome.purchased, productId: id);
+      case PurchaseStatus.canceled:
+        lastEvent.value = PurchaseEvent(PurchaseOutcome.canceled, productId: id);
+      case PurchaseStatus.error:
+        lastEvent.value = PurchaseEvent(
+          PurchaseOutcome.error,
+          productId: id,
+          message: _friendlyError(purchase.error),
+        );
     }
   }
 
@@ -295,9 +413,14 @@ class PurchaseService {
       } else {
         param = PurchaseParam(productDetails: offer.product);
       }
+      // The day pass is consumed by this service once it is granted
+      // (autoConsume off), so a crash in between cannot lose it.
       // Subscriptions are bought with buyNonConsumable too.
-      final started =
-          await InAppPurchase.instance.buyNonConsumable(purchaseParam: param);
+      final started = offer.plan == ProPlan.dayPass
+          ? await InAppPurchase.instance
+              .buyConsumable(purchaseParam: param, autoConsume: false)
+          : await InAppPurchase.instance
+              .buyNonConsumable(purchaseParam: param);
       if (!started) {
         lastEvent.value = PurchaseEvent(
           PurchaseOutcome.error,
@@ -348,12 +471,42 @@ class PurchaseService {
   @visibleForTesting
   Future<void> debugSetOwned(Set<String> owned) => _saveOwned(owned);
 
+  /// Test and preview hook: sets the day pass end without a store.
+  @visibleForTesting
+  void debugSetPassUntil(DateTime? until) {
+    _passUntil = until;
+    _apply();
+  }
+
+  /// Test hook: grants a day pass as if [purchase] had just arrived.
+  @visibleForTesting
+  Future<void> debugGrantPass(PurchaseDetails purchase) => _grantPass(purchase);
+
   void dispose() {
+    _passTimer?.cancel();
     _subscription?.cancel();
     adsRemoved.dispose();
     isPro.dispose();
     lastEvent.dispose();
   }
+}
+
+/// "today, 5:30 PM", "tomorrow, 9:05 AM" or "12 Mar, 8:00 PM".
+String formatPassEnd(DateTime end, {DateTime? now}) {
+  final current = now ?? DateTime.now();
+  final today = DateTime(current.year, current.month, current.day);
+  final day = DateTime(end.year, end.month, end.day);
+  final hour = end.hour % 12 == 0 ? 12 : end.hour % 12;
+  final time = '$hour:${end.minute.toString().padLeft(2, '0')} '
+      '${end.hour < 12 ? 'AM' : 'PM'}';
+  final diff = day.difference(today).inDays;
+  if (diff == 0) return 'today, $time';
+  if (diff == 1) return 'tomorrow, $time';
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
+  return '${end.day} ${months[end.month - 1]}, $time';
 }
 
 /// Picks the offer to show for [plan] from the store's product entries.

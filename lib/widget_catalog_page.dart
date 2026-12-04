@@ -113,11 +113,25 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
     );
   }
 
+  /// Whether the user may see this lesson's content (and its quiz
+  /// questions): everything except Pro lessons they have not unlocked.
+  bool _isUnlockedContent(CatalogItem item) => !premiumAccess.isTopicLocked(
+        topicId: item.topicId,
+        assetPath: item.assetPath,
+      );
+
   /// Start quiz for a category
   Future<void> _startCategoryQuiz(CatalogSection section) async {
-    final items = section.items;
+    final items = section.items.where(_isUnlockedContent).toList();
     final categoryName = section.title;
     final accent = BranchStyle.of(section).color;
+
+    if (items.isEmpty) {
+      // A Pro branch with nothing free to quiz on.
+      await showPaywall(context);
+      if (mounted) setState(() {});
+      return;
+    }
 
     if (!mounted) return;
     final hasInternet = await _checkConnectivity();
@@ -217,6 +231,7 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
 
       final questions = await dailyChallengeService.loadQuestions(
         _catalogSections,
+        include: _isUnlockedContent,
       );
 
       if (!mounted) return;
@@ -280,6 +295,12 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
       final lotd = await lessonOfDayService.getLessonOfDay(
         sections,
         isRead: performanceService.isRead,
+        // Only lessons the user can open now: free (or Pro owned) and with
+        // the earlier lessons done.
+        isAvailable: (item) => premiumAccess.isOpen(
+          topicId: item.topicId,
+          assetPath: item.assetPath,
+        ),
       );
       if (!mounted) return;
       setState(() {
@@ -404,7 +425,10 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
       for (final item in section.items) {
         final key = item.topicId ?? item.assetPath;
         if (!seenIds.add(key) || item.isLegacy) continue;
-        if (!_isRead(item) && _prerequisitesMet(item) && _matchesFilters(item)) {
+        if (!_isRead(item) &&
+            _prerequisitesMet(item) &&
+            _isUnlockedContent(item) &&
+            _matchesFilters(item)) {
           items.add(item);
         }
       }

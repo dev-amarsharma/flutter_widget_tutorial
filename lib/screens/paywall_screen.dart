@@ -192,7 +192,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isPro = purchaseService.isPro.value;
+    // A day pass alone still sees the plans, to keep Pro after it ends.
+    final isPro = purchaseService.hasLastingPro;
     return Scaffold(
       body: GlowBackground(
         accent: GlowColors.gold,
@@ -264,6 +265,16 @@ class _PaywallScreenState extends State<PaywallScreen> {
               const SizedBox(height: 20),
               const _BenefitList(),
               const SizedBox(height: 22),
+              if (purchaseService.passUntil != null) ...[
+                _Notice(
+                  icon: Icons.timer_rounded,
+                  color: GlowColors.gold,
+                  text: 'Your day pass is active until '
+                      '${formatPassEnd(purchaseService.passUntil!)}. Pick a '
+                      'plan to keep Pro after that.',
+                ),
+                const SizedBox(height: 14),
+              ],
               if (_pendingMessage != null) ...[
                 _Notice(
                   icon: Icons.hourglass_top_rounded,
@@ -291,6 +302,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 for (final plan in const [
                   ProPlan.yearly,
                   ProPlan.monthly,
+                  ProPlan.dayPass,
                   ProPlan.lifetime,
                 ])
                   if (offers[plan] != null)
@@ -344,6 +356,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
       ProPlan.lifetime => 'Unlock forever · ${offer.price}',
       ProPlan.yearly => 'Get Pro · ${offer.price}/year',
       ProPlan.monthly => 'Get Pro · ${offer.price}/month',
+      ProPlan.dayPass => purchaseService.passUntil != null
+          ? 'Add 24 hours · ${offer.price}'
+          : 'Try Pro for 24 hours · ${offer.price}',
     };
   }
 }
@@ -497,17 +512,20 @@ class _PlanCard extends StatelessWidget {
       ProPlan.yearly => ('Yearly', '/ year'),
       ProPlan.monthly => ('Monthly', '/ month'),
       ProPlan.lifetime => ('Lifetime', 'once'),
+      ProPlan.dayPass => ('Day pass', '24 hours'),
     };
     final detail = switch (offer.plan) {
       ProPlan.yearly => _perMonth(offer),
       ProPlan.monthly => 'Cancel anytime',
       ProPlan.lifetime => 'Pay once, keep Pro forever',
+      ProPlan.dayPass => 'Try everything for a day. No renewal.',
     };
     final badge = switch (offer.plan) {
       ProPlan.yearly =>
         savingsPercent != null ? 'SAVE $savingsPercent%' : 'BEST VALUE',
       ProPlan.lifetime => 'NO RENEWALS',
       ProPlan.monthly => null,
+      ProPlan.dayPass => 'TRY IT',
     };
 
     return Pressable(
@@ -623,8 +641,12 @@ class _FinePrint extends StatelessWidget {
                 'cancel. Cancel anytime in Google Play > Payments & '
                 'subscriptions.',
           ].join(' ')
-        : 'One-time payment of ${offer.price} through Google Play. '
-            'No subscription and no renewals.';
+        : offer.plan == ProPlan.dayPass
+            ? 'One-time payment of ${offer.price} through Google Play. Pro '
+                'is unlocked for 24 hours from purchase and then ends by '
+                'itself. Nothing renews. Buying again adds another 24 hours.'
+            : 'One-time payment of ${offer.price} through Google Play. '
+                'No subscription and no renewals.';
     return Text(
       text,
       textAlign: TextAlign.center,
@@ -731,6 +753,9 @@ class _ProActiveView extends StatelessWidget {
       ProPlan.lifetime => 'Lifetime Pro. Thank you for your support!',
       ProPlan.yearly => 'Yearly plan · renews through Google Play',
       ProPlan.monthly => 'Monthly plan · renews through Google Play',
+      ProPlan.dayPass => purchaseService.passUntil == null
+          ? 'Day pass'
+          : 'Day pass · until ${formatPassEnd(purchaseService.passUntil!)}',
       null => 'Pro is active on this device.',
     };
     return ListView(

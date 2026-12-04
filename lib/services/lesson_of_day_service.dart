@@ -11,7 +11,13 @@ class LessonOfDayService {
       required String? topicId,
       required String assetPath,
     }) isRead,
+    bool Function(CatalogItem item)? isAvailable,
   }) async {
+    bool canPick(CatalogItem item) =>
+        !item.isLegacy &&
+        !isRead(topicId: item.topicId, assetPath: item.assetPath) &&
+        (isAvailable?.call(item) ?? true);
+
     final today = _todayString();
     final prefs = await SharedPreferences.getInstance();
 
@@ -20,7 +26,12 @@ class LessonOfDayService {
       if (savedAsset != null) {
         for (final section in sections) {
           for (final item in section.items) {
-            if (item.assetPath == savedAsset) return item;
+            // Today's pick stays, unless it was finished or is now out of
+            // reach (for example a Pro lesson after the day pass ended).
+            if (item.assetPath == savedAsset &&
+                (isAvailable?.call(item) ?? true)) {
+              return item;
+            }
           }
         }
       }
@@ -29,10 +40,7 @@ class LessonOfDayService {
     final unread = <CatalogItem>[];
     for (final section in sections) {
       for (final item in section.items) {
-        if (item.isLegacy) continue;
-        if (!isRead(topicId: item.topicId, assetPath: item.assetPath)) {
-          unread.add(item);
-        }
+        if (canPick(item)) unread.add(item);
       }
     }
 

@@ -141,6 +141,26 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
         assetPath: widget.assetPath,
       );
 
+  /// Earlier lessons that must be finished before this one opens. Pro
+  /// lessons show their Pro preview instead, so this is empty for them.
+  List<String> get _missingPrerequisites => _locked
+      ? const []
+      : premiumAccess.missingPrerequisites(
+          topicId: _topicId,
+          assetPath: widget.assetPath,
+        );
+
+  bool get _orderLocked => _missingPrerequisites.isNotEmpty;
+
+  /// The lessons to finish first, in order, once their details are loaded.
+  List<TopicMetadata> get _lessonsToFinish {
+    final missing = _missingPrerequisites;
+    return [
+      for (final id in missing)
+        ..._prerequisiteTopics.where((t) => t.id == id),
+    ];
+  }
+
   void _onProChanged() {
     if (mounted) setState(() {});
   }
@@ -171,6 +191,7 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
 
   Future<void> _markRead() async {
     if (_locked) return _unlock();
+    if (_orderLocked) return;
     final before = XpSnapshot();
     await widget.onMarkAsRead(widget.assetPath, topicId: _topicId);
     if (!mounted) return;
@@ -185,6 +206,7 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
 
   Future<void> _startQuiz() async {
     if (_locked) return _unlock();
+    if (_orderLocked) return;
     // Check internet connection
     final connectivityResult = await Connectivity().checkConnectivity();
     if (connectivityResult.contains(ConnectivityResult.none)) {
@@ -446,6 +468,8 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
                           ? quizScore == null
                               ? 'You have finished this lesson'
                               : 'Finished · best quiz score $quizScore%'
+                          : _orderLocked
+                              ? 'Locked · finish the earlier lessons first'
                           : 'Read to the end and claim '
                               '+${PerformanceService.xpPerLesson} XP',
                       style: GlowText.caption(size: 14),
@@ -471,6 +495,11 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
                             child: CircularProgressIndicator(color: accent),
                           ),
                         )
+                      : _orderLocked
+                          ? EntranceAnimation(
+                              index: 2,
+                              child: _buildOrderLock(),
+                            )
                       : EntranceAnimation(
                           index: 2,
                           child: Column(
@@ -513,8 +542,104 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
     );
   }
 
+  Widget _buildOrderLock() {
+    final lessons = _lessonsToFinish;
+    return GlassCard(
+      accent: widget.accent,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              IconTile(
+                icon: Icons.lock_rounded,
+                color: widget.accent,
+                filled: true,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  'Finish the earlier lessons first',
+                  style: GlowText.title(size: 18),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'This lesson builds on what comes before it. Complete these and '
+            'it unlocks:',
+            style: GlowText.caption(size: 13.5),
+          ),
+          const SizedBox(height: 12),
+          for (final topic in lessons)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Pressable(
+                onTap: () => _openTopic(topic),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+                  decoration: BoxDecoration(
+                    color: GlowColors.moss.withValues(alpha: 0.7),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: GlowColors.border),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.radio_button_unchecked_rounded,
+                        size: 20,
+                        color: GlowColors.mistMuted,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          topic.title,
+                          style: GlowText.body(
+                            size: 14.5,
+                            weight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      if (premiumAccess.isTopicLocked(topicId: topic.id))
+                        const Padding(
+                          padding: EdgeInsets.only(right: 6),
+                          child: ProBadge(compact: true),
+                        ),
+                      const Icon(
+                        Icons.chevron_right_rounded,
+                        color: GlowColors.mistMuted,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildActionBar(bool isRead) {
     final accent = widget.accent;
+    if (_orderLocked) {
+      final lessons = _lessonsToFinish;
+      return Container(
+        padding: const EdgeInsets.fromLTRB(18, 12, 18, 10),
+        decoration: BoxDecoration(
+          color: GlowColors.deepNight.withValues(alpha: 0.95),
+          border: const Border(top: BorderSide(color: GlowColors.border)),
+        ),
+        child: GlowButton(
+          label: lessons.isEmpty
+              ? 'Finish earlier lessons'
+              : 'Start: ${lessons.first.title}',
+          icon: Icons.arrow_forward_rounded,
+          color: accent,
+          onPressed: lessons.isEmpty ? null : () => _openTopic(lessons.first),
+        ),
+      );
+    }
     if (_locked) {
       return Container(
         padding: const EdgeInsets.fromLTRB(18, 12, 18, 10),

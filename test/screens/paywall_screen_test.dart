@@ -82,6 +82,7 @@ void main() {
                   trial: '7-day free trial',
                 ),
                 ProPlan.lifetime: _offer(ProPlan.lifetime, '₹2,999', 2999),
+                ProPlan.dayPass: _offer(ProPlan.dayPass, '₹29', 29),
               }),
             );
             expect(tester.takeException(), isNull);
@@ -102,6 +103,11 @@ void main() {
             await tester.pump(const Duration(milliseconds: 300));
             expect(find.text('Unlock forever · ₹2,999'), findsOneWidget);
             expect(find.textContaining('No subscription'), findsOneWidget);
+
+            await tester.tap(find.text('Day pass'));
+            await tester.pump(const Duration(milliseconds: 300));
+            expect(find.text('Try Pro for 24 hours · ₹29'), findsOneWidget);
+            expect(find.textContaining('ends by itself'), findsOneWidget);
           }));
 
   testWidgets('explains when the store has no plans',
@@ -114,6 +120,26 @@ void main() {
             expect(tester.takeException(), isNull);
             expect(find.text('Store offline.'), findsOneWidget);
             expect(find.text('Try again'), findsOneWidget);
+          }));
+
+  testWidgets('a day pass holder still sees the plans',
+      (tester) => ignoringFontErrors(() async {
+            await purchaseService.debugSetOwned({});
+            purchaseService.debugSetPassUntil(
+              DateTime.now().add(const Duration(hours: 5)),
+            );
+            addTearDown(() => purchaseService.debugSetPassUntil(null));
+            await pumpPaywall(
+              tester,
+              () async => OffersResult({
+                ProPlan.monthly: _offer(ProPlan.monthly, '₹199', 199),
+                ProPlan.dayPass: _offer(ProPlan.dayPass, '₹29', 29),
+              }),
+            );
+            expect(tester.takeException(), isNull);
+            expect(find.textContaining('day pass is active until'),
+                findsOneWidget);
+            expect(find.text("You're Pro"), findsNothing);
           }));
 
   testWidgets('shows the active plan to Pro users',
