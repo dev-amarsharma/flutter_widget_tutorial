@@ -1,0 +1,237 @@
+{
+  "_notes": [
+    "Google Play Developer API (androidpublisher v3) request bodies for the four Pro products. Package: digimonk.flutter.tutorial (applicationId in android/app/build.gradle.kts).",
+    "Product IDs must match `premium` in assets/app_config.json. Do not rename them.",
+    "PRICES ARE SUGGESTIONS ONLY: day pass INR 29 / USD 0.99, monthly INR 199 / USD 2.99, yearly INR 1,499 / USD 19.99, lifetime INR 2,999 / USD 39.99. Change them freely; the app shows whatever Google Play returns.",
+    "Subscriptions: POST https://androidpublisher.googleapis.com/androidpublisher/v3/applications/digimonk.flutter.tutorial/subscriptions?productId=<productId>&regionsVersion.version=2022/02 with the body, then activate the base plan: POST .../subscriptions/<productId>/basePlans/<basePlanId>:activate.",
+    "Free trial: POST .../subscriptions/pro_yearly/basePlans/yearly/offers?offerId=free-trial-7d&regionsVersion.version=2022/02 with the subscriptionOffers entry, then POST .../offers/free-trial-7d:activate.",
+    "One-time products: POST .../applications/digimonk.flutter.tutorial/inappproducts?autoConvertMissingPrices=true with each inAppProducts entry. defaultPrice must be in the developer account's default currency (INR assumed here).",
+    "pro_day_pass is a normal one-time (managed) product. The app consumes it only after saving 24 hours of Pro on the device, so it can be bought again; buying during an active pass adds 24 hours.",
+    "Google Play subscriptions cannot be shorter than one week, which is why the 24-hour plan is a one-time product.",
+    "This branch has never sold a remove_ads product, so none is defined here. The app still honours one (ads only, no Pro) if it is ever added with that ID."
+  ],
+  "packageName": "digimonk.flutter.tutorial",
+  "subscriptions": [
+    {
+      "packageName": "digimonk.flutter.tutorial",
+      "productId": "pro_monthly",
+      "listings": [
+        {
+          "languageCode": "en-US",
+          "title": "Flutter Pro Monthly",
+          "description": "All advanced Flutter tracks and quizzes, no ads.",
+          "benefits": [
+            "Every advanced Flutter lesson",
+            "All branch quizzes",
+            "No ads",
+            "Instant quiz revives"
+          ]
+        }
+      ],
+      "basePlans": [
+        {
+          "basePlanId": "monthly",
+          "autoRenewingBasePlanType": {
+            "billingPeriodDuration": "P1M",
+            "gracePeriodDuration": "P7D",
+            "accountHoldDuration": "P30D",
+            "resubscribeState": "RESUBSCRIBE_STATE_ACTIVE",
+            "prorationMode": "SUBSCRIPTION_PRORATION_MODE_CHARGE_ON_NEXT_BILLING_DATE",
+            "legacyCompatible": true
+          },
+          "regionalConfigs": [
+            {
+              "regionCode": "IN",
+              "newSubscriberAvailability": true,
+              "price": {
+                "currencyCode": "INR",
+                "units": "199",
+                "nanos": 0
+              }
+            },
+            {
+              "regionCode": "US",
+              "newSubscriberAvailability": true,
+              "price": {
+                "currencyCode": "USD",
+                "units": "2",
+                "nanos": 990000000
+              }
+            }
+          ],
+          "otherRegionsConfig": {
+            "newSubscriberAvailability": true,
+            "usdPrice": {
+              "currencyCode": "USD",
+              "units": "2",
+              "nanos": 990000000
+            },
+            "eurPrice": {
+              "currencyCode": "EUR",
+              "units": "2",
+              "nanos": 990000000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "packageName": "digimonk.flutter.tutorial",
+      "productId": "pro_yearly",
+      "listings": [
+        {
+          "languageCode": "en-US",
+          "title": "Flutter Pro Yearly",
+          "description": "A year of Flutter Pro: every track and quiz, no ads.",
+          "benefits": [
+            "Every advanced Flutter lesson",
+            "All branch quizzes",
+            "No ads",
+            "7-day free trial for new subscribers"
+          ]
+        }
+      ],
+      "basePlans": [
+        {
+          "basePlanId": "yearly",
+          "autoRenewingBasePlanType": {
+            "billingPeriodDuration": "P1Y",
+            "gracePeriodDuration": "P7D",
+            "accountHoldDuration": "P30D",
+            "resubscribeState": "RESUBSCRIBE_STATE_ACTIVE",
+            "prorationMode": "SUBSCRIPTION_PRORATION_MODE_CHARGE_ON_NEXT_BILLING_DATE",
+            "legacyCompatible": true
+          },
+          "regionalConfigs": [
+            {
+              "regionCode": "IN",
+              "newSubscriberAvailability": true,
+              "price": {
+                "currencyCode": "INR",
+                "units": "1499",
+                "nanos": 0
+              }
+            },
+            {
+              "regionCode": "US",
+              "newSubscriberAvailability": true,
+              "price": {
+                "currencyCode": "USD",
+                "units": "19",
+                "nanos": 990000000
+              }
+            }
+          ],
+          "otherRegionsConfig": {
+            "newSubscriberAvailability": true,
+            "usdPrice": {
+              "currencyCode": "USD",
+              "units": "19",
+              "nanos": 990000000
+            },
+            "eurPrice": {
+              "currencyCode": "EUR",
+              "units": "19",
+              "nanos": 990000000
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "subscriptionOffers": [
+    {
+      "packageName": "digimonk.flutter.tutorial",
+      "productId": "pro_yearly",
+      "basePlanId": "yearly",
+      "offerId": "free-trial-7d",
+      "phases": [
+        {
+          "recurrenceCount": 1,
+          "duration": "P7D",
+          "regionalConfigs": [
+            {
+              "regionCode": "IN",
+              "free": {}
+            },
+            {
+              "regionCode": "US",
+              "free": {}
+            }
+          ],
+          "otherRegionsConfig": {
+            "free": {}
+          }
+        }
+      ],
+      "targeting": {
+        "acquisitionRule": {
+          "scope": {
+            "anySubscriptionInApp": {}
+          }
+        }
+      },
+      "regionalConfigs": [
+        {
+          "regionCode": "IN",
+          "newSubscriberAvailability": true
+        },
+        {
+          "regionCode": "US",
+          "newSubscriberAvailability": true
+        }
+      ],
+      "otherRegionsConfig": {
+        "otherRegionsNewSubscriberAvailability": true
+      }
+    }
+  ],
+  "inAppProducts": [
+    {
+      "packageName": "digimonk.flutter.tutorial",
+      "sku": "pro_day_pass",
+      "status": "active",
+      "purchaseType": "managedUser",
+      "defaultLanguage": "en-US",
+      "defaultPrice": {
+        "priceMicros": "29000000",
+        "currency": "INR"
+      },
+      "prices": {
+        "US": {
+          "priceMicros": "990000",
+          "currency": "USD"
+        }
+      },
+      "listings": {
+        "en-US": {
+          "title": "Flutter Pro Day Pass",
+          "description": "24 hours of full Pro access. One-time payment, no renewal. Buy again to add 24 hours."
+        }
+      }
+    },
+    {
+      "packageName": "digimonk.flutter.tutorial",
+      "sku": "pro_lifetime",
+      "status": "active",
+      "purchaseType": "managedUser",
+      "defaultLanguage": "en-US",
+      "defaultPrice": {
+        "priceMicros": "2999000000",
+        "currency": "INR"
+      },
+      "prices": {
+        "US": {
+          "priceMicros": "39990000",
+          "currency": "USD"
+        }
+      },
+      "listings": {
+        "en-US": {
+          "title": "Flutter Pro Lifetime",
+          "description": "Unlock Flutter Pro forever with one payment: every track and quiz, no ads."
+        }
+      }
+    }
+  ]
+}
