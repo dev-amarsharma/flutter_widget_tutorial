@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'screens/performance_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/interstitial_ad_service.dart';
 import 'services/performance_service.dart';
 import 'widget_catalog_page.dart';
@@ -11,7 +14,7 @@ import 'widgets/banner_ad_widget.dart';
 import 'widgets/custom_dialog.dart';
 import 'widgets/glow_widgets.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Dark, edge-to-edge system bars to match the night-forest theme.
@@ -24,22 +27,63 @@ void main() async {
     ),
   );
 
-  // Initialize Performance Service
+  runApp(const BootApp());
+}
+
+/// Everything the app needs before the home screen can show. Runs behind
+/// the animated splash.
+Future<void> bootstrap() async {
   await performanceService.init();
 
-  // Initialize Mobile Ads SDK
-  await MobileAds.instance.initialize();
-  
-  // Configure test device IDs for testing
-  final RequestConfiguration requestConfiguration = RequestConfiguration(
-    testDeviceIds: ['B4B7D2919335B10A2648BC0F5DF2296C'],
-  );
-  MobileAds.instance.updateRequestConfiguration(requestConfiguration);
-  
-  // Initialize and preload interstitial ad
-  await interstitialAdService.loadInterstitialAd();
-  
-  runApp(const MyApp());
+  // Ads load over the network, so they start in the background instead of
+  // holding the splash.
+  unawaited(_initAds());
+}
+
+Future<void> _initAds() async {
+  try {
+    await MobileAds.instance.initialize();
+    // Configure test device IDs for testing
+    MobileAds.instance.updateRequestConfiguration(
+      RequestConfiguration(testDeviceIds: ['B4B7D2919335B10A2648BC0F5DF2296C']),
+    );
+    // Initialize and preload interstitial ad
+    await interstitialAdService.loadInterstitialAd();
+  } catch (e) {
+    // Ads are optional; the app works without them.
+    debugPrint('Ads could not start: $e');
+  }
+}
+
+/// Shows the splash while [bootstrap] runs, then fades into the app.
+class BootApp extends StatefulWidget {
+  const BootApp({super.key, this.boot = bootstrap});
+
+  final Future<void> Function() boot;
+
+  @override
+  State<BootApp> createState() => _BootAppState();
+}
+
+class _BootAppState extends State<BootApp> {
+  bool _ready = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 450),
+      child: _ready
+          ? const MyApp()
+          : MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: GlowTheme.build(),
+              home: SplashScreen(
+                boot: widget.boot,
+                onReady: () => setState(() => _ready = true),
+              ),
+            ),
+    );
+  }
 }
 
 class MyApp extends StatelessWidget {
