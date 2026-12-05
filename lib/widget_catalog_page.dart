@@ -6,15 +6,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'models/catalog_section.dart';
 import 'models/quiz_question.dart';
+import 'screens/paywall_screen.dart';
 import 'screens/quiz_screen.dart' show QuizScreen, QuizResult;
+import 'screens/settings_screen.dart';
 import 'services/catalog_service.dart';
 import 'services/app_share_service.dart';
 import 'services/performance_service.dart';
+import 'services/premium_access.dart';
+import 'services/purchase_service.dart';
 import 'services/rewarded_ad_service.dart';
 import 'theme/branch_style.dart';
 import 'theme/glow_theme.dart';
 import 'widgets/custom_dialog.dart';
 import 'widgets/glow_widgets.dart';
+import 'widgets/pro_widgets.dart';
 import 'widgets/rewards.dart';
 
 class WidgetCatalogPage extends StatefulWidget {
@@ -84,8 +89,26 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
 
   /// Start quiz for a category
   Future<void> _startCategoryQuiz(CatalogSection section) async {
-    final items = section.items;
+    // Only lessons the user can open right now: not behind Pro and with
+    // the earlier lessons finished.
+    final items = section.items.where(_canOpen).toList();
     final categoryName = section.title;
+
+    if (items.isEmpty) {
+      if (section.items.any(_isProLocked)) {
+        await showPaywall(context, trigger: PaywallTrigger.quiz);
+        if (mounted) setState(() {});
+      } else if (mounted) {
+        showGlowToast(
+          context,
+          message: 'Finish the first lesson of $categoryName to unlock '
+              'its challenge.',
+          icon: Icons.lock_rounded,
+          color: GlowColors.branch(section.colorIndex),
+        );
+      }
+      return;
+    }
 
     // Check internet connectivity first
     if (!mounted) return;
@@ -119,17 +142,19 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
     );
 
     try {
-      // Load rewarded ad before starting quiz
+      // Load the revive video before the quiz starts. Pro revives
+      // without a video, so Pro users skip the download and the wait.
       String? adError;
-      
-      await rewardedAdService.loadRewardedAd(
-        onAdFailed: (error) {
-          adError = error;
-        },
-      );
+      if (!purchaseService.isPro.value) {
+        await rewardedAdService.loadRewardedAd(
+          onAdFailed: (error) {
+            adError = error;
+          },
+        );
 
-      // Wait a bit for ad to load
-      await Future.delayed(const Duration(seconds: 2));
+        // Wait a bit for ad to load
+        await Future.delayed(const Duration(seconds: 2));
+      }
 
       // Load all quiz questions from the category
       final questions = await _loadCategoryQuizQuestions(items);
@@ -204,6 +229,11 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
     _scrollController.addListener(_onScroll);
     _loadCatalogSections();
     _loadScrollOffset();
+    purchaseService.isPro.addListener(_onProChanged);
+  }
+
+  void _onProChanged() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadCatalogSections() async {
@@ -279,6 +309,7 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
   void dispose() {
     _saveTimer?.cancel();
     _saveScrollOffset();
+    purchaseService.isPro.removeListener(_onProChanged);
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     _searchController.dispose();
@@ -316,9 +347,20 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
     return map;
   }
 
-  bool _prerequisitesMet(CatalogItem item) => item.prerequisites.every(
-        (topicId) => performanceService.isRead(topicId: topicId, assetPath: ''),
+  /// Earlier lessons are finished (manifest prerequisites).
+  bool _prerequisitesMet(CatalogItem item) => premiumAccess
+      .missingPrerequisites(topicId: item.topicId, assetPath: item.assetPath)
+      .isEmpty;
+
+  /// Behind Pro for this user.
+  bool _isProLocked(CatalogItem item) => premiumAccess.isTopicLocked(
+        topicId: item.topicId,
+        assetPath: item.assetPath,
       );
+
+  /// Can be opened now: not behind Pro and earlier lessons finished.
+  bool _canOpen(CatalogItem item) =>
+      premiumAccess.isOpen(topicId: item.topicId, assetPath: item.assetPath);
 
   List<CatalogItem> get _continueLearningItems {
     final seenIds = <String>{};
@@ -335,7 +377,10 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
           assetPath: item.assetPath,
         );
         final prerequisitesMet = _prerequisitesMet(item);
-        if (!isRead && prerequisitesMet && _matchesFilters(item)) {
+        if (!isRead &&
+            prerequisitesMet &&
+            !_isProLocked(item) &&
+            _matchesFilters(item)) {
           items.add(item);
         }
       }
@@ -353,7 +398,7 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
       )
       .length;
 
-  Future<void> _confirmClear() async {
+  Future<bool> _confirmClear() async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => CustomDialog(
@@ -370,7 +415,34 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
     );
     if (confirm == true) {
       widget.onClear();
+      return true;
     }
+    return false;
+  }
+
+  Future<void> _openSettings() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => SettingsScreen(onResetProgress: _confirmClear),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _openPaywall() async {
+    await showPaywall(context);
+    if (mounted) setState(() {});
+  }
+
+  /// Day-pass banner, or a Go Pro card for free users.
+  Widget? _buildProCard() {
+    if (!premiumAccess.enabled) return null;
+    final pass = purchaseService.passUntil;
+    if (pass != null && !purchaseService.hasLastingPro) {
+      return DayPassBanner(until: pass, onTap: _openPaywall);
+    }
+    if (purchaseService.isPro.value) return null;
+    return GoProCard(onTap: _openPaywall);
   }
 
   @override
@@ -379,6 +451,7 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
     final continueLearning = _continueLearningItems;
     final sectionByItem = _sectionByItemKey;
     final isSearching = _searchQuery.trim().isNotEmpty;
+    final proCard = _buildProCard();
 
     return SafeArea(
       bottom: false,
@@ -409,6 +482,10 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
                 ),
                 const SizedBox(height: 20),
                 EntranceAnimation(index: 1, child: _buildPlayerCard()),
+                if (proCard != null) ...[
+                  const SizedBox(height: 12),
+                  EntranceAnimation(index: 2, child: proCard),
+                ],
                 const SizedBox(height: 16),
                 EntranceAnimation(index: 2, child: _buildSearchField()),
                 const SizedBox(height: 22),
@@ -542,9 +619,9 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
         ),
         const SizedBox(width: 8),
         GlowIconButton(
-          icon: Icons.restart_alt_rounded,
-          tooltip: 'Reset progress',
-          onPressed: _confirmClear,
+          icon: Icons.settings_rounded,
+          tooltip: 'Settings',
+          onPressed: _openSettings,
         ),
       ],
     );
@@ -824,6 +901,10 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
                         icon: Icons.menu_book_rounded,
                       ),
                       const SizedBox(width: 8),
+                      if (section.items.any(_isProLocked)) ...[
+                        const ProBadge(compact: true),
+                        const SizedBox(width: 8),
+                      ],
                       if (!complete)
                         Flexible(
                           child: Text(
@@ -912,7 +993,8 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
       topicId: item.topicId,
       assetPath: item.assetPath,
     );
-    final locked = !isRead && !_prerequisitesMet(item);
+    final proLocked = _isProLocked(item);
+    final locked = !isRead && !proLocked && !_prerequisitesMet(item);
     final meta = [
       if (!item.isLegacy) item.level,
       item.type,
@@ -951,7 +1033,11 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
                     ),
                   ),
                   Text(
-                    locked ? 'Locked · finish earlier lessons' : meta,
+                    locked
+                        ? 'Locked · finish earlier lessons'
+                        : proLocked
+                            ? 'Pro lesson · free preview'
+                            : meta,
                     style: GlowText.caption(size: 12),
                   ),
                 ],
@@ -960,6 +1046,8 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
             const SizedBox(width: 8),
             if (isRead)
               Icon(Icons.verified_rounded, color: color, size: 22)
+            else if (proLocked)
+              const ProBadge()
             else
               GlowPill(
                 text: '+${PerformanceService.lessonXp}',

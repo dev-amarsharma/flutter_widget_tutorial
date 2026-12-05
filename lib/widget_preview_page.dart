@@ -8,13 +8,17 @@ import 'services/rewarded_ad_service.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'models/quiz_question.dart';
 import 'models/topic_manifest.dart';
+import 'screens/paywall_screen.dart';
 import 'screens/quiz_screen.dart' show QuizScreen, QuizResult;
 import 'services/performance_service.dart';
+import 'services/premium_access.dart';
+import 'services/purchase_service.dart';
 import 'services/app_share_service.dart';
 import 'services/topics_manifest_repository.dart';
 import 'theme/branch_style.dart';
 import 'theme/glow_theme.dart';
 import 'widgets/glow_widgets.dart';
+import 'widgets/pro_widgets.dart';
 import 'widgets/rewards.dart';
 
 class WidgetPreviewPage extends StatefulWidget {
@@ -54,10 +58,56 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
     _loadTopicMetadata();
     _loadMarkdown();
     _checkQuizExists();
-    // Track navigation for interstitial ad
+    purchaseService.isPro.addListener(_onProChanged);
+    // Track navigation for interstitial ad (skipped when ads are off)
     interstitialAdService.handleWidgetPageNavigation();
-    // Load rewarded ad
+    // Pre-load the quiz revive video (skipped for Pro)
     rewardedAdService.loadRewardedAd();
+  }
+
+  @override
+  void dispose() {
+    purchaseService.isPro.removeListener(_onProChanged);
+    super.dispose();
+  }
+
+  void _onProChanged() {
+    if (mounted) setState(() {});
+  }
+
+  String? get _topicId => widget.topicId ?? _topicMetadata?.id;
+
+  /// This is a Pro lesson and the user does not have Pro.
+  bool get _locked => premiumAccess.isTopicLocked(
+    topicId: _topicId,
+    assetPath: widget.assetPath,
+  );
+
+  /// Earlier lessons that must be finished before this one opens. Pro
+  /// lessons show their Pro preview instead, so this is empty for them.
+  List<String> get _missingPrerequisites =>
+      _locked
+          ? const []
+          : premiumAccess.missingPrerequisites(
+            topicId: _topicId,
+            assetPath: widget.assetPath,
+          );
+
+  bool get _orderLocked => _missingPrerequisites.isNotEmpty;
+
+  /// The lessons to finish first, in order, once their details are loaded.
+  List<TopicMetadata> get _lessonsToFinish => [
+    for (final id in _missingPrerequisites)
+      ..._prerequisiteTopics.where((t) => t.id == id),
+  ];
+
+  Future<void> _unlock() async {
+    await showPaywall(
+      context,
+      trigger: PaywallTrigger.lesson,
+      lockedTitle: widget.title ?? _topicMetadata?.title,
+    );
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadTopicMetadata() async {
@@ -65,16 +115,23 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
     if (widget.topicId != null) {
       topic = await topicsManifestRepository.findTopicById(widget.topicId!);
     } else {
-      topic =
-          await topicsManifestRepository.findTopicByLessonAsset(widget.assetPath);
+      topic = await topicsManifestRepository.findTopicByLessonAsset(
+        widget.assetPath,
+      );
     }
 
-    final prerequisiteTopics = topic == null
-        ? const <TopicMetadata>[]
-        : await topicsManifestRepository.findTopicsByIds(topic.prerequisites);
-    final relatedTopics = topic == null
-        ? const <TopicMetadata>[]
-        : await topicsManifestRepository.findTopicsByIds(topic.relatedTopicIds);
+    final prerequisiteTopics =
+        topic == null
+            ? const <TopicMetadata>[]
+            : await topicsManifestRepository.findTopicsByIds(
+              topic.prerequisites,
+            );
+    final relatedTopics =
+        topic == null
+            ? const <TopicMetadata>[]
+            : await topicsManifestRepository.findTopicsByIds(
+              topic.relatedTopicIds,
+            );
 
     if (!mounted) return;
     setState(() {
@@ -99,7 +156,7 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
   Future<void> _checkQuizExists() async {
     try {
       final quizPath = _resolvedQuizAssetPath;
-      
+
       // Try to load the quiz file to check if it exists
       await rootBundle.loadString(quizPath);
       if (!mounted) return;
@@ -114,13 +171,17 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
   bool _adShownAtStart = false;
 
   Future<void> _startQuiz() async {
+    if (_locked) return _unlock();
+    if (_orderLocked) return;
     // Check internet connection
     final connectivityResult = await Connectivity().checkConnectivity();
     if (connectivityResult.contains(ConnectivityResult.none)) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Please check your internet connection to attempt the quiz'),
+            content: Text(
+              'Please check your internet connection to attempt the quiz',
+            ),
           ),
         );
       }
@@ -129,7 +190,8 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
 
     // Show interstitial ad before quiz starts
     // Use forceLoad: true to ensure ad is loaded if not already ready
-    if (!interstitialAdService.isAdReady && mounted) {
+    final adsOff = purchaseService.adsRemoved.value;
+    if (!adsOff && !interstitialAdService.isAdReady && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Row(
@@ -137,7 +199,10 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
               SizedBox(
                 width: 20,
                 height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2, color: GlowColors.glow),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: GlowColors.glow,
+                ),
               ),
               SizedBox(width: 16),
               Text('Preparing quiz ...'),
@@ -148,14 +213,13 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
       );
     }
 
-    _adShownAtStart = await interstitialAdService.showInterstitialAd(forceLoad: true);
-    
-    if (!_adShownAtStart && mounted) {
-       print('Ad could not be shown, starting quiz anyway');
+    if (!adsOff) {
+      _adShownAtStart = await interstitialAdService.showInterstitialAd(
+        forceLoad: true,
+      );
+      // Small delay after ad dismissal to ensure smooth transition
+      await Future.delayed(const Duration(milliseconds: 300));
     }
-    
-    // Small delay after ad dismissal to ensure smooth transition
-    await Future.delayed(const Duration(milliseconds: 300));
 
     if (!mounted) return;
 
@@ -173,11 +237,11 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
     try {
       final quizPath = _resolvedQuizAssetPath;
       final quizData = await rootBundle.loadString(quizPath);
-      
+
       // Parse JSON data
       final List<dynamic> jsonList = jsonDecode(quizData);
       final List<QuizQuestion> questions = QuizQuestion.fromJsonList(jsonList);
-      
+
       if (questions.isEmpty) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -189,22 +253,23 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
         }
         return;
       }
-      
+
       // Navigate to quiz screen
       if (!mounted) return;
-      
+
       final result = await Navigator.of(context).push<QuizResult>(
         MaterialPageRoute(
-          builder: (context) => QuizScreen(
-            questions: questions,
-            timerDurationSeconds: 30,
-            adShownAtStart: _adShownAtStart,
-            accent: widget.accent,
-            title: widget.title ?? _topicMetadata?.title,
-          ),
+          builder:
+              (context) => QuizScreen(
+                questions: questions,
+                timerDurationSeconds: 30,
+                adShownAtStart: _adShownAtStart,
+                accent: widget.accent,
+                title: widget.title ?? _topicMetadata?.title,
+              ),
         ),
       );
-      
+
       // Optionally show result summary
       if (result != null && mounted) {
         // Save score
@@ -243,25 +308,33 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
 
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => WidgetPreviewPage(
-          assetPath: topic.lessonAsset,
-          quizAssetPath: topic.quizAsset,
-          topicId: topic.id,
-          title: topic.title,
-          accent: widget.accent,
-          onMarkAsRead: widget.onMarkAsRead,
-        ),
+        builder:
+            (_) => WidgetPreviewPage(
+              assetPath: topic.lessonAsset,
+              quizAssetPath: topic.quizAsset,
+              topicId: topic.id,
+              title: topic.title,
+              accent: widget.accent,
+              onMarkAsRead: widget.onMarkAsRead,
+            ),
       ),
     );
   }
 
   Future<void> _markRead() async {
+    if (_locked) return _unlock();
+    if (_orderLocked) return;
     final gain = widget.onMarkAsRead(
       widget.assetPath,
       topicId: widget.topicId ?? _topicMetadata?.id,
     );
     setState(() {});
-    await celebrateXp(context, gain, reason: 'Lesson complete', color: widget.accent);
+    await celebrateXp(
+      context,
+      gain,
+      reason: 'Lesson complete',
+      color: widget.accent,
+    );
   }
 
   Future<void> _openLink(String href) async {
@@ -270,14 +343,15 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
     if (!mounted) return;
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => WidgetPreviewPage(
-          assetPath: href,
-          quizAssetPath: null,
-          topicId: null,
-          title: null,
-          accent: widget.accent,
-          onMarkAsRead: widget.onMarkAsRead,
-        ),
+        builder:
+            (_) => WidgetPreviewPage(
+              assetPath: href,
+              quizAssetPath: null,
+              topicId: null,
+              title: null,
+              accent: widget.accent,
+              onMarkAsRead: widget.onMarkAsRead,
+            ),
       ),
     );
   }
@@ -285,15 +359,22 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
   @override
   Widget build(BuildContext context) {
     final accent = widget.accent;
-    final effectiveTitle = widget.title ??
+    final effectiveTitle =
+        widget.title ??
         _topicMetadata?.title ??
         widget.assetPath.split('/').last.replaceAll('.md', '');
     final isRead = performanceService.isRead(
       topicId: widget.topicId ?? _topicMetadata?.id,
       assetPath: widget.assetPath,
     );
+    final locked = _locked;
+    final orderLocked = _orderLocked;
 
-    final body = GlowText.body(size: 15, weight: FontWeight.w500, color: GlowColors.mist);
+    final body = GlowText.body(
+      size: 15,
+      weight: FontWeight.w500,
+      color: GlowColors.mist,
+    );
     final styleSheet = MarkdownStyleSheet(
       h1: GlowText.title(size: 26),
       h2: GlowText.title(size: 21, color: accent),
@@ -305,7 +386,10 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
       listBullet: body.copyWith(color: accent),
       strong: body.copyWith(fontWeight: FontWeight.w800),
       em: body.copyWith(fontStyle: FontStyle.italic),
-      a: body.copyWith(color: GlowColors.cyan, decoration: TextDecoration.underline),
+      a: body.copyWith(
+        color: GlowColors.cyan,
+        decoration: TextDecoration.underline,
+      ),
       code: const TextStyle(
         fontFamily: 'monospace',
         fontSize: 13,
@@ -342,10 +426,7 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
         top: false,
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildActionBar(isRead),
-            const BannerAdWidget(),
-          ],
+          children: [_buildActionBar(isRead), const BannerAdWidget()],
         ),
       ),
       body: GlowBackground(
@@ -382,7 +463,8 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
                           onPressed: () {
                             appShareService.shareApp(
                               context,
-                              extraText: 'I am learning "$effectiveTitle" in the app.',
+                              extraText:
+                                  'I am learning "$effectiveTitle" in the app.',
                             );
                           },
                         ),
@@ -390,13 +472,21 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
                     ),
                     const SizedBox(height: 20),
                     EntranceAnimation(
-                      child: Text(effectiveTitle, style: GlowText.display(size: 30)),
+                      child: Text(
+                        effectiveTitle,
+                        style: GlowText.display(size: 30),
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       isRead
                           ? 'You have finished this lesson'
-                          : 'Read to the end and claim +${PerformanceService.lessonXp} XP',
+                          : locked
+                          ? 'Pro lesson · free preview'
+                          : orderLocked
+                          ? 'Locked · finish the earlier lessons first'
+                          : 'Read to the end and claim '
+                              '+${PerformanceService.lessonXp} XP',
                       style: GlowText.caption(size: 14),
                     ),
                     const SizedBox(height: 18),
@@ -410,33 +500,57 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(18, 0, 18, 28),
                 sliver: SliverToBoxAdapter(
-                  child: _markdownData == null
-                      ? Padding(
-                          padding: const EdgeInsets.all(40),
-                          child: Center(child: CircularProgressIndicator(color: accent)),
-                        )
-                      : EntranceAnimation(
-                          index: 2,
-                          child: GlassCard(
-                            accent: accent,
-                            padding: const EdgeInsets.fromLTRB(18, 14, 18, 20),
-                            child: MarkdownBody(
-                              data: _markdownData!,
-                              styleSheet: styleSheet,
-                              selectable: false,
-                              onTapLink: (text, href, title) {
-                                if (href != null &&
-                                    href.startsWith('assets/') &&
-                                    href.endsWith('.md')) {
-                                  _openLink(href);
-                                } else if (href != null) {
-                                  // ignore: avoid_print
-                                  print('External link tapped: $href');
-                                }
-                              },
+                  child:
+                      _markdownData == null
+                          ? Padding(
+                            padding: const EdgeInsets.all(40),
+                            child: Center(
+                              child: CircularProgressIndicator(color: accent),
+                            ),
+                          )
+                          : orderLocked
+                          ? EntranceAnimation(
+                            index: 2,
+                            child: _buildOrderLock(),
+                          )
+                          : EntranceAnimation(
+                            index: 2,
+                            child: Column(
+                              children: [
+                                GlassCard(
+                                  accent: accent,
+                                  padding: const EdgeInsets.fromLTRB(
+                                    18,
+                                    14,
+                                    18,
+                                    20,
+                                  ),
+                                  child: MarkdownBody(
+                                    data:
+                                        locked
+                                            ? lessonPreview(_markdownData!)
+                                            : _markdownData!,
+                                    styleSheet: styleSheet,
+                                    selectable: false,
+                                    onTapLink: (text, href, title) {
+                                      if (href != null &&
+                                          href.startsWith('assets/') &&
+                                          href.endsWith('.md')) {
+                                        _openLink(href);
+                                      } else if (href != null) {
+                                        // ignore: avoid_print
+                                        print('External link tapped: $href');
+                                      }
+                                    },
+                                  ),
+                                ),
+                                if (locked) ...[
+                                  const SizedBox(height: 16),
+                                  ProLessonLockCard(onUnlock: _unlock),
+                                ],
+                              ],
                             ),
                           ),
-                        ),
                 ),
               ),
             ],
@@ -446,27 +560,138 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
     );
   }
 
+  Widget _buildOrderLock() {
+    final lessons = _lessonsToFinish;
+    return GlassCard(
+      accent: widget.accent,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              IconTile(
+                icon: Icons.lock_rounded,
+                color: widget.accent,
+                filled: true,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  'Finish the earlier lessons first',
+                  style: GlowText.title(size: 18),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'This lesson builds on what comes before it. Complete these and '
+            'it unlocks:',
+            style: GlowText.caption(size: 13.5),
+          ),
+          const SizedBox(height: 12),
+          for (final topic in lessons)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Pressable(
+                onTap: () => _openTopic(topic),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+                  decoration: BoxDecoration(
+                    color: GlowColors.moss.withValues(alpha: 0.7),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: GlowColors.border),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.radio_button_unchecked_rounded,
+                        size: 20,
+                        color: GlowColors.mistMuted,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          topic.title,
+                          style: GlowText.body(
+                            size: 14.5,
+                            weight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      if (premiumAccess.isTopicLocked(topicId: topic.id))
+                        const Padding(
+                          padding: EdgeInsets.only(right: 6),
+                          child: ProBadge(compact: true),
+                        ),
+                      const Icon(
+                        Icons.chevron_right_rounded,
+                        color: GlowColors.mistMuted,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildActionBar(bool isRead) {
     final accent = widget.accent;
-    final markButton = isRead
-        ? const GhostButton(
-            label: 'Completed',
-            icon: Icons.verified_rounded,
-            color: GlowColors.glow,
-          )
-        : _hasQuiz
+    Widget bar(Widget child) => Container(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 10),
+      decoration: BoxDecoration(
+        color: GlowColors.deepNight.withValues(alpha: 0.95),
+        border: const Border(top: BorderSide(color: GlowColors.border)),
+      ),
+      child: child,
+    );
+    if (!isRead && _orderLocked) {
+      final lessons = _lessonsToFinish;
+      return bar(
+        GlowButton(
+          label:
+              lessons.isEmpty
+                  ? 'Finish earlier lessons'
+                  : 'Start: ${lessons.first.title}',
+          icon: Icons.arrow_forward_rounded,
+          color: accent,
+          onPressed: lessons.isEmpty ? null : () => _openTopic(lessons.first),
+        ),
+      );
+    }
+    if (_locked) {
+      return bar(
+        GlowButton(
+          label: 'Unlock with Pro',
+          icon: Icons.workspace_premium_rounded,
+          color: GlowColors.gold,
+          onPressed: _unlock,
+        ),
+      );
+    }
+    final markButton =
+        isRead
+            ? const GhostButton(
+              label: 'Completed',
+              icon: Icons.verified_rounded,
+              color: GlowColors.glow,
+            )
+            : _hasQuiz
             ? GhostButton(
-                label: 'Claim +${PerformanceService.lessonXp} XP',
-                icon: Icons.bolt_rounded,
-                color: GlowColors.gold,
-                onPressed: _markRead,
-              )
+              label: 'Claim +${PerformanceService.lessonXp} XP',
+              icon: Icons.bolt_rounded,
+              color: GlowColors.gold,
+              onPressed: _markRead,
+            )
             : GlowButton(
-                label: 'Claim +${PerformanceService.lessonXp} XP',
-                icon: Icons.bolt_rounded,
-                color: accent,
-                onPressed: _markRead,
-              );
+              label: 'Claim +${PerformanceService.lessonXp} XP',
+              icon: Icons.bolt_rounded,
+              color: accent,
+              onPressed: _markRead,
+            );
 
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 10),
@@ -520,17 +745,20 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: _prerequisiteTopics.map((prerequisite) {
-                final isCompleted = performanceService.isRead(
-                  topicId: prerequisite.id,
-                  assetPath: prerequisite.lessonAsset,
-                );
-                return _buildTopicChip(
-                  prerequisite,
-                  isCompleted ? Icons.check_circle_rounded : Icons.lock_open_rounded,
-                  isCompleted ? GlowColors.glow : GlowColors.gold,
-                );
-              }).toList(),
+              children:
+                  _prerequisiteTopics.map((prerequisite) {
+                    final isCompleted = performanceService.isRead(
+                      topicId: prerequisite.id,
+                      assetPath: prerequisite.lessonAsset,
+                    );
+                    return _buildTopicChip(
+                      prerequisite,
+                      isCompleted
+                          ? Icons.check_circle_rounded
+                          : Icons.lock_open_rounded,
+                      isCompleted ? GlowColors.glow : GlowColors.gold,
+                    );
+                  }).toList(),
             ),
           ],
           if (_relatedTopics.isNotEmpty) ...[
@@ -539,13 +767,16 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: _relatedTopics
-                  .map((related) => _buildTopicChip(
-                        related,
-                        Icons.auto_stories_rounded,
-                        GlowColors.cyan,
-                      ))
-                  .toList(),
+              children:
+                  _relatedTopics
+                      .map(
+                        (related) => _buildTopicChip(
+                          related,
+                          Icons.auto_stories_rounded,
+                          GlowColors.cyan,
+                        ),
+                      )
+                      .toList(),
             ),
           ],
         ],
@@ -568,7 +799,14 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
           children: [
             Icon(icon, size: 16, color: color),
             const SizedBox(width: 6),
-            Text(topic.title, style: GlowText.caption(size: 13, color: GlowColors.mist)),
+            Flexible(
+              child: Text(
+                topic.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GlowText.caption(size: 13, color: GlowColors.mist),
+              ),
+            ),
           ],
         ),
       ),

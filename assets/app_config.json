@@ -1,0 +1,22 @@
+{
+  "appName": "Flutter Learning Catalog",
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=digimonk.flutter.tutorial",
+  "premium": {
+    "enabled": true,
+    "monthlyProductId": "pro_monthly",
+    "yearlyProductId": "pro_yearly",
+    "lifetimeProductId": "pro_lifetime",
+    "dayPassProductId": "pro_day_pass",
+    "dayPassHours": 24,
+    "removeAdsProductId": "remove_ads",
+    "freeTrackIds": [
+      "dart_foundations",
+      "flutter_basics"
+    ],
+    "freePreviewLessonsPerTrack": 1,
+    "lockCodePlayground": false,
+    "manageSubscriptionsUrl": "https://play.google.com/store/account/subscriptions",
+    "privacyPolicyUrl": "",
+    "termsUrl": ""
+  }
+}

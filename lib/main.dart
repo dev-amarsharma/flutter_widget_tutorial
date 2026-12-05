@@ -5,8 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'screens/performance_screen.dart';
 import 'screens/splash_screen.dart';
+import 'services/app_config_service.dart';
 import 'services/interstitial_ad_service.dart';
 import 'services/performance_service.dart';
+import 'services/premium_access.dart';
+import 'services/purchase_service.dart';
 import 'widget_catalog_page.dart';
 import 'theme/glow_theme.dart';
 import 'widget_preview_page.dart';
@@ -34,6 +37,11 @@ void main() {
 /// the animated splash.
 Future<void> bootstrap() async {
   await performanceService.init();
+  await appConfigService.loadConfig();
+  // Purchases first, so ads already know whether the user has Pro.
+  await purchaseService.init();
+  await premiumAccess.init();
+  _reportContentProblems();
 
   // Ads load over the network, so they start in the background instead of
   // holding the splash.
@@ -47,12 +55,23 @@ Future<void> _initAds() async {
     MobileAds.instance.updateRequestConfiguration(
       RequestConfiguration(testDeviceIds: ['B4B7D2919335B10A2648BC0F5DF2296C']),
     );
-    // Initialize and preload interstitial ad
+    // Preload the interstitial (skipped for Pro and Remove-ads users).
     await interstitialAdService.loadInterstitialAd();
   } catch (e) {
     // Ads are optional; the app works without them.
     debugPrint('Ads could not start: $e');
   }
+}
+
+/// Logs free preview lessons that cannot open without Pro because one of
+/// their prerequisites is a Pro lesson. Fix these in topics_manifest.json.
+void _reportContentProblems() {
+  premiumAccess.previewsBlockedByPro.forEach((preview, proPrerequisites) {
+    debugPrint(
+      'Free preview "$preview" needs Pro lesson(s) first: '
+      '${proPrerequisites.join(', ')}',
+    );
+  });
 }
 
 /// Shows the splash while [bootstrap] runs, then fades into the app.
