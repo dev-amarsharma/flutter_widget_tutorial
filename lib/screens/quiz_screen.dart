@@ -6,6 +6,7 @@ import '../models/quiz_question.dart';
 import '../services/app_share_service.dart';
 import '../services/rewarded_ad_service.dart';
 import '../services/interstitial_ad_service.dart';
+import '../services/purchase_service.dart';
 import '../widgets/banner_ad_widget.dart';
 import '../theme/glow_theme.dart';
 import '../widgets/custom_dialog.dart';
@@ -197,28 +198,36 @@ class _QuizScreenState extends State<QuizScreen> {
   Future<void> _showLivesLostDialog() async {
     _isPaused = true;
     
-    // If no ad was shown at the start, show one now before the lives lost dialog
-    if (!widget.adShownAtStart) {
+    // If no ad was shown at the start, show one now before the lives lost
+    // dialog. Pro, day-pass and Remove-ads users skip it (and the wait).
+    if (!widget.adShownAtStart && !purchaseService.adsRemoved.value) {
       await interstitialAdService.showInterstitialAd(forceLoad: true);
       // Small delay after ad dismissal
       await Future.delayed(const Duration(milliseconds: 300));
     }
 
     if (!mounted) return;
-    
+
+    final isPro = purchaseService.isPro.value;
     showDialog(
       context: context,
       barrierDismissible: false,
       barrierColor: GlowColors.deepNight.withValues(alpha: 0.8),
       builder: (context) => CustomDialog(
         title: 'Out of hearts!',
-        message: 'Watch a short video to get one heart back and keep your run going.',
+        message: isPro
+            ? 'Pro revive: get one heart back and keep your run going.'
+            : 'Watch a short video to get one heart back and keep your run going.',
         icon: Icons.heart_broken_rounded,
         iconColor: GlowColors.pink,
-        primaryButtonText: 'Revive',
+        primaryButtonText: isPro ? 'Revive now' : 'Revive',
         onPrimaryPressed: () {
           Navigator.of(context).pop();
-          _watchRewardVideo();
+          if (isPro) {
+            _revive();
+          } else {
+            _watchRewardVideo();
+          }
         },
         secondaryButtonText: 'Exit',
         onSecondaryPressed: () {
@@ -227,6 +236,17 @@ class _QuizScreenState extends State<QuizScreen> {
         },
       ),
     );
+  }
+
+  /// Grants one heart and continues with the next question.
+  void _revive() {
+    if (!mounted) return;
+    HapticFeedback.mediumImpact();
+    setState(() {
+      _lives = 1;
+      _isPaused = false;
+    });
+    _moveToNextQuestion();
   }
 
   /// Watch reward video and grant +1 life
@@ -264,16 +284,7 @@ class _QuizScreenState extends State<QuizScreen> {
     
     // Show rewarded ad with callbacks
     final adShown = await rewardedAdService.showRewardedAd(
-      onRewardEarned: (reward) {
-        if (!mounted) return;
-        setState(() {
-          _lives = 1; // Grant 1 life
-          _isPaused = false;
-        });
-        
-        // Resume quiz from next question
-        _moveToNextQuestion();
-      },
+      onRewardEarned: (reward) => _revive(),
       onAdDismissed: () {
         // Ad was dismissed without reward
         if (!mounted) return;
@@ -328,7 +339,7 @@ class _QuizScreenState extends State<QuizScreen> {
     _isPaused = true;
     
     // If no ad was shown at the start, show one now before the result screen
-    if (!widget.adShownAtStart) {
+    if (!widget.adShownAtStart && !purchaseService.adsRemoved.value) {
       await interstitialAdService.showInterstitialAd(forceLoad: true);
       // Small delay after ad dismissal
       await Future.delayed(const Duration(milliseconds: 300));

@@ -2,6 +2,8 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:flutter/foundation.dart';
 import 'dart:io';
 
+import 'purchase_service.dart';
+
 /// Service class for managing rewarded ads
 /// Follows AdMob policies for rewarded ad implementation
 class RewardedAdService {
@@ -35,6 +37,10 @@ class RewardedAdService {
     Function(String)? onAdFailed,
   }) async {
     if (_isLoading || _isAdReady) {
+      return false;
+    }
+    // Pro users revive without a video, so nothing is downloaded.
+    if (purchaseService.isPro.value) {
       return false;
     }
 
@@ -117,6 +123,7 @@ class RewardedAdService {
     Function()? onAdDismissed,
     Function(String)? onAdFailed,
   }) async {
+    if (purchaseService.isPro.value) return false;
     if (_rewardedAd != null && _isAdReady) {
       // Update callbacks if provided
       if (onRewardEarned != null) _onRewardEarned = onRewardEarned;

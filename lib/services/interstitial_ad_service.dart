@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'dart:io';
 import 'dart:async';
 
+import 'purchase_service.dart';
+
 /// Service class for managing interstitial ads
 class InterstitialAdService {
   static const String _interstitialAdUnitId = 'ca-app-pub-7287011693739626/7763734432';
@@ -34,6 +36,10 @@ class InterstitialAdService {
   /// Load an interstitial ad
   /// Returns a Future that completes with true if loaded successfully, false otherwise
   Future<bool> loadInterstitialAd() async {
+    // No full-screen ads for Pro, day-pass or Remove-ads users.
+    if (purchaseService.adsRemoved.value) {
+      return false;
+    }
     if (_isAdReady) {
       return true;
     }
@@ -90,7 +96,8 @@ class InterstitialAdService {
           print('Interstitial ad failed to load: ${error.message}');
           _loadCompleter?.complete(false);
           _loadCompleter = null;
-          // Retry loading after a delay
+          // Retry loading after a delay (loadInterstitialAd skips it if
+          // ads were removed in the meantime)
           Future.delayed(const Duration(seconds: 10), () {
             loadInterstitialAd();
           });
@@ -104,6 +111,7 @@ class InterstitialAdService {
   /// Show the interstitial ad if it's ready, or load and then show
   /// Returns a Future that completes when the ad is dismissed or failed to show
   Future<bool> showInterstitialAd({bool forceLoad = false}) async {
+    if (purchaseService.adsRemoved.value) return false;
     if (forceLoad && !_isAdReady) {
       print('Forcing ad load before showing');
       await loadInterstitialAd();
@@ -129,6 +137,7 @@ class InterstitialAdService {
 
   /// Track navigation to widget page and show ad on 5th visit
   Future<void> handleWidgetPageNavigation() async {
+    if (purchaseService.adsRemoved.value) return;
     final prefs = await SharedPreferences.getInstance();
     int count = prefs.getInt(_navigationCountKey) ?? 0;
     count++;

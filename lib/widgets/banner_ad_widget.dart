@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../services/banner_ad_service.dart';
+import '../services/purchase_service.dart';
 
-/// Reusable widget that displays a banner ad at the bottom of the screen
+/// Reusable widget that displays a banner ad at the bottom of the screen.
+/// Shows nothing (and loads nothing) for Pro, day-pass or Remove-ads users.
 class BannerAdWidget extends StatefulWidget {
   const BannerAdWidget({super.key});
 
@@ -20,31 +22,50 @@ class _BannerAdWidgetState extends State<BannerAdWidget>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    purchaseService.adsRemoved.addListener(_onAdsRemovedChanged);
     _loadBannerAd();
+  }
+
+  void _onAdsRemovedChanged() {
+    if (purchaseService.adsRemoved.value) {
+      _bannerAd?.dispose();
+      _bannerAd = null;
+      _isAdLoaded = false;
+    } else if (_bannerAd == null) {
+      _isAdError = false;
+      _loadBannerAd();
+    }
+    if (mounted) setState(() {});
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
     if (state == AppLifecycleState.paused) {
+      // The ad is gone after this, so load a fresh one on resume.
       _bannerAd?.dispose();
+      _bannerAd = null;
+      _isAdLoaded = false;
     } else if (state == AppLifecycleState.resumed) {
-      if (!_isAdLoaded && !_isAdError) {
+      if (_bannerAd == null && !_isAdError) {
         _loadBannerAd();
+        if (mounted) setState(() {});
       }
     }
   }
 
   void _loadBannerAd() {
+    if (purchaseService.adsRemoved.value) return;
     _bannerAd = BannerAdService.createStandardBanner(
       onAdLoaded: (ad) {
+        if (!mounted) return;
         setState(() {
           _isAdLoaded = true;
           _isAdError = false;
         });
       },
       onAdFailedToLoad: (ad, error) {
-        ad.dispose();
+        if (!mounted) return;
         setState(() {
           _isAdLoaded = false;
           _isAdError = true;
@@ -57,12 +78,17 @@ class _BannerAdWidgetState extends State<BannerAdWidget>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    purchaseService.adsRemoved.removeListener(_onAdsRemovedChanged);
     _bannerAd?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (purchaseService.adsRemoved.value) {
+      return const SizedBox.shrink();
+    }
+
     if (_isAdError) {
       // Don't show anything if ad failed to load
       return const SizedBox.shrink();
