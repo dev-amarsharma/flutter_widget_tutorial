@@ -1,87 +1,179 @@
 {
-  "version": 1,
+  "version": 2,
   "tracks": [
     {
       "id": "dart_foundations",
       "title": "Dart Foundations",
-      "description": "Core Dart language concepts required before deeper Flutter work.",
+      "description": "The Dart language every Flutter app is written in: values, decisions, functions, collections, classes and errors.",
       "level": "beginner",
       "topicIds": [
         "dart_variables",
         "final_vs_const",
+        "operators_expressions",
+        "strings_interpolation",
+        "control_flow",
         "null_safety",
         "functions_optional_parameters",
+        "closures_higher_order",
+        "collections",
+        "generics",
         "classes_objects",
-        "collections"
+        "constructors",
+        "inheritance_polymorphism",
+        "abstract_interfaces_mixins",
+        "enums_records_patterns",
+        "exceptions"
       ]
     },
     {
       "id": "flutter_basics",
       "title": "Flutter Basics",
-      "description": "Project structure, widgets, layout, forms, and navigation.",
+      "description": "How a Flutter app starts, what widgets are, how state changes the screen and the basic building blocks of every app.",
       "level": "beginner",
       "topicIds": [
         "flutter_project_structure",
         "main_runapp",
+        "widget_tree",
         "statelesswidget",
         "statefulwidget",
-        "widget_tree",
+        "setstate_basics",
+        "widget_lifecycle",
         "buildcontext_basics",
         "materialapp",
+        "scaffold_appbar",
         "theme_themedata_basics",
         "text",
         "container",
-        "row",
-        "column",
-        "listview",
-        "textfield",
-        "textformfield",
-        "form_validation",
-        "navigator_push_pop",
-        "setstate_basics"
+        "images_assets",
+        "buttons_gestures"
       ]
     },
     {
-      "id": "app_development",
-      "title": "App Development",
-      "description": "State, asynchronous UI, APIs, storage, and responsive apps.",
+      "id": "layouts_ui",
+      "title": "Layouts & Lists",
+      "description": "Arrange widgets on screen: the constraint rules, rows and columns, flexible space, overlapping layers and scrolling lists.",
+      "level": "beginner",
+      "topicIds": [
+        "layout_constraints",
+        "row",
+        "column",
+        "expanded_flexible",
+        "stack_positioned",
+        "listview",
+        "gridview"
+      ]
+    },
+    {
+      "id": "forms_navigation",
+      "title": "Forms & Navigation",
+      "description": "Collect input, validate it, and move between screens with data, dialogs and messages.",
+      "level": "beginner",
+      "topicIds": [
+        "textfield",
+        "textformfield",
+        "form_validation",
+        "selection_controls",
+        "navigator_push_pop",
+        "route_arguments_results",
+        "dialogs_snackbars"
+      ]
+    },
+    {
+      "id": "async_data",
+      "title": "Async, APIs & Storage",
+      "description": "Work with time: futures and streams, async UI, talking to REST APIs, parsing JSON and saving data on the device.",
       "level": "intermediate",
       "topicIds": [
         "futures_async_await",
         "streams",
-        "mediaquery",
-        "layoutbuilder",
-        "responsive_design_basics",
         "futurebuilder",
         "streambuilder",
-        "valuenotifier",
-        "provider_basics",
         "http_requests",
-        "rest_api_integration",
         "json_parsing",
+        "rest_api_integration",
         "api_error_handling",
-        "shared_preferences"
+        "shared_preferences",
+        "local_database_sqlite"
       ]
     },
     {
-      "id": "advanced_flutter",
-      "title": "Advanced Flutter",
-      "description": "Architecture, advanced state, backend services, performance, and testing.",
+      "id": "state_management",
+      "title": "State Management",
+      "description": "Share state across widgets: lift it, inherit it, then use Provider, Riverpod or BLoC when the app grows.",
+      "level": "intermediate",
+      "topicIds": [
+        "lifting_state_up",
+        "inheritedwidget",
+        "valuenotifier",
+        "provider_basics",
+        "riverpod_basics",
+        "bloc_pattern"
+      ]
+    },
+    {
+      "id": "responsive_motion",
+      "title": "Responsive UI & Motion",
+      "description": "Make screens fit every device, move with purpose, speak every language and work for every user.",
+      "level": "intermediate",
+      "topicIds": [
+        "mediaquery",
+        "layoutbuilder",
+        "responsive_design_basics",
+        "implicit_animations",
+        "explicit_animations",
+        "internationalization",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "architecture_platform",
+      "title": "Architecture & Platform",
+      "description": "Grow beyond one file: packages, declarative routing, slivers, paging, clean layers and native platform code.",
       "level": "advanced",
       "topicIds": [
-        "customscrollview_slivers",
+        "packages_plugins",
         "go_router_basics",
-        "riverpod_basics",
-        "bloc_pattern",
+        "customscrollview_slivers",
         "pagination_infinite_scroll",
+        "clean_architecture_basics",
+        "platform_channels"
+      ]
+    },
+    {
+      "id": "firebase_backend",
+      "title": "Firebase",
+      "description": "Add a backend without writing a server: setup, sign-in and a realtime cloud database.",
+      "level": "advanced",
+      "topicIds": [
         "firebase_initialization",
         "firebase_authentication",
-        "cloud_firestore",
-        "performance_optimization_basics",
-        "repaintboundary",
+        "cloud_firestore"
+      ]
+    },
+    {
+      "id": "quality_release",
+      "title": "Test, Optimise & Ship",
+      "description": "Find bugs with DevTools, prove behaviour with tests, keep frames smooth and publish to the stores.",
+      "level": "advanced",
+      "topicIds": [
+        "debugging_devtools",
+        "unit_tests",
         "widget_tests",
         "integration_tests",
-        "clean_architecture_basics"
+        "performance_optimization_basics",
+        "repaintboundary",
+        "build_release_deploy"
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "description": "Build complete apps that combine everything: a dice roller, a todo list with a database and a weather app on a live API.",
+      "level": "intermediate",
+      "topicIds": [
+        "project_dice_roller",
+        "project_todo_app",
+        "project_weather_app"
       ]
     }
   ],
@@ -95,9 +187,15 @@
       "estimatedMinutes": 8,
       "lessonAsset": "assets/dart_variables.md",
       "quizAsset": "assets/dart_variables_quiz.json",
-      "tags": ["dart", "syntax", "basics"],
+      "tags": [
+        "dart",
+        "types"
+      ],
       "prerequisites": [],
-      "relatedTopicIds": ["final_vs_const", "null_safety"],
+      "relatedTopicIds": [
+        "final_vs_const",
+        "strings_interpolation"
+      ],
       "isPublished": true
     },
     {
@@ -109,9 +207,79 @@
       "estimatedMinutes": 6,
       "lessonAsset": "assets/final_vs_const.md",
       "quizAsset": "assets/final_vs_const_quiz.json",
-      "tags": ["dart", "immutability"],
-      "prerequisites": ["dart_variables"],
-      "relatedTopicIds": ["null_safety"],
+      "tags": [
+        "dart",
+        "immutability"
+      ],
+      "prerequisites": [
+        "dart_variables"
+      ],
+      "relatedTopicIds": [
+        "null_safety"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "operators_expressions",
+      "title": "Operators and Expressions",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/operators_expressions.md",
+      "quizAsset": "assets/operators_expressions_quiz.json",
+      "tags": [
+        "dart",
+        "operators"
+      ],
+      "prerequisites": [
+        "dart_variables"
+      ],
+      "relatedTopicIds": [
+        "control_flow"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "strings_interpolation",
+      "title": "Strings and Interpolation",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 7,
+      "lessonAsset": "assets/strings_interpolation.md",
+      "quizAsset": "assets/strings_interpolation_quiz.json",
+      "tags": [
+        "dart",
+        "strings"
+      ],
+      "prerequisites": [
+        "operators_expressions"
+      ],
+      "relatedTopicIds": [
+        "text"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "control_flow",
+      "title": "Control Flow: if, switch and loops",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/control_flow.md",
+      "quizAsset": "assets/control_flow_quiz.json",
+      "tags": [
+        "dart",
+        "loops"
+      ],
+      "prerequisites": [
+        "operators_expressions"
+      ],
+      "relatedTopicIds": [
+        "enums_records_patterns"
+      ],
       "isPublished": true
     },
     {
@@ -123,23 +291,102 @@
       "estimatedMinutes": 10,
       "lessonAsset": "assets/null_safety.md",
       "quizAsset": "assets/null_safety_quiz.json",
-      "tags": ["dart", "types", "safety"],
-      "prerequisites": ["dart_variables"],
-      "relatedTopicIds": ["classes_objects"],
+      "tags": [
+        "dart",
+        "types",
+        "safety"
+      ],
+      "prerequisites": [
+        "final_vs_const"
+      ],
+      "relatedTopicIds": [
+        "classes_objects"
+      ],
       "isPublished": true
     },
     {
       "id": "functions_optional_parameters",
-      "title": "Functions and Optional Parameters",
+      "title": "Functions and Parameters",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/functions_optional_parameters.md",
+      "quizAsset": "assets/functions_optional_parameters_quiz.json",
+      "tags": [
+        "dart",
+        "functions"
+      ],
+      "prerequisites": [
+        "control_flow"
+      ],
+      "relatedTopicIds": [
+        "closures_higher_order"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "closures_higher_order",
+      "title": "Arrow Functions, Closures and Higher-Order Functions",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/closures_higher_order.md",
+      "quizAsset": "assets/closures_higher_order_quiz.json",
+      "tags": [
+        "dart",
+        "functions"
+      ],
+      "prerequisites": [
+        "functions_optional_parameters"
+      ],
+      "relatedTopicIds": [
+        "collections"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "collections",
+      "title": "Lists, Sets and Maps",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/collections.md",
+      "quizAsset": "assets/collections_quiz.json",
+      "tags": [
+        "dart",
+        "collections"
+      ],
+      "prerequisites": [
+        "control_flow"
+      ],
+      "relatedTopicIds": [
+        "generics",
+        "json_parsing"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "generics",
+      "title": "Generics",
       "category": "dart",
       "level": "beginner",
       "type": "concept",
       "estimatedMinutes": 8,
-      "lessonAsset": "assets/functions_optional_parameters.md",
-      "quizAsset": "assets/functions_optional_parameters_quiz.json",
-      "tags": ["dart", "functions"],
-      "prerequisites": ["dart_variables"],
-      "relatedTopicIds": ["classes_objects"],
+      "lessonAsset": "assets/generics.md",
+      "quizAsset": "assets/generics_quiz.json",
+      "tags": [
+        "dart",
+        "types"
+      ],
+      "prerequisites": [
+        "collections"
+      ],
+      "relatedTopicIds": [
+        "futures_async_await"
+      ],
       "isPublished": true
     },
     {
@@ -151,23 +398,124 @@
       "estimatedMinutes": 10,
       "lessonAsset": "assets/classes_objects.md",
       "quizAsset": "assets/classes_objects_quiz.json",
-      "tags": ["dart", "oop"],
-      "prerequisites": ["functions_optional_parameters"],
-      "relatedTopicIds": ["statefulwidget"],
+      "tags": [
+        "dart",
+        "oop"
+      ],
+      "prerequisites": [
+        "functions_optional_parameters"
+      ],
+      "relatedTopicIds": [
+        "constructors",
+        "statelesswidget"
+      ],
       "isPublished": true
     },
     {
-      "id": "collections",
-      "title": "Lists, Sets, and Maps",
+      "id": "constructors",
+      "title": "Constructors: named, const and factory",
       "category": "dart",
       "level": "beginner",
       "type": "concept",
       "estimatedMinutes": 9,
-      "lessonAsset": "assets/collections.md",
-      "quizAsset": "assets/collections_quiz.json",
-      "tags": ["dart", "collections"],
-      "prerequisites": ["dart_variables"],
-      "relatedTopicIds": ["json_parsing"],
+      "lessonAsset": "assets/constructors.md",
+      "quizAsset": "assets/constructors_quiz.json",
+      "tags": [
+        "dart",
+        "oop"
+      ],
+      "prerequisites": [
+        "classes_objects"
+      ],
+      "relatedTopicIds": [
+        "json_parsing"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "inheritance_polymorphism",
+      "title": "Inheritance and Polymorphism",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/inheritance_polymorphism.md",
+      "quizAsset": "assets/inheritance_polymorphism_quiz.json",
+      "tags": [
+        "dart",
+        "oop"
+      ],
+      "prerequisites": [
+        "constructors"
+      ],
+      "relatedTopicIds": [
+        "statefulwidget"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "abstract_interfaces_mixins",
+      "title": "Abstract Classes, Interfaces and Mixins",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 11,
+      "lessonAsset": "assets/abstract_interfaces_mixins.md",
+      "quizAsset": "assets/abstract_interfaces_mixins_quiz.json",
+      "tags": [
+        "dart",
+        "oop"
+      ],
+      "prerequisites": [
+        "inheritance_polymorphism"
+      ],
+      "relatedTopicIds": [
+        "explicit_animations",
+        "clean_architecture_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "enums_records_patterns",
+      "title": "Enums, Records and Patterns",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 11,
+      "lessonAsset": "assets/enums_records_patterns.md",
+      "quizAsset": "assets/enums_records_patterns_quiz.json",
+      "tags": [
+        "dart",
+        "dart3"
+      ],
+      "prerequisites": [
+        "classes_objects",
+        "collections"
+      ],
+      "relatedTopicIds": [
+        "bloc_pattern"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "exceptions",
+      "title": "Exceptions and Error Handling",
+      "category": "dart",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/exceptions.md",
+      "quizAsset": "assets/exceptions_quiz.json",
+      "tags": [
+        "dart",
+        "errors"
+      ],
+      "prerequisites": [
+        "classes_objects"
+      ],
+      "relatedTopicIds": [
+        "api_error_handling"
+      ],
       "isPublished": true
     },
     {
@@ -179,23 +527,57 @@
       "estimatedMinutes": 7,
       "lessonAsset": "assets/flutter_project_structure.md",
       "quizAsset": "assets/flutter_project_structure_quiz.json",
-      "tags": ["flutter", "project", "basics"],
+      "tags": [
+        "flutter",
+        "setup"
+      ],
       "prerequisites": [],
-      "relatedTopicIds": ["main_runapp", "materialapp"],
+      "relatedTopicIds": [
+        "main_runapp",
+        "packages_plugins"
+      ],
       "isPublished": true
     },
     {
       "id": "main_runapp",
-      "title": "main() and runApp()",
+      "title": "main(), runApp() and Hot Reload",
       "category": "flutter_basics",
       "level": "beginner",
       "type": "concept",
-      "estimatedMinutes": 6,
+      "estimatedMinutes": 7,
       "lessonAsset": "assets/main_runapp.md",
       "quizAsset": "assets/main_runapp_quiz.json",
-      "tags": ["flutter", "entrypoint"],
-      "prerequisites": ["flutter_project_structure"],
-      "relatedTopicIds": ["statelesswidget", "materialapp"],
+      "tags": [
+        "flutter",
+        "setup"
+      ],
+      "prerequisites": [
+        "flutter_project_structure"
+      ],
+      "relatedTopicIds": [
+        "widget_tree"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "widget_tree",
+      "title": "Everything is a Widget: the Widget Tree",
+      "category": "flutter_basics",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/widget_tree.md",
+      "quizAsset": "assets/widget_tree_quiz.json",
+      "tags": [
+        "flutter",
+        "widgets"
+      ],
+      "prerequisites": [
+        "main_runapp"
+      ],
+      "relatedTopicIds": [
+        "buildcontext_basics"
+      ],
       "isPublished": true
     },
     {
@@ -205,11 +587,19 @@
       "level": "beginner",
       "type": "concept",
       "estimatedMinutes": 9,
-      "lessonAsset": "assets/textview.md",
-      "quizAsset": "assets/textview_quiz.json",
-      "tags": ["flutter", "widgets", "ui"],
-      "prerequisites": ["main_runapp"],
-      "relatedTopicIds": ["statefulwidget", "widget_tree"],
+      "lessonAsset": "assets/statelesswidget.md",
+      "quizAsset": "assets/statelesswidget_quiz.json",
+      "tags": [
+        "flutter",
+        "widgets"
+      ],
+      "prerequisites": [
+        "widget_tree"
+      ],
+      "relatedTopicIds": [
+        "statefulwidget",
+        "classes_objects"
+      ],
       "isPublished": true
     },
     {
@@ -221,191 +611,16 @@
       "estimatedMinutes": 10,
       "lessonAsset": "assets/statefulwidget.md",
       "quizAsset": "assets/statefulwidget_quiz.json",
-      "tags": ["flutter", "state", "widgets"],
-      "prerequisites": ["statelesswidget"],
-      "relatedTopicIds": ["setstate_basics", "buildcontext_basics"],
-      "isPublished": true
-    },
-    {
-      "id": "widget_tree",
-      "title": "Widget Tree",
-      "category": "flutter_basics",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/widget_tree.md",
-      "quizAsset": "assets/widget_tree_quiz.json",
-      "tags": ["flutter", "widgets", "tree"],
-      "prerequisites": ["statelesswidget"],
-      "relatedTopicIds": ["buildcontext_basics"],
-      "isPublished": true
-    },
-    {
-      "id": "buildcontext_basics",
-      "title": "BuildContext Basics",
-      "category": "flutter_basics",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 10,
-      "lessonAsset": "assets/buildcontext_basics.md",
-      "quizAsset": "assets/buildcontext_basics_quiz.json",
-      "tags": ["flutter", "context", "widgets"],
-      "prerequisites": ["widget_tree"],
-      "relatedTopicIds": ["navigator_push_pop", "theme_themedata_basics"],
-      "isPublished": true
-    },
-    {
-      "id": "materialapp",
-      "title": "MaterialApp",
-      "category": "flutter_basics",
-      "level": "beginner",
-      "type": "widget",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/materialapp.md",
-      "quizAsset": "assets/materialapp_quiz.json",
-      "tags": ["flutter", "material", "app"],
-      "prerequisites": ["main_runapp"],
-      "relatedTopicIds": ["theme_themedata_basics", "navigator_push_pop"],
-      "isPublished": true
-    },
-    {
-      "id": "theme_themedata_basics",
-      "title": "Theme and ThemeData Basics",
-      "category": "flutter_basics",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 9,
-      "lessonAsset": "assets/theme.md",
-      "quizAsset": "assets/theme_quiz.json",
-      "tags": ["flutter", "theme", "ui"],
-      "prerequisites": ["materialapp"],
-      "relatedTopicIds": ["materialapp", "text"],
-      "isPublished": true
-    },
-    {
-      "id": "text",
-      "title": "Text Widget",
-      "category": "ui",
-      "level": "beginner",
-      "type": "widget",
-      "estimatedMinutes": 7,
-      "lessonAsset": "assets/text.md",
-      "quizAsset": "assets/text_quiz.json",
-      "tags": ["flutter", "text", "ui"],
-      "prerequisites": ["statelesswidget"],
-      "relatedTopicIds": ["container", "textfield"],
-      "isPublished": true
-    },
-    {
-      "id": "container",
-      "title": "Container",
-      "category": "layout",
-      "level": "beginner",
-      "type": "widget",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/container.md",
-      "quizAsset": "assets/container_quiz.json",
-      "tags": ["flutter", "layout", "box"],
-      "prerequisites": ["statelesswidget"],
-      "relatedTopicIds": ["row", "column", "listview"],
-      "isPublished": true
-    },
-    {
-      "id": "row",
-      "title": "Row",
-      "category": "layout",
-      "level": "beginner",
-      "type": "widget",
-      "estimatedMinutes": 7,
-      "lessonAsset": "assets/row.md",
-      "quizAsset": "assets/row_quiz.json",
-      "tags": ["flutter", "layout", "flex"],
-      "prerequisites": ["container"],
-      "relatedTopicIds": ["column", "listview", "container"],
-      "isPublished": true
-    },
-    {
-      "id": "column",
-      "title": "Column",
-      "category": "layout",
-      "level": "beginner",
-      "type": "widget",
-      "estimatedMinutes": 7,
-      "lessonAsset": "assets/column.md",
-      "quizAsset": "assets/column_quiz.json",
-      "tags": ["flutter", "layout", "flex"],
-      "prerequisites": ["container"],
-      "relatedTopicIds": ["row", "listview", "container"],
-      "isPublished": true
-    },
-    {
-      "id": "listview",
-      "title": "ListView",
-      "category": "layout",
-      "level": "beginner",
-      "type": "widget",
-      "estimatedMinutes": 9,
-      "lessonAsset": "assets/listview.md",
-      "quizAsset": "assets/listview_quiz.json",
-      "tags": ["flutter", "scroll", "list"],
-      "prerequisites": ["column"],
-      "relatedTopicIds": ["pagination_infinite_scroll", "customscrollview_slivers"],
-      "isPublished": true
-    },
-    {
-      "id": "textfield",
-      "title": "TextField",
-      "category": "forms",
-      "level": "beginner",
-      "type": "widget",
-      "estimatedMinutes": 9,
-      "lessonAsset": "assets/textfield.md",
-      "quizAsset": "assets/textfield_quiz.json",
-      "tags": ["flutter", "forms", "input"],
-      "prerequisites": ["text"],
-      "relatedTopicIds": ["textformfield", "form_validation"],
-      "isPublished": true
-    },
-    {
-      "id": "textformfield",
-      "title": "TextFormField",
-      "category": "forms",
-      "level": "beginner",
-      "type": "widget",
-      "estimatedMinutes": 10,
-      "lessonAsset": "assets/textformfield.md",
-      "quizAsset": "assets/textformfield_quiz.json",
-      "tags": ["flutter", "forms", "validation"],
-      "prerequisites": ["textfield"],
-      "relatedTopicIds": ["form_validation"],
-      "isPublished": true
-    },
-    {
-      "id": "form_validation",
-      "title": "Form and Validation",
-      "category": "forms",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 10,
-      "lessonAsset": "assets/form_validation.md",
-      "quizAsset": "assets/form_validation_quiz.json",
-      "tags": ["flutter", "forms", "validation"],
-      "prerequisites": ["textformfield"],
-      "relatedTopicIds": ["textfield", "textformfield"],
-      "isPublished": true
-    },
-    {
-      "id": "navigator_push_pop",
-      "title": "Navigator Push and Pop",
-      "category": "navigation",
-      "level": "beginner",
-      "type": "concept",
-      "estimatedMinutes": 9,
-      "lessonAsset": "assets/navigator.md",
-      "quizAsset": "assets/navigator_quiz.json",
-      "tags": ["flutter", "navigation", "routes"],
-      "prerequisites": ["buildcontext_basics"],
-      "relatedTopicIds": ["materialapp", "go_router_basics"],
+      "tags": [
+        "flutter",
+        "state"
+      ],
+      "prerequisites": [
+        "statelesswidget"
+      ],
+      "relatedTopicIds": [
+        "setstate_basics"
+      ],
       "isPublished": true
     },
     {
@@ -417,9 +632,502 @@
       "estimatedMinutes": 8,
       "lessonAsset": "assets/setstate_basics.md",
       "quizAsset": "assets/setstate_basics_quiz.json",
-      "tags": ["flutter", "state", "basics"],
-      "prerequisites": ["statefulwidget"],
-      "relatedTopicIds": ["valuenotifier", "provider_basics"],
+      "tags": [
+        "flutter",
+        "state"
+      ],
+      "prerequisites": [
+        "statefulwidget"
+      ],
+      "relatedTopicIds": [
+        "lifting_state_up"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "widget_lifecycle",
+      "title": "The State Lifecycle",
+      "category": "flutter_basics",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/widget_lifecycle.md",
+      "quizAsset": "assets/widget_lifecycle_quiz.json",
+      "tags": [
+        "flutter",
+        "state"
+      ],
+      "prerequisites": [
+        "setstate_basics"
+      ],
+      "relatedTopicIds": [
+        "explicit_animations"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "buildcontext_basics",
+      "title": "BuildContext Basics",
+      "category": "flutter_basics",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/buildcontext_basics.md",
+      "quizAsset": "assets/buildcontext_basics_quiz.json",
+      "tags": [
+        "flutter",
+        "widgets"
+      ],
+      "prerequisites": [
+        "widget_tree"
+      ],
+      "relatedTopicIds": [
+        "inheritedwidget",
+        "navigator_push_pop"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "materialapp",
+      "title": "MaterialApp",
+      "category": "flutter_basics",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 7,
+      "lessonAsset": "assets/materialapp.md",
+      "quizAsset": "assets/materialapp_quiz.json",
+      "tags": [
+        "flutter",
+        "material"
+      ],
+      "prerequisites": [
+        "main_runapp"
+      ],
+      "relatedTopicIds": [
+        "theme_themedata_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "scaffold_appbar",
+      "title": "Scaffold, AppBar and Navigation Bars",
+      "category": "flutter_basics",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/scaffold_appbar.md",
+      "quizAsset": "assets/scaffold_appbar_quiz.json",
+      "tags": [
+        "flutter",
+        "material"
+      ],
+      "prerequisites": [
+        "materialapp"
+      ],
+      "relatedTopicIds": [
+        "dialogs_snackbars"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "theme_themedata_basics",
+      "title": "Theme and ThemeData (Material 3)",
+      "category": "flutter_basics",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/theme_themedata_basics.md",
+      "quizAsset": "assets/theme_themedata_basics_quiz.json",
+      "tags": [
+        "flutter",
+        "theming"
+      ],
+      "prerequisites": [
+        "materialapp"
+      ],
+      "relatedTopicIds": [
+        "responsive_design_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "text",
+      "title": "Text and Text Styles",
+      "category": "ui",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 7,
+      "lessonAsset": "assets/text.md",
+      "quizAsset": "assets/text_quiz.json",
+      "tags": [
+        "flutter",
+        "widgets"
+      ],
+      "prerequisites": [
+        "statelesswidget"
+      ],
+      "relatedTopicIds": [
+        "strings_interpolation"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "container",
+      "title": "Container, Padding and Decoration",
+      "category": "layout",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/container.md",
+      "quizAsset": "assets/container_quiz.json",
+      "tags": [
+        "flutter",
+        "layout"
+      ],
+      "prerequisites": [
+        "text"
+      ],
+      "relatedTopicIds": [
+        "layout_constraints"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "images_assets",
+      "title": "Images, Icons and Assets",
+      "category": "ui",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/images_assets.md",
+      "quizAsset": "assets/images_assets_quiz.json",
+      "tags": [
+        "flutter",
+        "assets"
+      ],
+      "prerequisites": [
+        "container"
+      ],
+      "relatedTopicIds": [
+        "project_dice_roller"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "buttons_gestures",
+      "title": "Buttons and Gestures",
+      "category": "ui",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/buttons_gestures.md",
+      "quizAsset": "assets/buttons_gestures_quiz.json",
+      "tags": [
+        "flutter",
+        "input"
+      ],
+      "prerequisites": [
+        "statefulwidget"
+      ],
+      "relatedTopicIds": [
+        "accessibility"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "layout_constraints",
+      "title": "How Layout Works: Constraints",
+      "category": "layout",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/layout_constraints.md",
+      "quizAsset": "assets/layout_constraints_quiz.json",
+      "tags": [
+        "flutter",
+        "layout"
+      ],
+      "prerequisites": [
+        "container"
+      ],
+      "relatedTopicIds": [
+        "layoutbuilder"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "row",
+      "title": "Row",
+      "category": "layout",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 7,
+      "lessonAsset": "assets/row.md",
+      "quizAsset": "assets/row_quiz.json",
+      "tags": [
+        "flutter",
+        "layout"
+      ],
+      "prerequisites": [
+        "layout_constraints"
+      ],
+      "relatedTopicIds": [
+        "column"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "column",
+      "title": "Column",
+      "category": "layout",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 7,
+      "lessonAsset": "assets/column.md",
+      "quizAsset": "assets/column_quiz.json",
+      "tags": [
+        "flutter",
+        "layout"
+      ],
+      "prerequisites": [
+        "layout_constraints"
+      ],
+      "relatedTopicIds": [
+        "row",
+        "listview"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "expanded_flexible",
+      "title": "Expanded, Flexible and Spacer",
+      "category": "layout",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/expanded_flexible.md",
+      "quizAsset": "assets/expanded_flexible_quiz.json",
+      "tags": [
+        "flutter",
+        "layout"
+      ],
+      "prerequisites": [
+        "row",
+        "column"
+      ],
+      "relatedTopicIds": [
+        "responsive_design_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "stack_positioned",
+      "title": "Stack and Positioned",
+      "category": "layout",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/stack_positioned.md",
+      "quizAsset": "assets/stack_positioned_quiz.json",
+      "tags": [
+        "flutter",
+        "layout"
+      ],
+      "prerequisites": [
+        "expanded_flexible"
+      ],
+      "relatedTopicIds": [
+        "implicit_animations"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "listview",
+      "title": "ListView",
+      "category": "layout",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/listview.md",
+      "quizAsset": "assets/listview_quiz.json",
+      "tags": [
+        "flutter",
+        "lists"
+      ],
+      "prerequisites": [
+        "column"
+      ],
+      "relatedTopicIds": [
+        "pagination_infinite_scroll"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "gridview",
+      "title": "GridView",
+      "category": "layout",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/gridview.md",
+      "quizAsset": "assets/gridview_quiz.json",
+      "tags": [
+        "flutter",
+        "lists"
+      ],
+      "prerequisites": [
+        "listview"
+      ],
+      "relatedTopicIds": [
+        "customscrollview_slivers"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "textfield",
+      "title": "TextField and Controllers",
+      "category": "forms",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/textfield.md",
+      "quizAsset": "assets/textfield_quiz.json",
+      "tags": [
+        "flutter",
+        "forms"
+      ],
+      "prerequisites": [
+        "setstate_basics"
+      ],
+      "relatedTopicIds": [
+        "textformfield"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "textformfield",
+      "title": "TextFormField",
+      "category": "forms",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/textformfield.md",
+      "quizAsset": "assets/textformfield_quiz.json",
+      "tags": [
+        "flutter",
+        "forms"
+      ],
+      "prerequisites": [
+        "textfield"
+      ],
+      "relatedTopicIds": [
+        "form_validation"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "form_validation",
+      "title": "Form and Validation",
+      "category": "forms",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/form_validation.md",
+      "quizAsset": "assets/form_validation_quiz.json",
+      "tags": [
+        "flutter",
+        "forms"
+      ],
+      "prerequisites": [
+        "textformfield"
+      ],
+      "relatedTopicIds": [
+        "selection_controls"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "selection_controls",
+      "title": "Checkbox, Switch, Radio, Slider and Dropdown",
+      "category": "forms",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/selection_controls.md",
+      "quizAsset": "assets/selection_controls_quiz.json",
+      "tags": [
+        "flutter",
+        "forms"
+      ],
+      "prerequisites": [
+        "setstate_basics"
+      ],
+      "relatedTopicIds": [
+        "form_validation"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "navigator_push_pop",
+      "title": "Navigator: push and pop",
+      "category": "navigation",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/navigator_push_pop.md",
+      "quizAsset": "assets/navigator_push_pop_quiz.json",
+      "tags": [
+        "flutter",
+        "navigation"
+      ],
+      "prerequisites": [
+        "buildcontext_basics"
+      ],
+      "relatedTopicIds": [
+        "route_arguments_results"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "route_arguments_results",
+      "title": "Passing Data Between Screens",
+      "category": "navigation",
+      "level": "beginner",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/route_arguments_results.md",
+      "quizAsset": "assets/route_arguments_results_quiz.json",
+      "tags": [
+        "flutter",
+        "navigation"
+      ],
+      "prerequisites": [
+        "navigator_push_pop"
+      ],
+      "relatedTopicIds": [
+        "go_router_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "dialogs_snackbars",
+      "title": "Dialogs, Bottom Sheets and SnackBars",
+      "category": "navigation",
+      "level": "beginner",
+      "type": "widget",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/dialogs_snackbars.md",
+      "quizAsset": "assets/dialogs_snackbars_quiz.json",
+      "tags": [
+        "flutter",
+        "overlays"
+      ],
+      "prerequisites": [
+        "navigator_push_pop"
+      ],
+      "relatedTopicIds": [
+        "scaffold_appbar"
+      ],
       "isPublished": true
     },
     {
@@ -431,9 +1139,17 @@
       "estimatedMinutes": 11,
       "lessonAsset": "assets/futures_async_await.md",
       "quizAsset": "assets/futures_async_await_quiz.json",
-      "tags": ["dart", "async", "future"],
-      "prerequisites": ["functions_optional_parameters"],
-      "relatedTopicIds": ["futurebuilder", "http_requests"],
+      "tags": [
+        "dart",
+        "async"
+      ],
+      "prerequisites": [
+        "closures_higher_order"
+      ],
+      "relatedTopicIds": [
+        "futurebuilder",
+        "http_requests"
+      ],
       "isPublished": true
     },
     {
@@ -442,54 +1158,20 @@
       "category": "dart",
       "level": "intermediate",
       "type": "concept",
-      "estimatedMinutes": 12,
+      "estimatedMinutes": 11,
       "lessonAsset": "assets/streams.md",
       "quizAsset": "assets/streams_quiz.json",
-      "tags": ["dart", "async", "stream"],
-      "prerequisites": ["futures_async_await"],
-      "relatedTopicIds": ["streambuilder"],
-      "isPublished": true
-    },
-    {
-      "id": "mediaquery",
-      "title": "MediaQuery",
-      "category": "responsive_ui",
-      "level": "intermediate",
-      "type": "concept",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/mediaquery.md",
-      "quizAsset": "assets/mediaquery_quiz.json",
-      "tags": ["flutter", "responsive", "layout"],
-      "prerequisites": ["buildcontext_basics"],
-      "relatedTopicIds": ["layoutbuilder", "responsive_design_basics"],
-      "isPublished": true
-    },
-    {
-      "id": "layoutbuilder",
-      "title": "LayoutBuilder",
-      "category": "responsive_ui",
-      "level": "intermediate",
-      "type": "widget",
-      "estimatedMinutes": 8,
-      "lessonAsset": "assets/layoutbuilder.md",
-      "quizAsset": "assets/layoutbuilder_quiz.json",
-      "tags": ["flutter", "responsive", "layout"],
-      "prerequisites": ["container"],
-      "relatedTopicIds": ["mediaquery", "responsive_design_basics"],
-      "isPublished": true
-    },
-    {
-      "id": "responsive_design_basics",
-      "title": "Responsive Design Basics",
-      "category": "responsive_ui",
-      "level": "intermediate",
-      "type": "concept",
-      "estimatedMinutes": 10,
-      "lessonAsset": "assets/responsive_design_basics.md",
-      "quizAsset": "assets/responsive_design_basics_quiz.json",
-      "tags": ["flutter", "responsive", "ui"],
-      "prerequisites": ["mediaquery", "layoutbuilder"],
-      "relatedTopicIds": ["mediaquery", "layoutbuilder"],
+      "tags": [
+        "dart",
+        "async"
+      ],
+      "prerequisites": [
+        "futures_async_await"
+      ],
+      "relatedTopicIds": [
+        "streambuilder",
+        "bloc_pattern"
+      ],
       "isPublished": true
     },
     {
@@ -501,9 +1183,17 @@
       "estimatedMinutes": 9,
       "lessonAsset": "assets/futurebuilder.md",
       "quizAsset": "assets/futurebuilder_quiz.json",
-      "tags": ["flutter", "async", "ui"],
-      "prerequisites": ["futures_async_await"],
-      "relatedTopicIds": ["streambuilder", "http_requests"],
+      "tags": [
+        "flutter",
+        "async"
+      ],
+      "prerequisites": [
+        "futures_async_await",
+        "statefulwidget"
+      ],
+      "relatedTopicIds": [
+        "rest_api_integration"
+      ],
       "isPublished": true
     },
     {
@@ -512,40 +1202,20 @@
       "category": "async_ui",
       "level": "intermediate",
       "type": "widget",
-      "estimatedMinutes": 10,
+      "estimatedMinutes": 9,
       "lessonAsset": "assets/streambuilder.md",
       "quizAsset": "assets/streambuilder_quiz.json",
-      "tags": ["flutter", "async", "stream"],
-      "prerequisites": ["streams"],
-      "relatedTopicIds": ["futurebuilder"],
-      "isPublished": true
-    },
-    {
-      "id": "valuenotifier",
-      "title": "ValueNotifier and ValueListenableBuilder",
-      "category": "state_management",
-      "level": "intermediate",
-      "type": "pattern",
-      "estimatedMinutes": 9,
-      "lessonAsset": "assets/valuelistenablebuilder.md",
-      "quizAsset": "assets/valuelistenablebuilder_quiz.json",
-      "tags": ["flutter", "state", "local-state"],
-      "prerequisites": ["setstate_basics"],
-      "relatedTopicIds": ["provider_basics"],
-      "isPublished": true
-    },
-    {
-      "id": "provider_basics",
-      "title": "Provider Basics",
-      "category": "state_management",
-      "level": "intermediate",
-      "type": "package",
-      "estimatedMinutes": 12,
-      "lessonAsset": "assets/provider_basics.md",
-      "quizAsset": "assets/provider_basics_quiz.json",
-      "tags": ["flutter", "state", "provider"],
-      "prerequisites": ["setstate_basics", "buildcontext_basics"],
-      "relatedTopicIds": ["riverpod_basics", "bloc_pattern"],
+      "tags": [
+        "flutter",
+        "async"
+      ],
+      "prerequisites": [
+        "streams",
+        "futurebuilder"
+      ],
+      "relatedTopicIds": [
+        "firebase_authentication"
+      ],
       "isPublished": true
     },
     {
@@ -553,41 +1223,64 @@
       "title": "HTTP Requests",
       "category": "networking",
       "level": "intermediate",
-      "type": "concept",
-      "estimatedMinutes": 11,
+      "type": "package",
+      "estimatedMinutes": 10,
       "lessonAsset": "assets/http_requests.md",
       "quizAsset": "assets/http_requests_quiz.json",
-      "tags": ["flutter", "networking", "api"],
-      "prerequisites": ["futures_async_await"],
-      "relatedTopicIds": ["rest_api_integration", "json_parsing"],
-      "isPublished": true
-    },
-    {
-      "id": "rest_api_integration",
-      "title": "REST API Integration",
-      "category": "networking",
-      "level": "intermediate",
-      "type": "concept",
-      "estimatedMinutes": 14,
-      "lessonAsset": "assets/rest_api_integration.md",
-      "quizAsset": "assets/rest_api_integration_quiz.json",
-      "tags": ["flutter", "networking", "rest"],
-      "prerequisites": ["http_requests", "json_parsing"],
-      "relatedTopicIds": ["api_error_handling"],
+      "tags": [
+        "flutter",
+        "network"
+      ],
+      "prerequisites": [
+        "futures_async_await"
+      ],
+      "relatedTopicIds": [
+        "json_parsing"
+      ],
       "isPublished": true
     },
     {
       "id": "json_parsing",
-      "title": "JSON Parsing",
+      "title": "JSON and Model Classes",
       "category": "networking",
       "level": "intermediate",
       "type": "concept",
       "estimatedMinutes": 10,
       "lessonAsset": "assets/json_parsing.md",
       "quizAsset": "assets/json_parsing_quiz.json",
-      "tags": ["dart", "json", "api"],
-      "prerequisites": ["collections"],
-      "relatedTopicIds": ["http_requests", "rest_api_integration"],
+      "tags": [
+        "dart",
+        "json"
+      ],
+      "prerequisites": [
+        "http_requests",
+        "collections"
+      ],
+      "relatedTopicIds": [
+        "rest_api_integration"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "rest_api_integration",
+      "title": "REST API Integration with a Repository",
+      "category": "networking",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 12,
+      "lessonAsset": "assets/rest_api_integration.md",
+      "quizAsset": "assets/rest_api_integration_quiz.json",
+      "tags": [
+        "flutter",
+        "network"
+      ],
+      "prerequisites": [
+        "json_parsing",
+        "futurebuilder"
+      ],
+      "relatedTopicIds": [
+        "clean_architecture_basics"
+      ],
       "isPublished": true
     },
     {
@@ -599,9 +1292,17 @@
       "estimatedMinutes": 9,
       "lessonAsset": "assets/api_error_handling.md",
       "quizAsset": "assets/api_error_handling_quiz.json",
-      "tags": ["flutter", "networking", "errors"],
-      "prerequisites": ["http_requests"],
-      "relatedTopicIds": ["rest_api_integration"],
+      "tags": [
+        "flutter",
+        "network"
+      ],
+      "prerequisites": [
+        "rest_api_integration",
+        "exceptions"
+      ],
+      "relatedTopicIds": [
+        "pagination_infinite_scroll"
+      ],
       "isPublished": true
     },
     {
@@ -610,12 +1311,363 @@
       "category": "storage",
       "level": "intermediate",
       "type": "package",
-      "estimatedMinutes": 9,
+      "estimatedMinutes": 8,
       "lessonAsset": "assets/shared_preferences.md",
       "quizAsset": "assets/shared_preferences_quiz.json",
-      "tags": ["flutter", "storage", "local"],
-      "prerequisites": ["setstate_basics"],
-      "relatedTopicIds": ["json_parsing", "api_error_handling"],
+      "tags": [
+        "flutter",
+        "storage"
+      ],
+      "prerequisites": [
+        "futures_async_await"
+      ],
+      "relatedTopicIds": [
+        "local_database_sqlite"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "local_database_sqlite",
+      "title": "Local Database with SQLite",
+      "category": "storage",
+      "level": "intermediate",
+      "type": "package",
+      "estimatedMinutes": 12,
+      "lessonAsset": "assets/local_database_sqlite.md",
+      "quizAsset": "assets/local_database_sqlite_quiz.json",
+      "tags": [
+        "flutter",
+        "storage"
+      ],
+      "prerequisites": [
+        "shared_preferences",
+        "json_parsing"
+      ],
+      "relatedTopicIds": [
+        "project_todo_app"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "lifting_state_up",
+      "title": "Lifting State Up",
+      "category": "state_management",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/lifting_state_up.md",
+      "quizAsset": "assets/lifting_state_up_quiz.json",
+      "tags": [
+        "flutter",
+        "state"
+      ],
+      "prerequisites": [
+        "setstate_basics"
+      ],
+      "relatedTopicIds": [
+        "inheritedwidget"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "inheritedwidget",
+      "title": "InheritedWidget",
+      "category": "state_management",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/inheritedwidget.md",
+      "quizAsset": "assets/inheritedwidget_quiz.json",
+      "tags": [
+        "flutter",
+        "state"
+      ],
+      "prerequisites": [
+        "lifting_state_up",
+        "buildcontext_basics"
+      ],
+      "relatedTopicIds": [
+        "provider_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "valuenotifier",
+      "title": "ValueNotifier and ChangeNotifier",
+      "category": "state_management",
+      "level": "intermediate",
+      "type": "pattern",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/valuenotifier.md",
+      "quizAsset": "assets/valuenotifier_quiz.json",
+      "tags": [
+        "flutter",
+        "state"
+      ],
+      "prerequisites": [
+        "lifting_state_up"
+      ],
+      "relatedTopicIds": [
+        "provider_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "provider_basics",
+      "title": "Provider",
+      "category": "state_management",
+      "level": "intermediate",
+      "type": "package",
+      "estimatedMinutes": 12,
+      "lessonAsset": "assets/provider_basics.md",
+      "quizAsset": "assets/provider_basics_quiz.json",
+      "tags": [
+        "flutter",
+        "state"
+      ],
+      "prerequisites": [
+        "inheritedwidget",
+        "valuenotifier"
+      ],
+      "relatedTopicIds": [
+        "riverpod_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "riverpod_basics",
+      "title": "Riverpod",
+      "category": "state_management",
+      "level": "intermediate",
+      "type": "package",
+      "estimatedMinutes": 13,
+      "lessonAsset": "assets/riverpod_basics.md",
+      "quizAsset": "assets/riverpod_basics_quiz.json",
+      "tags": [
+        "flutter",
+        "state"
+      ],
+      "prerequisites": [
+        "provider_basics"
+      ],
+      "relatedTopicIds": [
+        "bloc_pattern"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "bloc_pattern",
+      "title": "BLoC and Cubit",
+      "category": "state_management",
+      "level": "intermediate",
+      "type": "pattern",
+      "estimatedMinutes": 14,
+      "lessonAsset": "assets/bloc_pattern.md",
+      "quizAsset": "assets/bloc_pattern_quiz.json",
+      "tags": [
+        "flutter",
+        "state"
+      ],
+      "prerequisites": [
+        "provider_basics",
+        "streams"
+      ],
+      "relatedTopicIds": [
+        "clean_architecture_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "mediaquery",
+      "title": "MediaQuery",
+      "category": "responsive_ui",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/mediaquery.md",
+      "quizAsset": "assets/mediaquery_quiz.json",
+      "tags": [
+        "flutter",
+        "responsive"
+      ],
+      "prerequisites": [
+        "buildcontext_basics"
+      ],
+      "relatedTopicIds": [
+        "layoutbuilder"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "layoutbuilder",
+      "title": "LayoutBuilder",
+      "category": "responsive_ui",
+      "level": "intermediate",
+      "type": "widget",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/layoutbuilder.md",
+      "quizAsset": "assets/layoutbuilder_quiz.json",
+      "tags": [
+        "flutter",
+        "responsive"
+      ],
+      "prerequisites": [
+        "layout_constraints"
+      ],
+      "relatedTopicIds": [
+        "responsive_design_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "responsive_design_basics",
+      "title": "Responsive and Adaptive Design",
+      "category": "responsive_ui",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/responsive_design_basics.md",
+      "quizAsset": "assets/responsive_design_basics_quiz.json",
+      "tags": [
+        "flutter",
+        "responsive"
+      ],
+      "prerequisites": [
+        "mediaquery",
+        "layoutbuilder"
+      ],
+      "relatedTopicIds": [
+        "gridview"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "implicit_animations",
+      "title": "Implicit Animations and Hero",
+      "category": "animation",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/implicit_animations.md",
+      "quizAsset": "assets/implicit_animations_quiz.json",
+      "tags": [
+        "flutter",
+        "animation"
+      ],
+      "prerequisites": [
+        "setstate_basics"
+      ],
+      "relatedTopicIds": [
+        "explicit_animations"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "explicit_animations",
+      "title": "Explicit Animations with AnimationController",
+      "category": "animation",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 12,
+      "lessonAsset": "assets/explicit_animations.md",
+      "quizAsset": "assets/explicit_animations_quiz.json",
+      "tags": [
+        "flutter",
+        "animation"
+      ],
+      "prerequisites": [
+        "implicit_animations",
+        "widget_lifecycle"
+      ],
+      "relatedTopicIds": [
+        "repaintboundary"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "internationalization",
+      "title": "Internationalization (i18n)",
+      "category": "polish",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/internationalization.md",
+      "quizAsset": "assets/internationalization_quiz.json",
+      "tags": [
+        "flutter",
+        "i18n"
+      ],
+      "prerequisites": [
+        "materialapp"
+      ],
+      "relatedTopicIds": [
+        "accessibility"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility and Semantics",
+      "category": "polish",
+      "level": "intermediate",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/accessibility.md",
+      "quizAsset": "assets/accessibility_quiz.json",
+      "tags": [
+        "flutter",
+        "a11y"
+      ],
+      "prerequisites": [
+        "text",
+        "buttons_gestures"
+      ],
+      "relatedTopicIds": [
+        "widget_tests"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "packages_plugins",
+      "title": "Packages and Plugins (pub.dev)",
+      "category": "architecture",
+      "level": "advanced",
+      "type": "concept",
+      "estimatedMinutes": 8,
+      "lessonAsset": "assets/packages_plugins.md",
+      "quizAsset": "assets/packages_plugins_quiz.json",
+      "tags": [
+        "flutter",
+        "packages"
+      ],
+      "prerequisites": [
+        "flutter_project_structure"
+      ],
+      "relatedTopicIds": [
+        "platform_channels"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "go_router_basics",
+      "title": "go_router and Deep Links",
+      "category": "navigation",
+      "level": "advanced",
+      "type": "package",
+      "estimatedMinutes": 12,
+      "lessonAsset": "assets/go_router_basics.md",
+      "quizAsset": "assets/go_router_basics_quiz.json",
+      "tags": [
+        "flutter",
+        "navigation"
+      ],
+      "prerequisites": [
+        "route_arguments_results",
+        "packages_plugins"
+      ],
+      "relatedTopicIds": [
+        "clean_architecture_basics"
+      ],
       "isPublished": true
     },
     {
@@ -624,54 +1676,20 @@
       "category": "advanced_ui",
       "level": "advanced",
       "type": "concept",
-      "estimatedMinutes": 14,
-      "lessonAsset": "assets/customscrollview.md",
-      "quizAsset": "assets/customscrollview_quiz.json",
-      "tags": ["flutter", "slivers", "scroll"],
-      "prerequisites": ["listview", "layoutbuilder"],
-      "relatedTopicIds": ["repaintboundary", "pagination_infinite_scroll"],
-      "isPublished": true
-    },
-    {
-      "id": "go_router_basics",
-      "title": "go_router Basics",
-      "category": "navigation",
-      "level": "advanced",
-      "type": "package",
       "estimatedMinutes": 12,
-      "lessonAsset": "assets/go_router_basics.md",
-      "quizAsset": "assets/go_router_basics_quiz.json",
-      "tags": ["flutter", "navigation", "routing"],
-      "prerequisites": ["navigator_push_pop"],
-      "relatedTopicIds": ["navigator_push_pop", "materialapp"],
-      "isPublished": true
-    },
-    {
-      "id": "riverpod_basics",
-      "title": "Riverpod Basics",
-      "category": "state_management",
-      "level": "advanced",
-      "type": "package",
-      "estimatedMinutes": 14,
-      "lessonAsset": "assets/riverpod_basics.md",
-      "quizAsset": "assets/riverpod_basics_quiz.json",
-      "tags": ["flutter", "state", "riverpod"],
-      "prerequisites": ["provider_basics"],
-      "relatedTopicIds": ["bloc_pattern"],
-      "isPublished": false
-    },
-    {
-      "id": "bloc_pattern",
-      "title": "BLoC Pattern",
-      "category": "state_management",
-      "level": "advanced",
-      "type": "pattern",
-      "estimatedMinutes": 15,
-      "lessonAsset": "assets/bloc_usage.md",
-      "quizAsset": "assets/bloc_usage_quiz.json",
-      "tags": ["flutter", "state", "bloc"],
-      "prerequisites": ["provider_basics"],
-      "relatedTopicIds": ["riverpod_basics"],
+      "lessonAsset": "assets/customscrollview_slivers.md",
+      "quizAsset": "assets/customscrollview_slivers_quiz.json",
+      "tags": [
+        "flutter",
+        "lists"
+      ],
+      "prerequisites": [
+        "gridview",
+        "layoutbuilder"
+      ],
+      "relatedTopicIds": [
+        "pagination_infinite_scroll"
+      ],
       "isPublished": true
     },
     {
@@ -680,27 +1698,86 @@
       "category": "performance",
       "level": "advanced",
       "type": "concept",
-      "estimatedMinutes": 13,
+      "estimatedMinutes": 12,
       "lessonAsset": "assets/pagination_infinite_scroll.md",
       "quizAsset": "assets/pagination_infinite_scroll_quiz.json",
-      "tags": ["flutter", "performance", "lists"],
-      "prerequisites": ["listview", "http_requests"],
-      "relatedTopicIds": ["customscrollview_slivers"],
-      "isPublished": false
+      "tags": [
+        "flutter",
+        "lists"
+      ],
+      "prerequisites": [
+        "listview",
+        "rest_api_integration"
+      ],
+      "relatedTopicIds": [
+        "performance_optimization_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "clean_architecture_basics",
+      "title": "Clean Architecture Basics",
+      "category": "architecture",
+      "level": "advanced",
+      "type": "concept",
+      "estimatedMinutes": 14,
+      "lessonAsset": "assets/clean_architecture_basics.md",
+      "quizAsset": "assets/clean_architecture_basics_quiz.json",
+      "tags": [
+        "flutter",
+        "architecture"
+      ],
+      "prerequisites": [
+        "provider_basics",
+        "rest_api_integration"
+      ],
+      "relatedTopicIds": [
+        "unit_tests"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "platform_channels",
+      "title": "Platform Channels: Android and iOS Code",
+      "category": "platform",
+      "level": "advanced",
+      "type": "concept",
+      "estimatedMinutes": 12,
+      "lessonAsset": "assets/platform_channels.md",
+      "quizAsset": "assets/platform_channels_quiz.json",
+      "tags": [
+        "flutter",
+        "platform"
+      ],
+      "prerequisites": [
+        "packages_plugins",
+        "futures_async_await"
+      ],
+      "relatedTopicIds": [
+        "build_release_deploy"
+      ],
+      "isPublished": true
     },
     {
       "id": "firebase_initialization",
-      "title": "Firebase Initialization",
+      "title": "Firebase Setup with FlutterFire",
       "category": "firebase",
       "level": "advanced",
       "type": "concept",
       "estimatedMinutes": 10,
       "lessonAsset": "assets/firebase_initialization.md",
       "quizAsset": "assets/firebase_initialization_quiz.json",
-      "tags": ["flutter", "firebase", "setup"],
-      "prerequisites": ["flutter_project_structure"],
-      "relatedTopicIds": ["firebase_authentication", "cloud_firestore"],
-      "isPublished": false
+      "tags": [
+        "firebase"
+      ],
+      "prerequisites": [
+        "packages_plugins",
+        "futures_async_await"
+      ],
+      "relatedTopicIds": [
+        "firebase_authentication"
+      ],
+      "isPublished": true
     },
     {
       "id": "firebase_authentication",
@@ -708,13 +1785,21 @@
       "category": "firebase",
       "level": "advanced",
       "type": "package",
-      "estimatedMinutes": 14,
+      "estimatedMinutes": 13,
       "lessonAsset": "assets/firebase_authentication.md",
       "quizAsset": "assets/firebase_authentication_quiz.json",
-      "tags": ["flutter", "firebase", "auth"],
-      "prerequisites": ["firebase_initialization"],
-      "relatedTopicIds": ["cloud_firestore"],
-      "isPublished": false
+      "tags": [
+        "firebase",
+        "auth"
+      ],
+      "prerequisites": [
+        "firebase_initialization",
+        "streambuilder"
+      ],
+      "relatedTopicIds": [
+        "cloud_firestore"
+      ],
+      "isPublished": true
     },
     {
       "id": "cloud_firestore",
@@ -722,40 +1807,63 @@
       "category": "firebase",
       "level": "advanced",
       "type": "package",
-      "estimatedMinutes": 14,
+      "estimatedMinutes": 13,
       "lessonAsset": "assets/cloud_firestore.md",
       "quizAsset": "assets/cloud_firestore_quiz.json",
-      "tags": ["flutter", "firebase", "database"],
-      "prerequisites": ["firebase_initialization"],
-      "relatedTopicIds": ["firebase_authentication"],
-      "isPublished": false
+      "tags": [
+        "firebase",
+        "database"
+      ],
+      "prerequisites": [
+        "firebase_initialization",
+        "streams"
+      ],
+      "relatedTopicIds": [
+        "firebase_authentication"
+      ],
+      "isPublished": true
     },
     {
-      "id": "performance_optimization_basics",
-      "title": "Performance Optimization Basics",
-      "category": "performance",
+      "id": "debugging_devtools",
+      "title": "Debugging and DevTools",
+      "category": "tooling",
       "level": "advanced",
       "type": "concept",
-      "estimatedMinutes": 12,
-      "lessonAsset": "assets/performance_optimization_basics.md",
-      "quizAsset": "assets/performance_optimization_basics_quiz.json",
-      "tags": ["flutter", "performance", "optimization"],
-      "prerequisites": ["futurebuilder", "streambuilder"],
-      "relatedTopicIds": ["repaintboundary"],
-      "isPublished": false
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/debugging_devtools.md",
+      "quizAsset": "assets/debugging_devtools_quiz.json",
+      "tags": [
+        "flutter",
+        "tools"
+      ],
+      "prerequisites": [
+        "statefulwidget"
+      ],
+      "relatedTopicIds": [
+        "performance_optimization_basics"
+      ],
+      "isPublished": true
     },
     {
-      "id": "repaintboundary",
-      "title": "RepaintBoundary",
-      "category": "performance",
+      "id": "unit_tests",
+      "title": "Unit Tests",
+      "category": "testing",
       "level": "advanced",
-      "type": "widget",
-      "estimatedMinutes": 9,
-      "lessonAsset": "assets/repaintboundary.md",
-      "quizAsset": "assets/repaintboundary_quiz.json",
-      "tags": ["flutter", "performance", "rendering"],
-      "prerequisites": ["performance_optimization_basics"],
-      "relatedTopicIds": ["customscrollview_slivers"],
+      "type": "concept",
+      "estimatedMinutes": 10,
+      "lessonAsset": "assets/unit_tests.md",
+      "quizAsset": "assets/unit_tests_quiz.json",
+      "tags": [
+        "flutter",
+        "testing"
+      ],
+      "prerequisites": [
+        "classes_objects",
+        "futures_async_await"
+      ],
+      "relatedTopicIds": [
+        "widget_tests"
+      ],
       "isPublished": true
     },
     {
@@ -764,13 +1872,21 @@
       "category": "testing",
       "level": "advanced",
       "type": "concept",
-      "estimatedMinutes": 12,
+      "estimatedMinutes": 11,
       "lessonAsset": "assets/widget_tests.md",
       "quizAsset": "assets/widget_tests_quiz.json",
-      "tags": ["flutter", "testing", "widget-test"],
-      "prerequisites": ["statefulwidget"],
-      "relatedTopicIds": ["integration_tests"],
-      "isPublished": false
+      "tags": [
+        "flutter",
+        "testing"
+      ],
+      "prerequisites": [
+        "unit_tests",
+        "statefulwidget"
+      ],
+      "relatedTopicIds": [
+        "integration_tests"
+      ],
+      "isPublished": true
     },
     {
       "id": "integration_tests",
@@ -778,27 +1894,149 @@
       "category": "testing",
       "level": "advanced",
       "type": "concept",
-      "estimatedMinutes": 14,
+      "estimatedMinutes": 11,
       "lessonAsset": "assets/integration_tests.md",
       "quizAsset": "assets/integration_tests_quiz.json",
-      "tags": ["flutter", "testing", "integration"],
-      "prerequisites": ["widget_tests"],
-      "relatedTopicIds": ["clean_architecture_basics"],
-      "isPublished": false
+      "tags": [
+        "flutter",
+        "testing"
+      ],
+      "prerequisites": [
+        "widget_tests"
+      ],
+      "relatedTopicIds": [
+        "build_release_deploy"
+      ],
+      "isPublished": true
     },
     {
-      "id": "clean_architecture_basics",
-      "title": "Clean Architecture Basics",
-      "category": "architecture",
+      "id": "performance_optimization_basics",
+      "title": "Performance Basics",
+      "category": "performance",
       "level": "advanced",
       "type": "concept",
+      "estimatedMinutes": 11,
+      "lessonAsset": "assets/performance_optimization_basics.md",
+      "quizAsset": "assets/performance_optimization_basics_quiz.json",
+      "tags": [
+        "flutter",
+        "performance"
+      ],
+      "prerequisites": [
+        "debugging_devtools",
+        "listview"
+      ],
+      "relatedTopicIds": [
+        "repaintboundary"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "repaintboundary",
+      "title": "RepaintBoundary and Isolates",
+      "category": "performance",
+      "level": "advanced",
+      "type": "widget",
+      "estimatedMinutes": 9,
+      "lessonAsset": "assets/repaintboundary.md",
+      "quizAsset": "assets/repaintboundary_quiz.json",
+      "tags": [
+        "flutter",
+        "performance"
+      ],
+      "prerequisites": [
+        "performance_optimization_basics"
+      ],
+      "relatedTopicIds": [
+        "explicit_animations"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "build_release_deploy",
+      "title": "Build, Sign and Release",
+      "category": "release",
+      "level": "advanced",
+      "type": "concept",
+      "estimatedMinutes": 11,
+      "lessonAsset": "assets/build_release_deploy.md",
+      "quizAsset": "assets/build_release_deploy_quiz.json",
+      "tags": [
+        "flutter",
+        "release"
+      ],
+      "prerequisites": [
+        "flutter_project_structure"
+      ],
+      "relatedTopicIds": [
+        "integration_tests"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "project_dice_roller",
+      "title": "Project: Dice Roller",
+      "category": "project",
+      "level": "intermediate",
+      "type": "project",
       "estimatedMinutes": 15,
-      "lessonAsset": "assets/clean_architecture_basics.md",
-      "quizAsset": "assets/clean_architecture_basics_quiz.json",
-      "tags": ["flutter", "architecture", "clean-code"],
-      "prerequisites": ["provider_basics"],
-      "relatedTopicIds": ["bloc_pattern", "widget_tests"],
-      "isPublished": false
+      "lessonAsset": "assets/project_dice_roller.md",
+      "quizAsset": "assets/project_dice_roller_quiz.json",
+      "tags": [
+        "project",
+        "beginner"
+      ],
+      "prerequisites": [
+        "images_assets",
+        "setstate_basics"
+      ],
+      "relatedTopicIds": [
+        "statefulwidget"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "project_todo_app",
+      "title": "Project: Todo App with Storage",
+      "category": "project",
+      "level": "intermediate",
+      "type": "project",
+      "estimatedMinutes": 25,
+      "lessonAsset": "assets/project_todo_app.md",
+      "quizAsset": "assets/project_todo_app_quiz.json",
+      "tags": [
+        "project"
+      ],
+      "prerequisites": [
+        "form_validation",
+        "local_database_sqlite",
+        "provider_basics"
+      ],
+      "relatedTopicIds": [
+        "clean_architecture_basics"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "project_weather_app",
+      "title": "Project: Weather App with a REST API",
+      "category": "project",
+      "level": "intermediate",
+      "type": "project",
+      "estimatedMinutes": 25,
+      "lessonAsset": "assets/project_weather_app.md",
+      "quizAsset": "assets/project_weather_app_quiz.json",
+      "tags": [
+        "project"
+      ],
+      "prerequisites": [
+        "api_error_handling",
+        "responsive_design_basics"
+      ],
+      "relatedTopicIds": [
+        "unit_tests"
+      ],
+      "isPublished": true
     }
   ]
 }

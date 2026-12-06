@@ -1,60 +1,103 @@
 # Flutter Project Structure
 
-Explains the main folders and files in a Flutter project and what each one is used for.
+> **In one line:** a Flutter project is a Dart package: your code lives in `lib/`, settings and packages in `pubspec.yaml`, and each platform folder wraps the app for Android, iOS, web and desktop.
 
----
+**Module 1 · First app** · ⏱ 7 min · Start here
 
-## Description
+## Why it matters
+Knowing where things go saves hours: where to add an image, why a package isn't found, where the Android app id is set. Flutter compiles **one Dart codebase** to native ARM code (AOT) for release and runs it on a VM with **hot reload** (JIT) while you develop.
 
-A Flutter app contains source code, assets, platform-specific folders, and project configuration files. Understanding the basic structure helps you know where to place widgets, services, tests, and static content as the app grows.
-
-- **Common areas in a Flutter project:**
-  - `lib/` for Dart source code
-  - `assets/` for images, markdown, and JSON
-  - `test/` for automated tests
-  - `pubspec.yaml` for dependencies and asset registration
-  - `android/`, `ios/`, `web/`, and other platform folders
-
----
-
-## Example
-
+## Create and run
 ```text
-my_app/
-  lib/
-  assets/
-  test/
-  pubspec.yaml
+flutter doctor          # checks SDK, Android Studio/Xcode, devices
+flutter create my_app   # new project
+cd my_app
+flutter run             # build and launch on a device or emulator
 ```
 
----
+## The folders
+```text
+my_app/
+├── lib/                 ← your Dart code, starts at lib/main.dart
+├── test/                ← unit and widget tests
+├── assets/              ← images, JSON, fonts (you create it)
+├── pubspec.yaml         ← name, version, dependencies, assets
+├── pubspec.lock         ← exact package versions (commit it for apps)
+├── analysis_options.yaml← lint rules
+├── android/  ios/       ← native shells (app id, icons, permissions)
+├── web/  macos/  windows/  linux/
+└── build/               ← generated output (never edit, git-ignored)
+```
 
-## Key Points
+## pubspec.yaml essentials
+```yaml
+name: my_app
+version: 1.0.0+1            # versionName+versionCode
+environment:
+  sdk: ^3.7.0
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0              # packages from pub.dev
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+```
+After editing it, run `flutter pub get` (IDEs do it automatically). YAML is **indentation-sensitive**: two spaces, no tabs.
 
-- Most app logic lives under `lib/`.
-- Assets must usually be declared in `pubspec.yaml`.
-- Platform folders contain native setup for each target platform.
-- A clean folder structure makes features easier to maintain.
+## How the layers fit
+```text
+Your Dart code (widgets)
+      ↓
+Flutter framework (Material, Cupertino, Widgets, Rendering)
+      ↓
+Engine (C++: Impeller/Skia graphics, text, Dart runtime)
+      ↓
+Embedder (Android, iOS, web, desktop)
+```
+Flutter draws every pixel itself, so the UI looks the same everywhere.
 
----
+## Common mistakes
+- **Wrong YAML indentation** in `assets:` – the asset then "doesn't exist".
+- **Editing files in `build/`** – they are regenerated.
+- **Putting code outside `lib/`** and wondering why imports fail.
 
-## Quick Tips
+## Remember it
+> **"lib is the brain, pubspec is the shopping list, platform folders are the wrapping paper."**
 
-- Group files by feature when the app becomes larger.
-- Keep assets named consistently.
-- Place reusable services and models in predictable locations.
+## Mind map
+```text
+Project
+├── lib/ → main.dart + your code
+├── test/
+├── pubspec.yaml → name · version · dependencies · assets · fonts
+├── platform folders → android · ios · web · desktop
+└── Tools: flutter doctor · create · run · pub get
+```
 
----
+## Practice
+1. Where would you change the Android application id?
+2. Add the `assets/icons/` folder to the app. What do you edit?
 
-## Things to Avoid
+**Solution**
+```text
+1. android/app/build.gradle(.kts) → applicationId (namespace for the code).
+2. pubspec.yaml:
+   flutter:
+     assets:
+       - assets/icons/
+   then run `flutter pub get` and do a full restart.
+```
 
-- Avoid scattering related files across random folders.
-- Avoid forgetting to register new assets.
-- Do not put all app logic into one giant file.
+## Connects to
+- Next: [main(), runApp() and Hot Reload](assets/main_runapp.md)
+- Later: [Packages and Plugins](assets/packages_plugins.md), [Build, Sign and Release](assets/build_release_deploy.md).
 
----
-
-## See Also
-
-- [`main() and runApp()`](assets/main_runapp.md)
-- [`MaterialApp`](assets/materialapp.md)
+## Reference
+- Flutter docs, *Install*: https://docs.flutter.dev/get-started/install
+- Flutter docs, *Architectural overview*: https://docs.flutter.dev/resources/architectural-overview

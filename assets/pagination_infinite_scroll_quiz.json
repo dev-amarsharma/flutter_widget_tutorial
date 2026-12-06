@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is the purpose of pagination in an app?",
+    "que": "Why guard with `_loading`?",
     "options": [
-      "To load all data at once",
-      "To load data in smaller chunks",
-      "To replace local storage",
-      "To prevent scrolling"
+      "Faster parsing",
+      "Style",
+      "Prevent the same page loading several times",
+      "Required by ListView"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "Scroll events fire often."
   },
   {
-    "que": "What is infinite scroll?",
+    "que": "How do you know there are no more pages (page API)?",
     "options": [
-      "A list that keeps loading more data as the user nears the bottom",
-      "A list with no end and no backend",
-      "A widget that disables pagination",
-      "A theme setting for long pages"
+      "The first page",
+      "A page shorter than the page size",
+      "A timeout",
+      "Never"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Or use a server-provided total/next cursor."
   },
   {
-    "que": "Why is pagination useful for large datasets?",
+    "que": "Starting a load (with setState) directly inside itemBuilder…",
     "options": [
-      "It increases initial memory usage",
-      "It improves performance and initial load time",
-      "It removes all loading states",
-      "It forces the whole app to rebuild"
+      "throws 'setState called during build'",
+      "is ideal",
+      "is faster",
+      "is required"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Trigger from a scroll listener or post-frame callback."
   },
   {
-    "que": "What should you track to avoid requesting the same page repeatedly?",
+    "que": "Cursor pagination is better when…",
     "options": [
-      "A loading state flag",
-      "Only the theme mode",
-      "Only the app title",
-      "Only the device orientation"
+      "items are inserted while users scroll",
+      "data never changes",
+      "offline",
+      "you need page numbers"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Cursors don't shift when new items arrive."
   },
   {
-    "que": "What should happen when the backend indicates there are no more pages?",
+    "que": "When a new page arrives you should…",
     "options": [
-      "Keep requesting forever",
-      "Stop loading additional pages",
-      "Restart from page 1 automatically",
-      "Clear the whole list"
+      "replace the list",
+      "reload page 1",
+      "clear and wait",
+      "append to the list"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Replacing jumps the scroll position."
   },
   {
-    "que": "Which widget is commonly involved in pagination UI in Flutter?",
+    "que": "The extra footer row (itemCount + 1) shows…",
     "options": [
-      "ListView",
-      "Tooltip",
-      "AlertDialog",
-      "AppBar only"
+      "spinner / retry / end message",
+      "the header",
+      "nothing",
+      "ads"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "Which practice should you avoid with infinite scroll?",
-    "options": [
-      "Guarding duplicate requests",
-      "Showing end-of-list loading feedback",
-      "Firing duplicate requests while a page is already loading",
-      "Tracking page or cursor state"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "What is a good way to trigger loading the next page?",
-    "options": [
-      "Watch when the user approaches the bottom of the scrollable list",
-      "Load all pages during app startup",
-      "Call build() manually",
-      "Disable scrolling entirely"
-    ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "One place for list status."
   }
 ]

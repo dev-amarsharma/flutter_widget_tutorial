@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Swiping the wrong row away usually comes from…",
+    "options": [
+      "Too many items",
+      "Wrong colour",
+      "ValueKey(index) on Dismissible",
+      "sqflite"
+    ],
+    "ans": "c",
+    "explain": "Key by the todo's id."
+  },
+  {
+    "que": "In a button's onPressed, access the store with…",
+    "options": [
+      "Provider.of(listen: true)",
+      "TodoStore()",
+      "context.watch<TodoStore>()",
+      "context.read<TodoStore>()"
+    ],
+    "ans": "d",
+    "explain": "read doesn't subscribe; watch is for build."
+  },
+  {
+    "que": "Store a bool in SQLite:",
+    "options": [
+      "As BLOB",
+      "As INTEGER 0/1",
+      "SQLite stores bool natively",
+      "As TEXT 'yes'"
+    ],
+    "ans": "b",
+    "explain": "Convert with done ? 1 : 0."
+  },
+  {
+    "que": "Before opening the database in main(), call…",
+    "options": [
+      "WidgetsFlutterBinding.ensureInitialized()",
+      "setState",
+      "runApp()",
+      "Navigator.push"
+    ],
+    "ans": "a",
+    "explain": "Plugins need the binding."
+  },
+  {
+    "que": "After changing the list, the store must call…",
+    "options": [
+      "notifyListeners()",
+      "setState",
+      "dispose()",
+      "rebuild()"
+    ],
+    "ans": "a",
+    "explain": "Listeners (the UI) then rebuild."
+  },
+  {
+    "que": "Why keep storage and state in separate classes?",
+    "options": [
+      "Required by Flutter",
+      "Smaller APK",
+      "Each is simpler and the store can be tested with a fake database",
+      "Faster SQL"
+    ],
+    "ans": "c",
+    "explain": "Separation makes testing and changes easier."
+  }
+]

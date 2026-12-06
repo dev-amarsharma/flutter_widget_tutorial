@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Two sibling widgets need the same value. Where should it live?",
+    "options": [
+      "In their closest common parent",
+      "In the deeper one",
+      "In both",
+      "In a global"
+    ],
+    "ans": "a",
+    "explain": "One owner keeps one source of truth."
+  },
+  {
+    "que": "How does a child tell the parent something happened?",
+    "options": [
+      "A global event",
+      "A callback passed down",
+      "It can't",
+      "setState on the parent"
+    ],
+    "ans": "b",
+    "explain": "Data flows down, events flow up."
+  },
+  {
+    "que": "Lifting state too high causes…",
+    "options": [
+      "fewer rebuilds",
+      "nothing",
+      "crashes",
+      "large parts of the app rebuilding on each change"
+    ],
+    "ans": "d",
+    "explain": "Lift only to the closest common ancestor."
+  },
+  {
+    "que": "Callback type for 'gives a value back':",
+    "options": [
+      "ValueChanged<T>",
+      "Widget",
+      "VoidCallback",
+      "Future"
+    ],
+    "ans": "a",
+    "explain": "ValueChanged<T> is void Function(T)."
+  },
+  {
+    "que": "After lifting state, children usually become…",
+    "options": [
+      "inherited",
+      "stateful",
+      "stateless",
+      "async"
+    ],
+    "ans": "c",
+    "explain": "They just display values and call callbacks."
+  },
+  {
+    "que": "Passing state through many widgets that don't use it is called…",
+    "options": [
+      "hot reload",
+      "prop drilling",
+      "tree shaking",
+      "lifting"
+    ],
+    "ans": "b",
+    "explain": "That's when InheritedWidget/Provider help."
+  }
+]

@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is the main purpose of integration tests in Flutter?",
+    "que": "Integration tests run…",
     "options": [
-      "To verify larger user flows across multiple parts of the app",
-      "To replace all unit tests",
-      "To style app themes",
-      "To define routes only"
+      "only on CI without devices",
+      "only in the Dart VM",
+      "only on web",
+      "the whole app on a device or emulator"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "They test real flows end to end."
   },
   {
-    "que": "How do integration tests compare to widget tests?",
+    "que": "Package used for modern Flutter integration tests:",
     "options": [
-      "They are broader and test more complete user flows",
-      "They only test a single widget in isolation",
-      "They can never interact with navigation",
-      "They replace all manual QA automatically"
+      "integration_test",
+      "selenium",
+      "espresso_dart",
+      "flutter_driver only"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "It reuses the WidgetTester API."
   },
   {
-    "que": "What is pumpAndSettle commonly used for in integration tests?",
+    "que": "Where do integration test files usually live?",
     "options": [
-      "To wait for animations and async UI to finish settling",
-      "To delete app state",
-      "To initialize Firebase automatically",
-      "To create a Hive box"
+      "android/",
+      "test/",
+      "integration_test/",
+      "lib/"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Run them with flutter test integration_test."
   },
   {
-    "que": "Which is a good candidate for an integration test?",
+    "que": "Best use of integration tests:",
     "options": [
-      "A full sign-in and navigation flow",
-      "A single private helper function only",
-      "A constant color value",
-      "A single enum declaration"
+      "Every small function",
+      "A few critical user journeys like sign-in and checkout",
+      "Replacing all unit tests",
+      "Styling checks"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "They are slow; keep them for key flows."
   },
   {
-    "que": "What should integration tests usually focus on?",
+    "que": "Required call at the top of an integration test main:",
     "options": [
-      "Realistic user journeys",
-      "Only private implementation details",
-      "Only compile-time constants",
-      "Only typography values"
+      "setUpAll only",
+      "WidgetsBinding.instance",
+      "runApp()",
+      "IntegrationTestWidgetsFlutterBinding.ensureInitialized()"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "It connects the test to the device."
   },
   {
-    "que": "Which practice should you avoid with integration tests?",
+    "que": "Testing pyramid suggests…",
     "options": [
-      "Keeping environments predictable",
-      "Writing one giant test for too many unrelated behaviors",
-      "Testing important flows",
-      "Waiting for async UI carefully"
+      "mostly integration tests",
+      "only manual testing",
+      "many unit tests, fewer widget tests, fewest integration tests",
+      "equal numbers of each"
     ],
-    "ans": "b"
-  },
-  {
-    "que": "Why are integration tests valuable?",
-    "options": [
-      "They can catch flow-level regressions across screens and systems",
-      "They remove the need for all other testing",
-      "They only test layout colors",
-      "They work only without user interaction"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which topic is most closely related to integration tests?",
-    "options": [
-      "Widget Tests",
-      "Divider",
-      "Transform",
-      "Tooltip"
-    ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Fast tests at the base, slow ones on top."
   }
 ]

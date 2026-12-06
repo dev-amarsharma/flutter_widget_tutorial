@@ -1,0 +1,68 @@
+[
+  {
+    "que": "`notifier.value.add(x)` on a ValueNotifier<List>…",
+    "options": [
+      "throws",
+      "copies the list",
+      "notifies listeners",
+      "does not notify"
+    ],
+    "ans": "d",
+    "explain": "Assign a new list: `value = [...value, x]`."
+  },
+  {
+    "que": "ChangeNotifier models announce changes with…",
+    "options": [
+      "emit",
+      "setState",
+      "notifyListeners()",
+      "yield"
+    ],
+    "ans": "c",
+    "explain": "Call it after changing data."
+  },
+  {
+    "que": "Rebuild UI from a ValueNotifier:",
+    "options": [
+      "FutureBuilder",
+      "LayoutBuilder",
+      "StreamBuilder",
+      "ValueListenableBuilder"
+    ],
+    "ans": "d",
+    "explain": "ListenableBuilder works for any Listenable."
+  },
+  {
+    "que": "The `child` parameter of ValueListenableBuilder is for…",
+    "options": [
+      "errors",
+      "keys",
+      "the loading widget",
+      "a subtree that doesn't depend on the value (built once)"
+    ],
+    "ans": "d",
+    "explain": "It's passed into builder without rebuilding."
+  },
+  {
+    "que": "When you add a listener manually in initState, you must…",
+    "options": [
+      "use await",
+      "remove it in dispose",
+      "nothing else",
+      "call setState"
+    ],
+    "ans": "b",
+    "explain": "Avoid leaks and calls after dispose."
+  },
+  {
+    "que": "Which Flutter class is also a Listenable?",
+    "options": [
+      "Text",
+      "Padding",
+      "AnimationController",
+      "Image"
+    ],
+    "ans": "c",
+    "explain": "Animations notify on every tick."
+  }
+]

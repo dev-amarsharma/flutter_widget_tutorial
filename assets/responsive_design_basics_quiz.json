@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is the goal of responsive design in Flutter?",
+    "que": "Material 3 'compact' window width is…",
     "options": [
-      "To make every screen look identical at every size",
-      "To adapt the UI to different screen sizes and constraints",
-      "To remove the need for layout widgets",
-      "To disable scrolling"
+      "< 400",
+      "< 600",
+      "< 1200",
+      "< 900"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Medium is 600–839, expanded ≥ 840."
   },
   {
-    "que": "Which Flutter API is commonly used to read screen size information?",
+    "que": "Navigation for a medium-width tablet:",
     "options": [
-      "Theme.of(context)",
-      "Navigator.of(context)",
-      "MediaQuery.of(context)",
-      "setState()"
+      "Only a drawer",
+      "NavigationRail",
+      "NavigationBar",
+      "No navigation"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "A side rail uses the extra width."
   },
   {
-    "que": "Which widget helps respond to parent layout constraints?",
+    "que": "Readable text on a wide desktop window:",
     "options": [
-      "Scaffold",
-      "LayoutBuilder",
-      "SnackBar",
-      "Tooltip"
+      "Scale font by width",
+      "Cap content width with ConstrainedBox",
+      "Lock orientation",
+      "Use smaller font"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Long lines are hard to read."
   },
   {
-    "que": "Which practice is recommended for responsive design?",
+    "que": "Responsive vs adaptive:",
     "options": [
-      "Use hard-coded sizes everywhere",
-      "Test on multiple screen sizes",
-      "Assume phone layouts work on tablets unchanged",
-      "Put all layout logic in main()"
+      "Responsive is iOS-only",
+      "Responsive reflows for space; adaptive adjusts to device/input",
+      "Same",
+      "Adaptive is web-only"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "You usually need both."
   },
   {
-    "que": "Which widgets are often useful in responsive layouts?",
+    "que": "Platform check that also works on web:",
     "options": [
-      "Expanded and Flexible",
-      "Only AppBar and Drawer",
-      "Only Hero and Transform",
-      "Only Tooltip and SnackBar"
+      "dart:io Platform.isIOS",
+      "kIsWeb only",
+      "MediaQuery",
+      "Theme.of(context).platform / defaultTargetPlatform"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "dart:io isn't available on web."
   },
   {
-    "que": "What should you avoid in many responsive layouts?",
+    "que": "Why not set font size to width * 0.05?",
     "options": [
-      "Using adaptable spacing",
-      "Using MediaQuery",
-      "Relying too heavily on fixed pixel sizes",
-      "Testing different form factors"
+      "Not allowed",
+      "Only works on iOS",
+      "It ignores user text scaling and grows huge on tablets",
+      "It's slow"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "Why might a Row overflow on smaller screens?",
-    "options": [
-      "Because Row always disables scrolling",
-      "Because rigid child sizing may not fit the available width",
-      "Because MediaQuery changes the theme",
-      "Because LayoutBuilder blocks rebuilds"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "What is a sensible design approach for responsive layouts?",
-    "options": [
-      "Design for narrow screens first and scale up",
-      "Only support tablets",
-      "Only support portrait mode",
-      "Avoid breakpoints entirely"
-    ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Use theme text styles."
   }
 ]

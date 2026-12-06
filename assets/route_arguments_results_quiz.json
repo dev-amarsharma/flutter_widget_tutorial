@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Type-safe way to pass a lesson to a new screen?",
+    "options": [
+      "SharedPreferences",
+      "The screen's constructor",
+      "pushNamed arguments",
+      "A global variable"
+    ],
+    "ans": "b",
+    "explain": "LessonScreen(lesson: lesson)."
+  },
+  {
+    "que": "How do you get a value back from a screen?",
+    "options": [
+      "Global state",
+      "await push<T>(…) and pop(result)",
+      "You can't",
+      "Callbacks only"
+    ],
+    "ans": "b",
+    "explain": "push returns a Future that completes with the pop result."
+  },
+  {
+    "que": "`await push` returns null when…",
+    "options": [
+      "on iOS",
+      "the route crashed",
+      "the user went back without choosing",
+      "always"
+    ],
+    "ans": "c",
+    "explain": "Always handle null."
+  },
+  {
+    "que": "Downside of named route arguments?",
+    "options": [
+      "Slower",
+      "Can't pass strings",
+      "Untyped – need a cast",
+      "Not supported"
+    ],
+    "ans": "c",
+    "explain": "They are Object?."
+  },
+  {
+    "que": "For deep links and web URLs, Flutter recommends…",
+    "options": [
+      "Navigator 1 only",
+      "named routes",
+      "Globals",
+      "a router package like go_router"
+    ],
+    "ans": "d",
+    "explain": "go_router builds on the Router API."
+  },
+  {
+    "que": "After `await push`, before setState check…",
+    "options": [
+      "mounted",
+      "kIsWeb",
+      "nothing",
+      "context.size"
+    ],
+    "ans": "a",
+    "explain": "The first screen could have been disposed."
+  }
+]

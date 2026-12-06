@@ -1,64 +1,105 @@
 # Futures and async/await
 
-Handles work that finishes later, such as API calls, file reads, and delayed operations.
+> **In one line:** a `Future<T>` is a value that arrives later; `await` pauses an `async` function until it arrives, without freezing the app.
 
----
+**Module 1 · Async Dart** · ⏱ 11 min · After: Closures
 
-## Description
+## Why it matters
+Network calls, database reads, file access and timers all take time. Dart runs your code on one thread with an **event loop**; futures let slow work happen without blocking frames, so the UI stays smooth.
 
-A `Future` represents a value that will be available at some point in the future. In Dart, `async` and `await` make asynchronous code easier to read by letting you write it in a style that looks similar to synchronous code.
-
-- **Common use cases:**
-  - Loading data from an API
-  - Reading local storage
-  - Waiting for a timer or delay
-  - Running setup code before showing UI
-
----
-
-## Example
-
+## async / await
 ```dart
-Future<String> loadGreeting() async {
-  await Future.delayed(const Duration(seconds: 1));
-  return 'Hello, Flutter';
+Future<String> fetchGreeting() async {
+  await Future.delayed(const Duration(seconds: 1)); // pretend network
+  return 'Hello from the server';
 }
 
-void main() async {
-  final greeting = await loadGreeting();
+Future<void> main() async {
+  print('Loading…');
+  final greeting = await fetchGreeting();  // waits, doesn't block the loop
   print(greeting);
 }
 ```
+- An `async` function always returns a `Future` (`Future<void>` if nothing).
+- `await` only works inside `async` functions.
 
----
+## Errors
+```dart
+try {
+  final user = await api.fetchUser(42);
+  print(user.name);
+} on TimeoutException {
+  print('Too slow');
+} catch (e) {
+  print('Failed: $e');
+}
 
-## Key Points
+final data = await api.fetchUser(42).timeout(const Duration(seconds: 10));
+```
 
-- A `Future<T>` eventually completes with a value of type `T` or an error.
-- Mark a function with `async` if it uses `await`.
-- `await` pauses that async function until the future completes.
-- Use `try` and `catch` to handle async errors cleanly.
+## Running futures together
+```dart
+// Sequential: ~2 s
+final a = await loadLessons();
+final b = await loadProgress();
 
----
+// Parallel: ~1 s – start both, then wait for both
+final (lessons, progress) = await (loadLessons(), loadProgress()).wait;
+// or: final results = await Future.wait([loadLessons(), loadProgress()]);
+```
 
-## Quick Tips
+## The event loop in one picture
+```text
+main() runs → schedules futures → returns
+          ↓
+Event loop: microtasks first, then events (I/O done, timers, taps, frames)
+          ↓
+Each completed future resumes the code after its await
+```
+Long **CPU** work (parsing a 5 MB JSON) still blocks the loop – move it to another isolate with `Isolate.run` (see [RepaintBoundary and Isolates](assets/repaintboundary.md)).
 
-- Return `Future<T>` from asynchronous functions.
-- Use `await` instead of long chains of nested callbacks when readability matters.
-- Keep UI responsive by moving long-running work off the immediate build flow.
+## then() style
+`fetchGreeting().then((g) => print(g)).catchError(print);` works, but `async/await` reads top-to-bottom and is preferred.
 
----
+## Common mistakes
+- **Forgetting `await`** – you get `Instance of 'Future<String>'` instead of the string, and errors escape your `try`.
+- **`await` in a loop when the calls are independent** – use `Future.wait`.
+- **`async` functions in `setState` / `build`** – do the work outside and update state with the result.
+- **Unawaited futures** silently failing – enable the `unawaited_futures` lint, or wrap with `unawaited(...)` on purpose.
 
-## Things to Avoid
+## Remember it
+> **"A Future is a receipt; await is waiting at the counter – while the shop keeps serving others."**
 
-- Do not block the UI while waiting for slow operations.
-- Avoid forgetting `await` when the next line depends on the result.
-- Do not ignore errors from asynchronous work.
+## Mind map
+```text
+Futures
+├── Future<T>: value later (or error)
+├── async function → returns Future
+├── await: pause this function, not the app
+├── Errors: try/catch around await · timeout
+├── Many: Future.wait · (f1, f2).wait
+├── then/catchError (older style)
+└── CPU-heavy → Isolate.run
+```
 
----
+## Practice
+1. Write `Future<int> countLessons()` that waits 500 ms and returns 87.
+2. Load a user and their settings in parallel.
 
-## See Also
+**Solution**
+```dart
+Future<int> countLessons() async {
+  await Future.delayed(const Duration(milliseconds: 500));
+  return 87;
+}
 
-- [`FutureBuilder`](assets/futurebuilder.md)
-- [`Streams`](assets/streams.md)
-- [`HTTP Requests`](assets/http_requests.md)
+final (user, settings) = await (api.user(), api.settings()).wait;
+```
+
+## Connects to
+- Next: [Streams](assets/streams.md) → [FutureBuilder](assets/futurebuilder.md)
+- Later: [HTTP Requests](assets/http_requests.md).
+
+## Reference
+- Dart docs, *Asynchronous programming*: https://dart.dev/libraries/async/async-await
+- Dart docs, *Concurrency*: https://dart.dev/language/concurrency

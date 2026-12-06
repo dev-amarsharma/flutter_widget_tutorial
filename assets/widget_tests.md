@@ -1,66 +1,108 @@
 # Widget Tests
 
-Checks how Flutter widgets render and behave without running the full app on a device.
+> **In one line:** a widget test builds a widget in a fake environment with `tester.pumpWidget`, finds things with `find`, interacts (`tap`, `enterText`) and checks the UI with `expect` – no device needed.
 
----
+**Module 2 · Tests** · ⏱ 11 min · After: Unit Tests, StatefulWidget
 
-## Description
+## Why it matters
+Widget tests check that screens actually show the right thing and react to taps – far faster than clicking through the app by hand after every change. (This app has widget tests for its course map, paywall and splash screen.)
 
-Widget tests focus on UI behavior at the widget level. They are useful for verifying:
-
-- text and labels appear correctly
-- buttons trigger expected behavior
-- loading and error states render as expected
-- widgets respond to user interaction
-
-They are faster and more focused than full integration tests.
-
----
-
-## Example
-
+## A counter test
 ```dart
-testWidgets('increments counter', (tester) async {
-  await tester.pumpWidget(const MyApp());
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:my_app/counter.dart';
 
-  expect(find.text('0'), findsOneWidget);
+void main() {
+  testWidgets('tapping + increments the counter', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Counter()));  // arrange
 
-  await tester.tap(find.byIcon(Icons.add));
-  await tester.pump();
+    expect(find.text('Count: 0'), findsOneWidget);
 
-  expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.add));                     // act
+    await tester.pump();                                          // rebuild
+
+    expect(find.text('Count: 1'), findsOneWidget);                // assert
+    expect(find.text('Count: 0'), findsNothing);
+  });
+}
+```
+Wrap the widget in `MaterialApp` (theme, directionality, navigator).
+
+## Finders and matchers
+```dart
+find.text('Save');
+find.byType(ElevatedButton);
+find.byIcon(Icons.delete);
+find.byKey(const ValueKey('email-field'));
+find.widgetWithText(ListTile, 'Streams');
+
+expect(finder, findsOneWidget);   // findsNothing · findsNWidgets(3) · findsWidgets
+```
+Give important widgets a `Key` so tests don't depend on text that changes.
+
+## Interacting
+```dart
+await tester.enterText(find.byKey(const ValueKey('email')), 'a@b.com');
+await tester.tap(find.text('Sign in'));
+await tester.drag(find.byType(ListView), const Offset(0, -500));
+await tester.pump(const Duration(milliseconds: 300)); // advance time
+await tester.pumpAndSettle();                         // until animations end
+```
+`pumpAndSettle` never finishes with infinite animations (spinners) – use `pump(duration)` then.
+
+## Dependencies
+Inject fakes through constructors or providers:
+```dart
+await tester.pumpWidget(
+  ChangeNotifierProvider(
+    create: (_) => LessonsViewModel(FakeLessonRepository())..load(),
+    child: const MaterialApp(home: LessonsScreen()),
+  ),
+);
+await tester.pump();     // let the fake future complete
+expect(find.text('Dart'), findsOneWidget);
+```
+Mock plugins with test helpers, e.g. `SharedPreferences.setMockInitialValues({})`.
+
+## Golden tests (bonus)
+`await expectLater(find.byType(Badge), matchesGoldenFile('badge.png'));` compares pixels with a saved image to catch visual regressions.
+
+## Common mistakes
+- **Forgetting `await tester.pump()`** after a tap – the UI hasn't rebuilt yet.
+- **`pumpAndSettle` with a looping animation** → timeout.
+- **Real HTTP in widget tests** – all network calls return 400 in tests; use fakes.
+
+## Remember it
+> **"Pump it, find it, tap it, pump again, expect it."**
+
+## Mind map
+```text
+Widget tests
+├── testWidgets((tester) async { … })
+├── Build: pumpWidget(MaterialApp(home: …))
+├── Find: text · byType · byIcon · byKey · widgetWithText
+├── Act: tap · enterText · drag → pump / pumpAndSettle
+├── Expect: findsOneWidget · findsNothing · findsNWidgets
+├── Fakes: constructor injection · providers · mock initial values
+└── Goldens: matchesGoldenFile
+```
+
+## Practice
+Test that the Save button is disabled while the email field is empty.
+
+**Solution**
+```dart
+testWidgets('save disabled when empty', (tester) async {
+  await tester.pumpWidget(const MaterialApp(home: EmailForm()));
+  final button = tester.widget<FilledButton>(find.byType(FilledButton));
+  expect(button.onPressed, isNull);
 });
 ```
 
----
+## Connects to
+- Next: [Integration Tests](assets/integration_tests.md)
+- Before: [Accessibility](assets/accessibility.md) (guideline matchers).
 
-## Key Points
-
-- Widget tests use `testWidgets`.
-- `WidgetTester` helps render widgets, tap controls, and inspect UI.
-- `pumpWidget` builds the widget under test.
-- `pump` advances frames after interaction or state changes.
-
----
-
-## Quick Tips
-
-- Test user-visible behavior instead of internal implementation details.
-- Keep widget tests focused and small.
-- Use finders like `find.text` and `find.byType` to assert UI state.
-
----
-
-## Things to Avoid
-
-- Do not over-test private implementation details.
-- Avoid making one widget test responsible for too many unrelated behaviors.
-- Do not forget to `pump` after actions that trigger UI updates.
-
----
-
-## See Also
-
-- [`Integration Tests`](assets/integration_tests.md)
-- [`StatefulWidget`](assets/statefulwidget.md)
-- [`Loading and Empty States`](assets/loading_empty_states.md)
+## Reference
+- Flutter docs, *Widget testing intro*: https://docs.flutter.dev/cookbook/testing/widget/introduction

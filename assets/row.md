@@ -1,51 +1,85 @@
-
 # Row
 
-The `Row` widget in Flutter arranges its children horizontally in a single line. It is commonly used to place widgets side by side. You can control alignment, spacing, and how children expand to fill available space.
+> **In one line:** `Row` lays out its children horizontally; `mainAxisAlignment` controls horizontal spacing, `crossAxisAlignment` vertical alignment.
 
-## Class Definition
+**Module 2 · Lines & layers** · ⏱ 7 min · After: Constraints
 
-```dart
-Row({
-  Key? key,
-  MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
-  MainAxisSize mainAxisSize = MainAxisSize.max,
-  CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
-  TextDirection? textDirection,
-  VerticalDirection verticalDirection = VerticalDirection.down,
-  TextBaseline? textBaseline,
-  List<Widget> children = const <Widget>[],
-})
-```
+## Why it matters
+Icon + label, avatar + name, buttons side by side – rows are everywhere. Most "it doesn't fit" bugs are rows without flexible children.
 
+## Basics
 ```dart
 Row(
-  mainAxisAlignment: MainAxisAlignment.center,
+  mainAxisAlignment: MainAxisAlignment.spaceBetween, // horizontal
+  crossAxisAlignment: CrossAxisAlignment.center,     // vertical
   children: [
-    Icon(Icons.star, color: Colors.orange),
-    SizedBox(width: 8),
-    Text('Starred'),
+    const Icon(Icons.star, color: Colors.amber),
+    const SizedBox(width: 8),
+    Expanded(                                         // takes the rest
+      child: Text(lesson.title, overflow: TextOverflow.ellipsis),
+    ),
+    Text('${lesson.minutes} min'),
   ],
-)
+);
 ```
 
-The main parameters of the Flutter Row widget are:
+## Axes
+```text
+Row:  main axis ───────────▶ (horizontal)
+      cross axis ▼ (vertical)
+```
+| `mainAxisAlignment` | Effect |
+|---|---|
+| `start` / `end` / `center` | pack children at one place |
+| `spaceBetween` | first and last at the edges, equal gaps between |
+| `spaceAround` | half gaps at the edges |
+| `spaceEvenly` | equal gaps everywhere |
 
-- **children**: The list of widgets to display horizontally (required).
-- **mainAxisAlignment**: How to align children horizontally (e.g., start, center, end, spaceBetween).
-- **crossAxisAlignment**: How to align children vertically.
-- **mainAxisSize**: Whether the row takes up all available horizontal space or just enough for its children.
-- **textDirection**: The direction to arrange children (left-to-right or right-to-left).
-- **verticalDirection**: The order in which children are placed vertically.
-- **textBaseline**: Used for aligning text when crossAxisAlignment is baseline.
+`mainAxisSize: MainAxisSize.min` makes the row only as wide as its children (useful inside buttons).
 
+Flutter 3.27+ adds `spacing:` for a fixed gap between all children: `Row(spacing: 8, children: [...])`.
 
-### Quick Tips:
-- Use `Expanded` or `Flexible` for children that should share available space.
-- Set `mainAxisAlignment` and `crossAxisAlignment` to control alignment and spacing.
-- Use `SizedBox` or `Spacer` to add gaps between children.
+## How Row sizes children
+1. Lays out non-flexible children with **unbounded width**.
+2. Splits remaining space among `Expanded`/`Flexible` children by `flex`.
+That's why a long `Text` without `Expanded` overflows: it was told "infinite width is fine".
 
-### Things to Avoid:
-- Avoid placing too many widgets in a Row, as they may overflow the screen.
-- Don’t forget to handle overflow—if children are too wide, use `Expanded`, `Flexible`, or wrap the Row in a `SingleChildScrollView`.
-- Avoid mixing widgets with different heights unless you control vertical alignment with `crossAxisAlignment`.
+## Common mistakes
+- **Overflow stripes** from long text → `Expanded`/`Flexible` around the text.
+- **`TextField` directly in a Row** → unbounded width error. Wrap in `Expanded`.
+- **Expecting `crossAxisAlignment.stretch`** to work without a bounded height.
+
+## Remember it
+> **"Row runs right; main is along, cross is across."**
+
+## Mind map
+```text
+Row
+├── children (left → right, or RTL)
+├── mainAxisAlignment: start · center · end · spaceBetween/Around/Evenly
+├── crossAxisAlignment: start · center · end · stretch · baseline
+├── mainAxisSize: max · min
+├── spacing: gap between children
+└── Flex: Expanded · Flexible · Spacer
+```
+
+## Practice
+Build a list row: a 40px avatar, the title taking remaining space, and a chevron icon at the end.
+
+**Solution**
+```dart
+Row(
+  children: [
+    const CircleAvatar(radius: 20),
+    const SizedBox(width: 12),
+    Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis)),
+    const Icon(Icons.chevron_right),
+  ],
+);
+```
+
+## Connects to
+- Next: [Column](assets/column.md) → [Expanded, Flexible and Spacer](assets/expanded_flexible.md)
+
+## Reference
+- API: Row – https://api.flutter.dev/flutter/widgets/Row-class.html

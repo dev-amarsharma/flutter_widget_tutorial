@@ -1,61 +1,102 @@
-# Lists, Sets, and Maps
+# Lists, Sets and Maps
 
-Stores groups of related values in Dart using collection types.
+> **In one line:** `List` = ordered items by index, `Set` = unique items, `Map` = values looked up by key. All are generic: `List<int>`, `Map<String, User>`.
 
----
+**Module 5 · Collections** · ⏱ 10 min · After: Control Flow
 
-## Description
+## Why it matters
+Screens show collections: a list of lessons, a set of favourite ids, a map of settings. JSON from an API arrives as `List` and `Map`. Choosing the right collection makes code shorter and faster.
 
-Dart provides several core collection types. A `List` stores ordered values, a `Set` stores unique values, and a `Map` stores key-value pairs. These structures are used constantly when working with app state, JSON data, and UI rendering.
-
-- **Common use cases:**
-  - Rendering lists of items
-  - Tracking unique tags or ids
-  - Storing configuration values by key
-  - Parsing JSON responses
-
----
-
-## Example
-
+## List
 ```dart
-final names = ['Ava', 'Noah', 'Luca'];
-final uniqueIds = {1, 2, 3};
-final user = {'name': 'Ava', 'age': 21};
-
-print(names[0]);
-print(uniqueIds.contains(2));
-print(user['name']);
+final scores = <int>[10, 20, 30];
+scores.add(40);          // [10, 20, 30, 40]
+scores[0] = 15;          // replace by index
+scores.removeAt(1);      // [15, 30, 40]
+print(scores.length);    // 3
+print(scores.first);     // 15
+final fixed = List.filled(3, 0); // fixed length: [0, 0, 0]
 ```
 
----
+## Set
+```dart
+final tags = {'dart', 'flutter'};
+tags.add('dart');               // ignored, already there
+print(tags.contains('flutter')); // true – fast lookup
+final both = tags.intersection({'flutter', 'firebase'}); // {flutter}
+```
+`{}` alone is an empty **Map**. Write `<String>{}` for an empty set.
 
-## Key Points
+## Map
+```dart
+final langs = <String, String>{
+  'lang': 'Dart',
+  'client': 'Flutter',
+};
+langs['server'] = 'Firebase';   // add or replace
+langs.remove('client');
+print(langs['lang']);           // Dart
+print(langs['missing']);        // null – lookup returns V?
 
-- `List` keeps insertion order and allows duplicates.
-- `Set` keeps unique values only.
-- `Map` stores data as key-value pairs.
-- Choose the collection type based on the shape of your data.
+for (final e in langs.entries) {
+  print('${e.key}: ${e.value}');
+}
+```
 
----
+## Transforming collections
+```dart
+final names = ['ann', 'bob', 'cy'];
+names.map((n) => n.toUpperCase()).toList();  // [ANN, BOB, CY]
+names.where((n) => n.length > 2).toList();   // [ann, bob]
+names.any((n) => n.startsWith('c'));         // true
+final joined = [...names, 'dee'];            // spread operator
+final byLength = {for (final n in names) n: n.length}; // map comprehension
+```
 
-## Quick Tips
+## Which one?
+| Need | Use |
+|---|---|
+| Order and duplicates matter | `List` |
+| "Have I seen this?" checks | `Set` |
+| Find a value by an id/key | `Map` |
+| First-in, first-out queue | `Queue` from `dart:collection` |
 
-- Use `List` when you need ordered UI data.
-- Use `Set` when duplicates should not exist.
-- Use `Map<String, dynamic>` carefully when decoding JSON.
+## Common mistakes
+- **`var s = {};` expecting a Set.** It's a `Map<dynamic, dynamic>`.
+- **Modifying a list while looping over it** with for-in: throws `ConcurrentModificationError`. Use `removeWhere`.
+- **Assuming `map['key']` is non-null.** It returns `V?`; handle the null.
 
----
+## Remember it
+> **"List lines up, Set says once, Map looks up."**
 
-## Things to Avoid
+## Mind map
+```text
+Collections
+├── List<T>: index · add · removeAt · first/last
+├── Set<T>: unique · contains · union/intersection
+├── Map<K,V>: [key] → V? · entries · keys · values
+├── Transform: map · where · any · fold · toList
+└── Literals: [...spread] · if/for inside · {k: v for …}
+```
 
-- Avoid using a `List` when uniqueness matters.
-- Avoid deeply nested maps when a class would be clearer.
-- Do not assume every key exists in a map.
+## Practice
+1. Remove duplicates from `[3, 1, 3, 2, 1]` keeping a List.
+2. Count words: `'a b a c b a'` → `{a: 3, b: 2, c: 1}`.
 
----
+**Solution**
+```dart
+final unique = [3, 1, 3, 2, 1].toSet().toList(); // [3, 1, 2]
 
-## See Also
+final counts = <String, int>{};
+for (final w in 'a b a c b a'.split(' ')) {
+  counts[w] = (counts[w] ?? 0) + 1;
+}
+```
 
-- [`Variables and Data Types`](assets/dart_variables.md)
-- [`JSON Parsing`](assets/json_parsing.md)
+## Connects to
+- Next: [Generics](assets/generics.md)
+- Later: [ListView](assets/listview.md) turns a List into widgets; [JSON](assets/json_parsing.md) decodes to Map/List.
+
+## Reference
+- Dart docs, *Collections*: https://dart.dev/language/collections
+- Dart docs, *Iterable collections*: https://dart.dev/libraries/collections/iterables

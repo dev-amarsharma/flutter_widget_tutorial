@@ -1,89 +1,101 @@
+# Container, Padding and Decoration
 
-# Container
+> **In one line:** `Container` is a convenience box that combines padding, margin, size, alignment and decoration (colour, border, radius, shadow, gradient) around one child.
 
-The `Container` widget in Flutter is a box model that can contain other widgets and apply padding, margin, decoration, and constraints. It is commonly used for layout, styling, and positioning.
+**Module 4 · Content** · ⏱ 8 min · After: Text
 
-## Class Definition
+## Why it matters
+Cards, chips, badges and coloured panels are boxes. Knowing `Container` – and the smaller single-purpose widgets it is made of – lets you build any box shape cleanly.
 
+## Container in one example
 ```dart
-Container({
-  Key? key,
-  AlignmentGeometry? alignment,
-  EdgeInsetsGeometry? padding,
-  Color? color,
-  Decoration? decoration,
-  Decoration? foregroundDecoration,
-  double? width,
-  double? height,
-  BoxConstraints? constraints,
-  EdgeInsetsGeometry? margin,
-  Matrix4? transform,
-  AlignmentGeometry? transformAlignment,
-  Widget? child,
-  Clip clipBehavior = Clip.none,
-})
-```
-
-
-```dart
-// Example: Container with rounded corners and shadow
 Container(
-  padding: EdgeInsets.all(16),
-  margin: EdgeInsets.symmetric(vertical: 8),
+  width: 220,
+  margin: const EdgeInsets.all(12),               // space outside
+  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12), // inside
+  alignment: Alignment.centerLeft,
   decoration: BoxDecoration(
-    color: Colors.blueAccent,
-    borderRadius: BorderRadius.circular(12),
-    boxShadow: [
-      BoxShadow(
-        color: Colors.black26,
-        blurRadius: 8,
-        offset: Offset(0, 4),
-      ),
-    ],
-  ),
-  child: Text('With rounded corners and shadow'),
-)
-
-// Example: Container with gradient background and border
-Container(
-  padding: EdgeInsets.all(16),
-  decoration: BoxDecoration(
-    gradient: LinearGradient(
-      colors: [Colors.purple, Colors.blue],
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-    ),
-    border: Border.all(color: Colors.white, width: 2),
+    color: Colors.indigo.shade50,
     borderRadius: BorderRadius.circular(16),
+    border: Border.all(color: Colors.indigo),
+    boxShadow: const [BoxShadow(blurRadius: 8, color: Colors.black26)],
   ),
-  child: Text('With gradient and border'),
-)
+  child: const Text('Lesson 1'),
+);
+```
+Give `color` **or** `decoration.color`, never both (assertion error).
+
+## EdgeInsets
+```dart
+EdgeInsets.all(8)
+EdgeInsets.symmetric(horizontal: 16, vertical: 8)
+EdgeInsets.only(left: 8, top: 4)
+EdgeInsets.fromLTRB(16, 8, 16, 0)
 ```
 
-The main parameters of the Flutter Container widget are:
+## Gradients and shapes
+```dart
+BoxDecoration(
+  gradient: const LinearGradient(colors: [Colors.purple, Colors.blue]),
+  shape: BoxShape.circle,       // or borderRadius for rounded rectangles
+);
+```
+To clip a child (e.g. an image) to rounded corners use `ClipRRect(borderRadius: ..., child: ...)`.
 
-- **child**: The widget below this container in the tree.
-- **padding**: Empty space to inscribe inside the container.
-- **margin**: Empty space to surround the container.
-- **color**: The background color of the container.
-- **decoration**: For more advanced styling like gradients, borders, and shapes.
-- **width**: The container's width.
-- **height**: The container's height.
-- **alignment**: Aligns the child within the container.
-- **constraints**: Additional constraints to apply to the child.
+## Smaller widgets are often better
+| Need only… | Use |
+|---|---|
+| spacing | `Padding` |
+| fixed size / gap | `SizedBox(width: 8)` |
+| centring | `Center` / `Align` |
+| background + border | `DecoratedBox` |
+| material surface with elevation & ink | `Card`, `Material` |
 
+`const SizedBox(height: 12)` between widgets is the idiomatic gap.
 
-### What you can do exclusively with Container:
-- Add rounded corners, shadows, gradients, and borders using the `decoration` property.
-- Combine multiple styling options in a single widget.
-- Animate properties like color, padding, or margin using `AnimatedContainer`.
+## How Container sizes itself
+No child and no size → as big as allowed. With a child → wraps the child (plus padding). `width`/`height` are requests the parent's constraints may override – see [Constraints](assets/layout_constraints.md).
 
-### Quick Tips:
-- Use `padding` and `margin` to control spacing inside and outside the container.
-- Use `decoration` for rounded corners, gradients, and shadows.
-- Combine `alignment` and `constraints` for precise layout control.
+## Common mistakes
+- **`color` and `decoration` together** → assertion error.
+- **Using a Container just for spacing** – `SizedBox`/`Padding` are clearer and can be `const`.
+- **Expecting `width: 300` to win inside a tight parent** – constraints decide.
 
-### Things to Avoid:
-- Avoid setting both `color` and `decoration` with a color; use only `decoration` for advanced styling.
-- Don’t use Container for simple padding or alignment—consider `Padding` or `Align` widgets for better performance.
-- Avoid deeply nesting Containers; use layout widgets like `Row`, `Column`, or `Stack` when possible.
+## Remember it
+> **"Margin outside, padding inside, decoration paints the box."**
+
+## Mind map
+```text
+Container
+├── margin (outside) · padding (inside)
+├── width · height · constraints · alignment
+├── decoration: BoxDecoration
+│   ├── color · gradient · image
+│   ├── border · borderRadius · shape
+│   └── boxShadow
+└── Lighter: Padding · SizedBox · Align · DecoratedBox · Card
+```
+
+## Practice
+Make a circular avatar placeholder: 64×64, purple gradient, white initial "A" centred.
+
+**Solution**
+```dart
+Container(
+  width: 64,
+  height: 64,
+  alignment: Alignment.center,
+  decoration: const BoxDecoration(
+    shape: BoxShape.circle,
+    gradient: LinearGradient(colors: [Colors.deepPurple, Colors.purpleAccent]),
+  ),
+  child: const Text('A', style: TextStyle(color: Colors.white, fontSize: 24)),
+);
+```
+
+## Connects to
+- Next: [Images, Icons and Assets](assets/images_assets.md)
+- Then: [How Layout Works: Constraints](assets/layout_constraints.md).
+
+## Reference
+- API: Container – https://api.flutter.dev/flutter/widgets/Container-class.html

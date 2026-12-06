@@ -1,0 +1,68 @@
+[
+  {
+    "que": "An icon-only button needs…",
+    "options": [
+      "a colour",
+      "nothing",
+      "a tooltip or semantic label",
+      "a bigger icon"
+    ],
+    "ans": "c",
+    "explain": "Screen readers read the tooltip."
+  },
+  {
+    "que": "Minimum recommended tap target:",
+    "options": [
+      "48 dp",
+      "64 dp",
+      "32 px",
+      "24 dp"
+    ],
+    "ans": "a",
+    "explain": "Material buttons already meet it."
+  },
+  {
+    "que": "Minimum contrast for normal text (WCAG AA):",
+    "options": [
+      "3:1",
+      "4.5:1",
+      "10:1",
+      "2:1"
+    ],
+    "ans": "b",
+    "explain": "3:1 for large text and icons."
+  },
+  {
+    "que": "Hide decorative images from screen readers:",
+    "options": [
+      "Visibility",
+      "Opacity 0",
+      "Offstage",
+      "ExcludeSemantics"
+    ],
+    "ans": "d",
+    "explain": "They add noise when read aloud."
+  },
+  {
+    "que": "Check tap targets in a widget test:",
+    "options": [
+      "find.bySemantics",
+      "meetsGuideline(androidTapTargetGuideline)",
+      "expect(size, 48)",
+      "Not possible"
+    ],
+    "ans": "b",
+    "explain": "Also textContrastGuideline and labeledTapTargetGuideline."
+  },
+  {
+    "que": "Showing an error only by turning a field red is a problem because…",
+    "options": [
+      "Colour alone isn't perceivable by everyone",
+      "Red is ugly",
+      "It breaks i18n",
+      "It's slow"
+    ],
+    "ans": "a",
+    "explain": "Add text or an icon too."
+  }
+]

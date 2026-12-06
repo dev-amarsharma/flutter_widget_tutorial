@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'models/catalog_section.dart';
 import 'models/quiz_question.dart';
+import 'screens/course_map_screen.dart';
 import 'screens/paywall_screen.dart';
 import 'screens/quiz_screen.dart' show QuizScreen, QuizResult;
 import 'screens/settings_screen.dart';
@@ -23,7 +24,8 @@ import 'widgets/pro_widgets.dart';
 import 'widgets/rewards.dart';
 
 class WidgetCatalogPage extends StatefulWidget {
-  final void Function(CatalogItem item, Color accent) onOpenWidget;
+  /// Opens a lesson. [accent] is the base colour of the lesson's branch.
+  final Future<void> Function(CatalogItem item, Color accent) onOpenWidget;
   final VoidCallback onClear;
   final VoidCallback onOpenPerformance;
 
@@ -486,8 +488,12 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
                   const SizedBox(height: 12),
                   EntranceAnimation(index: 2, child: proCard),
                 ],
+                if (!_isLoadingCatalog && _catalogLoadError == null) ...[
+                  const SizedBox(height: 12),
+                  EntranceAnimation(index: 2, child: _buildCourseMapCard()),
+                ],
                 const SizedBox(height: 16),
-                EntranceAnimation(index: 2, child: _buildSearchField()),
+                EntranceAnimation(index: 3, child: _buildSearchField()),
                 const SizedBox(height: 22),
               ]),
             ),
@@ -613,6 +619,12 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
         ),
         const SizedBox(width: 8),
         GlowIconButton(
+          icon: Icons.hub_rounded,
+          tooltip: 'Course mind map',
+          onPressed: _openCourseMap,
+        ),
+        const SizedBox(width: 8),
+        GlowIconButton(
           icon: Icons.ios_share_rounded,
           tooltip: 'Share app',
           onPressed: () => appShareService.shareApp(context),
@@ -624,6 +636,52 @@ class _WidgetCatalogPageState extends State<WidgetCatalogPage> {
           onPressed: _openSettings,
         ),
       ],
+    );
+  }
+
+  Future<void> _openCourseMap() async {
+    if (_catalogSections.isEmpty) return;
+    HapticFeedback.selectionClick();
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CourseMapScreen(
+          sections: _catalogSections,
+          onOpenLesson: widget.onOpenWidget,
+        ),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  Widget _buildCourseMapCard() {
+    return GlassCard(
+      accent: GlowColors.cyan,
+      padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+      onTap: _openCourseMap,
+      child: Row(
+        children: [
+          const IconTile(
+            icon: Icons.hub_rounded,
+            color: GlowColors.cyan,
+            filled: true,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Course mind map', style: GlowText.title(size: 17)),
+                const SizedBox(height: 2),
+                Text(
+                  'See how Dart and Flutter connect and follow the route.',
+                  style: GlowText.caption(size: 12.5),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded, color: GlowColors.mistMuted),
+        ],
+      ),
     );
   }
 

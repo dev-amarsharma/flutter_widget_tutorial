@@ -46,7 +46,12 @@ void main() {
       expect(c.proProductIds, {'pro_monthly', 'pro_yearly', 'pro_lifetime'});
       expect(c.dayPassProductId, 'pro_day_pass');
       expect(c.dayPassHours, 24);
-      expect(c.freeTrackIds, ['dart_foundations', 'flutter_basics']);
+      expect(c.freeTrackIds, [
+        'dart_foundations',
+        'flutter_basics',
+        'layouts_ui',
+        'forms_navigation',
+      ]);
       expect(c.freePreviewLessonsPerTrack, 1);
     });
 
@@ -68,16 +73,13 @@ void main() {
     });
 
     test('the first lesson of a Pro track is a free preview', () {
-      expect(premiumAccess.isProTrack('app_development'), isTrue);
+      expect(premiumAccess.isProTrack('async_data'), isTrue);
       expect(
         premiumAccess.isTopicLocked(topicId: 'futures_async_await'),
         isFalse,
       );
       expect(premiumAccess.isTopicLocked(topicId: 'streams'), isTrue);
-      expect(
-        premiumAccess.isTopicLocked(topicId: 'customscrollview_slivers'),
-        isFalse,
-      );
+      expect(premiumAccess.isTopicLocked(topicId: 'packages_plugins'), isFalse);
     });
 
     test('lessons are also found by asset path', () {
@@ -120,16 +122,14 @@ void main() {
     });
 
     test('counts Pro content for the paywall copy', () {
-      expect(premiumAccess.totalTrackCount, 4);
-      expect(premiumAccess.proTrackCount, 2);
-      // 14 + 4 published lessons in Pro tracks, minus one preview each.
-      expect(premiumAccess.proLessonCount, 16);
+      expect(premiumAccess.totalTrackCount, 11);
+      expect(premiumAccess.proTrackCount, 7);
+      // 42 published lessons in the 7 Pro tracks, minus one preview each.
+      expect(premiumAccess.proLessonCount, 35);
     });
 
-    test('reports free previews that need a Pro lesson first', () {
-      expect(premiumAccess.previewsBlockedByPro, {
-        'customscrollview_slivers': ['layoutbuilder'],
-      });
+    test('every free preview can open without Pro', () {
+      expect(premiumAccess.previewsBlockedByPro, isEmpty);
     });
   });
 
@@ -167,13 +167,6 @@ void main() {
       expect(
         premiumAccess.missingPrerequisites(topicId: 'dart_variables'),
         isEmpty,
-      );
-    });
-
-    test('unpublished prerequisites do not block a lesson', () {
-      expect(
-        premiumAccess.missingPrerequisites(topicId: 'repaintboundary'),
-        isNot(contains('performance_optimization_basics')),
       );
     });
   });

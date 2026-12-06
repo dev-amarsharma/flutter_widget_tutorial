@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is Firebase Authentication mainly used for?",
+    "que": "Which stream tells you when the user signs in or out?",
     "options": [
-      "Rendering widgets faster",
-      "Managing user sign-in and identity",
-      "Storing large offline files",
-      "Replacing all local state management"
+      "onLogin",
+      "authStateChanges()",
+      "currentUser",
+      "userId()"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Emits a User or null."
   },
   {
-    "que": "Which object is commonly used to access Firebase Auth features?",
+    "que": "Best key for a user's profile document:",
     "options": [
-      "FirebaseAuth.instance",
-      "FirebaseUser.instance",
-      "AuthProvider.global",
-      "FirebaseStore.instance"
+      "displayName",
+      "email",
+      "uid",
+      "phone"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "uid never changes; emails can."
   },
   {
-    "que": "Which sign-in method is commonly supported by Firebase Authentication?",
+    "que": "Handle 'invalid-credential' errors by…",
     "options": [
-      "Email and password",
-      "Only local file login",
-      "Only route-based login",
-      "Only widget key login"
+      "crashing",
+      "showing e.toString()",
+      "retrying silently",
+      "mapping FirebaseAuthException.code to a friendly message"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Users need clear guidance."
   },
   {
-    "que": "What should your UI handle during an authentication flow?",
+    "que": "Does the user stay signed in after restarting the app?",
     "options": [
-      "Only the success state",
-      "Loading, success, and failure states",
-      "Only animations",
-      "Only theme changes"
+      "No",
+      "Only on web",
+      "Only with Google",
+      "Yes, Firebase persists the session"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "authStateChanges emits the saved user."
   },
   {
-    "que": "Why is input validation important before auth requests?",
+    "que": "Offer 'try without account':",
     "options": [
-      "It helps catch obvious bad input before calling the backend",
-      "It removes the need for Firebase setup",
-      "It makes the app stateless",
-      "It disables errors automatically"
+      "signInAnonymously()",
+      "signOut",
+      "createUser with empty email",
+      "skip auth"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Link a real account later."
   },
   {
-    "que": "Which practice should you avoid with Firebase Authentication?",
+    "que": "On iOS, if you offer Google sign-in you generally must also offer…",
     "options": [
-      "Handling sign-in failures",
-      "Keeping auth logic organized",
-      "Assuming sign-in always succeeds",
-      "Checking whether a user is signed in"
+      "Email",
+      "Sign in with Apple",
+      "Phone",
+      "Facebook"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "What must happen before using Firebase Authentication in the app?",
-    "options": [
-      "Firebase must be initialized",
-      "The first route must be popped",
-      "A local file must be created",
-      "A StreamBuilder must be mounted"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which topic is most closely related to Firebase Authentication?",
-    "options": [
-      "Firebase Initialization",
-      "Divider",
-      "Wrap",
-      "ClipRRect"
-    ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "App Store guideline 4.8."
   }
 ]

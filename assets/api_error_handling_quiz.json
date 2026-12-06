@@ -1,82 +1,68 @@
 [
   {
-    "que": "Why is API error handling important in a Flutter app?",
+    "que": "Best place to translate SocketException/TimeoutException into app errors?",
     "options": [
-      "It makes widgets const automatically",
-      "It helps the app stay stable when requests fail",
-      "It removes the need for networking packages",
-      "It replaces JSON parsing"
+      "Once, in the API client",
+      "In main",
+      "Nowhere",
+      "In each widget"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "The rest of the app deals only with your typed failures."
   },
   {
-    "que": "Which Dart construct is commonly used to catch API request failures?",
+    "que": "A sealed ApiFailure class lets you…",
     "options": [
-      "switch",
-      "for",
-      "try and catch",
-      "assert"
+      "log to the server",
+      "switch exhaustively over failure types in the UI",
+      "retry automatically",
+      "skip try/catch"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "The compiler checks every case is handled."
   },
   {
-    "que": "Which of the following is a common API failure case?",
+    "que": "Which requests are safe to retry automatically?",
     "options": [
-      "A widget tree rebuild",
-      "A timeout",
-      "A const constructor",
-      "A successful parse"
+      "All",
+      "Idempotent GETs",
+      "None",
+      "POST payments"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Retrying a POST can duplicate actions."
   },
   {
-    "que": "What kind of feedback should users usually see on API failure?",
+    "que": "Catching all errors and returning [] shows the user…",
     "options": [
-      "A clear user-friendly message",
-      "A full stack trace only",
-      "No message at all",
-      "A compiler warning"
+      "a misleading 'no data' state",
+      "the real problem",
+      "nothing wrong",
+      "a retry button"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Distinguish empty from failed."
   },
   {
-    "que": "Which practice is recommended for retryable network problems?",
+    "que": "Exponential backoff means…",
     "options": [
-      "Crash the screen immediately",
-      "Offer a retry when appropriate",
-      "Delete local state automatically",
-      "Ignore the error"
+      "retry instantly",
+      "never retry",
+      "wait longer between each retry",
+      "retry in parallel"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "e.g. 600 ms, 1200 ms, 2400 ms."
   },
   {
-    "que": "What should you avoid showing directly to end users?",
+    "que": "What should users see?",
     "options": [
-      "Helpful messages",
-      "Retry buttons",
-      "Friendly explanations",
-      "Raw technical exception details"
+      "The status code only",
+      "Nothing",
+      "The stack trace",
+      "A human message and a retry action"
     ],
-    "ans": "d"
-  },
-  {
-    "que": "Why might you handle status codes differently?",
-    "options": [
-      "Because all failures mean the same thing",
-      "Because different failures may need different UI responses",
-      "Because status codes replace exceptions",
-      "Because Flutter requires it for build methods"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which practice should you avoid in API error handling?",
-    "options": [
-      "Ignoring failed requests",
-      "Catching exceptions",
-      "Showing retry options",
-      "Logging useful error information"
-    ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Technical details go to logs."
   }
 ]

@@ -1,52 +1,68 @@
 [
   {
-    "que": "Which Dart collection keeps items in order and allows duplicates?",
+    "que": "`var s = {};` creates a…",
+    "options": [
+      "Record",
+      "Set",
+      "List",
+      "Map"
+    ],
+    "ans": "d",
+    "explain": "Empty braces are a Map. Use `<String>{}` for an empty Set."
+  },
+  {
+    "que": "Fastest structure for 'have I seen this id?' checks?",
+    "options": [
+      "List",
+      "String",
+      "Queue",
+      "Set"
+    ],
+    "ans": "d",
+    "explain": "Set lookups are constant time and keep items unique."
+  },
+  {
+    "que": "`map['missing']` returns…",
+    "options": [
+      "an exception",
+      "an empty string",
+      "0",
+      "null"
+    ],
+    "ans": "d",
+    "explain": "Map lookups return `V?` because the key may not exist."
+  },
+  {
+    "que": "Removing items while iterating a list with for-in…",
+    "options": [
+      "skips silently",
+      "works",
+      "copies the list",
+      "throws ConcurrentModificationError"
+    ],
+    "ans": "d",
+    "explain": "Use `removeWhere` or iterate over a copy."
+  },
+  {
+    "que": "`[...a, ...b]` does what?",
+    "options": [
+      "Multiplies lists",
+      "Compares lists",
+      "Spreads both lists into a new one",
+      "Creates a Set"
+    ],
+    "ans": "c",
+    "explain": "The spread operator inserts all elements."
+  },
+  {
+    "que": "Which keeps insertion order and allows duplicates?",
     "options": [
       "Set",
-      "Map",
+      "Map keys",
       "List",
-      "Queue"
+      "None"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "Which collection type is best when values must be unique?",
-    "options": [
-      "List",
-      "Set",
-      "Map",
-      "String"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "What does a Map store?",
-    "options": [
-      "Only numbers",
-      "Only widget classes",
-      "Ordered characters",
-      "Key-value pairs"
-    ],
-    "ans": "d"
-  },
-  {
-    "que": "Which collection is commonly used for rendering repeating UI items?",
-    "options": [
-      "List",
-      "bool",
-      "double",
-      "Future"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Why should you check for missing keys in a Map?",
-    "options": [
-      "Because map access may return null for absent keys",
-      "Because maps can only hold one value",
-      "Because lists require it",
-      "Because sets do not support strings"
-    ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Lists keep order and duplicates; Sets drop duplicates."
   }
 ]

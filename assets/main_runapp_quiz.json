@@ -1,52 +1,68 @@
 [
   {
-    "que": "What is the role of main() in a Flutter app?",
+    "que": "What does `runApp(widget)` do?",
     "options": [
-      "It is the app entry point",
-      "It styles all text widgets",
-      "It stores quiz data",
-      "It replaces MaterialApp"
+      "Runs tests",
+      "Makes the widget the root of the UI",
+      "Compiles the app",
+      "Starts a server"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "runApp inflates the given widget and attaches it to the screen."
   },
   {
-    "que": "What does runApp() do?",
+    "que": "Hot reload keeps…",
     "options": [
-      "Deletes the previous widget tree",
-      "Starts a web server",
-      "Attaches the root widget to the screen",
-      "Loads every asset automatically"
+      "only main()",
+      "the app's state",
+      "nothing",
+      "native code changes"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "Hot reload injects new code and rebuilds, keeping State objects."
   },
   {
-    "que": "Which widget is commonly passed to runApp()?",
+    "que": "You changed `initState`. What do you need?",
     "options": [
-      "A root app widget like MaterialApp",
-      "A JSON map",
-      "A route name string",
-      "A build context"
+      "Hot reload",
+      "flutter clean",
+      "Nothing",
+      "Hot restart"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Hot reload doesn't re-run initState; hot restart starts the app fresh."
   },
   {
-    "que": "When is WidgetsFlutterBinding.ensureInitialized() useful?",
+    "que": "Why call `WidgetsFlutterBinding.ensureInitialized()` in an async main?",
     "options": [
-      "Before async setup that needs Flutter bindings",
-      "Only after every build method",
-      "Only for Cupertino widgets",
-      "Only inside tests"
+      "To speed up",
+      "It's required in every app",
+      "To enable hot reload",
+      "Plugins need the binding before runApp"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Before runApp, the binding isn't set up; awaiting plugins needs it."
   },
   {
-    "que": "What usually happens after runApp() is called?",
+    "que": "Which mode should you use to measure performance?",
     "options": [
-      "The root widget builds the rest of the widget tree",
-      "The app stops listening for input",
-      "The app deletes all state",
-      "The Dart file becomes read-only"
+      "debug",
+      "test",
+      "profile",
+      "hot reload"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Debug mode is slow on purpose; profile mode is close to release with tools enabled."
+  },
+  {
+    "que": "New image added to assets – what's required?",
+    "options": [
+      "Nothing",
+      "flutter doctor",
+      "Hot reload",
+      "Restart the build"
+    ],
+    "ans": "d",
+    "explain": "Assets are bundled at build time."
   }
 ]

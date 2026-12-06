@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Which package gives Flutter apps SQLite on Android and iOS?",
+    "options": [
+      "provider",
+      "sqflite",
+      "http",
+      "path_provider only"
+    ],
+    "ans": "b",
+    "explain": "drift is a typed alternative built on SQLite."
+  },
+  {
+    "que": "How should values be passed into a WHERE clause?",
+    "options": [
+      "String interpolation",
+      "? placeholders with whereArgs",
+      "jsonEncode",
+      "Global variables"
+    ],
+    "ans": "b",
+    "explain": "Prevents SQL injection and quoting bugs."
+  },
+  {
+    "que": "How do you store a bool in SQLite?",
+    "options": [
+      "INTEGER 0/1",
+      "BLOB",
+      "TEXT 'yes'",
+      "BOOLEAN"
+    ],
+    "ans": "a",
+    "explain": "SQLite has no boolean type."
+  },
+  {
+    "que": "Users have an old schema. You added a column. Use…",
+    "options": [
+      "delete the DB",
+      "a higher version + onUpgrade migration",
+      "nothing",
+      "onCreate"
+    ],
+    "ans": "b",
+    "explain": "onCreate only runs for new installs."
+  },
+  {
+    "que": "How often should you open the database?",
+    "options": [
+      "Once, then share it",
+      "Every second",
+      "Every query",
+      "Every build"
+    ],
+    "ans": "a",
+    "explain": "Opening is expensive."
+  },
+  {
+    "que": "SQLite vs shared_preferences:",
+    "options": [
+      "prefs for searches",
+      "SQLite for many records and queries",
+      "Same",
+      "SQLite for one flag"
+    ],
+    "ans": "b",
+    "explain": "Pick the tool by data shape."
+  }
+]

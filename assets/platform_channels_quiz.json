@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Which channel is for request/response calls?",
+    "options": [
+      "MethodChannel",
+      "IsolateChannel",
+      "BasicMessageChannel",
+      "EventChannel"
+    ],
+    "ans": "a",
+    "explain": "EventChannel streams native events to Dart."
+  },
+  {
+    "que": "Channel name differs between Dart and Kotlin. Result?",
+    "options": [
+      "App freezes",
+      "MissingPluginException",
+      "Compile error",
+      "Works"
+    ],
+    "ans": "b",
+    "explain": "Names must match exactly."
+  },
+  {
+    "que": "Native handler gets an unknown method name. It should call…",
+    "options": [
+      "nothing",
+      "throw",
+      "result.notImplemented()",
+      "result.success(null) always"
+    ],
+    "ans": "c",
+    "explain": "Otherwise the Dart future never completes."
+  },
+  {
+    "que": "Type-safe, generated channel code:",
+    "options": [
+      "Pigeon",
+      "json_serializable",
+      "go_router",
+      "build_runner only"
+    ],
+    "ans": "a",
+    "explain": "Generates both Dart and native sides."
+  },
+  {
+    "que": "Call a C library directly and synchronously:",
+    "options": [
+      "http",
+      "MethodChannel",
+      "dart:ffi",
+      "EventChannel"
+    ],
+    "ans": "c",
+    "explain": "FFI avoids message passing."
+  },
+  {
+    "que": "Are channel calls synchronous?",
+    "options": [
+      "No, they return Futures",
+      "Yes",
+      "Only in debug",
+      "Only on iOS"
+    ],
+    "ans": "a",
+    "explain": "Messages cross threads asynchronously."
+  }
+]

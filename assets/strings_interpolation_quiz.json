@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Output of `print('Len: ${'abc'.length}')`?",
+    "options": [
+      "Len: 3",
+      "Len: abc.length",
+      "Len: ${'abc'.length}",
+      "Error"
+    ],
+    "ans": "a",
+    "explain": "`${...}` evaluates any expression inside the string."
+  },
+  {
+    "que": "`'Total: $price.toStringAsFixed(2)'` prints…",
+    "options": [
+      "nothing",
+      "the formatted price",
+      "the price followed by the text .toStringAsFixed(2)",
+      "an error"
+    ],
+    "ans": "c",
+    "explain": "`$name` only takes the identifier. Wrap the call: `${price.toStringAsFixed(2)}`."
+  },
+  {
+    "que": "Safest way to convert user input '12a' to an int?",
+    "options": [
+      "int.parse('12a')",
+      "'12a' as int",
+      "int.tryParse('12a') and check null",
+      "'12a'.toInt()"
+    ],
+    "ans": "c",
+    "explain": "`tryParse` returns null on bad input instead of throwing a FormatException."
+  },
+  {
+    "que": "What is `r'C:\\new'`?",
+    "options": [
+      "A string with a newline",
+      "A raw string: backslashes are kept",
+      "An error",
+      "A regex"
+    ],
+    "ans": "b",
+    "explain": "The `r` prefix makes a raw string; escapes are not processed."
+  },
+  {
+    "que": "Best way to build a long string in a loop?",
+    "options": [
+      "jsonEncode",
+      "StringBuffer",
+      "+= on a String",
+      "List<String>.add then print"
+    ],
+    "ans": "b",
+    "explain": "StringBuffer appends without creating a new String object every time."
+  },
+  {
+    "que": "`'a,b'.split(',')` returns…",
+    "options": [
+      "['a', 'b']",
+      "'ab'",
+      "{'a', 'b'}",
+      "('a', 'b')"
+    ],
+    "ans": "a",
+    "explain": "split returns a List<String>."
+  }
+]

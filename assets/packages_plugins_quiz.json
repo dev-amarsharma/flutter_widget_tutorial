@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Package vs plugin:",
+    "options": [
+      "A plugin also contains native platform code",
+      "Packages need Kotlin",
+      "Plugins are Dart-only",
+      "Same"
+    ],
+    "ans": "a",
+    "explain": "Plugins bridge to Android/iOS/web APIs."
+  },
+  {
+    "que": "`^1.2.0` allows…",
+    "options": [
+      "exactly 1.2.0",
+      ">=1.2.0 <1.3.0",
+      "any version",
+      ">=1.2.0 <2.0.0"
+    ],
+    "ans": "d",
+    "explain": "Caret allows compatible (non-breaking) updates."
+  },
+  {
+    "que": "MissingPluginException after adding a plugin usually means…",
+    "options": [
+      "wrong Dart version",
+      "you hot-reloaded instead of rebuilding",
+      "no internet",
+      "the plugin is broken"
+    ],
+    "ans": "b",
+    "explain": "Native code needs a full rebuild."
+  },
+  {
+    "que": "Add a package from the terminal:",
+    "options": [
+      "dart get name",
+      "flutter pub add name",
+      "npm install name",
+      "flutter install name"
+    ],
+    "ans": "b",
+    "explain": "It edits pubspec.yaml and runs pub get."
+  },
+  {
+    "que": "Good signs of a healthy package:",
+    "options": [
+      "Last update 5 years ago",
+      "No README",
+      "Few downloads",
+      "Verified publisher, pub points, recent releases, your platforms"
+    ],
+    "ans": "d",
+    "explain": "Check before you depend on it."
+  },
+  {
+    "que": "Should apps commit pubspec.lock?",
+    "options": [
+      "Yes – it pins exact versions",
+      "No",
+      "Only for packages",
+      "Only on Windows"
+    ],
+    "ans": "a",
+    "explain": "Every build then uses the same code."
+  }
+]

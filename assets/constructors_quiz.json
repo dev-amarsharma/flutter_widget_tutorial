@@ -1,0 +1,68 @@
+[
+  {
+    "que": "What is `Person.fromMap(...)`?",
+    "options": [
+      "A getter",
+      "A factory only",
+      "A named constructor",
+      "A static method"
+    ],
+    "ans": "c",
+    "explain": "Named constructors give a class more than one way to be built."
+  },
+  {
+    "que": "Where can final fields be assigned in a constructor?",
+    "options": [
+      "In the body",
+      "Anywhere",
+      "Only in a factory",
+      "With this.x or in the initializer list"
+    ],
+    "ans": "d",
+    "explain": "The body runs too late for finals; use `this.x` or `: x = ...`."
+  },
+  {
+    "que": "A `factory` constructor can…",
+    "options": [
+      "only create new objects",
+      "return a cached instance or a subtype",
+      "not be named",
+      "not have parameters"
+    ],
+    "ans": "b",
+    "explain": "Factories decide what to return, e.g. a singleton or `fromJson`."
+  },
+  {
+    "que": "Requirement for a const constructor?",
+    "options": [
+      "It's static",
+      "All fields are final",
+      "The class is abstract",
+      "No parameters"
+    ],
+    "ans": "b",
+    "explain": "Every field must be final for instances to be compile-time constants."
+  },
+  {
+    "que": "`Student({required super.name})` does what?",
+    "options": [
+      "Nothing",
+      "Makes name private",
+      "Declares a new field",
+      "Forwards name to the parent constructor"
+    ],
+    "ans": "d",
+    "explain": "Super parameters pass values to the superclass constructor."
+  },
+  {
+    "que": "What runs first?",
+    "options": [
+      "Field getters",
+      "Initializer list",
+      "toString",
+      "Constructor body"
+    ],
+    "ans": "b",
+    "explain": "Initializer list (and asserts) run before the body."
+  }
+]

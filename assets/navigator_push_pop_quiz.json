@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Navigator manages screens as a…",
+    "options": [
+      "queue",
+      "tree",
+      "stack",
+      "map"
+    ],
+    "ans": "c",
+    "explain": "The top route is visible."
+  },
+  {
+    "que": "After login, prevent going back to the login screen:",
+    "options": [
+      "push",
+      "pop",
+      "pushAndRemoveUntil(..., (r) => false)",
+      "popUntil"
+    ],
+    "ans": "c",
+    "explain": "Clears the history."
+  },
+  {
+    "que": "Replace the splash screen with home:",
+    "options": [
+      "pushReplacement",
+      "push",
+      "pushNamed",
+      "maybePop"
+    ],
+    "ans": "a",
+    "explain": "The splash is removed from the stack."
+  },
+  {
+    "que": "Modern widget to intercept the back button?",
+    "options": [
+      "BackButtonListener only",
+      "GestureDetector",
+      "PopScope",
+      "WillPopScope"
+    ],
+    "ans": "c",
+    "explain": "WillPopScope is deprecated."
+  },
+  {
+    "que": "Is a dialog a route?",
+    "options": [
+      "Only on iOS",
+      "No",
+      "Only AlertDialog",
+      "Yes, pop closes it"
+    ],
+    "ans": "d",
+    "explain": "Dialogs and bottom sheets are pushed on the navigator."
+  },
+  {
+    "que": "'context does not include a Navigator' means…",
+    "options": [
+      "pop was called twice",
+      "no internet",
+      "the context is above MaterialApp",
+      "Navigator crashed"
+    ],
+    "ans": "c",
+    "explain": "Use a context below the MaterialApp."
+  }
+]

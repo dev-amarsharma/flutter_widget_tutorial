@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Where do you create a TextEditingController?",
+    "options": [
+      "didUpdateWidget",
+      "build",
+      "dispose",
+      "initState (or a field initializer)"
+    ],
+    "ans": "d",
+    "explain": "Create once; build runs many times."
+  },
+  {
+    "que": "Where do you cancel timers and subscriptions?",
+    "options": [
+      "dispose",
+      "build",
+      "initState",
+      "createState"
+    ],
+    "ans": "a",
+    "explain": "dispose runs once when the State is removed for good."
+  },
+  {
+    "que": "Which method reacts when the parent passes new values?",
+    "options": [
+      "didUpdateWidget",
+      "deactivate",
+      "reassemble",
+      "initState"
+    ],
+    "ans": "a",
+    "explain": "Compare `oldWidget` with `widget` there."
+  },
+  {
+    "que": "Correct order in dispose()?",
+    "options": [
+      "Don't call super",
+      "super.dispose() first",
+      "Clean up, then super.dispose() last",
+      "Order doesn't matter"
+    ],
+    "ans": "c",
+    "explain": "initState: super first; dispose: super last."
+  },
+  {
+    "que": "Can you call Theme.of(context) in initState?",
+    "options": [
+      "Yes",
+      "No – use didChangeDependencies or build",
+      "Only with a key",
+      "Only in release"
+    ],
+    "ans": "b",
+    "explain": "Inherited lookups aren't allowed before dependencies are set up."
+  },
+  {
+    "que": "How many times does initState run per State?",
+    "options": [
+      "Once",
+      "Twice",
+      "Every build",
+      "On each hot reload"
+    ],
+    "ans": "a",
+    "explain": "It runs once when the State is inserted."
+  }
+]

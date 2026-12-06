@@ -1,0 +1,68 @@
+[
+  {
+    "que": "What does `<T>` in `T first<T>(List<T> xs)` declare?",
+    "options": [
+      "A tuple",
+      "A record",
+      "A type parameter",
+      "A template string"
+    ],
+    "ans": "c",
+    "explain": "T is filled in by the caller or by inference."
+  },
+  {
+    "que": "Why prefer `List<int>` to `List<dynamic>`?",
+    "options": [
+      "Faster to type",
+      "Type errors are caught at compile time",
+      "dynamic is deprecated",
+      "Uses less memory always"
+    ],
+    "ans": "b",
+    "explain": "With a concrete type, `add('x')` fails at compile time instead of crashing later."
+  },
+  {
+    "que": "`<T extends Comparable<T>>` means…",
+    "options": [
+      "T is nullable",
+      "T is optional",
+      "T must support compareTo",
+      "T must be a subclass of int"
+    ],
+    "ans": "c",
+    "explain": "A bound restricts T so you can call methods of the bound."
+  },
+  {
+    "que": "Type of `final ids = [];`?",
+    "options": [
+      "List<int>",
+      "List<Never>",
+      "List<Object>",
+      "List<dynamic>"
+    ],
+    "ans": "d",
+    "explain": "With nothing to infer from, Dart uses dynamic. Write `<int>[]`."
+  },
+  {
+    "que": "Which Flutter API is generic?",
+    "options": [
+      "Future<T>",
+      "Padding",
+      "Text",
+      "Colors"
+    ],
+    "ans": "a",
+    "explain": "Future, Stream, State, ValueNotifier and List are all generic."
+  },
+  {
+    "que": "`firstElement(['a'])` infers T as…",
+    "options": [
+      "Object",
+      "dynamic",
+      "String",
+      "List"
+    ],
+    "ans": "c",
+    "explain": "Dart infers T from the argument type List<String>."
+  }
+]

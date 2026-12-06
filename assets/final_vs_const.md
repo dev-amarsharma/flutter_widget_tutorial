@@ -1,59 +1,81 @@
 # final vs const
 
-Controls whether a value is assigned once at runtime or fixed at compile time.
+> **In one line:** `final` = set once at runtime; `const` = known at compile time and shared. Both stop reassignment.
 
----
+**Module 1 · Basics** · ⏱ 6 min · After: Variables
 
-## Description
+## Why it matters
+Values that never change make code easier to reason about. In Flutter, `const` widgets are created once and **skipped on rebuild**, which is free performance.
 
-Both `final` and `const` are used for values that should not be reassigned, but they are not the same.
-
-- `final` means the variable can be assigned once, at runtime.
-- `const` means the value is a compile-time constant.
-
-Use `const` when the value is fully known before the app runs. Use `final` when the value is computed later but still should not change after assignment.
-
----
-
-## Example
-
+## The difference
 ```dart
-final currentTime = DateTime.now();
-const appName = 'Flutter Tutorial';
+final startedAt = DateTime.now(); // ✅ computed when this line runs
+const maxLives = 3;               // ✅ literal, known when compiling
+// const now = DateTime.now();    // ❌ not a compile-time constant
 
-void main() {
-  print(currentTime);
-  print(appName);
-}
+final names = ['Ann'];
+names.add('Bob');                 // ✅ the list itself can change
+// names = [];                    // ❌ the variable cannot be reassigned
+
+const ids = [1, 2];
+// ids.add(3);                    // ❌ runtime error: const lists are deeply immutable
 ```
 
----
+| | `final` | `const` |
+|---|---|---|
+| When is the value fixed? | first assignment (runtime) | compile time |
+| Can the object change inside? | yes | no (deeply immutable) |
+| Identical copies shared? | no | yes, one canonical instance |
+| Allowed for fields? | yes | only `static const` |
 
-## Key Points
+## const in Flutter
+```dart
+class Header extends StatelessWidget {
+  const Header({super.key});          // const constructor
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(              // whole subtree is constant
+      padding: EdgeInsets.all(16),
+      child: Text('Lessons'),
+    );
+  }
+}
+```
+Put `const` on widgets whose inputs are all constants. The `prefer_const_constructors` lint will suggest them for you.
 
-- `final` is useful for values like API clients, timestamps, and objects created at runtime.
-- `const` is useful for fixed literals such as labels, colors, and configurations known in advance.
-- A `const` value is deeply immutable if its contents are also constant.
+## Common mistakes
+- **Believing `final` makes an object immutable.** It locks the variable, not the list or object it points to.
+- **Using `const` with runtime values** like `DateTime.now()` or a constructor argument.
+- **Forgetting `const` on static widgets** – not a bug, but extra rebuild work in big lists.
 
----
+## Remember it
+> **"final = Fixed Later, const = Carved in stone."**
 
-## Quick Tips
+## Mind map
+```text
+Immutability
+├── final → assign once, at runtime, contents may change
+├── const → compile-time, deeply immutable, canonical
+│   └── const widgets are skipped on rebuild
+└── var → can be reassigned
+```
 
-- Use `const` for widgets when possible to reduce unnecessary rebuild work.
-- Use `final` for values that should not be reassigned after initialization.
-- If a value depends on runtime data, `const` will not work.
+## Practice
+1. Which of these compile? `const a = 2 * 3;` `const b = DateTime.now();` `final c = DateTime.now();`
+2. Make this list impossible to modify: `final colors = ['red'];`
 
----
+**Solution**
+```dart
+const a = 2 * 3;            // ✅ arithmetic on constants is constant
+// const b = DateTime.now(); ❌
+final c = DateTime.now();   // ✅
 
-## Things to Avoid
+const colors = ['red'];     // or: final colors = List.unmodifiable(['red']);
+```
 
-- Do not use `const` with values created at runtime such as `DateTime.now()`.
-- Do not reassign a `final` variable.
-- Avoid using `var` when `final` better describes your intent.
+## Connects to
+- Next: [Operators and Expressions](assets/operators_expressions.md)
+- Later: [Constructors](assets/constructors.md) shows `const` constructors; [Performance Basics](assets/performance_optimization_basics.md) uses `const` widgets.
 
----
-
-## See Also
-
-- [`Variables and Data Types`](assets/dart_variables.md)
-- [`Null Safety`](assets/null_safety.md)
+## Reference
+- Dart docs, *Final and const*: https://dart.dev/language/variables#final-and-const

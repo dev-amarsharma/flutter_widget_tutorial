@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is SharedPreferences mainly used for in Flutter?",
+    "que": "Which data fits shared_preferences?",
     "options": [
-      "Storing small local settings and preferences",
-      "Rendering custom animations",
-      "Making HTTP requests",
-      "Building sliver layouts"
+      "Thousands of records",
+      "Images",
+      "Small settings like dark mode",
+      "Passwords"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "It's a key-value store for small values."
   },
   {
-    "que": "Which package API do you call to access shared preferences?",
+    "que": "Reading a key that was never written returns…",
     "options": [
-      "SharedPreferences.getInstance()",
-      "SharedPreferences.openBox()",
-      "SharedPreferences.startApp()",
-      "SharedPreferences.connect()"
+      "null",
+      "0",
+      "an exception",
+      "''"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Use `?? default`."
   },
   {
-    "que": "Which method would you use to save a boolean value?",
+    "que": "Where should auth tokens be stored?",
     "options": [
-      "setValue",
-      "setFlag",
-      "setBool",
-      "saveBool"
+      "shared_preferences",
+      "a text file",
+      "a global variable",
+      "flutter_secure_storage"
     ],
-    "ans": "c"
+    "ans": "d",
+    "explain": "Secure storage uses Keychain/Keystore."
   },
   {
-    "que": "Why should you often provide a fallback value when reading from SharedPreferences?",
+    "que": "Store a small object:",
     "options": [
-      "Because the key may not exist yet",
-      "Because all keys are required by Flutter",
-      "Because it improves widget animations",
-      "Because it replaces validation"
+      "jsonEncode it into a String",
+      "setMap",
+      "Not possible",
+      "setObject"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Decode with fromJson when reading."
   },
   {
-    "que": "Which of the following is a good use case for SharedPreferences?",
+    "que": "Why keep keys as constants?",
     "options": [
-      "Saving a large offline product catalog",
-      "Storing a dark mode preference",
-      "Replacing a remote API",
-      "Running long computations"
+      "For iOS",
+      "Faster",
+      "Typos in key strings are silent bugs",
+      "Required"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "One definition, no mismatches."
   },
   {
-    "que": "Which practice is recommended when using SharedPreferences in a larger app?",
+    "que": "Supported list type:",
     "options": [
-      "Wrap access in a service layer",
-      "Store all values directly in random widgets",
-      "Use it for every kind of local database need",
-      "Avoid fallback values"
+      "List<String>",
+      "List<dynamic>",
+      "List<bool>",
+      "List<int>"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "What should you avoid storing in SharedPreferences?",
-    "options": [
-      "A simple boolean setting",
-      "A small string preference",
-      "Large structured datasets",
-      "An integer counter"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which getter matches a saved string value in SharedPreferences?",
-    "options": [
-      "getText",
-      "getString",
-      "readString",
-      "loadString"
-    ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Only string lists are supported directly."
   }
 ]

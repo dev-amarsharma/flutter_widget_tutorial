@@ -1,52 +1,68 @@
 [
   {
-    "que": "Which folder usually contains most Flutter app source code?",
+    "que": "Where does your Dart app code live?",
     "options": [
-      "lib/",
-      "android/",
       "build/",
-      "assets/"
+      "assets/ only",
+      "lib/",
+      "android/"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Everything Dart goes in lib/, starting at lib/main.dart."
   },
   {
-    "que": "Where are dependencies and asset declarations commonly configured?",
+    "que": "Which file lists dependencies and assets?",
     "options": [
-      "README.md",
+      "analysis_options.yaml",
+      "build.gradle",
       "pubspec.yaml",
-      "analysis_options.yaml only",
       "main.dart"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "pubspec.yaml is the project's manifest: name, version, packages, assets and fonts."
   },
   {
-    "que": "What is the main purpose of the assets folder?",
+    "que": "Which command checks your Flutter setup?",
     "options": [
-      "To store static resources such as images and JSON",
-      "To compile native code",
-      "To replace the lib folder",
-      "To store only tests"
+      "flutter doctor",
+      "flutter check",
+      "dart setup",
+      "flutter pub doctor"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "flutter doctor reports SDK, toolchains, IDEs and connected devices."
   },
   {
-    "que": "What do platform folders like android/ and ios/ contain?",
+    "que": "Why should you never edit files in build/?",
     "options": [
-      "Only Dart widgets",
-      "Native platform-specific project files",
-      "Quiz score history",
-      "Only markdown lessons"
+      "They are generated and overwritten",
+      "They contain secrets",
+      "They're read-only",
+      "They're encrypted"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "build/ is output from the build tools."
   },
   {
-    "que": "Why is a clean project structure valuable?",
+    "que": "How does a Flutter release build run on Android?",
     "options": [
-      "It makes features easier to organize and maintain",
-      "It removes the need for imports",
-      "It automatically writes tests",
-      "It disables platform setup"
+      "On the Java VM",
+      "Interpreted JavaScript",
+      "Inside a WebView",
+      "AOT-compiled native code"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Release builds are compiled ahead of time to native ARM code; debug uses a JIT VM for hot reload."
+  },
+  {
+    "que": "Who draws Flutter's widgets on screen?",
+    "options": [
+      "A browser",
+      "The OS keyboard",
+      "Flutter's own engine",
+      "The platform's native widgets"
+    ],
+    "ans": "c",
+    "explain": "Flutter paints every pixel with its engine, so the UI is consistent across platforms."
   }
 ]

@@ -1,76 +1,111 @@
-# JSON Parsing
+# JSON and Model Classes
 
-Converts JSON data from APIs into Dart values and models your app can use.
+> **In one line:** `jsonDecode` turns a JSON string into `Map`/`List`; a model class with `fromJson`/`toJson` turns those maps into typed Dart objects.
 
----
+**Module 3 · Network** · ⏱ 10 min · After: HTTP Requests, Collections
 
-## Description
+## Why it matters
+Raw maps spread `json['titel']` typos and casts across your UI. One model class per API object puts all parsing in one place and gives you autocomplete and null safety everywhere else.
 
-JSON is a common format for data sent by web APIs. In Flutter and Dart, you usually parse JSON with `jsonDecode` and then map the result into Dart objects.
-
-Typical parsing flow:
-
-1. Receive a JSON string from an API
-2. Decode it into `Map` or `List`
-3. Convert that structure into typed Dart models
-
----
-
-## Example
-
+## Decode and encode
 ```dart
 import 'dart:convert';
 
-class Post {
+final map = jsonDecode('{"id": 1, "title": "Streams"}') as Map<String, dynamic>;
+final text = jsonEncode({'id': 1, 'tags': ['dart']});   // '{"id":1,"tags":["dart"]}'
+```
+JSON → Dart: object → `Map<String, dynamic>`, array → `List<dynamic>`, number → `int`/`double`, `null` → `null`.
+
+## A model class
+```dart
+class Lesson {
+  const Lesson({required this.id, required this.title, this.minutes = 5, this.tags = const []});
+
   final int id;
   final String title;
+  final int minutes;
+  final List<String> tags;
 
-  Post({required this.id, required this.title});
+  factory Lesson.fromJson(Map<String, dynamic> json) => Lesson(
+        id: json['id'] as int,
+        title: json['title'] as String,
+        minutes: (json['minutes'] as num?)?.toInt() ?? 5,   // optional field
+        tags: (json['tags'] as List<dynamic>? ?? const []).cast<String>(),
+      );
 
-  factory Post.fromJson(Map<String, dynamic> json) {
-    return Post(
-      id: json['id'] as int,
-      title: json['title'] as String,
-    );
-  }
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'minutes': minutes,
+        'tags': tags,
+      };
 }
 
-void main() {
-  const rawJson = '{"id": 1, "title": "Learn Flutter"}';
-  final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
-  final post = Post.fromJson(decoded);
-  print(post.title);
+final lessons = (jsonDecode(body) as List<dynamic>)
+    .map((e) => Lesson.fromJson(e as Map<String, dynamic>))
+    .toList();
+```
+
+## Patterns make it safer (Dart 3)
+```dart
+factory Lesson.fromJson(Map<String, dynamic> json) {
+  if (json case {'id': int id, 'title': String title}) {
+    return Lesson(id: id, title: title);
+  }
+  throw FormatException('Bad lesson JSON: $json');
 }
 ```
 
----
+## Nested objects
+`author: Author.fromJson(json['author'] as Map<String, dynamic>)` – each class parses its own part.
 
-## Key Points
+## Code generation (bigger apps)
+`json_serializable` (+ `build_runner`) or `freezed` generate `fromJson`/`toJson` from annotations, avoiding hand-written mistakes. Learn the manual way first – the generated code looks the same.
 
-- `jsonDecode` converts a JSON string into Dart `Map` or `List` objects.
-- Factory constructors are commonly used to build models from JSON.
-- Strongly typed models make app code safer and easier to maintain.
+## Big payloads
+Decoding megabytes of JSON can drop frames. Parse in a background isolate: `final lessons = await Isolate.run(() => parseLessons(body));`.
 
----
+## Common mistakes
+- **`json['minutes'] as int`** when the server sends `8.0` → cast error. Read numbers as `num` and convert.
+- **Assuming fields exist** – make optional fields nullable or give defaults.
+- **Parsing in widgets** – keep it in models/repositories.
 
-## Quick Tips
+## Remember it
+> **"Decode to maps, map to models, never let maps reach the UI."**
 
-- Validate field names and expected types when parsing API responses.
-- Use model classes instead of passing raw maps through the UI.
-- Keep parsing logic close to the model or repository layer.
+## Mind map
+```text
+JSON
+├── dart:convert: jsonDecode · jsonEncode
+├── Shapes: Map<String, dynamic> · List<dynamic>
+├── Model: final fields · factory fromJson · toJson
+├── Safety: num → toInt · nullable/default · patterns
+├── Nested: Child.fromJson
+└── Scale: json_serializable · freezed · Isolate.run
+```
 
----
+## Practice
+Parse `{"name":"Asha","score":87.5,"badges":["streak"]}` into a `Player` class.
 
-## Things to Avoid
+**Solution**
+```dart
+class Player {
+  const Player(this.name, this.score, this.badges);
+  final String name;
+  final double score;
+  final List<String> badges;
 
-- Do not assume every API field exists or has the right type.
-- Avoid spreading raw JSON maps everywhere in your UI code.
-- Do not skip error handling when decoding external data.
+  factory Player.fromJson(Map<String, dynamic> j) => Player(
+        j['name'] as String,
+        (j['score'] as num).toDouble(),
+        (j['badges'] as List<dynamic>).cast<String>(),
+      );
+}
+```
 
----
+## Connects to
+- Next: [REST API Integration with a Repository](assets/rest_api_integration.md)
+- Before: [Constructors](assets/constructors.md), [Null Safety](assets/null_safety.md).
 
-## See Also
-
-- [`HTTP Requests`](assets/http_requests.md)
-- [`REST API Integration`](assets/rest_api_integration.md)
-- [`Collections`](assets/collections.md)
+## Reference
+- Flutter docs, *JSON and serialization*: https://docs.flutter.dev/data-and-backend/serialization/json

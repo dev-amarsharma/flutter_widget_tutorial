@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Flutter's layout rule is…",
+    "options": [
+      "sizes go down, constraints go up",
+      "every widget picks any size",
+      "constraints go down, sizes go up, parent sets position",
+      "children position themselves"
+    ],
+    "ans": "c",
+    "explain": "Parents pass constraints, children report sizes, parents place children."
+  },
+  {
+    "que": "A Container(width: 100) directly as the root fills the screen because…",
+    "options": [
+      "the screen gives tight constraints",
+      "of a bug",
+      "Containers always expand",
+      "width is ignored on Android"
+    ],
+    "ans": "a",
+    "explain": "Tight constraints force the size; wrap in Center to loosen them."
+  },
+  {
+    "que": "What does Center do to constraints?",
+    "options": [
+      "Loosens them (min = 0)",
+      "Tightens them",
+      "Nothing",
+      "Makes them infinite"
+    ],
+    "ans": "a",
+    "explain": "Its child can then be any size up to the max."
+  },
+  {
+    "que": "ListView inside Column crashes with unbounded height. Fix?",
+    "options": [
+      "Use a Row",
+      "Wrap the ListView in Expanded",
+      "Set Column height to infinity",
+      "shrinkWrap everywhere"
+    ],
+    "ans": "b",
+    "explain": "Expanded gives it the remaining bounded space."
+  },
+  {
+    "que": "Can a child know its position on screen during layout?",
+    "options": [
+      "Yes",
+      "Only Text",
+      "Only in release",
+      "No, the parent positions it"
+    ],
+    "ans": "d",
+    "explain": "Children choose sizes; parents decide offsets."
+  },
+  {
+    "que": "Which widget hands you the parent's constraints?",
+    "options": [
+      "MediaQuery",
+      "SizedBox",
+      "Builder",
+      "LayoutBuilder"
+    ],
+    "ans": "d",
+    "explain": "LayoutBuilder's builder receives BoxConstraints."
+  }
+]

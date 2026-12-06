@@ -20,7 +20,7 @@ import 'widgets/glow_widgets.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Dark, edge-to-edge system bars to match the night-forest theme.
+  // Dark, edge-to-edge system bars to match the violet-nebula theme.
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,

@@ -1,71 +1,102 @@
 # HTTP Requests
 
-Lets your Flutter app talk to web servers and APIs.
+> **In one line:** the `http` package sends GET/POST/PUT/DELETE requests and returns a `Response` with a status code and body – always awaited, always checked.
 
----
+**Module 3 · Network** · ⏱ 10 min · After: Futures
 
-## Description
+## Why it matters
+Most apps talk to a server: news, weather, lessons, payments. Making requests correctly – with status checks, timeouts and headers – is the base of every API integration.
 
-HTTP requests are used to fetch data from a backend or send data to it. In Flutter, this is often done with packages like `http` or `dio`.
+## Setup
+```yaml
+dependencies:
+  http: ^1.2.0
+```
+Android needs `<uses-permission android:name="android.permission.INTERNET"/>` in the main `AndroidManifest.xml` (Flutter adds it only for debug builds). macOS needs the network client entitlement.
 
-Typical request flow:
-
-1. Send a request to a URL
-2. Wait for the response
-3. Check the status code
-4. Parse the response body
-5. Show success, loading, or error UI
-
----
-
-## Example
-
+## GET
 ```dart
-import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-Future<List<dynamic>> fetchPosts() async {
-  final response = await http.get(
-    Uri.parse('https://jsonplaceholder.typicode.com/posts'),
-  );
+Future<String> fetchPost() async {
+  final uri = Uri.https('jsonplaceholder.typicode.com', '/posts/1');
+  final response = await http
+      .get(uri, headers: {'Accept': 'application/json'})
+      .timeout(const Duration(seconds: 10));
 
   if (response.statusCode == 200) {
-    return jsonDecode(response.body) as List<dynamic>;
+    return response.body;                 // a JSON string
   }
-
-  throw Exception('Failed to load posts');
+  throw Exception('Request failed: ${response.statusCode}');
 }
 ```
 
----
+## POST with a JSON body
+```dart
+final response = await http.post(
+  Uri.https('api.example.com', '/lessons'),
+  headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer $token'},
+  body: jsonEncode({'title': 'Streams', 'minutes': 11}),
+);
+if (response.statusCode == 201) print('created');
+```
 
-## Key Points
+## Query parameters
+```dart
+final uri = Uri.https('api.example.com', '/search', {'q': 'list view', 'page': '2'});
+// https://api.example.com/search?q=list%20view&page=2  (encoded for you)
+```
 
-- Use `await` to wait for the network response.
-- Always check the response status code.
-- Parse JSON only after confirming the response is valid.
-- Show loading and error states in the UI.
+## Status codes to know
+| Code | Meaning |
+|---|---|
+| 200 / 201 / 204 | OK / Created / No content |
+| 400 / 422 | bad request / validation error |
+| 401 / 403 | not signed in / not allowed |
+| 404 | not found |
+| 429 | too many requests |
+| 5xx | server problem – maybe retry |
 
----
+## Reuse a client
+For many requests create one `http.Client()` and `close()` it when done; it reuses connections. Popular alternatives: `dio` (interceptors, cancel tokens) and generated clients.
 
-## Quick Tips
+## Common mistakes
+- **Not checking `statusCode`** – a 404 HTML page then fails as "FormatException" when parsing.
+- **Building URLs by string concatenation** – spaces and `&` break. Use `Uri.https` with query maps.
+- **Calling the API from `build`**.
+- **Secrets in the app** – API keys shipped in an app can be extracted. Keep real secrets on a server.
 
-- Put HTTP logic in a service or repository instead of directly in widgets.
-- Handle timeouts and failed requests explicitly.
-- Keep API URLs and parsing logic organized.
+## Remember it
+> **"Uri in, await, check status, then parse."**
 
----
+## Mind map
+```text
+HTTP
+├── package:http as http
+├── Verbs: get · post · put · patch · delete
+├── Request: Uri.https(host, path, query) · headers · body (jsonEncode)
+├── Response: statusCode · body · headers
+├── Safety: timeout · status check · INTERNET permission
+└── Scale: one Client · dio · interceptors
+```
 
-## Things to Avoid
+## Practice
+GET `https://jsonplaceholder.typicode.com/todos?userId=1` and print how many todos came back.
 
-- Do not assume every response is successful.
-- Avoid putting large networking logic directly inside the build method.
-- Do not ignore exceptions from failed requests.
+**Solution**
+```dart
+final uri = Uri.https('jsonplaceholder.typicode.com', '/todos', {'userId': '1'});
+final res = await http.get(uri);
+if (res.statusCode == 200) {
+  final list = jsonDecode(res.body) as List<dynamic>;
+  print(list.length); // 20
+}
+```
 
----
+## Connects to
+- Next: [JSON and Model Classes](assets/json_parsing.md)
+- Later: [API Error Handling](assets/api_error_handling.md).
 
-## See Also
-
-- [`Futures and async/await`](assets/futures_async_await.md)
-- [`JSON Parsing`](assets/json_parsing.md)
-- [`REST API Integration`](assets/rest_api_integration.md)
+## Reference
+- Flutter docs, *Fetch data from the internet*: https://docs.flutter.dev/cookbook/networking/fetch-data
+- Package: http – https://pub.dev/packages/http

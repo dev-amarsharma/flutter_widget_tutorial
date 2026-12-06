@@ -1,0 +1,68 @@
+[
+  {
+    "que": "How many classes can a Dart class extend?",
+    "options": [
+      "Two",
+      "Unlimited",
+      "None",
+      "One"
+    ],
+    "ans": "d",
+    "explain": "Dart has single inheritance; use mixins/interfaces for more."
+  },
+  {
+    "que": "`@override` tells the compiler…",
+    "options": [
+      "to hide the parent method",
+      "this member replaces a parent member – check it exists",
+      "to run it twice",
+      "to make it static"
+    ],
+    "ans": "b",
+    "explain": "With the lint enabled, a typo in the name becomes an error."
+  },
+  {
+    "que": "`super.displayInfo()` calls…",
+    "options": [
+      "the parent's version",
+      "a static method",
+      "the child's method again",
+      "nothing"
+    ],
+    "ans": "a",
+    "explain": "`super` refers to the parent implementation."
+  },
+  {
+    "que": "`Person p = Student(...); p.displayInfo();` runs…",
+    "options": [
+      "Person's version",
+      "Student's version",
+      "neither",
+      "both"
+    ],
+    "ans": "b",
+    "explain": "Polymorphism: the runtime type decides which override runs."
+  },
+  {
+    "que": "Flutter's recommended way to make a styled text widget?",
+    "options": [
+      "Use a mixin on Text",
+      "extends Text",
+      "Modify the Text class",
+      "Wrap Text inside your own widget (composition)"
+    ],
+    "ans": "d",
+    "explain": "Flutter favours composition over inheritance for UI."
+  },
+  {
+    "que": "`list.whereType<Student>()` returns…",
+    "options": [
+      "only Students, typed as Student",
+      "a Map",
+      "a count",
+      "all items"
+    ],
+    "ans": "a",
+    "explain": "whereType filters and casts in one step."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Put a normal widget in CustomScrollView.slivers:",
+    "options": [
+      "Wrap it in SliverToBoxAdapter",
+      "Directly",
+      "Use Flexible",
+      "Use Expanded"
+    ],
+    "ans": "a",
+    "explain": "Slivers expect RenderSliver children."
+  },
+  {
+    "que": "App bar that shrinks and stays visible:",
+    "options": [
+      "SliverAppBar(pinned: true)",
+      "AppBar",
+      "BottomAppBar",
+      "PreferredSize"
+    ],
+    "ans": "a",
+    "explain": "pinned keeps the collapsed bar on screen."
+  },
+  {
+    "que": "Lazy list inside a CustomScrollView:",
+    "options": [
+      "ListView",
+      "Wrap",
+      "SliverList.builder",
+      "Column"
+    ],
+    "ans": "c",
+    "explain": "Keeps one smooth, lazy scroll."
+  },
+  {
+    "que": "Fill the space left below the last sliver:",
+    "options": [
+      "SizedBox.expand",
+      "SliverFillRemaining",
+      "Spacer",
+      "Expanded"
+    ],
+    "ans": "b",
+    "explain": "Great for empty states and footers."
+  },
+  {
+    "que": "ListView and GridView are actually…",
+    "options": [
+      "CustomScrollViews with one sliver",
+      "Stacks",
+      "Columns",
+      "unrelated"
+    ],
+    "ans": "a",
+    "explain": "Slivers power all scrolling."
+  },
+  {
+    "que": "Collapsing header with tabs whose bodies scroll:",
+    "options": [
+      "PageView",
+      "CustomScrollView",
+      "NestedScrollView",
+      "Stack"
+    ],
+    "ans": "c",
+    "explain": "It coordinates outer and inner scrolls."
+  }
+]

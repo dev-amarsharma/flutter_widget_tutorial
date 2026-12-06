@@ -1,182 +1,68 @@
 [
   {
-    "que": "What is a key characteristic of a StatefulWidget in Flutter?",
+    "que": "Where do you keep data that changes?",
     "options": [
-      "It has no mutable state",
-      "It has mutable state",
-      "It is used only for stateless layouts",
-      "It cannot rebuild its UI"
+      "In a const",
+      "In the State class",
+      "In the widget class",
+      "In build()"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "The State object survives rebuilds; the widget is recreated."
   },
   {
-    "que": "When is StatefulWidget commonly used?",
+    "que": "Why didn't the dice image change when the variable changed?",
     "options": [
-      "When the UI never changes",
-      "When the UI can change dynamically",
-      "Only for navigation",
-      "Only for theming"
+      "Images are cached",
+      "setState was not called",
+      "Dice need a Stream",
+      "Text must be const"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Without setState, Flutter doesn't know to rebuild."
   },
   {
-    "que": "Which method must a StatefulWidget override to provide its state?",
+    "que": "How does State read its widget's config?",
+    "options": [
+      "super.field",
+      "this.config",
+      "widget.field",
+      "context.field"
+    ],
+    "ans": "c",
+    "explain": "State has a `widget` getter for the current widget."
+  },
+  {
+    "que": "Which method creates the State?",
     "options": [
       "build",
       "initState",
-      "dispose",
+      "newState",
       "createState"
     ],
-    "ans": "d"
+    "ans": "d",
+    "explain": "StatefulWidget.createState returns the State instance."
   },
   {
-    "que": "Where is the mutable state (counter variable) stored in the example?",
+    "que": "Which needs a StatefulWidget?",
     "options": [
-      "Inside MyWidget",
-      "Inside _MyWidgetState",
-      "In a global variable",
-      "In the StatefulWidget constructor"
+      "A toggle that remembers on/off",
+      "A divider",
+      "An icon",
+      "A static label"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Remembering a changing value requires State."
   },
   {
-    "que": "Which method in the State class is responsible for building the UI?",
+    "que": "The underscore in `_CounterState` makes it…",
     "options": [
-      "createState",
-      "initState",
-      "build",
-      "dispose"
+      "private to the file",
+      "stateless",
+      "faster",
+      "const"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "What does the build method return in the example?",
-    "options": [
-      "A Column with multiple children",
-      "A Container with padding",
-      "A Text widget showing the counter",
-      "A ListView of items"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "What is displayed by the Text widget in the example?",
-    "options": [
-      "Counter",
-      "Count: 0 only",
-      "Count: followed by the current value of counter",
-      "Only the value of counter"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which item is listed as the main 'parameter' or requirement of StatefulWidget?",
-    "options": [
-      "build",
-      "initState",
-      "createState",
-      "dispose"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "What does the createState method return for a StatefulWidget?",
-    "options": [
-      "A Widget",
-      "A BuildContext",
-      "A State object for this widget",
-      "A ThemeData object"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "when should you use StatefulWidget?",
-    "options": [
-      "For widgets that never change after build",
-      "For widgets that need to update their UI",
-      "Only for top-level app widgets",
-      "Only for navigation bars"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Where should you keep the state logic in a StatefulWidget?",
-    "options": [
-      "In the StatefulWidget class",
-      "In a global function",
-      "In the State class",
-      "In the main() function"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which of the following is listed as something to avoid with StatefulWidget?",
-    "options": [
-      "Using a separate State class",
-      "Putting business logic in the widget class",
-      "Using setState",
-      "Returning a Text widget from build"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "What must you not forget when updating state in a StatefulWidget?",
-    "options": [
-      "To call build manually",
-      "To restart the app",
-      "To call setState so the UI rebuilds",
-      "To recreate the widget"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "StatefulWidget is:",
-    "options": [
-      "A concrete class",
-      "An abstract class",
-      "An enum",
-      "A mixin"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "What is the base class of StatefulWidget in StatefulWidget?",
-    "options": [
-      "StatelessWidget",
-      "State",
-      "Widget",
-      "Element"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "What annotation is used for the createState method in StatefulWidget?",
-    "options": [
-      "@override",
-      "@mustCallSuper",
-      "@protected",
-      "@required"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "What does the StatefulWidget constructor take?",
-    "options": [
-      "A required State object",
-      "A BuildContext",
-      "An optional Key parameter",
-      "A required child widget"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which statement best describes StatefulWidget?",
-    "options": [
-      "A widget whose configuration and state are both immutable",
-      "A widget that has mutable state stored separately in a State object",
-      "A widget that never rebuilds after being created",
-      "A widget that cannot use setState"
-    ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Only this file needs to know the State type."
   }
 ]

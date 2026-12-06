@@ -1,52 +1,68 @@
 [
   {
-    "que": "What is go_router in Flutter?",
+    "que": "Read `42` from path `/lessons/:id`:",
     "options": [
-      "A routing package for declarative navigation",
-      "A built-in Material widget",
-      "A local database",
-      "A test runner"
+      "context.id",
+      "state.extra",
+      "state.pathParameters['id']",
+      "state.uri.query"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Path params are strings."
   },
   {
-    "que": "Why might a team use go_router?",
+    "que": "`context.go` vs `context.push`:",
     "options": [
-      "To manage navigation more clearly in larger apps",
-      "To replace all widgets with routes",
-      "To remove build methods",
-      "To store quiz results"
+      "push changes the URL only",
+      "Same",
+      "go sets the location (stack matches URL); push adds on top",
+      "go is deprecated"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Use push to drill into details with back."
   },
   {
-    "que": "What is commonly declared in go_router?",
+    "que": "Send logged-out users to /login centrally:",
     "options": [
-      "A list of route definitions",
-      "A list of assets only",
-      "A list of test expectations",
-      "A list of ad unit ids"
+      "GoRouter redirect",
+      "Check in every button",
+      "initState of each page",
+      "A global variable"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "redirect runs before every navigation."
   },
   {
-    "que": "Which feature is go_router well known for supporting?",
+    "que": "Re-run redirect when the user logs in/out:",
     "options": [
-      "Deep linking",
-      "Only local storage",
-      "Only widget animations",
-      "Only image caching"
+      "setState",
+      "hot reload",
+      "refreshListenable",
+      "notifyListeners on MaterialApp"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Pass a Listenable that changes with auth."
   },
   {
-    "que": "What is a good practice when using go_router?",
+    "que": "Tabs that keep their own navigation stacks:",
     "options": [
-      "Keep route configuration organized and predictable",
-      "Scatter route definitions across unrelated widgets",
-      "Mix every navigation style without a plan",
-      "Avoid naming your routes"
+      "IndexedStack",
+      "StatefulShellRoute.indexedStack",
+      "Nested MaterialApps",
+      "ShellRoute only"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Each branch has its own navigator."
+  },
+  {
+    "que": "Why avoid passing big objects in `extra`?",
+    "options": [
+      "Too slow",
+      "They don't survive deep links or web refresh",
+      "They leak",
+      "Not allowed"
+    ],
+    "ans": "b",
+    "explain": "Put ids in the URL instead."
   }
 ]

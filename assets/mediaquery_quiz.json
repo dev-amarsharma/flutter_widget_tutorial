@@ -1,52 +1,68 @@
 [
   {
-    "que": "What is MediaQuery mainly used for in Flutter?",
+    "que": "Why prefer `MediaQuery.sizeOf(context)` over `MediaQuery.of(context).size`?",
     "options": [
-      "Reading screen and environment information",
-      "Creating HTTP requests",
-      "Storing local preferences",
-      "Parsing markdown"
+      "It works offline",
+      "The widget rebuilds only when size changes",
+      "of is removed",
+      "It's shorter only"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "of() depends on every MediaQuery property, e.g. keyboard insets."
   },
   {
-    "que": "Which expression is commonly used to access MediaQuery data?",
+    "que": "Keyboard height is in…",
     "options": [
-      "MediaQuery.load(context)",
-      "MediaQuery.of(context)",
-      "context.media()",
-      "MediaQuery.getSize()"
+      "paddingOf",
+      "viewInsetsOf(context).bottom",
+      "textScalerOf",
+      "sizeOf"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "viewInsets is space covered by system UI like the keyboard."
   },
   {
-    "que": "Which value can MediaQuery provide?",
+    "que": "Flutter sizes are measured in…",
     "options": [
-      "Screen size",
-      "API token",
-      "Git branch name",
-      "Quiz answer key"
+      "percent",
+      "physical pixels",
+      "logical pixels",
+      "centimetres"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Logical px × devicePixelRatio = physical px."
   },
   {
-    "que": "Why is MediaQuery useful in responsive design?",
+    "que": "Avoid content under the notch with…",
     "options": [
-      "It helps widgets adapt to different device sizes and padding",
-      "It removes the need for layout widgets",
-      "It makes all widgets stateless",
-      "It automatically creates routes"
+      "FittedBox",
+      "Center",
+      "Padding(0)",
+      "SafeArea"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "SafeArea applies MediaQuery padding."
   },
   {
-    "que": "What is a good companion tool for more local layout constraints?",
+    "que": "To know how much room *your widget* has, use…",
     "options": [
+      "MediaQuery",
+      "Navigator",
       "LayoutBuilder",
-      "SharedPreferences",
-      "Tooltip",
-      "IconButton"
+      "Theme"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "MediaQuery is the whole window."
+  },
+  {
+    "que": "Respect users who reduce motion with…",
+    "options": [
+      "disableAnimationsOf",
+      "orientationOf",
+      "boldTextOf",
+      "platformBrightnessOf"
+    ],
+    "ans": "a",
+    "explain": "Skip or shorten non-essential animations."
   }
 ]

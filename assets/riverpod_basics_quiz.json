@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is Riverpod mainly used for in Flutter?",
+    "que": "What must wrap the app to use Riverpod?",
     "options": [
-      "Image compression",
-      "State management",
-      "Markdown rendering",
-      "Page transitions only"
+      "RiverpodApp",
+      "ProviderScope",
+      "BlocProvider",
+      "MultiProvider"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "It stores the state of all providers."
   },
   {
-    "que": "What does a provider usually expose in Riverpod?",
+    "que": "In a Notifier, update state by…",
     "options": [
-      "A value or piece of application logic",
-      "Only a widget tree",
-      "Only a route name",
-      "Only a theme color"
+      "notifyListeners()",
+      "emit()",
+      "state.add(x)",
+      "assigning a new value to state"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Assigning triggers listeners."
   },
   {
-    "que": "What does ref.watch typically do?",
+    "que": "Widget class that receives a WidgetRef in build:",
     "options": [
-      "Reads a value and rebuilds when it changes",
-      "Deletes the provider state",
-      "Navigates to a route",
-      "Compiles the app"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "What is ref.read commonly used for?",
-    "options": [
-      "Reading a provider without subscribing to rebuilds",
-      "Watching all provider changes automatically",
-      "Rendering a StreamBuilder",
-      "Opening a Hive box"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Why might a team choose Riverpod?",
-    "options": [
-      "To make state and logic easier to organize and test",
-      "To remove the need for widgets",
-      "To replace JSON parsing",
-      "To avoid all async code"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which practice should you avoid with Riverpod?",
-    "options": [
-      "Using providers to share app state",
-      "Keeping provider logic focused",
-      "Putting every tiny local UI detail into global providers",
-      "Using watch for reactive UI"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which widget type is commonly used directly with Riverpod UI consumption?",
-    "options": [
+      "BlocBuilder",
       "ConsumerWidget",
-      "Hero",
-      "RenderObjectWidget",
-      "Future"
+      "StatelessWidget",
+      "InheritedWidget"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Use ConsumerStatefulWidget for State."
   },
   {
-    "que": "Which topic is most closely related to Riverpod?",
+    "que": "Call a notifier method from a button:",
     "options": [
-      "Provider Basics",
-      "Tooltip",
-      "ClipRRect",
-      "Divider"
+      "context.read<p>()",
+      "ref.watch(p).add()",
+      "p.state.add()",
+      "ref.read(p.notifier).add()"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "read for actions, watch for display."
+  },
+  {
+    "que": "FutureProvider values come as…",
+    "options": [
+      "Future<T>",
+      "T?",
+      "AsyncValue<T> (data/loading/error)",
+      "Stream<T>"
+    ],
+    "ans": "c",
+    "explain": "Switch on AsyncData/AsyncError."
+  },
+  {
+    "que": "Advantage over Provider:",
+    "options": [
+      "No dependencies",
+      "Missing providers are compile-time impossible",
+      "Uses less code always",
+      "No tests needed"
+    ],
+    "ans": "b",
+    "explain": "Providers are global declarations, not tree lookups."
   }
 ]

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
 import 'widgets/banner_ad_widget.dart';
 import 'services/interstitial_ad_service.dart';
@@ -338,6 +339,12 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
   }
 
   Future<void> _openLink(String href) async {
+    // A link to another lesson of the course opens it as that topic, so
+    // its quiz, lock and progress work as from the home screen.
+    final topic = await topicsManifestRepository.findTopicByLessonAsset(href);
+    if (!mounted) return;
+    if (topic != null) return _openTopic(topic);
+
     // Track navigation for interstitial ad
     await interstitialAdService.handleWidgetPageNavigation();
     if (!mounted) return;
@@ -354,6 +361,18 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
             ),
       ),
     );
+  }
+
+  Future<void> _openExternal(String href) async {
+    final uri = Uri.tryParse(href);
+    if (uri == null || !(uri.scheme == 'https' || uri.scheme == 'http')) {
+      return;
+    }
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      // No browser available; nothing else to do.
+    }
   }
 
   @override
@@ -538,8 +557,7 @@ class _WidgetPreviewPageState extends State<WidgetPreviewPage> {
                                           href.endsWith('.md')) {
                                         _openLink(href);
                                       } else if (href != null) {
-                                        // ignore: avoid_print
-                                        print('External link tapped: $href');
+                                        _openExternal(href);
                                       }
                                     },
                                   ),

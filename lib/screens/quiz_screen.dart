@@ -84,6 +84,7 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _isAnswered = false;
   bool _isPaused = false;
   int? _selectedOptionIndex;
+  bool _advancing = false;
 
   @override
   void initState() {
@@ -168,10 +169,18 @@ class _QuizScreenState extends State<QuizScreen> {
       }
     });
     
-    // Show visual feedback briefly before moving on
-    Future.delayed(const Duration(milliseconds: 1500), () async {
-      if (!mounted) return;
-      
+    // Questions with an explanation wait for the player to read it and tap
+    // Continue; the rest move on after a short pause.
+    final explain = question.explain;
+    if (explain != null && explain.trim().isNotEmpty) return;
+
+    Future.delayed(const Duration(milliseconds: 1500), _advanceAfterAnswer);
+  }
+
+  Future<void> _advanceAfterAnswer() async {
+    if (!mounted || _advancing) return;
+    _advancing = true;
+    try {
       if (_lives <= 0) {
         await _showLivesLostDialog();
       } else if (_currentQuestionIndex < _selectedQuestions.length - 1) {
@@ -179,7 +188,9 @@ class _QuizScreenState extends State<QuizScreen> {
       } else {
         await _showResultScreen();
       }
-    });
+    } finally {
+      _advancing = false;
+    }
   }
 
   /// Move to next question
@@ -705,6 +716,18 @@ class _QuizScreenState extends State<QuizScreen> {
                                     ),
                                   );
                                 }),
+                                if (_isAnswered &&
+                                    _selectedOptionIndex != null &&
+                                    (question.explain?.trim().isNotEmpty ??
+                                        false))
+                                  _ExplanationCard(
+                                    text: question.explain!,
+                                    correct:
+                                        _selectedOptionIndex == question.ans,
+                                    isLast: _currentQuestionIndex ==
+                                        _selectedQuestions.length - 1,
+                                    onContinue: _advanceAfterAnswer,
+                                  ),
                               ],
                             ),
                           ),
@@ -1065,3 +1088,75 @@ final List<Map<String, dynamic>> sampleQuizData = [
     "ans": 1
   },
 ];
+/// Shown under the options after answering a question that has an
+/// explanation. The quiz waits here until the player taps Continue.
+class _ExplanationCard extends StatelessWidget {
+  const _ExplanationCard({
+    required this.text,
+    required this.correct,
+    required this.isLast,
+    required this.onContinue,
+  });
+
+  final String text;
+  final bool correct;
+  final bool isLast;
+  final VoidCallback onContinue;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = correct ? GlowColors.success : GlowColors.gold;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(offset: Offset(0, 16 * (1 - t)), child: child),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: GlassCard(
+          accent: color,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    correct
+                        ? Icons.lightbulb_rounded
+                        : Icons.tips_and_updates_rounded,
+                    color: color,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    correct ? 'WHY IT\'S RIGHT' : 'REMEMBER THIS',
+                    style: GlowText.label(color: color),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                text,
+                style: GlowText.body(size: 14.5, color: GlowColors.mist),
+              ),
+              const SizedBox(height: 14),
+              GlowButton(
+                label: isLast ? 'See results' : 'Continue',
+                icon: isLast
+                    ? Icons.emoji_events_rounded
+                    : Icons.arrow_forward_rounded,
+                color: color,
+                height: 48,
+                onPressed: onContinue,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

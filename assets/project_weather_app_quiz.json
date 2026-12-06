@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Why create the Future in initState/state, not in build?",
+    "options": [
+      "FutureBuilder requires it",
+      "build can run many times and would refetch",
+      "Style",
+      "Faster JSON"
+    ],
+    "ans": "b",
+    "explain": "Store the future once."
+  },
+  {
+    "que": "JSON value 25 cast with `as double` will…",
+    "options": [
+      "become 25.0",
+      "throw – it is an int; use (x as num).toDouble()",
+      "return null",
+      "work"
+    ],
+    "ans": "b",
+    "explain": "JSON numbers may be int or double."
+  },
+  {
+    "que": "Works in debug but no data in release on Android:",
+    "options": [
+      "Hot reload",
+      "Missing INTERNET permission in the main manifest",
+      "Wrong font",
+      "Too many widgets"
+    ],
+    "ans": "b",
+    "explain": "Debug manifests add it automatically."
+  },
+  {
+    "que": "Three UI states to handle:",
+    "options": [
+      "online, offline, idle",
+      "loading, error, data",
+      "light, dark, system",
+      "start, stop, pause"
+    ],
+    "ans": "b",
+    "explain": "Every request can be pending, fail or succeed."
+  },
+  {
+    "que": "Turn a SocketException into…",
+    "options": [
+      "a friendly 'No internet connection' message with retry",
+      "a log only",
+      "a crash",
+      "an empty screen"
+    ],
+    "ans": "a",
+    "explain": "Users need to know what to do."
+  },
+  {
+    "que": "Show forecast beside current weather only on wide screens:",
+    "options": [
+      "LayoutBuilder checking maxWidth",
+      "Platform.isTablet",
+      "Two apps",
+      "A fixed width"
+    ],
+    "ans": "a",
+    "explain": "Decide from available space."
+  }
+]

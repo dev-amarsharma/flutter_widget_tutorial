@@ -1,0 +1,68 @@
+[
+  {
+    "que": "In BLoC, the UI sends ___ and receives ___.",
+    "options": [
+      "maps, lists",
+      "states, events",
+      "widgets, futures",
+      "events, states"
+    ],
+    "ans": "d",
+    "explain": "Events in, states out."
+  },
+  {
+    "que": "Cubit vs Bloc:",
+    "options": [
+      "Cubit uses methods + emit; Bloc uses events + handlers",
+      "Bloc has no states",
+      "Same",
+      "Cubit is deprecated"
+    ],
+    "ans": "a",
+    "explain": "Start with Cubit; use Bloc when event tracing matters."
+  },
+  {
+    "que": "Show a SnackBar when a state says 'saved':",
+    "options": [
+      "BlocBuilder",
+      "setState",
+      "BlocListener",
+      "BlocProvider"
+    ],
+    "ans": "c",
+    "explain": "Listeners are for one-off side effects."
+  },
+  {
+    "que": "Why model states as a sealed class?",
+    "options": [
+      "Smaller apps",
+      "Faster emit",
+      "Exhaustive switch in the UI",
+      "Required"
+    ],
+    "ans": "c",
+    "explain": "Adding a state forces updating the UI code."
+  },
+  {
+    "que": "Send an event:",
+    "options": [
+      "bloc.emit(e)",
+      "context.read<MyBloc>().add(e)",
+      "setState(e)",
+      "bloc.state = e"
+    ],
+    "ans": "b",
+    "explain": "add() queues the event."
+  },
+  {
+    "que": "Good fit for BLoC:",
+    "options": [
+      "Large team apps needing strict, testable flows",
+      "Static pages",
+      "A single toggle",
+      "Images"
+    ],
+    "ans": "a",
+    "explain": "Its structure pays off in bigger codebases."
+  }
+]

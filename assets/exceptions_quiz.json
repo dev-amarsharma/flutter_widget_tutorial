@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Which should you usually catch and handle?",
+    "options": [
+      "StateError",
+      "TypeError",
+      "RangeError",
+      "FormatException"
+    ],
+    "ans": "d",
+    "explain": "Exceptions are expected failures; Errors signal bugs to fix."
+  },
+  {
+    "que": "`finally` runs…",
+    "options": [
+      "only on error",
+      "always",
+      "only on success",
+      "never in async code"
+    ],
+    "ans": "b",
+    "explain": "Use it for cleanup like hiding a spinner."
+  },
+  {
+    "que": "How to catch only FormatException?",
+    "options": [
+      "catch (FormatException e)",
+      "if (e is FormatException)",
+      "try<FormatException>",
+      "on FormatException catch (e)"
+    ],
+    "ans": "d",
+    "explain": "`on Type` filters by type; add `catch (e)` to get the object."
+  },
+  {
+    "que": "Without `await`, a failing Future inside try…",
+    "options": [
+      "returns null",
+      "is caught",
+      "crashes immediately",
+      "is not caught by that try"
+    ],
+    "ans": "d",
+    "explain": "The error happens later; await it inside try to catch it."
+  },
+  {
+    "que": "Custom exceptions should…",
+    "options": [
+      "extend String",
+      "implement Exception",
+      "extend Error",
+      "be thrown as strings"
+    ],
+    "ans": "b",
+    "explain": "`class X implements Exception` lets callers catch it with `on X`."
+  },
+  {
+    "que": "`rethrow` does what?",
+    "options": [
+      "Passes the current exception on to the caller",
+      "Retries the code",
+      "Throws a new generic error",
+      "Clears the error"
+    ],
+    "ans": "a",
+    "explain": "It keeps the original stack trace."
+  }
+]

@@ -1,82 +1,68 @@
 [
   {
-    "que": "Why is Firebase initialization required in a Flutter app?",
+    "que": "Command that generates firebase_options.dart:",
     "options": [
-      "To style Material widgets",
-      "To prepare Firebase services before they are used",
-      "To replace setState",
-      "To build local files automatically"
+      "dart firebase",
+      "firebase init",
+      "flutter pub get",
+      "flutterfire configure"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "It registers apps and writes the options file."
   },
   {
-    "que": "Which method is commonly called to initialize Firebase?",
+    "que": "Before runApp, call…",
     "options": [
-      "Firebase.start()",
-      "Firebase.connect()",
-      "Firebase.initializeApp()",
-      "Firebase.createApp()"
+      "Nothing",
+      "FirebaseAuth.instance",
+      "Firestore.init()",
+      "Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)"
     ],
-    "ans": "c"
+    "ans": "d",
+    "explain": "Plus WidgetsFlutterBinding.ensureInitialized()."
   },
   {
-    "que": "Why is WidgetsFlutterBinding.ensureInitialized() often used before Firebase setup?",
+    "que": "Are the values in firebase_options.dart secrets?",
     "options": [
-      "To support async initialization before runApp()",
-      "To create routes",
-      "To render AppBar titles",
-      "To parse JSON responses"
+      "Only on web",
+      "Only the API key",
+      "Yes, hide them",
+      "No – security comes from rules and App Check"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "They identify your project."
   },
   {
-    "que": "When should Firebase initialization usually happen?",
+    "que": "Error 'No Firebase App [DEFAULT] has been created' means…",
     "options": [
-      "After every page navigation",
-      "Before Firebase services are used, usually at app startup",
-      "Only after a user signs in",
-      "Inside every widget build method"
+      "Rules denied access",
+      "Wrong password",
+      "No internet",
+      "A Firebase service was used before initializeApp"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Await initialization first."
   },
   {
-    "que": "What else is usually needed besides installing Firebase packages?",
+    "que": "Why use separate dev and prod projects?",
     "options": [
-      "Platform-specific configuration files",
-      "Only a new theme",
-      "A custom RenderObject",
-      "Only a local JSON file"
+      "Faster builds",
+      "Testing never touches real user data",
+      "Cheaper",
+      "Required by Google"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Use flavors to switch."
   },
   {
-    "que": "Which practice should you avoid with Firebase setup?",
+    "que": "Which package must every Firebase app add?",
     "options": [
-      "Initializing before use",
-      "Checking platform configuration",
-      "Using Firebase services before initialization completes",
-      "Handling setup errors"
+      "firebase_analytics",
+      "firebase_core",
+      "firebase_auth",
+      "cloud_firestore"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "What can happen if Firebase is not initialized properly?",
-    "options": [
-      "Firebase-dependent features may fail",
-      "All widgets become const",
-      "The app gains offline sync automatically",
-      "ListView stops scrolling"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which topics are most closely related to Firebase initialization?",
-    "options": [
-      "Firebase Authentication and Cloud Firestore",
-      "Divider and Wrap",
-      "ClipRRect and Tooltip",
-      "Row and Column only"
-    ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Other services build on it."
   }
 ]

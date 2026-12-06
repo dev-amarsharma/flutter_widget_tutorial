@@ -1,0 +1,68 @@
+[
+  {
+    "que": "What is `7 ~/ 2`?",
+    "options": [
+      "4",
+      "3",
+      "1",
+      "3.5"
+    ],
+    "ans": "b",
+    "explain": "`~/` is integer division: it drops the fractional part."
+  },
+  {
+    "que": "What is `7 / 2` in Dart?",
+    "options": [
+      "4",
+      "3",
+      "3.5 (a double)",
+      "An error"
+    ],
+    "ans": "c",
+    "explain": "`/` always returns a double, even for two ints."
+  },
+  {
+    "que": "`name ?? 'Guest'` returns…",
+    "options": [
+      "null when name is empty",
+      "a bool",
+      "name, or 'Guest' if name is null",
+      "'Guest' always"
+    ],
+    "ans": "c",
+    "explain": "`??` gives the right side only when the left side is null."
+  },
+  {
+    "que": "What does the cascade `..` do?",
+    "options": [
+      "Creates a range",
+      "Calls members on the same object and returns that object",
+      "Calls a method and returns its result",
+      "Spreads a list"
+    ],
+    "ans": "b",
+    "explain": "`obj..a()..b = 2` runs both on `obj` and evaluates to `obj`."
+  },
+  {
+    "que": "Which operator tests a type and promotes the variable?",
+    "options": [
+      "is",
+      "==",
+      "?.",
+      "as"
+    ],
+    "ans": "a",
+    "explain": "After `if (x is String)` you can use String members on x. `as` casts and throws if wrong."
+  },
+  {
+    "que": "Which is an expression, not a statement?",
+    "options": [
+      "print('hi');",
+      "if (a) {}",
+      "for (;;) {}",
+      "a > 3 ? 'big' : 'small'"
+    ],
+    "ans": "d",
+    "explain": "The conditional operator evaluates to a value, so it can be used as an argument or assigned."
+  }
+]

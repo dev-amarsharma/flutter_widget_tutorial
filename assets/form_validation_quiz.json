@@ -1,82 +1,68 @@
 [
   {
-    "que": "Which widget groups related input fields for validation in Flutter?",
+    "que": "How do you access the FormState?",
     "options": [
-      "Container",
-      "Form",
-      "Column",
-      "Builder"
+      "Form.of(context) only",
+      "A GlobalKey<FormState> on the Form",
+      "context.form",
+      "A controller"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "_formKey.currentState!.validate()."
   },
   {
-    "que": "Which widget is commonly used when you need built-in form validation?",
+    "que": "`validate()` returns…",
     "options": [
-      "Text",
-      "TextField",
-      "TextFormField",
-      "RichText"
+      "a Map",
+      "void",
+      "a bool and shows errors",
+      "the first error"
     ],
-    "ans": "c"
+    "ans": "c",
+    "explain": "true when every validator returned null."
   },
   {
-    "que": "What should a validator return when the input is valid?",
+    "que": "Where should the GlobalKey be created?",
     "options": [
-      "true",
-      "An empty string",
-      "null",
-      "false"
+      "once, as a State field",
+      "in each field",
+      "in main",
+      "inside build"
     ],
-    "ans": "c"
+    "ans": "a",
+    "explain": "A new key on rebuild loses form state."
   },
   {
-    "que": "What should a validator return when the input is invalid?",
+    "que": "Prevent double submission:",
     "options": [
-      "A widget",
-      "A number",
-      "A boolean only",
-      "An error message string"
+      "Use a Timer",
+      "Hide the form",
+      "Call validate twice",
+      "Disable the button (onPressed: null) while submitting"
     ],
-    "ans": "d"
+    "ans": "d",
+    "explain": "Re-enable when the request finishes."
   },
   {
-    "que": "Which method runs validation across the whole Form?",
+    "que": "Confirm-password validator should compare with…",
     "options": [
-      "save()",
-      "build()",
-      "validate()",
-      "reset()"
+      "a global",
+      "the password field's controller text",
+      "its own value",
+      "the form key"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "Read the other field via its controller."
   },
   {
-    "que": "What is a common role of GlobalKey<FormState> in form validation?",
+    "que": "form.reset() does what?",
     "options": [
-      "It stores the app theme",
-      "It provides access to the FormState",
-      "It loads text input automatically",
-      "It replaces validators"
+      "Validates",
+      "Submits",
+      "Deletes the form",
+      "Restores initial values and clears errors"
     ],
-    "ans": "b"
-  },
-  {
-    "que": "Which practice is recommended for form validation?",
-    "options": [
-      "Use TextField for every validated form",
-      "Write specific and helpful error messages",
-      "Skip validation until after submission completes",
-      "Store all validation logic in main()"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which of the following should you avoid?",
-    "options": [
-      "Calling validate() before submit",
-      "Using TextFormField in a Form",
-      "Showing a clear error message",
-      "Submitting multiple fields without checking validate()"
-    ],
-    "ans": "d"
+    "ans": "d",
+    "explain": "Handy after a successful submit."
   }
 ]

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Which built-in APIs use InheritedWidget?",
+    "options": [
+      "Theme.of and MediaQuery.of",
+      "Future.wait",
+      "Navigator.push only",
+      "setState"
+    ],
+    "ans": "a",
+    "explain": "Both look up an inherited widget from context."
+  },
+  {
+    "que": "What does updateShouldNotify decide?",
+    "options": [
+      "Whether dependents rebuild after a change",
+      "Widget size",
+      "Theme mode",
+      "When to dispose"
+    ],
+    "ans": "a",
+    "explain": "Return true only when data really changed."
+  },
+  {
+    "que": "Which call subscribes a widget to changes?",
+    "options": [
+      "dependOnInheritedWidgetOfExactType",
+      "visitChildElements",
+      "findAncestorStateOfType",
+      "getInheritedWidgetOfExactType"
+    ],
+    "ans": "a",
+    "explain": "get… reads once without subscribing."
+  },
+  {
+    "que": "How does an InheritedWidget's value change?",
+    "options": [
+      "notifyListeners",
+      "A StatefulWidget above rebuilds it with a new value",
+      "Mutate its field",
+      "It can't"
+    ],
+    "ans": "b",
+    "explain": "It's immutable like all widgets."
+  },
+  {
+    "que": "When a value changes, which widgets rebuild?",
+    "options": [
+      "The whole app",
+      "Only dependents that called of(context)",
+      "All widgets below",
+      "None"
+    ],
+    "ans": "b",
+    "explain": "Widgets in between are skipped."
+  },
+  {
+    "que": "Provider is built on…",
+    "options": [
+      "SharedPreferences",
+      "InheritedWidget",
+      "Isolates",
+      "Streams only"
+    ],
+    "ans": "b",
+    "explain": "Plus Listenables and lifecycle handling."
+  }
+]

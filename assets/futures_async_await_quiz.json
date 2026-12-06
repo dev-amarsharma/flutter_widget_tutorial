@@ -1,82 +1,68 @@
 [
   {
-    "que": "What does a Future represent in Dart?",
+    "que": "What does an async function always return?",
     "options": [
-      "A widget that updates continuously",
-      "A value that may be available later",
-      "A compile-time constant",
-      "A list of callbacks only"
+      "the value directly",
+      "a Stream",
+      "a Future",
+      "void"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "Even `async` functions with no return give Future<void>."
   },
   {
-    "que": "Why do you mark a function with async?",
+    "que": "Forgetting `await` before `fetchName()` prints…",
     "options": [
-      "So it can use await inside the function",
-      "So it becomes a StatelessWidget",
-      "So it runs before main()",
-      "So it returns only bool values"
+      "an error",
+      "the name",
+      "Instance of 'Future<String>'",
+      "null"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Without await you hold the Future, not its value."
   },
   {
-    "que": "What does await do?",
+    "que": "Two independent requests should be run…",
     "options": [
-      "It converts a Future into a Stream",
-      "It pauses the current async function until the Future completes",
-      "It cancels a Future automatically",
-      "It restarts the widget tree"
+      "in build",
+      "one after another with await",
+      "in setState",
+      "in parallel with Future.wait / (a, b).wait"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Start both, then await both – total time is the slower one."
   },
   {
-    "que": "Which return type is appropriate for an async function that eventually returns a String?",
+    "que": "Does `await` freeze the UI?",
     "options": [
-      "String",
-      "Future<String>",
-      "Stream<String>",
-      "Async<String>"
+      "No, it pauses only this function",
+      "Yes",
+      "Only in debug",
+      "Only on Android"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "The event loop keeps running frames and taps."
   },
   {
-    "que": "Which is a common use case for Future and async/await?",
+    "que": "Where can you use `await`?",
     "options": [
-      "Applying a static theme",
-      "Reading API data",
-      "Declaring enums",
-      "Defining widget constructors"
+      "Only in main",
+      "Only inside async functions",
+      "Only in widgets",
+      "Anywhere"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Mark the function `async` first."
   },
   {
-    "que": "How should you usually handle errors in async code?",
+    "que": "Heavy CPU work like parsing a huge JSON should…",
     "options": [
-      "Ignore them because Futures retry automatically",
-      "Use try and catch",
-      "Wrap everything in const",
-      "Call build() manually"
+      "run in another isolate (Isolate.run)",
+      "use await",
+      "run in build",
+      "use a Stream"
     ],
-    "ans": "b"
-  },
-  {
-    "que": "Which practice should you avoid with async work in Flutter?",
-    "options": [
-      "Returning a Future from an async function",
-      "Using await for dependent results",
-      "Blocking the UI while waiting for a slow operation",
-      "Handling errors explicitly"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which widget is commonly used to render UI from a Future?",
-    "options": [
-      "StreamBuilder",
-      "FutureBuilder",
-      "ValueListenableBuilder",
-      "LayoutBuilder"
-    ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "await doesn't move work off the main isolate."
   }
 ]

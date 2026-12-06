@@ -81,14 +81,18 @@ void main() {
       expect(find.text('Unlock with Pro'), findsOneWidget);
       expect(
         find.textContaining(
-          'Description',
+          'Why it matters',
           findRichText: true,
           skipOffstage: false,
         ),
         findsWidgets,
       );
       expect(
-        find.textContaining('Example', findRichText: true, skipOffstage: false),
+        find.textContaining(
+          'Common mistakes',
+          findRichText: true,
+          skipOffstage: false,
+        ),
         findsNothing,
       );
       await tester.pumpWidget(const SizedBox());
@@ -107,7 +111,11 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('Keep reading with Pro'), findsNothing);
       expect(
-        find.textContaining('Example', findRichText: true, skipOffstage: false),
+        find.textContaining(
+          'Common mistakes',
+          findRichText: true,
+          skipOffstage: false,
+        ),
         findsWidgets,
       );
       await tester.pumpWidget(const SizedBox());

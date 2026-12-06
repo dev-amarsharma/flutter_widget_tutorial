@@ -1,79 +1,98 @@
-# Text
+# Text and Text Styles
 
-The `Text` widget in Flutter is used to display a string of text with a
-single style. It is one of the most commonly used widgets and supports
-styling, alignment, overflow handling, and text scaling.
+> **In one line:** `Text` shows a string in one style; `TextStyle` sets font, size, weight and colour; `Text.rich` mixes styles in one paragraph.
 
-## Class Definition
+**Module 4 · Content** · ⏱ 7 min · After: StatelessWidget
 
-``` dart
+## Why it matters
+Text is most of any UI. Getting overflow, scaling and theming right makes apps readable on every phone and for every user.
+
+## Basics
+```dart
 Text(
-  String data, {
-  Key? key,
-  TextStyle? style,
-  StrutStyle? strutStyle,
-  TextAlign? textAlign,
-  TextDirection? textDirection,
-  Locale? locale,
-  bool? softWrap,
-  TextOverflow? overflow,
-  double? textScaleFactor,
-  int? maxLines,
-  String? semanticsLabel,
-  TextWidthBasis? textWidthBasis,
-  TextHeightBehavior? textHeightBehavior,
-})
+  'Learn Flutter one lesson at a time',
+  style: Theme.of(context).textTheme.titleMedium,  // start from the theme
+  textAlign: TextAlign.center,
+  maxLines: 2,
+  overflow: TextOverflow.ellipsis,                // … when too long
+);
 ```
 
-## Example
+## TextStyle
+```dart
+const TextStyle(
+  fontSize: 18,
+  fontWeight: FontWeight.w600,
+  fontStyle: FontStyle.italic,
+  color: Colors.indigo,
+  letterSpacing: 0.5,
+  height: 1.4,                 // line height multiplier
+  decoration: TextDecoration.underline,
+);
+```
+Prefer `theme.textTheme.bodyLarge?.copyWith(color: ...)` over building styles from scratch.
 
-``` dart
-Text(
-  'Hello Flutter',
-  style: TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.w600,
-    color: Colors.blue,
+## Mixed styles: Text.rich
+```dart
+Text.rich(
+  TextSpan(
+    text: 'You earned ',
+    children: [
+      TextSpan(text: '50 XP', style: TextStyle(fontWeight: FontWeight.bold)),
+      TextSpan(text: ' today!'),
+    ],
   ),
-)
+);
+```
+(`RichText` is the lower-level widget; `Text.rich` also respects the default style and text scaling.)
+
+## Defaults and scaling
+- `DefaultTextStyle` sets the style for all `Text` below it.
+- Users can enlarge text in system settings; Flutter applies it through `MediaQuery.textScalerOf(context)`. Don't lock heights so tightly that larger text clips.
+- Custom fonts: add files under `fonts:` in `pubspec.yaml`, or use the `google_fonts` package.
+
+## Selectable text
+`SelectableText('Copy me')` lets users select and copy.
+
+## Common mistakes
+- **Long text in a `Row` without `Expanded`** → yellow-black overflow stripes. Wrap the `Text` in `Expanded`/`Flexible`.
+- **Fixed-height containers around text** that clip when the user scales fonts.
+- **Hard-coded colours** that disappear in dark mode.
+
+## Remember it
+> **"Style from the theme, overflow with ellipsis, room for big fonts."**
+
+## Mind map
+```text
+Text
+├── Text(data, style, textAlign, maxLines, overflow)
+├── TextStyle: size · weight · colour · height · spacing
+├── Text.rich(TextSpan + children) – mixed styles
+├── DefaultTextStyle · textTheme
+└── Accessibility: text scaling · SelectableText
 ```
 
-## Parameters
+## Practice
+Show "Score: 87" where only the number is bold and green.
 
--   **data**: The string of text to display (required).
--   **style**: Controls text appearance such as font size, weight,
-    color, and letter spacing.
--   **textAlign**: How the text should be aligned horizontally (left,
-    right, center, justify).
--   **textDirection**: The directionality of the text (LTR or RTL).
--   **softWrap**: Whether the text should break at soft line breaks.
--   **overflow**: How visual overflow should be handled (clip, fade,
-    ellipsis, visible).
--   **maxLines**: The maximum number of lines for the text to span.
--   **textScaleFactor**: Scales the text size based on device
-    accessibility settings.
--   **locale**: Used to select region-specific glyphs.
--   **semanticsLabel**: An alternative text description for
-    accessibility tools.
--   **textWidthBasis**: How to calculate the width of the text.
--   **textHeightBehavior**: How the height of the text should be
-    applied.
+**Solution**
+```dart
+Text.rich(
+  TextSpan(
+    text: 'Score: ',
+    children: [
+      TextSpan(
+        text: '87',
+        style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green),
+      ),
+    ],
+  ),
+);
+```
 
-## Quick Tips
+## Connects to
+- Next: [Container, Padding and Decoration](assets/container.md)
+- Before: [Strings and Interpolation](assets/strings_interpolation.md). Later: [Internationalization](assets/internationalization.md).
 
--   Use `TextStyle` to keep your text styling consistent across the app.
--   Prefer `maxLines` with `overflow: TextOverflow.ellipsis` for long
-    text.
--   Use `MediaQuery.textScaleFactor` awareness for
-    accessibility-friendly apps.
--   Wrap text inside `Flexible` or `Expanded` when used in `Row` or
-    `Column`.
-
-## Things to Avoid
-
--   Avoid hardcoding large font sizes without considering text scaling.
--   Don't ignore overflow handling when displaying dynamic text.
--   Avoid rebuilding heavy text widgets unnecessarily in
-    performance-critical lists.
--   Don't mix multiple text styles in a single `Text` widget---use
-    `RichText` instead.
+## Reference
+- API: Text – https://api.flutter.dev/flutter/widgets/Text-class.html

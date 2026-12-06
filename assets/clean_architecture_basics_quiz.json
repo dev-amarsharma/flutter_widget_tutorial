@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is the goal of clean architecture in an app?",
+    "que": "Which layer talks to the API client and database?",
     "options": [
-      "To mix UI, API, and storage code together",
-      "To separate responsibilities into clear layers",
-      "To remove all state management",
-      "To avoid repositories entirely"
+      "Theme",
+      "Data layer (repositories/services)",
+      "ViewModels directly",
+      "Views"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Repositories are the single source of truth."
   },
   {
-    "que": "Which layer commonly contains widgets and screens?",
+    "que": "The dependency rule says…",
     "options": [
-      "Data layer",
-      "Domain layer",
-      "Presentation layer",
-      "Storage layer only"
+      "everything is global",
+      "dependencies point downward, via interfaces",
+      "data imports widgets",
+      "layers can import anything"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "UI → logic → data, never back up."
   },
   {
-    "que": "Which layer commonly contains repositories and API access?",
+    "que": "Why does a ViewModel depend on an abstract repository?",
     "options": [
-      "Presentation layer",
-      "Data layer",
-      "Theme layer",
-      "Animation layer"
+      "To use mixins",
+      "Required by Dart",
+      "Faster",
+      "Tests can inject a fake"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Swap implementations without changing the ViewModel."
   },
   {
-    "que": "What is a common purpose of a use case in clean architecture?",
+    "que": "A good role for widgets:",
     "options": [
-      "To hold raw widget styles",
-      "To express a domain action or business rule",
-      "To replace BuildContext",
-      "To draw custom painters"
+      "Call SQL",
+      "Cache data",
+      "Parse JSON",
+      "Render state and forward user actions"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Keep them dumb."
   },
   {
-    "que": "Why can clean architecture help larger Flutter apps?",
+    "que": "Is a domain/use-case layer mandatory?",
     "options": [
-      "It can improve maintainability and testability",
-      "It removes the need for all packages",
-      "It makes every app smaller automatically",
-      "It avoids asynchronous code"
+      "Only with BLoC",
+      "Only for web",
+      "No – add it when logic is shared or complex",
+      "Yes, always"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Avoid over-engineering small apps."
   },
   {
-    "que": "Which practice should you avoid with clean architecture?",
+    "que": "Where is everything wired together?",
     "options": [
-      "Keeping layers focused",
-      "Using repositories to separate data access",
-      "Over-engineering very small apps with unnecessary abstraction",
-      "Separating business logic from UI"
+      "In tests only",
+      "In models",
+      "At the app root (main / providers)",
+      "In each widget"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "What should presentation code usually avoid?",
-    "options": [
-      "Rendering UI state",
-      "Displaying widgets",
-      "Directly mixing raw API and storage logic everywhere",
-      "Reacting to user input"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which topic is most closely related to clean architecture basics?",
-    "options": [
-      "REST API Integration",
-      "Divider",
-      "SnackBar",
-      "Tooltip"
-    ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Dependency injection happens once."
   }
 ]

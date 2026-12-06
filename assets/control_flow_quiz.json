@@ -1,0 +1,68 @@
+[
+  {
+    "que": "In Dart 3, does a non-empty switch case fall through to the next?",
+    "options": [
+      "No, break is not needed",
+      "Yes, unless you add break",
+      "Only in loops",
+      "Only for strings"
+    ],
+    "ans": "a",
+    "explain": "Dart 3 cases end implicitly; `break` is optional."
+  },
+  {
+    "que": "What makes this valid: `final x = switch (n) { 1 => 'one', _ => 'other' };`",
+    "options": [
+      "Nothing, it's invalid",
+      "The final keyword",
+      "The _ catch-all",
+      "The braces"
+    ],
+    "ans": "c",
+    "explain": "A switch expression must be exhaustive; `_` matches any remaining value."
+  },
+  {
+    "que": "Which loop always runs its body at least once?",
+    "options": [
+      "while",
+      "for-in",
+      "do-while",
+      "for"
+    ],
+    "ans": "c",
+    "explain": "do-while checks the condition after the body."
+  },
+  {
+    "que": "`continue` inside a loop…",
+    "options": [
+      "restarts from the first item",
+      "skips to the next iteration",
+      "exits the loop",
+      "pauses the program"
+    ],
+    "ans": "b",
+    "explain": "`break` exits; `continue` jumps to the next round."
+  },
+  {
+    "que": "What does `['a', if (show) 'b']` give when show is false?",
+    "options": [
+      "['a', null]",
+      "['a', false]",
+      "An error",
+      "['a']"
+    ],
+    "ans": "d",
+    "explain": "Collection-if only adds the element when the condition is true – this is how Flutter adds optional children."
+  },
+  {
+    "que": "Closures created in `for (var i = 0; i < 3; i++)` capture…",
+    "options": [
+      "a reference that changes",
+      "the final value 3 each time",
+      "their own i: 0, 1, 2",
+      "nothing"
+    ],
+    "ans": "c",
+    "explain": "Dart gives each iteration a fresh `i`, unlike old JavaScript `var`."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "`version: 2.1.0+15` – the build number is…",
+    "options": [
+      "15",
+      "2",
+      "21015",
+      "2.1.0"
+    ],
+    "ans": "a",
+    "explain": "It must increase with every upload."
+  },
+  {
+    "que": "Google Play prefers uploads as…",
+    "options": [
+      "APK",
+      "ZIP",
+      "Android App Bundle (.aab)",
+      "IPA"
+    ],
+    "ans": "c",
+    "explain": "Play generates optimised APKs per device."
+  },
+  {
+    "que": "Your upload keystore should be…",
+    "options": [
+      "shared on chat",
+      "committed to git",
+      "backed up safely and kept out of git",
+      "regenerated each release"
+    ],
+    "ans": "c",
+    "explain": "Losing or leaking it is painful."
+  },
+  {
+    "que": "Command for an iOS release archive:",
+    "options": [
+      "flutter build apk --ios",
+      "flutter build ipa",
+      "flutter run --release-ios",
+      "xcode-release"
+    ],
+    "ans": "b",
+    "explain": "Then upload with Xcode/Transporter."
+  },
+  {
+    "que": "--obfuscate needs --split-debug-info because…",
+    "options": [
+      "Play requires it",
+      "you need the symbols to read crash stack traces",
+      "it shrinks images",
+      "it is faster"
+    ],
+    "ans": "b",
+    "explain": "Keep the symbol files for each release."
+  },
+  {
+    "que": "Safe way to release to everyone:",
+    "options": [
+      "Straight to 100%",
+      "Internal/closed testing, then a staged rollout",
+      "Only on emulators",
+      "Email the APK"
+    ],
+    "ans": "b",
+    "explain": "Catch problems with a small audience first."
+  }
+]

@@ -1,0 +1,635 @@
+{
+  "version": 1,
+  "title": "Flutter with Dart",
+  "subtitle": "One map for the whole course: what to learn, in which order, and how it connects.",
+  "stages": [
+    {
+      "id": "s1",
+      "title": "Speak Dart",
+      "trackIds": [
+        "dart_foundations"
+      ],
+      "goal": "Read and write modern Dart 3: types, null safety, functions, collections, classes and errors.",
+      "milestone": "You can model an app's data and logic in plain Dart."
+    },
+    {
+      "id": "s2",
+      "title": "First widgets",
+      "trackIds": [
+        "flutter_basics"
+      ],
+      "goal": "Understand widgets and state, and build a screen from text, boxes, images and buttons.",
+      "milestone": "Your first interactive app runs with hot reload."
+    },
+    {
+      "id": "s3",
+      "title": "Arrange & interact",
+      "trackIds": [
+        "layouts_ui",
+        "forms_navigation"
+      ],
+      "goal": "Lay out any design, collect input and move between screens.",
+      "milestone": "A multi-screen app with a validated form."
+    },
+    {
+      "id": "s4",
+      "title": "Connect to data",
+      "trackIds": [
+        "async_data",
+        "state_management"
+      ],
+      "goal": "Load data from the internet, store it on the device and share state across the app.",
+      "milestone": "An app that fetches, caches and shares real data."
+    },
+    {
+      "id": "s5",
+      "title": "Look great everywhere",
+      "trackIds": [
+        "responsive_motion"
+      ],
+      "goal": "Adapt to every screen, animate with purpose, translate and make it accessible.",
+      "milestone": "A polished app on phones, tablets and the web."
+    },
+    {
+      "id": "s6",
+      "title": "Build it right",
+      "trackIds": [
+        "architecture_platform",
+        "firebase_backend"
+      ],
+      "goal": "Structure the code in layers, route with URLs, call native code and add a Firebase backend.",
+      "milestone": "A scalable app with sign-in and cloud data."
+    },
+    {
+      "id": "s7",
+      "title": "Test & ship",
+      "trackIds": [
+        "quality_release",
+        "projects"
+      ],
+      "goal": "Debug, test and profile, then publish; prove it with complete projects.",
+      "milestone": "Tested apps in the stores and a portfolio."
+    }
+  ],
+  "tracks": {
+    "dart_foundations": {
+      "label": "Dart",
+      "hook": "Values → Decisions → Nulls → Functions → Collections → Objects → Errors",
+      "modules": [
+        {
+          "title": "Basics",
+          "summary": "Store values and combine them.",
+          "topicIds": [
+            "dart_variables",
+            "final_vs_const",
+            "operators_expressions",
+            "strings_interpolation"
+          ]
+        },
+        {
+          "title": "Control flow",
+          "summary": "Decide and repeat.",
+          "topicIds": [
+            "control_flow"
+          ]
+        },
+        {
+          "title": "Null safety",
+          "summary": "Make missing values explicit.",
+          "topicIds": [
+            "null_safety"
+          ]
+        },
+        {
+          "title": "Functions",
+          "summary": "Name behaviour and pass it around.",
+          "topicIds": [
+            "functions_optional_parameters",
+            "closures_higher_order"
+          ]
+        },
+        {
+          "title": "Collections",
+          "summary": "Group values, keep them type-safe.",
+          "topicIds": [
+            "collections",
+            "generics"
+          ]
+        },
+        {
+          "title": "Objects",
+          "summary": "Model your app with classes.",
+          "topicIds": [
+            "classes_objects",
+            "constructors",
+            "inheritance_polymorphism",
+            "abstract_interfaces_mixins",
+            "enums_records_patterns"
+          ]
+        },
+        {
+          "title": "Errors",
+          "summary": "Fail loudly, recover gracefully.",
+          "topicIds": [
+            "exceptions"
+          ]
+        }
+      ]
+    },
+    "flutter_basics": {
+      "label": "Flutter",
+      "hook": "Project → runApp → Widgets → State → Context → App shell → Content",
+      "modules": [
+        {
+          "title": "First app",
+          "summary": "From folder to running app.",
+          "topicIds": [
+            "flutter_project_structure",
+            "main_runapp"
+          ]
+        },
+        {
+          "title": "Widgets & state",
+          "summary": "Describe UI, then change it.",
+          "topicIds": [
+            "widget_tree",
+            "statelesswidget",
+            "statefulwidget",
+            "setstate_basics",
+            "widget_lifecycle",
+            "buildcontext_basics"
+          ]
+        },
+        {
+          "title": "App shell",
+          "summary": "The frame every screen lives in.",
+          "topicIds": [
+            "materialapp",
+            "scaffold_appbar",
+            "theme_themedata_basics"
+          ]
+        },
+        {
+          "title": "Content",
+          "summary": "Text, boxes, pictures and taps.",
+          "topicIds": [
+            "text",
+            "container",
+            "images_assets",
+            "buttons_gestures"
+          ]
+        }
+      ]
+    },
+    "layouts_ui": {
+      "label": "Layout",
+      "hook": "Constraints → Row/Column → Flex → Stack → Lists → Grids",
+      "modules": [
+        {
+          "title": "Rules",
+          "summary": "Constraints go down, sizes go up.",
+          "topicIds": [
+            "layout_constraints"
+          ]
+        },
+        {
+          "title": "Lines & layers",
+          "summary": "Place children side by side or on top.",
+          "topicIds": [
+            "row",
+            "column",
+            "expanded_flexible",
+            "stack_positioned"
+          ]
+        },
+        {
+          "title": "Scrolling",
+          "summary": "Show more than fits.",
+          "topicIds": [
+            "listview",
+            "gridview"
+          ]
+        }
+      ]
+    },
+    "forms_navigation": {
+      "label": "Forms & Nav",
+      "hook": "Type → Validate → Choose → Push → Pass data → Pop up",
+      "modules": [
+        {
+          "title": "Input",
+          "summary": "Read and check what users type and pick.",
+          "topicIds": [
+            "textfield",
+            "textformfield",
+            "form_validation",
+            "selection_controls"
+          ]
+        },
+        {
+          "title": "Navigation",
+          "summary": "Move between screens and overlays.",
+          "topicIds": [
+            "navigator_push_pop",
+            "route_arguments_results",
+            "dialogs_snackbars"
+          ]
+        }
+      ]
+    },
+    "async_data": {
+      "label": "Data",
+      "hook": "Future → Stream → Builders → HTTP → JSON → Repository → Storage",
+      "modules": [
+        {
+          "title": "Async Dart",
+          "summary": "Values that arrive later.",
+          "topicIds": [
+            "futures_async_await",
+            "streams"
+          ]
+        },
+        {
+          "title": "Async UI",
+          "summary": "Show loading, data and errors.",
+          "topicIds": [
+            "futurebuilder",
+            "streambuilder"
+          ]
+        },
+        {
+          "title": "Network",
+          "summary": "Fetch, parse, handle failures.",
+          "topicIds": [
+            "http_requests",
+            "json_parsing",
+            "rest_api_integration",
+            "api_error_handling"
+          ]
+        },
+        {
+          "title": "Storage",
+          "summary": "Remember things offline.",
+          "topicIds": [
+            "shared_preferences",
+            "local_database_sqlite"
+          ]
+        }
+      ]
+    },
+    "state_management": {
+      "label": "State",
+      "hook": "Lift → Inherit → Notify → Provide → Riverpod → BLoC",
+      "modules": [
+        {
+          "title": "Built in",
+          "summary": "What Flutter gives you for free.",
+          "topicIds": [
+            "lifting_state_up",
+            "inheritedwidget",
+            "valuenotifier"
+          ]
+        },
+        {
+          "title": "Packages",
+          "summary": "Scalable patterns for real apps.",
+          "topicIds": [
+            "provider_basics",
+            "riverpod_basics",
+            "bloc_pattern"
+          ]
+        }
+      ]
+    },
+    "responsive_motion": {
+      "label": "UI & Motion",
+      "hook": "Measure → Adapt → Animate → Control → Translate → Include",
+      "modules": [
+        {
+          "title": "Responsive",
+          "summary": "One codebase, every screen size.",
+          "topicIds": [
+            "mediaquery",
+            "layoutbuilder",
+            "responsive_design_basics"
+          ]
+        },
+        {
+          "title": "Motion",
+          "summary": "Animations from simple to full control.",
+          "topicIds": [
+            "implicit_animations",
+            "explicit_animations"
+          ]
+        },
+        {
+          "title": "For everyone",
+          "summary": "Languages and accessibility.",
+          "topicIds": [
+            "internationalization",
+            "accessibility"
+          ]
+        }
+      ]
+    },
+    "architecture_platform": {
+      "label": "Architecture",
+      "hook": "Packages → Routes → Slivers → Pages → Layers → Native",
+      "modules": [
+        {
+          "title": "Ecosystem",
+          "summary": "Reuse code from pub.dev.",
+          "topicIds": [
+            "packages_plugins"
+          ]
+        },
+        {
+          "title": "Navigation & lists",
+          "summary": "URLs, slivers and endless feeds.",
+          "topicIds": [
+            "go_router_basics",
+            "customscrollview_slivers",
+            "pagination_infinite_scroll"
+          ]
+        },
+        {
+          "title": "Structure",
+          "summary": "Layers that scale and native bridges.",
+          "topicIds": [
+            "clean_architecture_basics",
+            "platform_channels"
+          ]
+        }
+      ]
+    },
+    "firebase_backend": {
+      "label": "Firebase",
+      "hook": "Configure → Sign in → Store → Sync",
+      "modules": [
+        {
+          "title": "Setup",
+          "summary": "Connect the app to a Firebase project.",
+          "topicIds": [
+            "firebase_initialization"
+          ]
+        },
+        {
+          "title": "Services",
+          "summary": "Users and realtime data.",
+          "topicIds": [
+            "firebase_authentication",
+            "cloud_firestore"
+          ]
+        }
+      ]
+    },
+    "quality_release": {
+      "label": "Ship it",
+      "hook": "Debug → Unit → Widget → Integration → Profile → Release",
+      "modules": [
+        {
+          "title": "Debug",
+          "summary": "See what the app is really doing.",
+          "topicIds": [
+            "debugging_devtools"
+          ]
+        },
+        {
+          "title": "Tests",
+          "summary": "Three levels of confidence.",
+          "topicIds": [
+            "unit_tests",
+            "widget_tests",
+            "integration_tests"
+          ]
+        },
+        {
+          "title": "Performance & release",
+          "summary": "Smooth frames, signed builds.",
+          "topicIds": [
+            "performance_optimization_basics",
+            "repaintboundary",
+            "build_release_deploy"
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "label": "Projects",
+      "hook": "Roll → Organise → Forecast",
+      "modules": [
+        {
+          "title": "Boss levels",
+          "summary": "Complete apps, step by step.",
+          "topicIds": [
+            "project_dice_roller",
+            "project_todo_app",
+            "project_weather_app"
+          ]
+        }
+      ]
+    }
+  },
+  "connections": [
+    {
+      "from": "classes_objects",
+      "to": "statelesswidget",
+      "label": "Every widget is a Dart class"
+    },
+    {
+      "from": "constructors",
+      "to": "statelesswidget",
+      "label": "const constructors make widgets cheap to rebuild"
+    },
+    {
+      "from": "inheritance_polymorphism",
+      "to": "statefulwidget",
+      "label": "Widgets extend StatelessWidget / State"
+    },
+    {
+      "from": "abstract_interfaces_mixins",
+      "to": "explicit_animations",
+      "label": "TickerProviderStateMixin is a mixin"
+    },
+    {
+      "from": "abstract_interfaces_mixins",
+      "to": "clean_architecture_basics",
+      "label": "Repositories are abstract interfaces"
+    },
+    {
+      "from": "closures_higher_order",
+      "to": "buttons_gestures",
+      "label": "onPressed takes a callback function"
+    },
+    {
+      "from": "closures_higher_order",
+      "to": "listview",
+      "label": "itemBuilder is a function you pass in"
+    },
+    {
+      "from": "null_safety",
+      "to": "json_parsing",
+      "label": "Optional JSON fields become nullable types"
+    },
+    {
+      "from": "strings_interpolation",
+      "to": "text",
+      "label": "Text shows interpolated strings"
+    },
+    {
+      "from": "collections",
+      "to": "listview",
+      "label": "A List of data becomes a list of widgets"
+    },
+    {
+      "from": "collections",
+      "to": "json_parsing",
+      "label": "JSON decodes to Map and List"
+    },
+    {
+      "from": "generics",
+      "to": "futures_async_await",
+      "label": "Future<T> and Stream<T> are generic"
+    },
+    {
+      "from": "enums_records_patterns",
+      "to": "bloc_pattern",
+      "label": "Sealed states + switch = exhaustive UI"
+    },
+    {
+      "from": "exceptions",
+      "to": "api_error_handling",
+      "label": "Throw and catch typed failures"
+    },
+    {
+      "from": "setstate_basics",
+      "to": "lifting_state_up",
+      "label": "Move state up when siblings need it"
+    },
+    {
+      "from": "buildcontext_basics",
+      "to": "navigator_push_pop",
+      "label": "Navigator.of(context) finds the navigator"
+    },
+    {
+      "from": "buildcontext_basics",
+      "to": "inheritedwidget",
+      "label": "context looks up inherited data"
+    },
+    {
+      "from": "buildcontext_basics",
+      "to": "mediaquery",
+      "label": "MediaQuery.of(context) reads screen info"
+    },
+    {
+      "from": "widget_lifecycle",
+      "to": "explicit_animations",
+      "label": "Create controllers in initState, dispose them"
+    },
+    {
+      "from": "widget_lifecycle",
+      "to": "textfield",
+      "label": "Dispose TextEditingControllers"
+    },
+    {
+      "from": "layout_constraints",
+      "to": "layoutbuilder",
+      "label": "LayoutBuilder hands you the constraints"
+    },
+    {
+      "from": "stack_positioned",
+      "to": "implicit_animations",
+      "label": "AnimatedPositioned moves Stack children"
+    },
+    {
+      "from": "gridview",
+      "to": "responsive_design_basics",
+      "label": "More columns on wider screens"
+    },
+    {
+      "from": "futures_async_await",
+      "to": "futurebuilder",
+      "label": "FutureBuilder renders a Future"
+    },
+    {
+      "from": "streams",
+      "to": "streambuilder",
+      "label": "StreamBuilder renders a Stream"
+    },
+    {
+      "from": "streams",
+      "to": "bloc_pattern",
+      "label": "BLoC emits states as a stream"
+    },
+    {
+      "from": "streambuilder",
+      "to": "firebase_authentication",
+      "label": "authStateChanges() drives the login gate"
+    },
+    {
+      "from": "streams",
+      "to": "cloud_firestore",
+      "label": "snapshots() is a realtime stream"
+    },
+    {
+      "from": "inheritedwidget",
+      "to": "provider_basics",
+      "label": "Provider wraps InheritedWidget"
+    },
+    {
+      "from": "valuenotifier",
+      "to": "provider_basics",
+      "label": "ChangeNotifierProvider listens to notifiers"
+    },
+    {
+      "from": "rest_api_integration",
+      "to": "clean_architecture_basics",
+      "label": "Repository becomes the data layer"
+    },
+    {
+      "from": "route_arguments_results",
+      "to": "go_router_basics",
+      "label": "Path parameters replace arguments"
+    },
+    {
+      "from": "packages_plugins",
+      "to": "firebase_initialization",
+      "label": "FlutterFire is a set of plugins"
+    },
+    {
+      "from": "packages_plugins",
+      "to": "platform_channels",
+      "label": "Plugins are built on platform channels"
+    },
+    {
+      "from": "theme_themedata_basics",
+      "to": "responsive_design_basics",
+      "label": "Text scales with the theme"
+    },
+    {
+      "from": "debugging_devtools",
+      "to": "performance_optimization_basics",
+      "label": "Profile before you optimise"
+    },
+    {
+      "from": "unit_tests",
+      "to": "clean_architecture_basics",
+      "label": "Layers make logic testable"
+    },
+    {
+      "from": "images_assets",
+      "to": "project_dice_roller",
+      "label": "Dice faces are image assets"
+    },
+    {
+      "from": "local_database_sqlite",
+      "to": "project_todo_app",
+      "label": "Todos persist in SQLite"
+    },
+    {
+      "from": "api_error_handling",
+      "to": "project_weather_app",
+      "label": "Weather calls can fail; show it"
+    }
+  ]
+}

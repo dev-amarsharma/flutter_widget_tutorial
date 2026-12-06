@@ -1,0 +1,68 @@
+[
+  {
+    "que": "A unit test checks…",
+    "options": [
+      "only widgets",
+      "a full app on a device",
+      "a single function or class in isolation",
+      "the store listing"
+    ],
+    "ans": "c",
+    "explain": "Fast, no UI, no device."
+  },
+  {
+    "que": "Group related tests and share setup with…",
+    "options": [
+      "flutter_driver",
+      "main() only",
+      "group() and setUp()",
+      "assert"
+    ],
+    "ans": "c",
+    "explain": "setUp runs before each test."
+  },
+  {
+    "que": "Testing code that depends on an HTTP client, you should…",
+    "options": [
+      "inject a fake or mock client",
+      "use print",
+      "call the real API",
+      "skip it"
+    ],
+    "ans": "a",
+    "explain": "Tests must be fast and repeatable."
+  },
+  {
+    "que": "Check that a call throws:",
+    "options": [
+      "expect(f(), throws)",
+      "assert(f())",
+      "try/catch and print",
+      "expect(() => f(), throwsA(isA<FormatException>()))"
+    ],
+    "ans": "d",
+    "explain": "Pass a closure so expect can run it."
+  },
+  {
+    "que": "Test an async function:",
+    "options": [
+      "Use Timer",
+      "Make the test body async and await it",
+      "Use sleep",
+      "You can't"
+    ],
+    "ans": "b",
+    "explain": "test() accepts async callbacks."
+  },
+  {
+    "que": "Command to run all tests:",
+    "options": [
+      "flutter doctor",
+      "dart build test",
+      "flutter run --test",
+      "flutter test"
+    ],
+    "ans": "d",
+    "explain": "It runs everything under test/."
+  }
+]

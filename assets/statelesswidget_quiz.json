@@ -1,0 +1,68 @@
+[
+  {
+    "que": "A StatelessWidget's fields should be…",
+    "options": [
+      "late",
+      "static",
+      "final",
+      "mutable"
+    ],
+    "ans": "c",
+    "explain": "Widgets are immutable; inputs are final fields."
+  },
+  {
+    "que": "What should never happen in `build`?",
+    "options": [
+      "Using const",
+      "Starting network requests",
+      "Returning widgets",
+      "Reading Theme.of"
+    ],
+    "ans": "b",
+    "explain": "build can run many times per second; keep it side-effect free."
+  },
+  {
+    "que": "When does a StatelessWidget rebuild?",
+    "options": [
+      "Never",
+      "When its parent rebuilds it or inherited data it uses changes",
+      "Only on hot restart",
+      "Every second"
+    ],
+    "ans": "b",
+    "explain": "New arguments from the parent or inherited changes trigger build."
+  },
+  {
+    "que": "Why give it a const constructor?",
+    "options": [
+      "So callers can create const instances that skip rebuilds",
+      "For hot reload",
+      "Required by Dart",
+      "To make it stateful"
+    ],
+    "ans": "a",
+    "explain": "const instances are canonical and cheap."
+  },
+  {
+    "que": "What does `super.key` do?",
+    "options": [
+      "Passes an optional Key to the Widget base class",
+      "Sets the theme",
+      "Encrypts it",
+      "Makes it private"
+    ],
+    "ans": "a",
+    "explain": "Keys help Flutter match widgets across rebuilds."
+  },
+  {
+    "que": "A badge that only shows a number from its parent should be…",
+    "options": [
+      "Stateful",
+      "A mixin",
+      "Stateless",
+      "InheritedWidget"
+    ],
+    "ans": "c",
+    "explain": "It owns no changing data."
+  }
+]

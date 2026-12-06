@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is the purpose of an HTTP request in a Flutter app?",
+    "que": "Safest way to build a URL with query parameters:",
     "options": [
-      "To rebuild widgets automatically",
-      "To communicate with a server or API",
-      "To define routes",
-      "To style the app theme"
+      "String concatenation",
+      "Uri.parse with spaces",
+      "Uri.https(host, path, {'q': …})",
+      "http.query()"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "Uri encodes special characters for you."
   },
   {
-    "que": "Which package is commonly used for basic HTTP requests in Flutter?",
+    "que": "Before parsing a response body, check…",
     "options": [
-      "provider",
-      "shared_preferences",
-      "http",
-      "path"
+      "response.statusCode",
+      "nothing",
+      "response.length",
+      "response.time"
     ],
-    "ans": "c"
+    "ans": "a",
+    "explain": "A 404/500 body is often HTML, not your JSON."
   },
   {
-    "que": "What should you usually check before parsing a response body?",
+    "que": "Send JSON in a POST body:",
     "options": [
-      "The device brightness",
-      "The response status code",
-      "The widget tree depth",
-      "The keyboard type"
+      "body: map",
+      "query: map",
+      "headers: map",
+      "body: jsonEncode(map) with Content-Type: application/json"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Encode and set the header."
   },
   {
-    "que": "Which method is commonly used to fetch data from a server?",
+    "que": "Status 401 means…",
     "options": [
-      "http.get",
-      "http.build",
-      "http.widget",
-      "http.parseJson"
+      "created",
+      "server error",
+      "not found",
+      "not signed in / unauthorised"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "403 = signed in but not allowed."
   },
   {
-    "que": "What is a good place to put networking logic?",
+    "que": "Release Android build can't reach the network. Likely cause?",
     "options": [
-      "Inside the build method only",
-      "In a service or repository layer",
-      "Inside every Text widget",
-      "Inside MaterialApp theme"
+      "http is web-only",
+      "Debug mode",
+      "Need HTTPS on iOS",
+      "Missing INTERNET permission in AndroidManifest"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Flutter adds it automatically only for debug/profile manifests."
   },
   {
-    "que": "What should your UI usually show while a request is in progress?",
+    "que": "Why not ship real secret API keys in the app?",
     "options": [
-      "Only the final success layout",
-      "A loading state",
-      "A random static image",
-      "A new route automatically"
+      "They expire",
+      "Google bans it",
+      "Too slow",
+      "They can be extracted from the app"
     ],
-    "ans": "b"
-  },
-  {
-    "que": "Which practice should you avoid with HTTP requests?",
-    "options": [
-      "Handling failed requests",
-      "Checking status codes",
-      "Keeping request logic out of complex widget builds",
-      "Assuming every response succeeds"
-    ],
-    "ans": "d"
-  },
-  {
-    "que": "What type of data is often parsed after a successful HTTP response?",
-    "options": [
-      "JSON",
-      "Only PDF data",
-      "Only animations",
-      "Only widget code"
-    ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Keep secrets on a server you control."
   }
 ]

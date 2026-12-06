@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Frame budget for smooth 60 fps:",
+    "options": [
+      "~16 ms",
+      "~1 s",
+      "~100 ms",
+      "~1 ms"
+    ],
+    "ans": "a",
+    "explain": "1000 ms / 60 frames."
+  },
+  {
+    "que": "Before optimising you should…",
+    "options": [
+      "disable animations",
+      "measure in profile mode on a real device",
+      "rewrite in C++",
+      "add RepaintBoundary everywhere"
+    ],
+    "ans": "b",
+    "explain": "Profile, then fix what is actually slow."
+  },
+  {
+    "que": "A 2,000-item list should use…",
+    "options": [
+      "Wrap",
+      "Stack",
+      "ListView.builder",
+      "Column in SingleChildScrollView"
+    ],
+    "ans": "c",
+    "explain": "Builders create only visible items."
+  },
+  {
+    "que": "Why mark widgets const?",
+    "options": [
+      "Flutter can reuse them instead of rebuilding",
+      "They become stateful",
+      "Smaller font",
+      "Required by Dart"
+    ],
+    "ans": "a",
+    "explain": "const instances are canonical and skip rebuilds."
+  },
+  {
+    "que": "Large photos shown as thumbnails should use…",
+    "options": [
+      "cacheWidth/cacheHeight",
+      "ClipRRect",
+      "full-size decode",
+      "Opacity 0.5"
+    ],
+    "ans": "a",
+    "explain": "Decode at display size to save memory."
+  },
+  {
+    "que": "Sorting a big list inside build on every keystroke is bad because…",
+    "options": [
+      "sort is deprecated",
+      "build may run many times per second",
+      "lists are immutable",
+      "it leaks"
+    ],
+    "ans": "b",
+    "explain": "Do heavy work once, outside build."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "A Switch doesn't move when tapped. Most likely cause?",
+    "options": [
+      "It's disabled by theme",
+      "Wrong colour",
+      "onChanged doesn't call setState",
+      "It needs a key"
+    ],
+    "ans": "c",
+    "explain": "Controlled widgets only show the value you give them."
+  },
+  {
+    "que": "Disable a Checkbox:",
+    "options": [
+      "visible: false",
+      "value: null",
+      "enabled: false",
+      "onChanged: null"
+    ],
+    "ans": "d",
+    "explain": "Same convention as buttons."
+  },
+  {
+    "que": "Choose exactly one of several options:",
+    "options": [
+      "Switch",
+      "Slider",
+      "Radio buttons",
+      "Checkbox"
+    ],
+    "ans": "c",
+    "explain": "Radios (or ChoiceChip/SegmentedButton) are single-choice."
+  },
+  {
+    "que": "Dropdown throws because value isn't in items. Fix?",
+    "options": [
+      "Remove items",
+      "Use null plus a hint for 'nothing selected'",
+      "Add a key",
+      "Use a String"
+    ],
+    "ans": "b",
+    "explain": "value must match exactly one item or be null."
+  },
+  {
+    "que": "Slider snapping to 5-minute steps uses…",
+    "options": [
+      "snap",
+      "interval",
+      "step",
+      "divisions"
+    ],
+    "ans": "d",
+    "explain": "divisions = number of discrete intervals."
+  },
+  {
+    "que": "Validate a dropdown with the rest of a Form:",
+    "options": [
+      "PopupMenuButton",
+      "MenuAnchor",
+      "DropdownButtonFormField",
+      "DropdownButton"
+    ],
+    "ans": "c",
+    "explain": "It has a validator like TextFormField."
+  }
+]

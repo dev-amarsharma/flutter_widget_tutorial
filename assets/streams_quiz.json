@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is the main difference between a Stream and a Future?",
+    "que": "Future vs Stream:",
     "options": [
-      "A Stream emits multiple values over time, while a Future completes once",
-      "A Future emits multiple values, while a Stream completes once",
-      "They are exactly the same",
-      "A Stream is only for widgets"
+      "Stream = one value",
+      "Stream is synchronous",
+      "Same thing",
+      "Future = one value, Stream = many values over time"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Think parcel vs conveyor belt."
   },
   {
-    "que": "When should you usually use a Stream?",
+    "que": "Loop over a stream inside an async function:",
     "options": [
-      "When data updates repeatedly over time",
-      "Only when defining themes",
-      "Only for compile-time constants",
-      "Only inside main()"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which syntax is commonly used to define a stream generator in Dart?",
-    "options": [
-      "async*",
-      "const*",
-      "yield const",
-      "stream()"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which keyword is commonly used inside a stream generator to emit a value?",
-    "options": [
-      "emit",
-      "send",
-      "yield",
-      "return"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which loop syntax can listen to stream events in sequence?",
-    "options": [
-      "for each",
+      "forEach sync",
+      "for-in",
       "await for",
-      "while await",
-      "listen for"
+      "while"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "await for waits for each event until the stream is done."
   },
   {
-    "que": "Which Flutter widget is commonly used to render stream data in the UI?",
+    "que": "Keyword to emit values from an async* generator:",
     "options": [
-      "FutureBuilder",
-      "LayoutBuilder",
-      "StreamBuilder",
-      "Builder"
+      "yield",
+      "emit",
+      "return",
+      "add"
     ],
-    "ans": "c"
+    "ans": "a",
+    "explain": "`yield value` sends it to listeners."
   },
   {
-    "que": "What should you do with long-lived stream subscriptions when they are no longer needed?",
+    "que": "Listening twice to a single-subscription stream…",
     "options": [
-      "Ignore them",
-      "Cancel or dispose them",
-      "Convert them to const",
-      "Put them in build()"
+      "pauses it",
+      "throws 'already been listened to'",
+      "duplicates events",
+      "works"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Use a broadcast stream for many listeners."
   },
   {
-    "que": "Which practice should you avoid with streams?",
+    "que": "What must you do with a StreamSubscription in dispose?",
     "options": [
-      "Using StreamBuilder for simple UI updates",
-      "Handling stream errors",
-      "Using a stream when a single Future is enough",
-      "Cancelling unused subscriptions"
+      "Nothing",
+      "cancel()",
+      "close()",
+      "pause()"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "Otherwise callbacks keep firing after the widget is gone."
+  },
+  {
+    "que": "Push values into a stream from your own code:",
+    "options": [
+      "Future.value",
+      "StreamController",
+      "Stream.value",
+      "Iterable"
+    ],
+    "ans": "b",
+    "explain": "controller.add(x); remember controller.close()."
   }
 ]

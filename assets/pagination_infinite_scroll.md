@@ -1,66 +1,128 @@
 # Pagination and Infinite Scroll
 
-Loads data in smaller chunks instead of fetching everything at once.
+> **In one line:** load data a page at a time, and fetch the next page when the user scrolls near the end – while guarding against duplicate requests and showing loading, error and "end" states.
 
----
+**Module 2 · Navigation & lists** · ⏱ 12 min · After: ListView, REST API Integration
 
-## Description
+## Why it matters
+Feeds and search results can have thousands of items. Loading them all is slow and wastes data; loading pages keeps the app fast and the server happy.
 
-Pagination helps apps handle large datasets efficiently. Infinite scroll builds on pagination by loading more data when the user nears the bottom of a list.
-
-Common benefits:
-
-- better performance
-- lower memory usage
-- faster initial load
-- smoother experience with large APIs
-
----
-
-## Example
-
+## State to keep
 ```dart
-final ScrollController controller = ScrollController();
+final _items = <Post>[];
+int _page = 1;
+bool _loading = false;
+bool _hasMore = true;
+Object? _error;
+```
 
-void setupPagination() {
-  controller.addListener(() {
-    if (controller.position.pixels >=
-        controller.position.maxScrollExtent - 200) {
-      loadNextPage();
-    }
-  });
+## Load the next page (guarded)
+```dart
+Future<void> _loadMore() async {
+  if (_loading || !_hasMore) return;          // no double requests
+  setState(() { _loading = true; _error = null; });
+  try {
+    final next = await repo.fetchPosts(page: _page);   // e.g. 20 per page
+    if (!mounted) return;
+    setState(() {
+      _items.addAll(next);
+      _page++;
+      _hasMore = next.length == 20;            // short page → no more
+    });
+  } catch (e) {
+    if (mounted) setState(() => _error = e);
+  } finally {
+    if (mounted) setState(() => _loading = false);
+  }
 }
 ```
 
----
+## Trigger near the end
+```dart
+final _scroll = ScrollController();
 
-## Key Points
+@override
+void initState() {
+  super.initState();
+  _scroll.addListener(() {
+    if (_scroll.position.extentAfter < 500) _loadMore(); // 500 px before the end
+  });
+  _loadMore();
+}
 
-- Fetch data page by page instead of all at once.
-- Track loading state so you do not request the same page repeatedly.
-- Stop requesting more data when the backend says there is no next page.
-- Show loading indicators at the end of the list when fetching more data.
+@override
+void dispose() {
+  _scroll.dispose();
+  super.dispose();
+}
 
----
+ListView.builder(
+  controller: _scroll,
+  itemCount: _items.length + 1,                 // +1 footer row
+  itemBuilder: (context, i) {
+    if (i < _items.length) return ListTile(title: Text(_items[i].title));
+    if (_error != null) {
+      return TextButton(onPressed: _loadMore, child: const Text('Retry'));
+    }
+    if (_hasMore) {
+      return const Padding(
+        padding: EdgeInsets.all(16),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+    return const Padding(padding: EdgeInsets.all(16), child: Center(child: Text('You reached the end')));
+  },
+);
+```
+Don't call `_loadMore()` straight from `itemBuilder`: its first `setState` would run *during* build and throw. A scroll listener (or `addPostFrameCallback`) runs outside build.
 
-## Quick Tips
+## Pages vs cursors
+| Offset/page (`?page=3`) | Cursor (`?after=abc123`) |
+|---|---|
+| simple, jump to page N | stable when new items are inserted |
+| duplicates/misses if data changes | needs the server to return `nextCursor` |
 
-- Keep page index or cursor state in one place.
-- Debounce or guard repeated load triggers.
-- Handle empty first-page results differently from empty later pages.
+## Refresh
+`RefreshIndicator(onRefresh: () async { _items.clear(); _page = 1; _hasMore = true; await _loadMore(); })`.
 
----
+## Packages
+`infinite_scroll_pagination` packages this pattern with built-in indicators.
 
-## Things to Avoid
+## Common mistakes
+- **No `_loading` guard** → the same page loads 5 times.
+- **No end state** → spinner forever.
+- **Replacing the list instead of appending** → the scroll jumps to top.
+- **Starting a load from `itemBuilder`** → "setState() called during build".
 
-- Do not fire duplicate requests while a page is already loading.
-- Avoid assuming more pages always exist.
-- Do not mix pagination logic directly into complex UI code without structure.
+## Remember it
+> **"Guard, append, prefetch, show the end."**
 
----
+## Mind map
+```text
+Pagination
+├── State: items · page/cursor · loading · hasMore · error
+├── Trigger: ScrollController listener (extentAfter) – never setState in build
+├── Footer row: spinner · retry · end message
+├── Refresh: reset + load page 1
+└── API style: offset pages vs cursors
+```
 
-## See Also
+## Practice
+Change `_hasMore` logic for an API that returns `{items: [...], nextCursor: "..." | null}`.
 
-- [`ListView`](assets/listview.md)
-- [`HTTP Requests`](assets/http_requests.md)
-- [`Loading and Empty States`](assets/loading_empty_states.md)
+**Solution**
+```dart
+final res = await repo.fetch(after: _cursor);
+setState(() {
+  _items.addAll(res.items);
+  _cursor = res.nextCursor;
+  _hasMore = res.nextCursor != null;
+});
+```
+
+## Connects to
+- Next: [Clean Architecture Basics](assets/clean_architecture_basics.md)
+- Later: [Performance Basics](assets/performance_optimization_basics.md).
+
+## Reference
+- Package: infinite_scroll_pagination – https://pub.dev/packages/infinite_scroll_pagination

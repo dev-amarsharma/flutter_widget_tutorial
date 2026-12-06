@@ -1,52 +1,68 @@
 [
   {
-    "que": "What is the primary purpose of the FutureBuilder widget?",
+    "que": "Where should the Future for a FutureBuilder be created?",
     "options": [
-      "To build widgets based on the latest snapshot of interaction with a Future",
-      "To create animations based on time",
-      "To handle stream events",
-      "To build a list of items lazily"
+      "in initState / a field",
+      "inside build",
+      "in the builder",
+      "in main only"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Creating it in build restarts the request every rebuild."
   },
   {
-    "que": "Which property is required to provide the asynchronous computation?",
+    "que": "The three states to handle are…",
     "options": [
-      "stream",
-      "future",
-      "task",
-      "computation"
+      "loading, error, data",
+      "on, off, idle",
+      "start, middle, end",
+      "push, pop, replace"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Plus an empty-data state where it applies."
   },
   {
-    "que": "What object is passed to the builder function containing the current state?",
+    "que": "snapshot.connectionState while the future runs:",
     "options": [
-      "FutureResult",
-      "AsyncSnapshot",
-      "StreamState",
-      "BuildState"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which ConnectionState indicates the future is currently running?",
-    "options": [
-      "none",
-      "active",
       "waiting",
-      "done"
+      "none",
+      "done",
+      "active"
     ],
-    "ans": "c"
+    "ans": "a",
+    "explain": "active is for streams."
   },
   {
-    "que": "What should you check before accessing snapshot.data?",
+    "que": "How do you retry?",
     "options": [
-      "snapshot.hasData",
-      "snapshot.isDone",
-      "snapshot.isValid",
-      "snapshot.exists"
+      "Call build()",
+      "setState with a new future",
+      "Recreate the widget's key",
+      "You can't"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Assign a new Future and rebuild."
+  },
+  {
+    "que": "When is `snapshot.data!` safe?",
+    "options": [
+      "During waiting",
+      "After checking it has data",
+      "On error",
+      "Always"
+    ],
+    "ans": "b",
+    "explain": "Check hasError and waiting first."
+  },
+  {
+    "que": "Which widget for a single async result?",
+    "options": [
+      "FutureBuilder",
+      "AnimatedBuilder",
+      "ValueListenableBuilder",
+      "StreamBuilder"
+    ],
+    "ans": "a",
+    "explain": "StreamBuilder is for many results."
   }
 ]

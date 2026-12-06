@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is the purpose of a variable in Dart?",
+    "que": "What does `var count = 0;` mean in Dart?",
     "options": [
-      "To draw widgets on the screen",
-      "To store a value in memory",
-      "To navigate between pages",
-      "To compile the app"
+      "count is a constant",
+      "count is nullable",
+      "count can hold any type later",
+      "count is an int, inferred from 0"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "`var` infers the type once from the initial value. Assigning a String later is a compile error."
   },
   {
-    "que": "Which Dart type is used to store whole numbers?",
+    "que": "Which type holds whole numbers?",
     "options": [
-      "double",
-      "String",
       "int",
-      "bool"
+      "num",
+      "double",
+      "String"
     ],
-    "ans": "c"
+    "ans": "a",
+    "explain": "`int` is for whole numbers; `double` for decimals; `num` accepts either."
   },
   {
-    "que": "Which Dart type is used to store text?",
+    "que": "Which declaration turns off static type checks?",
     "options": [
-      "String",
-      "char",
-      "text",
-      "label"
+      "var x = 1;",
+      "Object? x = 1;",
+      "dynamic x = 1;",
+      "int x = 1;"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "`dynamic` skips compile-time checks, so mistakes show up only at runtime. Avoid it unless the data is truly unknown."
   },
   {
-    "que": "Which keyword lets Dart infer a variable's type from its initial value?",
+    "que": "Strings, ints and bools in Dart are…",
     "options": [
-      "dynamic",
-      "var",
-      "value",
-      "let"
+      "always nullable",
+      "mutable objects",
+      "immutable objects",
+      "primitive values, not objects"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "Everything is an object, but `int`, `double`, `String` and `bool` are immutable: operations create new values."
   },
   {
-    "que": "Which type would you use for true or false values?",
+    "que": "Who frees memory for objects nobody references any more?",
     "options": [
-      "bool",
-      "binary",
-      "flag",
-      "switch"
+      "You, with free()",
+      "The garbage collector",
+      "Nobody; memory grows forever",
+      "The Flutter engine on hot reload"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Dart is garbage-collected: unreachable objects are cleaned up automatically."
   },
   {
-    "que": "What kind of data does a List usually store?",
+    "que": "Best type for an amount of money like ₹12.50?",
     "options": [
-      "A single number only",
-      "An ordered collection of values",
-      "Only text values",
-      "Only widget classes"
+      "String amount",
+      "num anything",
+      "int paise (1250)",
+      "double rupees"
     ],
-    "ans": "b"
-  },
-  {
-    "que": "What is a good reason to use clear variable names?",
-    "options": [
-      "They make code easier to read and maintain",
-      "They make the app compile faster",
-      "They reduce widget rebuilds",
-      "They replace comments automatically"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which statement about var in Dart is correct?",
-    "options": [
-      "It always means the variable can change types later",
-      "It means the variable has no type",
-      "It asks Dart to infer the variable's type",
-      "It only works inside widgets"
-    ],
-    "ans": "c"
+    "ans": "c",
+    "explain": "Floating-point can't represent many decimals exactly. Store the smallest unit as an `int`."
   }
 ]

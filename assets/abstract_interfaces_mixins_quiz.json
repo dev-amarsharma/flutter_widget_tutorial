@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Can you create an instance of an abstract class?",
+    "options": [
+      "Yes",
+      "No",
+      "Only if it has a constructor",
+      "Only with new"
+    ],
+    "ans": "b",
+    "explain": "Abstract classes describe a contract; subclasses provide the rest."
+  },
+  {
+    "que": "`class A implements B` means A…",
+    "options": [
+      "mixes in B",
+      "inherits B's code",
+      "is a subtype only at runtime",
+      "must implement all of B's members itself"
+    ],
+    "ans": "d",
+    "explain": "`implements` takes only the interface, never the code."
+  },
+  {
+    "que": "Keyword to apply a mixin?",
+    "options": [
+      "extends",
+      "implements",
+      "using",
+      "with"
+    ],
+    "ans": "d",
+    "explain": "`class Course with Logging, Rating {}`."
+  },
+  {
+    "que": "Which can a mixin NOT declare?",
+    "options": [
+      "fields",
+      "a generative constructor",
+      "getters",
+      "methods"
+    ],
+    "ans": "b",
+    "explain": "Mixins have no constructors; they are added to a class."
+  },
+  {
+    "que": "Why does `_MyState` use `with SingleTickerProviderStateMixin`?",
+    "options": [
+      "To make state private",
+      "To get hot reload",
+      "To use setState",
+      "To provide the vsync ticker an AnimationController needs"
+    ],
+    "ans": "d",
+    "explain": "The mixin makes the State a TickerProvider (`vsync: this`)."
+  },
+  {
+    "que": "A `sealed` class gives you…",
+    "options": [
+      "faster code",
+      "automatic JSON",
+      "multiple inheritance",
+      "an exhaustive switch over its subtypes"
+    ],
+    "ans": "d",
+    "explain": "The compiler knows every subtype, so a switch must cover them all."
+  }
+]

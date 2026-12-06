@@ -11,7 +11,9 @@
     "removeAdsProductId": "remove_ads",
     "freeTrackIds": [
       "dart_foundations",
-      "flutter_basics"
+      "flutter_basics",
+      "layouts_ui",
+      "forms_navigation"
     ],
     "freePreviewLessonsPerTrack": 1,
     "lockCodePlayground": false,

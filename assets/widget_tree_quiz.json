@@ -1,52 +1,68 @@
 [
   {
-    "que": "How does Flutter describe its UI structure?",
+    "que": "A widget is best described as…",
     "options": [
-      "As a widget tree",
-      "As a SQL table",
-      "As a single image",
-      "As a route map only"
+      "a mutable view",
+      "a native component",
+      "a database row",
+      "an immutable description of part of the UI"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Widgets are cheap configuration objects rebuilt often."
   },
   {
-    "que": "What is a child widget?",
+    "que": "Which property takes several widgets?",
     "options": [
-      "A widget nested inside another widget",
-      "A widget that cannot rebuild",
-      "A platform-specific file",
-      "A quiz result row"
+      "content",
+      "child",
+      "body",
+      "children"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Row, Column, Stack and ListView take `children`."
   },
   {
-    "que": "Why is the widget tree important?",
+    "que": "Which tree object keeps a StatefulWidget's State?",
     "options": [
-      "It helps you understand layout and UI composition",
-      "It removes the need for state",
-      "It replaces all constructors",
-      "It is only used in animations"
+      "RenderObject",
+      "Element",
+      "Widget",
+      "Layer"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Elements persist across rebuilds and own State objects."
   },
   {
-    "que": "What is closely tied to a widget's position in the tree?",
+    "que": "Which object handles size, layout and painting?",
     "options": [
       "BuildContext",
-      "pubspec.yaml",
-      "List index",
-      "Android manifest only"
+      "Key",
+      "Widget",
+      "RenderObject"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "RenderObjects do layout and paint."
   },
   {
-    "que": "What is a good practice for very large build methods?",
+    "que": "Better way to split a huge build method?",
     "options": [
-      "Split them into smaller widgets",
-      "Add more nested containers everywhere",
-      "Avoid using child widgets",
-      "Replace them with comments"
+      "Extract small widget classes",
+      "Use globals",
+      "Helper methods only",
+      "Use one long Column"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Widget classes can be const and rebuild independently."
+  },
+  {
+    "que": "Is rebuilding widgets expensive?",
+    "options": [
+      "Only for Text",
+      "Yes, avoid all rebuilds",
+      "Only on iOS",
+      "No, creating widgets is cheap; avoid heavy work in build"
+    ],
+    "ans": "d",
+    "explain": "Flutter diffs widgets and reuses elements and render objects."
   }
 ]

@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is JSON parsing used for in Flutter apps?",
+    "que": "jsonDecode of a JSON object returns…",
     "options": [
-      "To turn API JSON data into Dart values or models",
-      "To create themes automatically",
-      "To rebuild widgets after setState",
-      "To open routes"
+      "List<String>",
+      "Map<String, dynamic>",
+      "a String",
+      "a model class"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Objects become maps; arrays become lists."
   },
   {
-    "que": "Which function is commonly used to decode a JSON string in Dart?",
+    "que": "Where should `fromJson` live?",
     "options": [
-      "mapDecode",
-      "jsonDecode",
-      "parseMap",
-      "decodeString"
+      "In the model class (factory constructor)",
+      "In widgets",
+      "In pubspec",
+      "In main"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Parsing in one place keeps the UI typed."
   },
   {
-    "que": "What does jsonDecode usually return for an object-shaped JSON value?",
+    "que": "Server sends `8.0` for minutes but you cast `as int`. Result?",
     "options": [
-      "A Widget",
-      "A Map<String, dynamic>",
-      "A BuildContext",
-      "A ThemeData"
+      "null",
+      "It rounds",
+      "Works",
+      "A type error at runtime"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Read as num and convert with toInt()."
   },
   {
-    "que": "Why are model classes useful after decoding JSON?",
+    "que": "Optional field may be missing. Model it as…",
     "options": [
-      "They remove the need for API responses",
-      "They make data handling more strongly typed and maintainable",
-      "They replace all widgets",
-      "They stop async code from running"
+      "an int always",
+      "a nullable type or a default",
+      "a late field",
+      "dynamic"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Null safety then forces you to handle it."
   },
   {
-    "que": "Which constructor style is commonly used to create a model from JSON?",
+    "que": "Package that generates fromJson/toJson:",
     "options": [
-      "factory fromJson",
-      "async build",
-      "const parse",
-      "static widget"
+      "http",
+      "path",
+      "json_serializable",
+      "provider"
     ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "With build_runner (or freezed)."
   },
   {
-    "que": "What should you do before trusting decoded API fields?",
+    "que": "Decoding a 5 MB JSON drops frames. Fix?",
     "options": [
-      "Assume all keys and types are correct",
-      "Validate expected keys and types",
-      "Convert everything to String",
-      "Ignore missing values"
+      "Use a bigger phone",
+      "Use await",
+      "Parse in Isolate.run",
+      "Use shared_preferences"
     ],
-    "ans": "b"
-  },
-  {
-    "que": "Which practice should you avoid with JSON parsing?",
-    "options": [
-      "Mapping JSON into model objects",
-      "Keeping parsing logic organized",
-      "Passing raw API maps everywhere in the UI",
-      "Using typed fields in models"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "What kind of JSON structure often becomes a Dart List after decoding?",
-    "options": [
-      "A JSON array",
-      "A JSON object only",
-      "A boolean",
-      "A null value"
-    ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Move CPU work off the UI isolate."
   }
 ]

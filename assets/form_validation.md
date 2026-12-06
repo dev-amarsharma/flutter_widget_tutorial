@@ -1,81 +1,137 @@
 # Form and Validation
 
-Helps collect user input and check whether it is valid before submission.
+> **In one line:** wrap fields in a `Form` with a `GlobalKey<FormState>`; on submit call `validate()` to check every field and `save()` to collect values.
 
----
+**Module 1 · Input** · ⏱ 10 min · After: TextFormField
 
-## Description
+## Why it matters
+One submit button should check everything, show all errors at once, and only proceed when the data is valid – without you wiring each field by hand.
 
-Flutter forms are commonly built with `Form` and `TextFormField`. Validation lets you block invalid submissions and show helpful error messages.
-
-Typical form flow:
-
-1. Wrap fields in a `Form`
-2. Give the form a `GlobalKey<FormState>`
-3. Add `validator` functions to fields
-4. Call `validate()` before saving or submitting
-
----
-
-## Example
-
+## A sign-up form
 ```dart
-final _formKey = GlobalKey<FormState>();
+class SignUpForm extends StatefulWidget {
+  const SignUpForm({super.key});
+  @override
+  State<SignUpForm> createState() => _SignUpFormState();
+}
 
-Form(
-  key: _formKey,
-  child: Column(
-    children: [
-      TextFormField(
-        decoration: const InputDecoration(labelText: 'Email'),
-        validator: (value) {
-          if (value == null || value.isEmpty) {
-            return 'Email is required';
-          }
-          return null;
-        },
+class _SignUpFormState extends State<SignUpForm> {
+  final _formKey = GlobalKey<FormState>();
+  final _password = TextEditingController();
+  String _email = '';
+  bool _submitting = false;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final form = _formKey.currentState!;
+    if (!form.validate()) return;          // shows all error messages
+    form.save();                           // runs every onSaved
+    setState(() => _submitting = true);
+    await Future<void>.delayed(const Duration(seconds: 1)); // pretend API call
+    if (!mounted) return;
+    setState(() => _submitting = false);
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Welcome, $_email')));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextFormField(
+            decoration: const InputDecoration(labelText: 'Email'),
+            validator: (v) => (v != null && v.contains('@')) ? null : 'Enter a valid email',
+            onSaved: (v) => _email = v!.trim(),
+          ),
+          TextFormField(
+            controller: _password,
+            obscureText: true,
+            decoration: const InputDecoration(labelText: 'Password'),
+            validator: (v) => (v ?? '').length >= 8 ? null : 'At least 8 characters',
+          ),
+          TextFormField(
+            obscureText: true,
+            decoration: const InputDecoration(labelText: 'Confirm password'),
+            validator: (v) => v == _password.text ? null : 'Passwords do not match',
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: _submitting ? null : _submit,   // disabled while sending
+            child: Text(_submitting ? 'Creating…' : 'Create account'),
+          ),
+        ],
       ),
-      ElevatedButton(
-        onPressed: () {
-          if (_formKey.currentState!.validate()) {
-            // Submit form
-          }
-        },
-        child: const Text('Submit'),
-      ),
-    ],
-  ),
-)
+    );
+  }
+}
 ```
 
----
+## FormState API
+| Call | Does |
+|---|---|
+| `validate()` | runs all validators, shows errors, returns `bool` |
+| `save()` | runs all `onSaved` |
+| `reset()` | restores initial values, clears errors |
 
-## Key Points
+## Good validation UX
+- Validate on submit, then on interaction (`onUserInteraction`).
+- Messages say how to fix: "At least 8 characters", not "Invalid".
+- Disable the button while submitting to stop double taps.
+- Server errors (e.g. "email taken") can be shown via `errorText` or a SnackBar.
 
-- `Form` groups related form fields together.
-- `validator` returns `null` when the input is valid.
-- `validator` returns an error string when the input is invalid.
-- `validate()` runs every validator in the form.
+## Common mistakes
+- **Creating the `GlobalKey` in `build`** – a new key each rebuild loses the form state.
+- **Forgetting `save()`** and wondering why values are empty.
+- **Cross-field checks with stale values** – read the other field from its controller.
 
----
+## Remember it
+> **"Key, validate, save, send."**
 
-## Quick Tips
+## Mind map
+```text
+Form
+├── GlobalKey<FormState> (create once)
+├── Fields: TextFormField · DropdownButtonFormField · FormField<T>
+├── Submit: validate() → save() → send
+├── autovalidateMode: onUserInteraction
+└── UX: helpful messages · disable while submitting · server errors
+```
 
-- Write error messages that explain what the user should fix.
-- Keep validation rules close to the field they belong to.
-- Use `TextFormField` instead of `TextField` when form validation is needed.
+## Practice
+Add a "I accept the terms" checkbox that must be ticked. (Hint: `FormField<bool>`.)
 
----
+**Solution**
+```dart
+FormField<bool>(
+  initialValue: false,
+  validator: (v) => v == true ? null : 'Please accept the terms',
+  builder: (field) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      CheckboxListTile(
+        value: field.value,
+        onChanged: field.didChange,
+        title: const Text('I accept the terms'),
+      ),
+      if (field.hasError)
+        Text(field.errorText!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+    ],
+  ),
+);
+```
 
-## Things to Avoid
+## Connects to
+- Next: [Checkbox, Switch, Radio, Slider and Dropdown](assets/selection_controls.md)
+- Project: [Todo App](assets/project_todo_app.md).
 
-- Do not submit the form without checking `validate()`.
-- Avoid vague error messages like `Invalid input` when you can be more specific.
-- Do not put validation-heavy flows outside a `Form` when multiple fields are involved.
-
----
-
-## See Also
-
-- [`TextFormField`](assets/textformfield.md)
-- [`TextField`](assets/textfield.md)
+## Reference
+- Flutter docs, *Build a form with validation*: https://docs.flutter.dev/cookbook/forms/validation

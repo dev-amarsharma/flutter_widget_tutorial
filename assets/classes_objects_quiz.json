@@ -1,52 +1,68 @@
 [
   {
-    "que": "What is a class in Dart?",
+    "que": "`_balance` in a class is private to…",
     "options": [
-      "A blueprint for creating objects",
-      "A package manager",
-      "A widget tree optimizer",
-      "A type of route"
+      "the file (library)",
+      "the object",
+      "the class",
+      "the package"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Dart privacy is per library, usually one file."
   },
   {
-    "que": "What is an object?",
+    "que": "A getter is declared with…",
     "options": [
-      "A comment block in code",
-      "An instance created from a class",
-      "A special type of import",
-      "A required widget in every app"
+      "get",
+      "fun",
+      "@getter",
+      "=> only"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "`int get balance => _balance;` is read like a field."
   },
   {
-    "que": "What is a constructor used for?",
+    "que": "A `static` field belongs to…",
     "options": [
-      "To initialize a new object",
-      "To destroy a widget tree",
-      "To replace imports",
-      "To write JSON files"
+      "each object",
+      "the parent class",
+      "the widget tree",
+      "the class itself"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Static members are shared and accessed via the class name."
   },
   {
-    "que": "Why might you use final fields in a model class?",
+    "que": "By default `==` between two objects checks…",
     "options": [
-      "To make values immutable after initialization",
-      "To force every method to be async",
-      "To make the app run only in debug mode",
-      "To remove the need for constructors"
+      "identity (same instance)",
+      "toString",
+      "hashCode only",
+      "all fields"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Override `==` and `hashCode` (or use records/equatable) for value equality."
   },
   {
-    "que": "Which is a good use of a class in Flutter?",
+    "que": "Why model data with classes instead of Map<String, dynamic>?",
     "options": [
-      "Modeling user profile data",
-      "Replacing the build method entirely",
-      "Avoiding all functions",
-      "Skipping state management"
+      "Maps aren't allowed in Flutter",
+      "Maps can't hold strings",
+      "Classes are always faster",
+      "Typos and wrong types are caught by the compiler"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Fields are checked at compile time; map keys are not."
+  },
+  {
+    "que": "Is `new` required to create an object?",
+    "options": [
+      "Only for widgets",
+      "Only for const",
+      "Yes",
+      "No, it's optional"
+    ],
+    "ans": "d",
+    "explain": "Since Dart 2 `new` is optional and usually omitted."
   }
 ]

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "How do you trigger an AnimatedContainer?",
+    "options": [
+      "Use a controller",
+      "Change its properties in setState",
+      "Restart the app",
+      "Call animate()"
+    ],
+    "ans": "b",
+    "explain": "It tweens from old to new values automatically."
+  },
+  {
+    "que": "AnimatedSwitcher doesn't animate between two Texts. Why?",
+    "options": [
+      "Missing duration",
+      "Same type and key – give each a different key",
+      "Needs a controller",
+      "Texts can't animate"
+    ],
+    "ans": "b",
+    "explain": "Use ValueKey(value)."
+  },
+  {
+    "que": "Animate any value (e.g. a progress number):",
+    "options": [
+      "AnimatedList",
+      "TweenAnimationBuilder",
+      "AnimatedContainer",
+      "Hero"
+    ],
+    "ans": "b",
+    "explain": "It animates whenever tween.end changes."
+  },
+  {
+    "que": "Hero animations need…",
+    "options": [
+      "a Stack",
+      "an AnimationController",
+      "the same tag on both screens",
+      "the same widget instance"
+    ],
+    "ans": "c",
+    "explain": "Unique per screen, matching across screens."
+  },
+  {
+    "que": "A good duration for a small UI change:",
+    "options": [
+      "150–300 ms",
+      "2 s",
+      "50 ms",
+      "5 s"
+    ],
+    "ans": "a",
+    "explain": "Fast enough to feel responsive."
+  },
+  {
+    "que": "Curve for elements entering the screen:",
+    "options": [
+      "bounceIn",
+      "easeOut (e.g. easeOutCubic)",
+      "easeIn",
+      "linear always"
+    ],
+    "ans": "b",
+    "explain": "Decelerate into place."
+  }
+]

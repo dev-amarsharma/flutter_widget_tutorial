@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/glow_theme.dart';
 import 'glow_widgets.dart';
 
-/// Glass dialog in the night-forest style.
+/// Glass dialog in the violet-nebula style.
 ///
 /// [gradientColors] is kept for compatibility: its first colour tints the
 /// dialog's border and glow.

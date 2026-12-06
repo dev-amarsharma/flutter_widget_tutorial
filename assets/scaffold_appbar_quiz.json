@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Which Scaffold slot holds the main content?",
+    "options": [
+      "body",
+      "appBar",
+      "persistentFooterButtons",
+      "drawer"
+    ],
+    "ans": "a",
+    "explain": "body fills the space between app bar and bottom bar."
+  },
+  {
+    "que": "Material 3 bottom navigation widget?",
+    "options": [
+      "TabBar",
+      "BottomSheet",
+      "BottomNavigationBar",
+      "NavigationBar"
+    ],
+    "ans": "d",
+    "explain": "NavigationBar is the M3 component."
+  },
+  {
+    "que": "Where do AppBar icon buttons go?",
+    "options": [
+      "actions",
+      "leading only",
+      "bottom",
+      "title"
+    ],
+    "ans": "a",
+    "explain": "actions is a list on the trailing side."
+  },
+  {
+    "que": "Body overflows when the keyboard opens. Fix?",
+    "options": [
+      "Remove the Scaffold",
+      "Make the body scrollable",
+      "Use a bigger phone",
+      "Set resizeToAvoidBottomInset to true and ignore"
+    ],
+    "ans": "b",
+    "explain": "Scrollable bodies adapt to the smaller space."
+  },
+  {
+    "que": "Which widget coordinates a TabBar and TabBarView simply?",
+    "options": [
+      "Navigator",
+      "TabScaffold",
+      "DefaultTabController",
+      "PageController"
+    ],
+    "ans": "c",
+    "explain": "Wrap the Scaffold in DefaultTabController(length: n)."
+  },
+  {
+    "que": "On wide screens, the adaptive counterpart of NavigationBar is…",
+    "options": [
+      "NavigationRail",
+      "Dialog",
+      "AppBar",
+      "Drawer"
+    ],
+    "ans": "a",
+    "explain": "Switch based on width for tablets and desktop."
+  }
+]

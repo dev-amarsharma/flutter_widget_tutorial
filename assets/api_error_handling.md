@@ -1,75 +1,114 @@
 # API Error Handling
 
-Prepares your app to respond gracefully when network requests fail.
+> **In one line:** turn every failure – no internet, timeout, bad status, bad JSON – into a small set of typed errors, then show each with a clear message and a retry.
 
----
+**Module 3 · Network** · ⏱ 9 min · After: REST API Integration, Exceptions
 
-## Description
+## Why it matters
+Networks fail all the time: tunnels, airplane mode, server deploys. Users forgive failures; they don't forgive spinners that spin forever or "Exception: SocketException…" on screen.
 
-API requests can fail for many reasons:
-
-- no internet connection
-- timeout
-- unauthorized request
-- server error
-- invalid response data
-
-Good error handling keeps the app stable and gives the user clear feedback instead of crashing or silently failing.
-
----
-
-## Example
-
+## A typed failure model
 ```dart
-Future<List<Post>> fetchPosts() async {
+sealed class ApiFailure implements Exception {
+  const ApiFailure(this.message);
+  final String message;
+}
+class NoConnection extends ApiFailure { const NoConnection() : super('You are offline.'); }
+class TimedOut extends ApiFailure { const TimedOut() : super('The server took too long.'); }
+class ServerError extends ApiFailure {
+  const ServerError(this.statusCode) : super('Server error ($statusCode).');
+  final int statusCode;
+}
+class BadData extends ApiFailure { const BadData() : super('Unexpected data from the server.'); }
+```
+
+## Map low-level errors in one place
+```dart
+Future<dynamic> getJson(Uri uri) async {
   try {
-    final response = await http
-        .get(Uri.parse('https://example.com/posts'))
-        .timeout(const Duration(seconds: 10));
-
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body) as List<dynamic>;
-      return data
-          .map((item) => Post.fromJson(item as Map<String, dynamic>))
-          .toList();
-    }
-
-    throw Exception('Server returned ${response.statusCode}');
-  } catch (e) {
-    throw Exception('Unable to load posts: $e');
+    final res = await _client.get(uri).timeout(const Duration(seconds: 10));
+    if (res.statusCode != 200) throw ServerError(res.statusCode);
+    return jsonDecode(res.body);
+  } on SocketException {           // dart:io (not on web)
+    throw const NoConnection();
+  } on http.ClientException {
+    throw const NoConnection();
+  } on TimeoutException {
+    throw const TimedOut();
+  } on FormatException {
+    throw const BadData();
   }
 }
 ```
 
----
+## Show it nicely
+```dart
+Widget errorView(Object error, VoidCallback retry) {
+  final (icon, text) = switch (error) {
+    NoConnection() => (Icons.wifi_off, error.message),
+    TimedOut() => (Icons.timer_off, error.message),
+    ApiFailure(:final message) => (Icons.cloud_off, message),
+    _ => (Icons.error_outline, 'Something went wrong.'),
+  };
+  return Column(mainAxisSize: MainAxisSize.min, children: [
+    Icon(icon, size: 48),
+    Text(text, textAlign: TextAlign.center),
+    FilledButton(onPressed: retry, child: const Text('Try again')),
+  ]);
+}
+```
 
-## Key Points
+## Retry with backoff (for idempotent GETs)
+```dart
+Future<T> retry<T>(Future<T> Function() run, {int attempts = 3}) async {
+  for (var i = 1; ; i++) {
+    try {
+      return await run();
+    } on ApiFailure catch (e) {
+      if (i >= attempts || e is BadData) rethrow;
+      await Future.delayed(Duration(milliseconds: 300 * (1 << i))); // 600, 1200…
+    }
+  }
+}
+```
 
-- Wrap risky API calls in `try` and `catch`.
-- Handle timeouts and bad status codes separately when useful.
-- Show meaningful feedback to the user.
-- Log errors clearly for debugging.
+## Checklist
+- Timeouts on every request.
+- Status codes checked before parsing.
+- Messages a person understands; technical details go to logs/crash reporting.
+- Cached data shown when offline, with a small "offline" banner.
 
----
+## Common mistakes
+- **Catching everything and returning an empty list** – the user sees "no lessons" instead of "you're offline".
+- **Retrying POSTs automatically** – may create duplicates.
+- **Showing `e.toString()`** of low-level exceptions to users.
 
-## Quick Tips
+## Remember it
+> **"Catch low, translate once, show kindly, offer retry."**
 
-- Prefer user-friendly messages over raw stack traces in the UI.
-- Distinguish between retryable failures and permanent failures.
-- Provide retry actions where appropriate.
+## Mind map
+```text
+API errors
+├── Sources: offline · timeout · 4xx/5xx · bad JSON
+├── Map once → sealed ApiFailure (NoConnection · TimedOut · ServerError · BadData)
+├── UI: icon + human message + retry
+├── Retry with backoff (GET only)
+└── Offline: cached data + banner
+```
 
----
+## Practice
+Make 401 responses throw a `NotSignedIn` failure so the app can open the login screen.
 
-## Things to Avoid
+**Solution**
+```dart
+class NotSignedIn extends ApiFailure { const NotSignedIn() : super('Please sign in again.'); }
 
-- Do not ignore request failures.
-- Avoid showing technical exception details directly to end users.
-- Do not assume every non-200 response means the same thing.
+if (res.statusCode == 401) throw const NotSignedIn();
+```
 
----
+## Connects to
+- Next: [SharedPreferences](assets/shared_preferences.md)
+- Later: [Pagination](assets/pagination_infinite_scroll.md), [Weather App project](assets/project_weather_app.md).
 
-## See Also
-
-- [`HTTP Requests`](assets/http_requests.md)
-- [`REST API Integration`](assets/rest_api_integration.md)
-- [`Futures and async/await`](assets/futures_async_await.md)
+## Reference
+- Dart docs, *Error handling*: https://dart.dev/language/error-handling

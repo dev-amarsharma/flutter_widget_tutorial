@@ -1,0 +1,68 @@
+[
+  {
+    "que": "What does `vsync: this` require?",
+    "options": [
+      "A GlobalKey",
+      "async",
+      "A TickerProvider mixin on the State",
+      "A StatelessWidget"
+    ],
+    "ans": "c",
+    "explain": "SingleTickerProviderStateMixin provides one ticker."
+  },
+  {
+    "que": "An AnimationController's value goes from…",
+    "options": [
+      "0.0 to 1.0 by default",
+      "-1 to 1",
+      "0 to 100",
+      "any"
+    ],
+    "ans": "a",
+    "explain": "Map it to other ranges with a Tween."
+  },
+  {
+    "que": "Must-do in dispose():",
+    "options": [
+      "nothing",
+      "controller.dispose()",
+      "controller.stop()",
+      "controller.reset()"
+    ],
+    "ans": "b",
+    "explain": "Otherwise 'Ticker was not disposed' and leaks."
+  },
+  {
+    "que": "Loop back and forth:",
+    "options": [
+      "loop()",
+      "animateBack()",
+      "forward() twice",
+      "repeat(reverse: true)"
+    ],
+    "ans": "d",
+    "explain": "repeat restarts; reverse: true alternates direction."
+  },
+  {
+    "que": "Start parts of one animation at different times:",
+    "options": [
+      "Hero",
+      "Future.delayed in build",
+      "Several Timers",
+      "Interval curves"
+    ],
+    "ans": "d",
+    "explain": "Staggered animations share a controller."
+  },
+  {
+    "que": "Rebuild only the animated part each frame:",
+    "options": [
+      "AnimatedBuilder with a child",
+      "setState in a listener",
+      "FutureBuilder",
+      "Rebuild the page"
+    ],
+    "ans": "a",
+    "explain": "The child is built once and reused."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "In a Stack, which child is drawn on top?",
+    "options": [
+      "the largest",
+      "the last",
+      "random",
+      "the first"
+    ],
+    "ans": "b",
+    "explain": "Children are painted in order."
+  },
+  {
+    "que": "Which children decide a Stack's size?",
+    "options": [
+      "non-positioned ones",
+      "Positioned ones",
+      "all equally",
+      "none"
+    ],
+    "ans": "a",
+    "explain": "Positioned children don't affect the size."
+  },
+  {
+    "que": "A badge sticking out of the stack is cut off. Fix?",
+    "options": [
+      "z-index",
+      "clipBehavior: Clip.none",
+      "Opacity",
+      "Use Row"
+    ],
+    "ans": "b",
+    "explain": "By default Stack clips to its bounds."
+  },
+  {
+    "que": "Cover the entire stack with a child:",
+    "options": [
+      "Align.center",
+      "Positioned.fill",
+      "Expanded",
+      "SizedBox()"
+    ],
+    "ans": "b",
+    "explain": "It sets all four edges to 0."
+  },
+  {
+    "que": "Show one child at a time but keep others alive?",
+    "options": [
+      "Stack",
+      "Offstage only",
+      "PageView",
+      "IndexedStack"
+    ],
+    "ans": "d",
+    "explain": "Common for tab bodies."
+  },
+  {
+    "que": "Positioned outside a Stack causes…",
+    "options": [
+      "nothing",
+      "a crash in release only",
+      "overflow",
+      "Incorrect use of ParentDataWidget"
+    ],
+    "ans": "d",
+    "explain": "Positioned only works as a Stack child."
+  }
+]

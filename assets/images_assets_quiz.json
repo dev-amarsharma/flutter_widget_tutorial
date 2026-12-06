@@ -1,0 +1,68 @@
+[
+  {
+    "que": "After adding an asset file, you must…",
+    "options": [
+      "add it to android/",
+      "just hot reload",
+      "declare it in pubspec.yaml and rebuild",
+      "nothing"
+    ],
+    "ans": "c",
+    "explain": "Assets are bundled from pubspec at build time."
+  },
+  {
+    "que": "Show a bundled image:",
+    "options": [
+      "Image.network",
+      "Image.asset",
+      "Image.file",
+      "AssetImage.show"
+    ],
+    "ans": "b",
+    "explain": "Image.asset('assets/...')"
+  },
+  {
+    "que": "Handle a failed network image?",
+    "options": [
+      "errorBuilder",
+      "It never fails",
+      "try/catch around Image.network",
+      "onError: print"
+    ],
+    "ans": "a",
+    "explain": "errorBuilder returns a fallback widget."
+  },
+  {
+    "que": "`fit: BoxFit.cover` means…",
+    "options": [
+      "no scaling",
+      "fill the box keeping aspect ratio, cropping extra",
+      "show whole image with bars",
+      "stretch"
+    ],
+    "ans": "b",
+    "explain": "contain shows all; cover fills and crops."
+  },
+  {
+    "que": "Folders 2.0x/ and 3.0x/ are for…",
+    "options": [
+      "languages",
+      "dark mode",
+      "different pixel densities",
+      "tablets only"
+    ],
+    "ans": "c",
+    "explain": "Flutter picks the best resolution."
+  },
+  {
+    "que": "Material icons are drawn as…",
+    "options": [
+      "font glyphs (vectors)",
+      "PNG files",
+      "videos",
+      "SVG files"
+    ],
+    "ans": "a",
+    "explain": "So they scale crisply and take a colour."
+  }
+]

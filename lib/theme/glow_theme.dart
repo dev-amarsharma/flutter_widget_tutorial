@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// "Night forest, one glow" palette.
+/// "Violet nebula, one glow" palette.
 ///
-/// Mostly [forest], [moss] for surfaces, [mist] for text.
-/// [glow] is rare — one main action per screen.
+/// Mostly [forest] (deep violet night), [moss] for surfaces, [mist] for text.
+/// [glow] is a lavender light, used rarely — one main action per screen.
+/// The violet base keeps this app distinct from the repo's other apps.
 class GlowColors {
   GlowColors._();
 
   // Core palette
-  static const deepNight = Color(0xFF03100D); // page edges, overlays
-  static const forest = Color(0xFF061B17); // main background
-  static const moss = Color(0xFF0B2A22); // cards, sheets, buttons
-  static const glow = Color(0xFFB4FF4D); // primary action, focus
-  static const mist = Color(0xFFE8FFF6); // text and icons
+  static const deepNight = Color(0xFF0B0716); // page edges, overlays
+  static const forest = Color(0xFF130C24); // main background
+  static const moss = Color(0xFF201537); // cards, sheets, buttons
+  static const glow = Color(0xFFC4A1FF); // primary action, focus
+  static const mist = Color(0xFFF3EEFF); // text and icons
 
   // Derived tones
-  static const mossLight = Color(0xFF14453A);
-  static const mistMuted = Color(0xFF9DBFB2);
-  static const mistFaint = Color(0xFF5E8277);
-  static const border = Color(0x22E8FFF6);
+  static const mossLight = Color(0xFF2E2150);
+  static const mistMuted = Color(0xFFB3A8CC);
+  static const mistFaint = Color(0xFF7A6E96);
+  static const border = Color(0x22F3EEFF);
 
   // Tile colours — used as the base colour of each learning branch,
   // and for rewards (XP, streaks, badges).
@@ -29,13 +30,14 @@ class GlowColors {
   static const pink = Color(0xFFEE7FBE);
   static const violet = Color(0xFFA08AF0);
   static const orange = Color(0xFFF5A35C);
+  static const sky = Color(0xFF7FB2FF);
 
   static const List<Color> branchColors = [
     cyan,
     lime,
     gold,
     pink,
-    violet,
+    sky,
     orange,
   ];
 
@@ -191,7 +193,7 @@ class GlowTheme {
       ),
       textSelectionTheme: const TextSelectionThemeData(
         cursorColor: GlowColors.glow,
-        selectionColor: Color(0x55B4FF4D),
+        selectionColor: Color(0x55C4A1FF),
         selectionHandleColor: GlowColors.glow,
       ),
     );

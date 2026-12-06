@@ -1,0 +1,68 @@
+[
+  {
+    "que": "How do you disable an ElevatedButton?",
+    "options": [
+      "onPressed: null",
+      "enabled: false",
+      "disabled: true",
+      "visible: false"
+    ],
+    "ans": "a",
+    "explain": "A null callback disables and greys out the button."
+  },
+  {
+    "que": "Which button shows the highest emphasis in Material 3?",
+    "options": [
+      "FilledButton",
+      "IconButton",
+      "TextButton",
+      "OutlinedButton"
+    ],
+    "ans": "a",
+    "explain": "Use it for the main action of a screen."
+  },
+  {
+    "que": "Add tap + ripple to a custom card?",
+    "options": [
+      "Listener",
+      "GestureDetector",
+      "AbsorbPointer",
+      "InkWell inside a Material"
+    ],
+    "ans": "d",
+    "explain": "InkWell draws the ink splash on a Material."
+  },
+  {
+    "que": "Detect a drag?",
+    "options": [
+      "onPanUpdate",
+      "onLongPress",
+      "onHover",
+      "onTap"
+    ],
+    "ans": "a",
+    "explain": "Pan callbacks report movement deltas."
+  },
+  {
+    "que": "Minimum recommended touch target?",
+    "options": [
+      "16×16",
+      "48×48",
+      "100×100",
+      "24×24"
+    ],
+    "ans": "b",
+    "explain": "Material and accessibility guidelines use 48dp."
+  },
+  {
+    "que": "What decides between overlapping gestures?",
+    "options": [
+      "Random",
+      "The theme",
+      "The gesture arena",
+      "Widget order only"
+    ],
+    "ans": "c",
+    "explain": "Recognisers compete; one wins."
+  }
+]

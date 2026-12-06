@@ -1,26 +1,18 @@
-# main() and runApp()
+# main(), runApp() and Hot Reload
 
-Shows how a Flutter app starts and how the root widget is attached to the screen.
+> **In one line:** `main()` is where Dart starts; `runApp(widget)` makes that widget the root of the screen; hot reload swaps code in while keeping state.
 
----
+**Module 1 · First app** · ⏱ 7 min · After: Project Structure
 
-## Description
+## Why it matters
+Every app starts here. You'll also add start-up work here later (Firebase, saved settings), so knowing the order of events avoids white screens and crashes.
 
-Every Flutter app begins in the `main()` function. Inside it, you usually call `runApp()` and pass the root widget of your application. That widget then builds the rest of the widget tree.
-
-- **Common use cases:**
-  - App startup
-  - Initial service setup
-  - Injecting the root widget
-  - Configuring themes and app-level navigation
-
----
-
-## Example
-
+## The smallest app
 ```dart
+import 'package:flutter/material.dart';
+
 void main() {
-  runApp(const MyApp());
+  runApp(const MyApp());          // inflate this widget as the root
 }
 
 class MyApp extends StatelessWidget {
@@ -30,41 +22,70 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       home: Scaffold(
-        body: Center(child: Text('Hello Flutter')),
+        body: Center(child: Text('Hello, Flutter!')),
       ),
     );
   }
 }
 ```
 
----
+## Async start-up
+```dart
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized(); // needed before plugins
+  final prefs = await SharedPreferences.getInstance();
+  runApp(MyApp(prefs: prefs));
+}
+```
+Call `ensureInitialized()` whenever you `await` plugin work before `runApp`.
 
-## Key Points
+## Hot reload vs hot restart
+| | Hot reload (`r`) | Hot restart (`R`) | Full restart |
+|---|---|---|---|
+| Speed | < 1 s | a few s | build again |
+| Keeps state | ✅ | ❌ | ❌ |
+| Re-runs `main()` / `initState` | ❌ | ✅ | ✅ |
+| Needed for | UI tweaks | changed globals, `initState` | new assets, native code, pubspec |
 
-- `main()` is the Dart entry point.
-- `runApp()` takes a widget and makes it the root of the UI.
-- App-wide setup often happens before `runApp()`.
-- The root widget is commonly `MaterialApp` or `CupertinoApp`.
+## Debug, profile, release
+- `flutter run` → **debug**: assertions on, hot reload, slower.
+- `flutter run --profile` → measure performance.
+- `flutter run --release` → what users get: AOT-compiled, fast, no debugging.
 
----
+## Common mistakes
+- **Expecting hot reload to re-run `initState` or `main`.** Use hot restart.
+- **Awaiting a plugin before `ensureInitialized()`** → "Binding has not yet been initialized".
+- **Judging performance in debug mode.** Always profile in profile mode.
 
-## Quick Tips
+## Remember it
+> **"main starts Dart, runApp starts Flutter, r keeps state, R starts fresh."**
 
-- Call `WidgetsFlutterBinding.ensureInitialized()` before async setup when needed.
-- Keep startup code small and predictable.
-- Put app-level configuration near the root widget.
+## Mind map
+```text
+Startup
+├── main() → entry point (can be async)
+├── WidgetsFlutterBinding.ensureInitialized()
+├── runApp(root widget) → fills the screen
+└── Dev loop
+    ├── r: hot reload (keep state)
+    ├── R: hot restart (reset state)
+    └── modes: debug · profile · release
+```
 
----
+## Practice
+1. Change the text to your name and hot reload. Then add a counter field and see what reload vs restart does to it.
+2. Why does an image added to `pubspec.yaml` not appear after hot reload?
 
-## Things to Avoid
+**Solution**
+```text
+1. Reload keeps the counter value; restart resets it to its initial value.
+2. New assets are bundled at build time: stop and run the app again.
+```
 
-- Avoid heavy synchronous work in startup code.
-- Avoid calling `runApp()` multiple times unless you know why.
-- Do not mix unrelated setup logic into random widgets.
+## Connects to
+- Next: [Everything is a Widget](assets/widget_tree.md)
+- Later: [Firebase Setup](assets/firebase_initialization.md) uses an async `main`.
 
----
-
-## See Also
-
-- [`Flutter Project Structure`](assets/flutter_project_structure.md)
-- [`MaterialApp`](assets/materialapp.md)
+## Reference
+- Flutter docs, *Hot reload*: https://docs.flutter.dev/tools/hot-reload
+- API: runApp – https://api.flutter.dev/flutter/widgets/runApp.html

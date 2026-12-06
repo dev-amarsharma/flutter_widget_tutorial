@@ -1,52 +1,68 @@
 [
   {
-    "que": "What does StreamBuilder use to trigger a rebuild?",
+    "que": "StreamBuilder rebuilds…",
     "options": [
-      "Future completion",
-      "Events from a Stream",
-      "User gestures",
-      "Timer ticks"
+      "only on error",
+      "every frame",
+      "once",
+      "on every new stream event"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Each event creates a new snapshot."
   },
   {
-    "que": "Which property specifies the source of events?",
+    "que": "connectionState while values are arriving:",
     "options": [
-      "source",
-      "future",
-      "stream",
-      "flow"
+      "none",
+      "active",
+      "done",
+      "waiting"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "waiting = subscribed with no data yet."
   },
   {
-    "que": "What happens if you don't provide initialData?",
+    "que": "Who cancels the subscription?",
     "options": [
-      "The builder is not called until the first event",
-      "The initial snapshot has no data and is in waiting state",
-      "The app crashes",
-      "It uses a default null value"
+      "You, in dispose",
+      "The stream",
+      "Nobody",
+      "StreamBuilder does it automatically"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "That's a big reason to use it."
   },
   {
-    "que": "Which snapshot property checks for errors?",
+    "que": "A common use with Firebase Auth:",
     "options": [
-      "hasError",
-      "isError",
-      "errorState",
-      "failed"
+      "Routing only",
+      "Upload images",
+      "Analytics",
+      "A login gate from authStateChanges()"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Show sign-in or home based on the current user."
   },
   {
-    "que": "What is the typical use case for StreamBuilder?",
+    "que": "Creating the stream inside build causes…",
     "options": [
-      "One-time data fetching",
-      "Real-time data updates",
-      "Static layout building",
-      "Page navigation"
+      "better performance",
+      "re-subscribing on every rebuild",
+      "a compile error",
+      "nothing"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Store it once."
+  },
+  {
+    "que": "Show a value before the first event:",
+    "options": [
+      "seed",
+      "defaultValue",
+      "placeholder",
+      "initialData"
+    ],
+    "ans": "d",
+    "explain": "Avoids a needless spinner."
   }
 ]

@@ -1,100 +1,97 @@
-## TextFormField
+# TextFormField
 
-In Flutter, the TextFormField widget is a form-aware version of TextField. It integrates with Form and provides validation and saving features.
+> **In one line:** `TextFormField` is a `TextField` that plugs into a `Form`: it adds `validator`, `onSaved`, `initialValue` and automatic error display.
 
+**Module 1 · Input** · ⏱ 8 min · After: TextField
+
+## Why it matters
+Real forms need rules ("email required", "at least 8 characters") and one button that checks them all. `TextFormField` gives every field that ability with very little code.
+
+## A field with a validator
 ```dart
 TextFormField(
-  decoration: InputDecoration(labelText: 'Enter your name'),
-  validator: (value) => value == null || value.isEmpty ? 'Required' : null,
-)
+  decoration: const InputDecoration(
+    labelText: 'Email',
+    prefixIcon: Icon(Icons.email_outlined),
+  ),
+  keyboardType: TextInputType.emailAddress,
+  autofillHints: const [AutofillHints.email],
+  textInputAction: TextInputAction.next,       // moves to the next field
+  validator: (value) {
+    if (value == null || value.trim().isEmpty) return 'Email is required';
+    if (!value.contains('@')) return 'Enter a valid email';
+    return null;                               // null = valid
+  },
+  onSaved: (value) => _email = value!.trim(),
+);
+```
+- `validator` returns an **error message** or **null**.
+- `onSaved` runs when you call `formKey.currentState!.save()`.
+
+## TextField vs TextFormField
+| | TextField | TextFormField |
+|---|---|---|
+| Inside a `Form` | not managed | validated & saved by the form |
+| `validator` / `onSaved` | ✗ | ✓ |
+| `initialValue` | ✗ (use controller) | ✓ (or controller, not both) |
+| Shows error text | manually via `errorText` | automatically |
+
+## When to validate
+`autovalidateMode: AutovalidateMode.onUserInteraction` shows errors after the user edits a field – friendlier than errors on an untouched form.
+
+## Password with show/hide
+```dart
+bool _hidden = true;
+
+TextFormField(
+  obscureText: _hidden,
+  decoration: InputDecoration(
+    labelText: 'Password',
+    suffixIcon: IconButton(
+      icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
+      onPressed: () => setState(() => _hidden = !_hidden),
+    ),
+  ),
+  validator: (v) => (v == null || v.length < 8) ? 'At least 8 characters' : null,
+);
 ```
 
-The main parameters of the Flutter TextFormField widget are:
+## Common mistakes
+- **Returning `''` instead of `null`** for "valid" – an empty string is still an error.
+- **Passing both `initialValue` and `controller`** – assertion error.
+- **Validating on every keystroke from the start** – users see red before they type.
 
-- **controller**: Controls the text being edited.
-- **decoration**: Controls the visual appearance.
-- **validator**: Function to validate user input.
-- **onSaved**: Called when the form is saved.
-- **initialValue**: The initial value of the field.
-- **keyboardType**: The type of keyboard to use.
-- **obscureText**: Whether to hide the text.
+## Remember it
+> **"Validator returns a message to complain, null to approve."**
 
-### Quick Tips:
-- Use inside a `Form` widget for validation and saving.
-- Use `validator` for custom validation logic.
+## Mind map
+```text
+TextFormField
+├── = TextField + FormField
+├── validator(value) → String? (null = OK)
+├── onSaved(value) → store
+├── initialValue | controller
+├── autovalidateMode: onUserInteraction
+└── textInputAction.next → next field
+```
 
+## Practice
+Write a validator for a username: required, 3–15 characters, letters and digits only.
 
-### Things to Avoid:
-- Avoid using TextFormField outside of a Form if you need validation.
-- Don’t forget to call `FormState.save()` to trigger onSaved.
-
-## Class Definition
-
+**Solution**
 ```dart
-class TextFormField extends FormField<String> {
-  TextFormField({
-    Key? key,
-    this.controller,
-    String? initialValue,
-    FocusNode? focusNode,
-    InputDecoration decoration = const InputDecoration(),
-    TextInputType? keyboardType,
-    TextCapitalization textCapitalization = TextCapitalization.none,
-    TextInputAction? textInputAction,
-    TextStyle? style,
-    StrutStyle? strutStyle,
-    TextDirection? textDirection,
-    TextAlign textAlign = TextAlign.start,
-    TextAlignVertical? textAlignVertical,
-    bool autofocus = false,
-    bool readOnly = false,
-    ToolbarOptions? toolbarOptions,
-    bool? showCursor,
-    String obscuringCharacter = '•',
-    bool obscureText = false,
-    bool autocorrect = true,
-    SmartDashesType? smartDashesType,
-    SmartQuotesType? smartQuotesType,
-    bool enableSuggestions = true,
-    int? maxLines = 1,
-    int? minLines,
-    bool expands = false,
-    int? maxLength,
-    ValueChanged<String>? onChanged,
-    GestureTapCallback? onTap,
-    VoidCallback? onEditingComplete,
-    ValueChanged<String>? onFieldSubmitted,
-    FormFieldSetter<String>? onSaved,
-    FormFieldValidator<String>? validator,
-    List<TextInputFormatter>? inputFormatters,
-    bool? enabled,
-    double cursorWidth = 2.0,
-    double? cursorHeight,
-    Radius? cursorRadius,
-    Color? cursorColor,
-    Brightness? keyboardAppearance,
-    EdgeInsets scrollPadding = const EdgeInsets.all(20.0),
-    bool enableInteractiveSelection = true,
-    TextSelectionControls? selectionControls,
-    InputCounterWidgetBuilder? buildCounter,
-    ScrollPhysics? scrollPhysics,
-    Iterable<String>? autofillHints,
-    AutovalidateMode? autovalidateMode,
-    ScrollController? scrollController,
-    String? restorationId,
-    bool enableIMEPersonalizedLearning = true,
-  }) : super(
-    key: key,
-    initialValue: controller != null ? null : (initialValue ?? ''),
-    onSaved: onSaved,
-    validator: validator,
-    enabled: enabled,
-    autovalidateMode: autovalidateMode ?? AutovalidateMode.disabled,
-    builder: (FormFieldState<String> field) { /* ... */ },
-    restorationId: restorationId,
-  );
-
-  final TextEditingController? controller;
-  // ...
+String? validateUsername(String? v) {
+  final value = v?.trim() ?? '';
+  if (value.isEmpty) return 'Username is required';
+  if (value.length < 3 || value.length > 15) return '3–15 characters';
+  if (!RegExp(r'^[a-zA-Z0-9]+$').hasMatch(value)) return 'Letters and digits only';
+  return null;
 }
 ```
+
+## Connects to
+- Next: [Form and Validation](assets/form_validation.md)
+- Later: [Selection controls](assets/selection_controls.md) for non-text input.
+
+## Reference
+- API: TextFormField – https://api.flutter.dev/flutter/material/TextFormField-class.html

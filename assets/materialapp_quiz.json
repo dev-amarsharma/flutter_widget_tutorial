@@ -1,52 +1,68 @@
 [
   {
-    "que": "What is MaterialApp commonly used for in Flutter?",
+    "que": "How many MaterialApps should a typical app have?",
     "options": [
-      "As the top-level app widget for Material Design apps",
-      "As a replacement for every page widget",
-      "As a local storage service",
-      "As a JSON parser"
+      "One at the root",
+      "None",
+      "One per screen",
+      "Two"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "One root MaterialApp; push screens on its Navigator."
   },
   {
-    "que": "Which property of MaterialApp often sets the first screen shown?",
+    "que": "Which property sets the first screen?",
     "options": [
-      "child",
-      "themeMode",
       "home",
-      "builderOnly"
+      "theme",
+      "builder",
+      "title"
     ],
-    "ans": "c"
+    "ans": "a",
+    "explain": "Or use initialRoute with routes."
   },
   {
-    "que": "What kind of styling does MaterialApp help configure?",
+    "que": "`themeMode: ThemeMode.system` means…",
     "options": [
-      "Material Design themes",
-      "Only iOS navigation bars",
-      "Only markdown tables",
-      "Only platform channels"
+      "random",
+      "always dark",
+      "always light",
+      "follow the device's light/dark setting"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Provide both theme and darkTheme."
   },
   {
-    "que": "Why should you usually avoid nesting multiple MaterialApp widgets?",
+    "que": "Hide the DEBUG ribbon with…",
     "options": [
-      "It can create confusing app-level configuration and navigation behavior",
-      "It makes every widget const",
-      "It disables themes entirely",
-      "It prevents all rebuilds"
+      "showBanner: false",
+      "kReleaseMode = true",
+      "banner: null",
+      "debugShowCheckedModeBanner: false"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "It's on by default in debug builds."
   },
   {
-    "que": "Which feature can MaterialApp help manage?",
+    "que": "Which constructor works with go_router?",
     "options": [
-      "Routes and navigation configuration",
-      "Only JSON encoding",
-      "Only animation tweens",
-      "Only file system writes"
+      "CupertinoApp",
+      "MaterialApp.router",
+      "MaterialApp.go",
+      "WidgetsApp.go"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Pass `routerConfig: router`."
+  },
+  {
+    "que": "MaterialApp provides a root…",
+    "options": [
+      "Database",
+      "Navigator and ScaffoldMessenger",
+      "Isolate",
+      "HTTP client"
+    ],
+    "ans": "b",
+    "explain": "That's why Navigator.of and ScaffoldMessenger.of work in any screen."
   }
 ]

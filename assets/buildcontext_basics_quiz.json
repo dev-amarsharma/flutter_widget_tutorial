@@ -1,82 +1,68 @@
 [
   {
-    "que": "What does BuildContext represent in Flutter?",
+    "que": "BuildContext represents…",
     "options": [
-      "A widget's location in the widget tree",
-      "A global state store",
-      "A package import",
-      "A theme configuration file"
+      "the device",
+      "a widget's location in the tree",
+      "the whole app",
+      "a route"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "It's the Element; lookups go up from there."
   },
   {
-    "que": "Which method commonly receives a BuildContext parameter?",
+    "que": "`Scaffold.of(context)` fails in the same build that creates the Scaffold because…",
     "options": [
-      "dispose",
-      "build",
-      "createState",
-      "main"
+      "Scaffold needs a key",
+      "context is null",
+      "that context is above the Scaffold",
+      "Scaffold is private"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "Use a Builder or extract a widget to get a context below it."
   },
   {
-    "que": "What is a common use of BuildContext?",
+    "que": "After `await`, before using context, check…",
     "options": [
-      "Compiling assets",
-      "Reading inherited data like Theme.of(context)",
-      "Declaring classes",
-      "Converting JSON automatically"
+      "context.mounted",
+      "nothing",
+      "context.widget",
+      "context.size"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "The screen might be gone."
   },
   {
-    "que": "What does Theme.of(context) depend on?",
+    "que": "Difference between `of` and `maybeOf`?",
     "options": [
-      "A context that is in the widget tree below a Theme",
-      "A global variable",
-      "An internet connection",
-      "A static method on MaterialApp only"
+      "maybeOf is deprecated",
+      "maybeOf returns null if not found",
+      "None",
+      "of is faster"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Use maybeOf when the ancestor is optional."
   },
   {
-    "que": "Why might a Builder widget be useful?",
+    "que": "Which lookup reads the screen size?",
     "options": [
-      "It creates a new BuildContext lower in the tree",
-      "It replaces StatelessWidget",
-      "It removes the need for Scaffold",
-      "It creates animations automatically"
+      "MediaQuery.sizeOf(context)",
+      "Theme.of",
+      "Size.of",
+      "Navigator.of"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "MediaQuery holds size, padding and text scale."
   },
   {
-    "que": "Which statement about BuildContext is correct?",
+    "que": "Is storing a BuildContext in a global safe?",
     "options": [
-      "Any context can always access any widget in the app",
-      "A context can only look up ancestors above it",
-      "Context is only used in navigation",
-      "Context stores all app data"
+      "Yes",
+      "Only in debug",
+      "Only for dialogs",
+      "No – it can become stale"
     ],
-    "ans": "b"
-  },
-  {
-    "que": "What should you be careful about after an async operation?",
-    "options": [
-      "Using context after the widget may be unmounted",
-      "Calling setState too early in main()",
-      "Importing Material twice",
-      "Creating too many constants"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which of the following is NOT a good use of BuildContext?",
-    "options": [
-      "Showing a dialog",
-      "Finding theme data",
-      "Storing long-term business state",
-      "Navigating to another page"
-    ],
-    "ans": "c"
+    "ans": "d",
+    "explain": "Contexts belong to elements that can be removed."
   }
 ]

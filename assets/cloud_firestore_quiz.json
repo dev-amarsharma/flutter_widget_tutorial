@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is Cloud Firestore mainly used for in Flutter apps?",
+    "que": "Firestore stores data as…",
     "options": [
-      "A cloud-hosted NoSQL database",
-      "Rendering animations",
-      "Managing widget keys",
-      "Replacing every local cache"
+      "key-value pairs only",
+      "a single JSON file",
+      "tables and rows",
+      "collections of documents"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Documents can have sub-collections."
   },
   {
-    "que": "How is data commonly organized in Firestore?",
+    "que": "Live updates come from…",
     "options": [
-      "Pages and routes",
-      "Collections and documents",
-      "Rows and columns only",
-      "Widgets and states"
+      "poll()",
+      "listenOnce()",
+      "snapshots()",
+      "get()"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "snapshots() is a Stream."
   },
   {
-    "que": "Which object is commonly used to access Firestore?",
+    "que": "Increase a counter safely from many devices:",
     "options": [
-      "FirebaseStore.instance",
-      "CloudStore.global",
-      "FirebaseFirestore.instance",
-      "FirestoreApp.instance"
+      "use a transaction always",
+      "FieldValue.increment(1)",
+      "set the new value",
+      "read, add, write"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "Atomic server-side increment."
   },
   {
-    "que": "Which is a common Firestore use case?",
+    "que": "Rule `allow read, write: if true` in production…",
     "options": [
-      "Storing user profiles or app content",
-      "Creating app themes only",
-      "Compiling Dart code",
-      "Replacing BuildContext"
+      "is the default secure mode",
+      "only allows admins",
+      "is fine",
+      "lets anyone read and change all data"
     ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Restrict to request.auth.uid."
   },
   {
-    "que": "What kind of updates can Firestore support?",
+    "que": "Typed reads and writes with a model class:",
     "options": [
-      "Only compile-time updates",
-      "Live real-time updates",
-      "Only widget rebuild updates",
-      "Only app startup updates"
+      "as T",
+      "cast<T>",
+      "jsonDecode",
+      "withConverter<T>"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Define fromFirestore/toFirestore once."
   },
   {
-    "que": "Which practice is recommended when using Firestore?",
+    "que": "Firestore pricing is mainly per…",
     "options": [
-      "Keep document structures consistent",
-      "Treat it exactly like relational SQL",
-      "Skip model mapping",
-      "Ignore read/write errors"
+      "minute",
+      "MB downloaded only",
+      "document read/write/delete",
+      "user"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "Which practice should you avoid with Firestore?",
-    "options": [
-      "Planning document structure",
-      "Handling read and write errors",
-      "Treating it as a relational SQL database without planning",
-      "Using it for synced app data"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which topic is most closely related to Cloud Firestore?",
-    "options": [
-      "Firebase Initialization",
-      "Tooltip",
-      "Hero animation",
-      "Divider"
-    ],
-    "ans": "a"
+    "ans": "c",
+    "explain": "Limit queries and listeners."
   }
 ]

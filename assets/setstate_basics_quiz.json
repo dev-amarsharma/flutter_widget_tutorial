@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is the main purpose of setState() in Flutter?",
+    "que": "What does setState do?",
     "options": [
-      "To navigate to another screen",
-      "To notify Flutter that local state changed and the UI should rebuild",
-      "To create a StatelessWidget",
-      "To save data to shared preferences"
+      "Runs your change and schedules a rebuild",
+      "Resets state",
+      "Rebuilds the whole app",
+      "Saves to disk"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "It marks this State dirty; build runs on the next frame."
   },
   {
-    "que": "Where is setState() typically used?",
+    "que": "Is `setState(() async {...})` allowed?",
     "options": [
-      "Inside the State class of a StatefulWidget",
-      "Inside main() only",
-      "Inside a StatelessWidget constructor",
-      "Only inside MaterialApp"
+      "Only in initState",
+      "No, the callback must be synchronous",
+      "Only with await",
+      "Yes"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Do async work first, then call setState with the result."
   },
   {
-    "que": "What should be wrapped inside setState()?",
+    "que": "After `await`, before setState you should check…",
     "options": [
-      "The state change itself",
-      "All network requests",
-      "Every build method",
-      "Only print statements"
+      "mounted",
+      "widget.key",
+      "kDebugMode",
+      "context.size"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "The widget may have been disposed while waiting."
   },
   {
-    "que": "Which type of state is setState() best suited for?",
+    "que": "Calling setState inside build causes…",
     "options": [
-      "Global app architecture",
-      "Database replication",
-      "Simple local UI state",
-      "Package dependency resolution"
+      "hot reload",
+      "an endless rebuild loop / error",
+      "nothing",
+      "faster UI"
     ],
-    "ans": "c"
+    "ans": "b",
+    "explain": "build would schedule another build forever."
   },
   {
-    "que": "What happens after setState() is called?",
+    "que": "Which part of the UI does setState rebuild?",
     "options": [
-      "The whole app restarts",
-      "Flutter rebuilds the affected widget",
-      "The widget becomes const",
-      "The route stack is cleared"
+      "The whole app",
+      "Only Text widgets",
+      "The parent",
+      "This State's subtree"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Keep stateful widgets small so rebuilds stay small."
   },
   {
-    "que": "Which practice is recommended when using setState()?",
+    "que": "You add to a list field. Is setState still needed?",
     "options": [
-      "Put long-running async work inside setState()",
-      "Keep the setState() callback small",
-      "Call setState() in every build method",
-      "Use setState() for all app-wide state"
+      "Only in release",
+      "Only for Sets",
+      "No, lists notify",
+      "Yes"
     ],
-    "ans": "b"
-  },
-  {
-    "que": "What should you avoid doing with setState()?",
-    "options": [
-      "Updating a counter",
-      "Changing local UI flags",
-      "Calling it after the widget is disposed",
-      "Refreshing a label"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Why might you check mounted before calling setState()?",
-    "options": [
-      "To confirm the widget is still in the tree",
-      "To find the current theme",
-      "To open a dialog",
-      "To infer a variable type"
-    ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Plain lists don't notify Flutter."
   }
 ]

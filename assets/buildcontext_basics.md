@@ -1,68 +1,94 @@
 # BuildContext Basics
 
-Represents the location of a widget in the widget tree.
+> **In one line:** `BuildContext` is a widget's location in the tree; you use it to look *up* the tree for themes, media info, navigators and providers.
 
----
+**Module 2 · Widgets & state** · ⏱ 9 min · After: Widget Tree
 
-## Description
+## Why it matters
+`Theme.of(context)`, `Navigator.of(context)`, `MediaQuery.sizeOf(context)`, `ScaffoldMessenger.of(context)` – all start from a context. Using the *wrong* context is behind many "No Scaffold found" or "Navigator operation requested with a context that does not include a Navigator" errors.
 
-`BuildContext` gives a widget access to information about where it sits in the tree. It is commonly used to:
-
-- find inherited data such as theme or media query values
-- navigate to another screen
-- show snack bars or dialogs
-- locate ancestors in the tree
-
-Every widget's `build` method receives a `BuildContext`.
-
----
-
-## Example
-
+## What it is
+Every widget's `build(BuildContext context)` receives its own context (actually its `Element`). Lookups go **upward** from that point:
 ```dart
+@override
 Widget build(BuildContext context) {
-  final theme = Theme.of(context);
-
-  return Scaffold(
-    appBar: AppBar(title: const Text('Context Example')),
-    body: Center(
-      child: Text(
-        'Primary color',
-        style: TextStyle(color: theme.colorScheme.primary),
-      ),
-    ),
+  final colors = Theme.of(context).colorScheme;   // nearest Theme above
+  final width = MediaQuery.sizeOf(context).width; // screen size
+  return TextButton(
+    onPressed: () => Navigator.of(context).pop(),  // nearest Navigator
+    child: Text('Back', style: TextStyle(color: colors.primary)),
   );
 }
 ```
 
----
+## The classic trap
+```dart
+Scaffold(
+  body: ElevatedButton(
+    // ❌ this `context` belongs to the widget that *created* the Scaffold,
+    //    which is above it, so Scaffold.of(context) finds nothing.
+    onPressed: () => Scaffold.of(context).openDrawer(),
+    child: const Text('Menu'),
+  ),
+);
+```
+Fix with a `Builder` (gives a context *below* the Scaffold) or extract a widget:
+```dart
+body: Builder(
+  builder: (innerContext) => ElevatedButton(
+    onPressed: () => Scaffold.of(innerContext).openDrawer(),
+    child: const Text('Menu'),
+  ),
+),
+```
 
-## Key Points
+## Context after await
+A context may be gone after an `await` (the user left the screen):
+```dart
+await saveLesson();
+if (!context.mounted) return;   // State: if (!mounted) return;
+Navigator.of(context).pop();
+```
 
-- `BuildContext` is tied to a widget's position in the tree.
-- A context can only access ancestors above it.
-- Not every context can be used for navigation or snack bars in the same place.
+## of vs maybeOf
+`Theme.of(context)` throws (in debug) if nothing is found; `maybeOf` returns `null`. Use `maybeOf` when the ancestor is optional.
 
----
+## Common mistakes
+- **Using the parent's context** to find something created in the same `build`.
+- **Using a context after `await`** without checking `mounted`.
+- **Storing a context in a global** to use later – it may be stale.
 
-## Quick Tips
+## Remember it
+> **"Context is your address; `.of(context)` asks the neighbours above you."**
 
-- Use the `context` passed into `build` when possible.
-- Use `Builder` when you need a new context under a widget like `Scaffold`.
-- Be careful using context after async gaps if the widget may be unmounted.
+## Mind map
+```text
+BuildContext
+├── = Element = position in the tree
+├── Looks upward: Theme.of · MediaQuery · Navigator · ScaffoldMessenger · Provider
+├── Wrong level? → Builder or extract a widget
+├── After await → if (!context.mounted) return
+└── of (must exist) vs maybeOf (nullable)
+```
 
----
+## Practice
+Show a SnackBar from a button inside a Scaffold's body. Which context and which API?
 
-## Things to Avoid
+**Solution**
+```dart
+ElevatedButton(
+  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text('Saved')),
+  ),
+  child: const Text('Save'),
+);
+// ScaffoldMessenger lives in MaterialApp, above any Scaffold, so the
+// page's own context works here.
+```
 
-- Do not assume every context can find the same ancestors.
-- Avoid using a stale context after the widget is disposed.
-- Do not confuse `BuildContext` with app-wide state storage.
+## Connects to
+- Next: [MaterialApp](assets/materialapp.md)
+- Later: [Navigator](assets/navigator_push_pop.md), [InheritedWidget](assets/inheritedwidget.md), [MediaQuery](assets/mediaquery.md).
 
----
-
-## See Also
-
-- [`Navigator Push and Pop`](assets/navigator.md)
-- [`Theme`](assets/theme.md)
-- [`LayoutBuilder`](assets/layoutbuilder.md)
+## Reference
+- API: BuildContext – https://api.flutter.dev/flutter/widgets/BuildContext-class.html

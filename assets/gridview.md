@@ -1,73 +1,93 @@
-## GridView
+# GridView
 
-In Flutter, the GridView widget displays a scrollable grid of widgets. It is commonly used for image galleries and grids of items.
+> **In one line:** `GridView` scrolls items in a 2D grid; a *delegate* decides the columns, either a fixed count or a maximum tile width.
 
+**Module 3 · Scrolling** · ⏱ 8 min · After: ListView
+
+## Why it matters
+Photo galleries, product catalogs, dashboards and category tiles are grids. Using a max-extent delegate makes the grid responsive for free.
+
+## Fixed number of columns
 ```dart
 GridView.count(
-  crossAxisCount: 2,
-  children: [
-    Card(child: Text('Item 1')),
-    Card(child: Text('Item 2')),
-  ],
-)
+  crossAxisCount: 2,           // 2 columns
+  mainAxisSpacing: 12,
+  crossAxisSpacing: 12,
+  padding: const EdgeInsets.all(12),
+  childAspectRatio: 3 / 2,     // width / height of each tile
+  children: [for (final c in categories) CategoryTile(c)],
+);
 ```
 
-The main parameters of the GridView widget are:
-
-- **children**: The list of widgets to display.
-- **crossAxisCount**: The number of columns.
-- **mainAxisSpacing**: The spacing between rows.
-- **crossAxisSpacing**: The spacing between columns.
-- **childAspectRatio**: The aspect ratio of each child.
-- **scrollDirection**: The axis along which the grid scrolls.
-
-### Quick Tips:
-- Use for image galleries and grids.
-- Use GridView.builder for large or infinite grids.
-
-
-### Things to Avoid:
-- Avoid using for lists—use ListView instead.
-- Don’t forget to manage scroll controllers for custom behavior.
-
-## Class Definition
-
+## Lazy and responsive
 ```dart
-class GridView extends BoxScrollView {
-  GridView({
-    Key? key,
-    Axis scrollDirection = Axis.vertical,
-    bool reverse = false,
-    ScrollController? controller,
-    bool? primary,
-    ScrollPhysics? physics,
-    bool shrinkWrap = false,
-    EdgeInsetsGeometry? padding,
-    required SliverGridDelegate gridDelegate,
-    int? itemCount,
-    IndexedWidgetBuilder? itemBuilder,
-    List<Widget> children = const <Widget>[],
-    int? semanticChildCount,
-    DragStartBehavior dragStartBehavior = DragStartBehavior.start,
-    ScrollViewKeyboardDismissBehavior keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
-    String? restorationId,
-    Clip clipBehavior = Clip.hardEdge,
-  }) : super(
-          key: key,
-          scrollDirection: scrollDirection,
-          reverse: reverse,
-          controller: controller,
-          primary: primary,
-          physics: physics,
-          shrinkWrap: shrinkWrap,
-          padding: padding,
-          semanticChildCount: semanticChildCount,
-          dragStartBehavior: dragStartBehavior,
-          keyboardDismissBehavior: keyboardDismissBehavior,
-          restorationId: restorationId,
-          clipBehavior: clipBehavior,
-        );
-
-  // ...
-}
+GridView.builder(
+  padding: const EdgeInsets.all(12),
+  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+    maxCrossAxisExtent: 180,   // as many 180px-ish columns as fit
+    mainAxisSpacing: 12,
+    crossAxisSpacing: 12,
+    childAspectRatio: 1,
+  ),
+  itemCount: photos.length,
+  itemBuilder: (context, i) => ClipRRect(
+    borderRadius: BorderRadius.circular(12),
+    child: Image.network(photos[i], fit: BoxFit.cover),
+  ),
+);
 ```
+A phone gets 2 columns, a tablet 4–5, without any `if`.
+
+## Delegates
+| Delegate | Columns |
+|---|---|
+| `SliverGridDelegateWithFixedCrossAxisCount` | exactly `crossAxisCount` |
+| `SliverGridDelegateWithMaxCrossAxisExtent` | as many as fit `maxCrossAxisExtent` |
+
+`GridView.count` and `GridView.extent` are shortcuts for these with a fixed children list.
+
+## Uneven tiles
+Tiles in a standard grid all share one size. For "staggered"/masonry layouts use a package such as `flutter_staggered_grid_view`, or `Wrap` for a few non-scrolling chips.
+
+## Common mistakes
+- **Content overflowing inside tiles** – tune `childAspectRatio`, or use `mainAxisExtent` for a fixed tile height.
+- **GridView inside a Column** without `Expanded` → unbounded height.
+- **Fixed `crossAxisCount: 2` on tablets** – tiles become huge; use max extent.
+
+## Remember it
+> **"Count for fixed columns, extent for flexible ones."**
+
+## Mind map
+```text
+GridView
+├── GridView.count (fixed columns) · GridView.extent (max width)
+├── GridView.builder + gridDelegate (lazy)
+├── spacing: mainAxisSpacing · crossAxisSpacing
+├── tile shape: childAspectRatio · mainAxisExtent
+└── Alternatives: Wrap · staggered grid packages · SliverGrid
+```
+
+## Practice
+Show 20 numbered tiles, 3 columns, square tiles with 8px spacing.
+
+**Solution**
+```dart
+GridView.builder(
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 3, mainAxisSpacing: 8, crossAxisSpacing: 8,
+  ),
+  itemCount: 20,
+  itemBuilder: (_, i) => Container(
+    alignment: Alignment.center,
+    color: Colors.indigo.shade100,
+    child: Text('${i + 1}'),
+  ),
+);
+```
+
+## Connects to
+- Next track: [TextField and Controllers](assets/textfield.md)
+- Later: [CustomScrollView and Slivers](assets/customscrollview_slivers.md) (`SliverGrid`), [Responsive Design](assets/responsive_design_basics.md).
+
+## Reference
+- API: GridView – https://api.flutter.dev/flutter/widgets/GridView-class.html

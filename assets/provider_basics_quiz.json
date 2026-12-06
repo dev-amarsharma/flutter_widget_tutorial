@@ -1,82 +1,68 @@
 [
   {
-    "que": "What is Provider commonly used for in Flutter?",
+    "que": "Read a model in onPressed:",
     "options": [
-      "Drawing custom shapes",
-      "Sharing and managing state in the widget tree",
-      "Compiling native code",
-      "Parsing Markdown only"
+      "Provider.of<T>(context) with listen: true",
+      "context.watch<T>()",
+      "context.read<T>()",
+      "context.select"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "read doesn't subscribe; watch is for build."
   },
   {
-    "que": "Which class is often used with Provider for simple shared state?",
+    "que": "Rebuild only when cart.count changes:",
     "options": [
-      "RenderObject",
-      "Navigator",
-      "ChangeNotifier",
-      "GestureArena"
+      "context.select<Cart, int>((c) => c.count)",
+      "context.watch<Cart>()",
+      "Consumer<Cart>",
+      "context.read<Cart>()"
     ],
-    "ans": "c"
+    "ans": "a",
+    "explain": "select compares the selected value."
   },
   {
-    "que": "What does notifyListeners() do?",
+    "que": "ProviderNotFoundException usually means…",
     "options": [
-      "Restarts the app",
-      "Tells listening widgets to rebuild",
-      "Creates a new route",
-      "Disposes the provider automatically"
+      "no internet",
+      "a typo in pubspec",
+      "the package isn't installed",
+      "the provider isn't above the widget reading it"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Move the provider higher (e.g. above MaterialApp)."
   },
   {
-    "que": "Which widget is commonly used to provide a ChangeNotifier to descendants?",
+    "que": "ChangeNotifierProvider disposes the model…",
     "options": [
-      "ChangeNotifierProvider",
-      "Theme",
-      "FutureBuilder",
-      "Positioned"
+      "on each rebuild",
+      "automatically when removed",
+      "only in tests",
+      "never"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Created by create, disposed for you."
   },
   {
-    "que": "What is context.watch<T>() mainly used for?",
+    "que": "Combine several providers:",
     "options": [
-      "Reading a value and rebuilding when it changes",
-      "Creating a new provider every frame",
-      "Navigating to a route",
-      "Making HTTP requests"
+      "ProviderList",
+      "MultiProvider",
+      "MergeProvider",
+      "Nested MaterialApps"
     ],
-    "ans": "a"
+    "ans": "b",
+    "explain": "Avoids deep nesting."
   },
   {
-    "que": "What is context.read<T>() mainly used for?",
+    "que": "Consumer<T> helps by…",
     "options": [
-      "Reading a value without listening for rebuilds",
-      "Watching every provider change",
-      "Declaring a model class",
-      "Parsing JSON data"
+      "creating models",
+      "disposing",
+      "caching HTTP",
+      "rebuilding only its builder part"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "Which practice should you avoid when using Provider?",
-    "options": [
-      "Keeping logic in the provider model",
-      "Using read for actions",
-      "Forgetting notifyListeners() after state changes",
-      "Exposing shared state to descendants"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "What is a good reason to use Provider instead of only local setState()?",
-    "options": [
-      "To share state across multiple widgets more cleanly",
-      "To remove the need for widgets",
-      "To replace BuildContext completely",
-      "To force all widgets to rebuild"
-    ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "Limits rebuilds inside a big build method."
   }
 ]

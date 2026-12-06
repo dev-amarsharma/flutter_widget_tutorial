@@ -1,82 +1,68 @@
 [
   {
-    "que": "What does REST API integration usually combine in a Flutter app?",
+    "que": "A repository's methods should return…",
     "options": [
-      "Only theming and navigation",
-      "HTTP requests, JSON parsing, and model mapping",
-      "Only widget animations",
-      "Only local storage"
+      "raw http.Response",
+      "JSON strings",
+      "widgets",
+      "models like List<Post>"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Callers shouldn't know about HTTP or JSON."
   },
   {
-    "que": "Where should REST API request logic usually live?",
+    "que": "Why inject http.Client into the ApiClient?",
     "options": [
-      "Inside the build method",
-      "Inside a repository or service layer",
-      "Inside AppBar only",
-      "Inside every Text widget"
+      "It's required by http",
+      "So tests can pass a MockClient",
+      "For web",
+      "For speed"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "Dependency injection makes code testable."
   },
   {
-    "que": "Why is model mapping useful when integrating APIs?",
+    "que": "Where should http.get be called?",
     "options": [
-      "It removes the need for error handling",
-      "It makes external data easier to use safely in app code",
-      "It makes routes load faster",
-      "It replaces asynchronous code"
+      "Only inside the API/repository layer",
+      "In main",
+      "In widgets' build",
+      "In models"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Keep networking out of the UI."
   },
   {
-    "que": "Which UI states should you commonly handle around API integration?",
+    "que": "Creating a new repository in every build…",
     "options": [
-      "Loading, empty, and error states",
-      "Only the success state",
-      "Only the animation state",
-      "Only dark mode"
+      "wastes resources and loses state",
+      "is ideal",
+      "is required",
+      "speeds up"
     ],
-    "ans": "a"
+    "ans": "a",
+    "explain": "Create once and pass it down or provide it."
   },
   {
-    "que": "What should you do before trusting a server response?",
+    "que": "A RefreshIndicator's onRefresh must…",
     "options": [
-      "Assume it is always valid",
-      "Validate the status and expected data shape",
-      "Convert everything to String immediately",
-      "Ignore missing fields"
+      "throw",
+      "return void",
+      "return a Future that completes when done",
+      "call build"
     ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "The spinner hides when the Future completes."
   },
   {
-    "que": "Which practice should you avoid with REST API integration?",
+    "que": "The repository pattern is a first step toward…",
     "options": [
-      "Keeping API logic separate from widgets",
-      "Parsing JSON into models",
-      "Putting large API workflows directly in widget build methods",
-      "Checking response status codes"
+      "animations",
+      "theming",
+      "clean architecture",
+      "i18n"
     ],
-    "ans": "c"
-  },
-  {
-    "que": "What is a common role of a repository in API integration?",
-    "options": [
-      "To style widgets",
-      "To organize data-fetching logic",
-      "To replace BuildContext",
-      "To define gradients"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which topic is most closely related to REST API integration?",
-    "options": [
-      "Row and Column layout",
-      "HTTP Requests and JSON Parsing",
-      "Tooltip usage",
-      "ClipRRect styling"
-    ],
-    "ans": "b"
+    "ans": "c",
+    "explain": "It becomes the data layer."
   }
 ]

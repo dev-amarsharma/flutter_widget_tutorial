@@ -35,13 +35,15 @@ always shows the price Google Play returns, in the user's currency.
 
 From `premium` in `assets/app_config.json`:
 
-- `freeTrackIds`: **Dart Foundations** and **Flutter Basics** (the two
-  beginner tracks) are completely free.
-- `freePreviewLessonsPerTrack: 1`: the first lesson of **App Development**
-  and **Advanced Flutter** is free. Their other lessons are Pro (16 lessons
-  today).
-- A locked lesson shows its title and first section (usually
-  "Description"), then a gold "Keep reading with Pro" card.
+- `freeTrackIds`: **Dart Foundations**, **Flutter Basics**, **Layouts & Lists**
+  and **Forms & Navigation** (the four beginner tracks, 45 lessons) are
+  completely free.
+- `freePreviewLessonsPerTrack: 1`: the first lesson of each of the other
+  seven tracks (Async, APIs & Storage, State Management, Responsive UI & Motion,
+  Architecture & Platform, Firebase, Test, Optimise & Ship, Projects) is
+  free. Their other lessons are Pro (35 lessons today).
+- A locked lesson shows its title and first section ("Why it matters"),
+  then a gold "Keep reading with Pro" card.
 - The older reference catalog (lessons not in `topics_manifest.json`) stays
   free.
 - Lesson order applies to everyone: a lesson opens only after the

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "`Level.beginner.name` returns…",
+    "options": [
+      "'beginner'",
+      "'Level.beginner'",
+      "null",
+      "0"
+    ],
+    "ans": "a",
+    "explain": "`.name` gives the identifier as a String; `.index` gives the position."
+  },
+  {
+    "que": "Access the first field of record `('Dash', 10)`?",
+    "options": [
+      "pair.first",
+      "pair.$1",
+      "pair[0]",
+      "pair.0"
+    ],
+    "ans": "b",
+    "explain": "Positional record fields are `$1`, `$2`, …"
+  },
+  {
+    "que": "`(1, 2) == (1, 2)` is…",
+    "options": [
+      "null",
+      "false",
+      "a compile error",
+      "true"
+    ],
+    "ans": "d",
+    "explain": "Records have structural (value) equality."
+  },
+  {
+    "que": "`if (json case {'id': int id})` runs the body when…",
+    "options": [
+      "json is a map whose 'id' is an int",
+      "json has any id",
+      "json is not null",
+      "always"
+    ],
+    "ans": "a",
+    "explain": "if-case matches the shape and binds `id`."
+  },
+  {
+    "que": "Why avoid `_` in a switch over a sealed class?",
+    "options": [
+      "It returns null",
+      "It hides the error when a new subtype is added",
+      "It's slower",
+      "It's not allowed"
+    ],
+    "ans": "b",
+    "explain": "Without a catch-all, adding a subtype forces you to update every switch."
+  },
+  {
+    "que": "Enhanced enums can have…",
+    "options": [
+      "subclasses",
+      "mutable fields",
+      "fields, constructors and methods",
+      "only names"
+    ],
+    "ans": "c",
+    "explain": "Enum values can carry data like `xp` and expose getters."
+  }
+]

@@ -1,60 +1,79 @@
-# Firebase Initialization
+# Firebase Setup with FlutterFire
 
-Sets up Firebase services so your Flutter app can use products like Auth, Firestore, and Storage.
+> **In one line:** create a Firebase project, run `flutterfire configure` to generate `firebase_options.dart`, then call `Firebase.initializeApp` before `runApp`.
 
----
+**Module 1 · Setup** · ⏱ 10 min · After: Packages, Futures
 
-## Description
+## Why it matters
+Firebase gives you sign-in, a realtime database, file storage, push notifications, analytics and crash reports without running servers. Everything starts with a correct setup.
 
-Before using Firebase features in Flutter, you need to initialize Firebase in your app. This usually includes:
+## 1. Tools
+```text
+npm install -g firebase-tools        # Firebase CLI
+firebase login
+dart pub global activate flutterfire_cli
+```
 
-- adding Firebase packages
-- configuring platform files
-- calling `Firebase.initializeApp()`
-- ensuring initialization happens before Firebase services are used
+## 2. Configure the app
+```text
+flutterfire configure                # pick/create a project and platforms
+```
+This registers your Android/iOS/web apps in Firebase and writes **`lib/firebase_options.dart`** (plus the platform config files).
 
-Without initialization, Firebase-dependent code will fail.
-
----
-
-## Example
-
+## 3. Add packages and initialise
+```text
+flutter pub add firebase_core
+```
 ```dart
-void main() async {
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 ```
+Then add only the services you need: `firebase_auth`, `cloud_firestore`, `firebase_storage`, `firebase_messaging`, `firebase_analytics`, `firebase_crashlytics`. Re-run `flutterfire configure` after adding platforms or some services.
 
----
+## Environments
+Use separate Firebase projects for **dev** and **prod** (e.g. via `flutterfire configure --project=myapp-dev --out=lib/firebase_options_dev.dart` and flavors), so testing never touches real user data.
 
-## Key Points
+## Security basics
+- The values in `firebase_options.dart` are **identifiers, not secrets** – security comes from **Security Rules** and **App Check**.
+- Start Firestore/Storage rules locked down; open only what each user needs.
 
-- Initialize Firebase before using any Firebase service.
-- `WidgetsFlutterBinding.ensureInitialized()` is commonly needed before async setup in `main()`.
-- Platform-specific Firebase configuration files must be added correctly.
-- Initialization usually happens once at startup.
+## Common mistakes
+- **Calling Firebase before `initializeApp`** → "No Firebase App '[DEFAULT]' has been created".
+- **Forgetting `ensureInitialized()`** before awaiting.
+- **Test mode rules left open** in production.
+- **Android `minSdk` too low** for some Firebase SDKs – follow the error message and raise it.
 
----
+## Remember it
+> **"CLI configure, core initialise, rules protect."**
 
-## Quick Tips
+## Mind map
+```text
+Firebase setup
+├── Tools: firebase-tools · flutterfire_cli
+├── flutterfire configure → firebase_options.dart
+├── firebase_core: initializeApp(options: currentPlatform) before runApp
+├── Add services: auth · firestore · storage · messaging · crashlytics
+├── Dev vs prod projects
+└── Security: rules · App Check (options aren't secrets)
+```
 
-- Keep initialization code early and explicit.
-- Confirm package setup and platform config before debugging service calls.
-- Separate Firebase setup problems from app logic problems when troubleshooting.
+## Practice
+Which two lines must run before `runApp` in an app using Firebase?
 
----
+**Solution**
+```dart
+WidgetsFlutterBinding.ensureInitialized();
+await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+```
 
-## Things to Avoid
+## Connects to
+- Next: [Firebase Authentication](assets/firebase_authentication.md) → [Cloud Firestore](assets/cloud_firestore.md)
 
-- Do not use Firebase services before initialization completes.
-- Avoid assuming package install alone is enough without platform config.
-- Do not hide initialization failures silently.
-
----
-
-## See Also
-
-- [`Firebase Authentication`](assets/firebase_authentication.md)
-- [`Cloud Firestore`](assets/cloud_firestore.md)
+## Reference
+- FlutterFire docs: https://firebase.google.com/docs/flutter/setup

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "How do you read the current theme in a widget?",
+    "options": [
+      "Theme.of(context)",
+      "ThemeData()",
+      "MaterialApp.theme",
+      "Colors.theme"
+    ],
+    "ans": "a",
+    "explain": "It finds the nearest Theme above."
+  },
+  {
+    "que": "`ColorScheme.fromSeed` does what?",
+    "options": [
+      "Picks random colours",
+      "Generates a full Material 3 palette from one colour",
+      "Loads a theme file",
+      "Makes dark mode"
+    ],
+    "ans": "b",
+    "explain": "It creates matching primary, secondary, surface… colours."
+  },
+  {
+    "que": "Text on a `primary` background should use…",
+    "options": [
+      "surface",
+      "onPrimary",
+      "primary",
+      "Colors.black"
+    ],
+    "ans": "b",
+    "explain": "`on*` colours guarantee contrast with their partner."
+  },
+  {
+    "que": "Change the theme for one subtree?",
+    "options": [
+      "Not possible",
+      "Wrap it in Theme(data: ...copyWith(...))",
+      "Use a global",
+      "Edit MaterialApp"
+    ],
+    "ans": "b",
+    "explain": "Theme widgets can override locally."
+  },
+  {
+    "que": "Preferred way to style headings consistently?",
+    "options": [
+      "RichText",
+      "theme.textTheme.titleLarge",
+      "Hard-coded fontSize 22",
+      "New TextStyle each time"
+    ],
+    "ans": "b",
+    "explain": "textTheme gives consistent, scalable styles."
+  },
+  {
+    "que": "Which is a Material 2 leftover to avoid?",
+    "options": [
+      "primarySwatch / accentColor",
+      "textTheme",
+      "useMaterial3",
+      "colorScheme"
+    ],
+    "ans": "a",
+    "explain": "Material 3 themes are driven by colorScheme."
+  }
+]

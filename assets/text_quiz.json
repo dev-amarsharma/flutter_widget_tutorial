@@ -1,212 +1,68 @@
 [
   {
-    "que": "What is the primary purpose of the Text widget in Flutter?",
+    "que": "Long Text inside a Row overflows. Fix?",
     "options": [
-      "To edit user input",
-      "To display a string of text with a single style",
-      "To render images",
-      "To manage app navigation"
+      "Use Column",
+      "Wrap the Text in Expanded or Flexible",
+      "Smaller font always",
+      "Add const"
     ],
-    "ans": "b"
+    "ans": "b",
+    "explain": "The Text then gets a bounded width and can wrap or ellipsize."
   },
   {
-    "que": "Which parameter of Text is required?",
+    "que": "Show '…' when text is too long:",
     "options": [
-      "style",
-      "textAlign",
-      "data",
-      "overflow"
+      "softWrap: false only",
+      "maxLines: 0",
+      "clip: true",
+      "overflow: TextOverflow.ellipsis"
     ],
-    "ans": "c"
+    "ans": "d",
+    "explain": "Combine with maxLines."
   },
   {
-    "que": "Which parameter controls the visual appearance such as font size, weight, and color?",
+    "que": "Mixed styles in one paragraph?",
     "options": [
-      "textAlign",
-      "style",
-      "softWrap",
-      "locale"
+      "Text.rich with TextSpans",
+      "Two Text widgets in a Column",
+      "TextStyle.mix",
+      "Markdown only"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "TextSpan children can each have a style."
   },
   {
-    "que": "Which parameter controls how the text is aligned horizontally?",
+    "que": "Where should base text styles come from?",
     "options": [
-      "textDirection",
-      "textAlign",
-      "textWidthBasis",
-      "maxLines"
+      "Theme.of(context).textTheme",
+      "The OS",
+      "Hard-coded values",
+      "Random"
     ],
-    "ans": "b"
+    "ans": "a",
+    "explain": "Theme styles stay consistent and support dark mode."
   },
   {
-    "que": "Which parameter defines the text direction (LTR or RTL)?",
+    "que": "Users enlarge fonts in settings. Your UI should…",
     "options": [
-      "softWrap",
-      "textDirection",
-      "textHeightBehavior",
-      "semanticsLabel"
+      "force scale 1.0",
+      "ignore it",
+      "crash",
+      "leave room so text isn't clipped"
     ],
-    "ans": "b"
+    "ans": "d",
+    "explain": "Respect text scaling for accessibility."
   },
   {
-    "que": "Which parameter defines whether the text should break at soft line breaks?",
+    "que": "Let users copy text with…",
     "options": [
-      "softWrap",
-      "maxLines",
-      "overflow",
-      "textScaleFactor"
+      "Text(copy: true)",
+      "CopyText",
+      "Clipboard widget",
+      "SelectableText"
     ],
-    "ans": "a"
-  },
-  {
-    "que": "Which parameter decides how visual overflow (clip, fade, ellipsis, visible) is handled?",
-    "options": [
-      "softWrap",
-      "overflow",
-      "textWidthBasis",
-      "locale"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which parameter limits how many lines of text can be shown?",
-    "options": [
-      "maxLines",
-      "textScaleFactor",
-      "textHeightBehavior",
-      "semanticsLabel"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which parameter scales the text size, typically for accessibility?",
-    "options": [
-      "textHeightBehavior",
-      "textWidthBasis",
-      "textScaleFactor",
-      "softWrap"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which parameter is used to select region-specific glyphs?",
-    "options": [
-      "locale",
-      "semanticsLabel",
-      "textDirection",
-      "style"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which parameter provides an alternative description for accessibility tools?",
-    "options": [
-      "textWidthBasis",
-      "textHeightBehavior",
-      "semanticsLabel",
-      "softWrap"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which parameter affects how the width of the text is calculated?",
-    "options": [
-      "textWidthBasis",
-      "textHeightBehavior",
-      "textAlign",
-      "maxLines"
-    ],
-    "ans": "a"
-  },
-  {
-    "que": "Which parameter affects how the height of text is applied?",
-    "options": [
-      "textScaleFactor",
-      "textHeightBehavior",
-      "softWrap",
-      "overflow"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "what is recommended for long text to avoid overflow?",
-    "options": [
-      "Increase font size",
-      "Use maxLines with overflow: TextOverflow.ellipsis",
-      "Disable softWrap",
-      "Set textScaleFactor to 1.0"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "what should you wrap Text with in a Row or Column to avoid layout issues?",
-    "options": [
-      "Padding",
-      "Container",
-      "Flexible or Expanded",
-      "Align"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "Which of the following is suggested to keep text styling consistent across the app?",
-    "options": [
-      "Use Container everywhere",
-      "Use TextStyle (and possibly themes)",
-      "Use hardcoded colors only",
-      "Use many different fonts"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which of these is listed as something to avoid?",
-    "options": [
-      "Handling overflow",
-      "Using TextStyle",
-      "Hardcoding large font sizes without considering text scaling",
-      "Using semanticsLabel for accessibility"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "What should you not ignore when displaying dynamic text with Text?",
-    "options": [
-      "Locale",
-      "Overflow handling",
-      "TextDirection",
-      "StrutStyle"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "What is discouraged in performance-critical lists?",
-    "options": [
-      "Reusing Text widgets",
-      "Using small font sizes",
-      "Rebuilding heavy text widgets unnecessarily",
-      "Using maxLines"
-    ],
-    "ans": "c"
-  },
-  {
-    "que": "If you need multiple text styles in one logical text block, what should you use instead of a single Text widget?",
-    "options": [
-      "Column",
-      "RichText",
-      "SelectableText",
-      "ListTile"
-    ],
-    "ans": "b"
-  },
-  {
-    "que": "Which of these is a good example use case for Text?",
-    "options": [
-      "Showing a static label or dynamic value like a counter",
-      "Drawing custom shapes",
-      "Playing a video",
-      "Handling gestures only"
-    ],
-    "ans": "a"
+    "ans": "d",
+    "explain": "SelectableText enables selection."
   }
 ]

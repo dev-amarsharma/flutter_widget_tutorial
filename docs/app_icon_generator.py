@@ -1,4 +1,4 @@
-"""Generates the launcher icon in the night-forest glow theme.
+"""Generates the launcher icon in the violet-nebula glow theme.
 
 Art: curly braces { } holding three stacked widget layers, inside a
 three-quarter "level" ring with a gold star in the open quarter. Colours
@@ -30,8 +30,8 @@ def hexc(h, a=255):
 
 
 # GlowColors
-DEEP_NIGHT, FOREST, MOSS_LIGHT = '03100D', '061B17', '14453A'
-GLOW, CYAN, GOLD, MIST = hexc('B4FF4D'), hexc('5FD9C8'), hexc('F2CF5E'), hexc('E8FFF6')
+DEEP_NIGHT, FOREST, MOSS_LIGHT = '0B0716', '130C24', '2E2150'
+GLOW, CYAN, GOLD, MIST = hexc('C4A1FF'), hexc('5FD9C8'), hexc('F2CF5E'), hexc('F3EEFF')
 
 # Proportions (fractions of the 108dp layer). Mirrored in AppLogoPainter.
 RING_R, RING_W = 0.272, 0.034
@@ -46,7 +46,7 @@ STAR_R = 0.054
 
 
 def background():
-    """Forest gradient with a soft glow up top and a faint hex pattern,
+    """Violet gradient with a soft glow up top and a faint hex pattern,
     like GlowBackground in the app."""
     small = 256
     bg = Image.new('RGB', (small, small))
@@ -72,7 +72,7 @@ def background():
             pts = [(x + r * math.cos(math.radians(60 * k + 30)),
                     y + r * math.sin(math.radians(60 * k + 30))) for k in range(6)]
             alpha = int(22 * min(1, (y - S * 0.55) / (S * 0.3)))
-            d.polygon(pts, outline=hexc("B4FF4D", alpha), width=4)
+            d.polygon(pts, outline=hexc("C4A1FF", alpha), width=4)
             x += w
         y += r * 1.5
         row += 1
@@ -126,7 +126,7 @@ def art(mono=False):
     box = [C - rr, C - rr, C + rr, C + rr]
     w = int(RING_W * S)
     if not mono:
-        d.arc(box, 0, 360, fill=hexc('B4FF4D', 56), width=w)
+        d.arc(box, 0, 360, fill=hexc('C4A1FF', 56), width=w)
     d.arc(box, -90, 180, fill=col(GLOW), width=w)
     for deg in (-90, 180):  # round caps
         x = C + (rr - w / 2 + w / 2) * math.cos(math.radians(deg))
@@ -218,8 +218,8 @@ def preview(bg, fg, mono):
     d = ImageDraw.Draw(canvas)
     full = Image.alpha_composite(bg, fg).resize((tile, tile), Image.LANCZOS)
     canvas.paste(full, (10, 10), circle_mask(tile))
-    themed_bg = Image.new('RGBA', (tile, tile), hexc('1F3A33'))
-    tint = Image.new('RGBA', (tile, tile), hexc('BCECD9'))
+    themed_bg = Image.new('RGBA', (tile, tile), hexc('2E2150'))
+    tint = Image.new('RGBA', (tile, tile), hexc('DCCBFF'))
     tint.putalpha(mono.resize((tile, tile), Image.LANCZOS).split()[3])
     themed = Image.alpha_composite(themed_bg, tint)
     canvas.paste(themed, (20 + tile, 10), circle_mask(tile))

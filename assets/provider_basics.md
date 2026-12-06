@@ -1,73 +1,118 @@
-# Provider Basics
+# Provider
 
-Provides a simple way to share and update state across parts of the widget tree.
+> **In one line:** `provider` puts objects (often `ChangeNotifier` models) into the widget tree; widgets read them with `context.watch` (rebuild on change), `context.read` (no rebuild) or `context.select` (rebuild on one field).
 
----
+**Module 2 · Packages** · ⏱ 12 min · After: InheritedWidget, ValueNotifier
 
-## Description
+## Why it matters
+Provider is the long-standing, officially recommended way to share app state simply. It wraps InheritedWidget with creation, disposal and easy reading.
 
-Provider is a popular state management package in Flutter. It is commonly used with `ChangeNotifier` to expose shared state to widgets below it in the tree.
+## Setup
+```yaml
+dependencies:
+  provider: ^6.1.0
+```
 
-Typical provider flow:
-
-1. Create a model class such as a `ChangeNotifier`
-2. Put it above part of the widget tree with `ChangeNotifierProvider`
-3. Read or watch it from widgets using `context.watch`, `context.read`, or `Consumer`
-
----
-
-## Example
-
+## Provide a model
 ```dart
-class CounterModel extends ChangeNotifier {
-  int count = 0;
+void main() {
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => CartModel(),      // created lazily, disposed for you
+      child: const ShopApp(),
+    ),
+  );
+}
+```
+Several at once:
+```dart
+MultiProvider(
+  providers: [
+    Provider(create: (_) => ApiClient()),                          // plain object
+    ChangeNotifierProvider(create: (_) => CartModel()),
+    ProxyProvider<ApiClient, PostRepository>(update: (_, api, __) => PostRepository(api)),
+  ],
+  child: const ShopApp(),
+);
+```
 
-  void increment() {
-    count++;
-    notifyListeners();
+## Read it
+```dart
+class CartBadge extends StatelessWidget {
+  const CartBadge({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final count = context.select<CartModel, int>((c) => c.count); // rebuild only when count changes
+    return Badge(label: Text('$count'), child: const Icon(Icons.shopping_cart));
   }
 }
 
-ChangeNotifierProvider(
-  create: (_) => CounterModel(),
-  child: Builder(
-    builder: (context) {
-      final counter = context.watch<CounterModel>();
-      return Text('Count: ${counter.count}');
-    },
-  ),
-)
+class AddButton extends StatelessWidget {
+  const AddButton({super.key, required this.item});
+  final String item;
+  @override
+  Widget build(BuildContext context) => IconButton(
+        icon: const Icon(Icons.add),
+        onPressed: () => context.read<CartModel>().add(item), // no rebuild
+      );
+}
+```
+| Method | Rebuilds? | Use in |
+|---|---|---|
+| `context.watch<T>()` | yes, on any change | `build` |
+| `context.select<T, R>(fn)` | when `R` changes | `build` |
+| `context.read<T>()` | no | callbacks |
+| `Consumer<T>(builder: …)` | yes, only its builder | small parts of a big build |
+
+## Rules
+- Use `read` in callbacks, never `watch` (it throws outside build).
+- Provide **above** every widget that reads it – a pushed route can only see providers above `MaterialApp` or above that route.
+- `create` runs once; don't create models in `build`.
+
+## Common mistakes
+- **ProviderNotFoundException** – the provider is below the reader, or in another route.
+- **`context.watch` in `onPressed`** – use `read`.
+- **One giant model** – split by feature so fewer widgets rebuild.
+
+## Remember it
+> **"watch to show, read to do, select to save rebuilds."**
+
+## Mind map
+```text
+Provider
+├── Provide: Provider · ChangeNotifierProvider · MultiProvider · ProxyProvider
+├── Read: watch · read · select · Consumer
+├── Lifecycle: create (lazy) · dispose (automatic)
+├── Scope: must be above readers (and above MaterialApp for all routes)
+└── Built on: InheritedWidget + Listenable
 ```
 
----
+## Practice
+Provide a `ThemeModel extends ChangeNotifier` with `bool dark` and `toggle()`, and use it in `MaterialApp.themeMode`.
 
-## Key Points
+**Solution**
+```dart
+class ThemeModel extends ChangeNotifier {
+  bool dark = false;
+  void toggle() { dark = !dark; notifyListeners(); }
+}
 
-- Provider helps expose shared state to descendant widgets.
-- `notifyListeners()` tells listening widgets to rebuild.
-- `context.watch<T>()` rebuilds when the value changes.
-- `context.read<T>()` gets the value without listening for rebuilds.
+ChangeNotifierProvider(
+  create: (_) => ThemeModel(),
+  child: Builder(
+    builder: (context) => MaterialApp(
+      themeMode: context.watch<ThemeModel>().dark ? ThemeMode.dark : ThemeMode.light,
+      theme: ThemeData(), darkTheme: ThemeData.dark(),
+      home: const HomeScreen(),
+    ),
+  ),
+);
+```
 
----
+## Connects to
+- Next: [Riverpod](assets/riverpod_basics.md) → [BLoC and Cubit](assets/bloc_pattern.md)
+- Later: [Clean Architecture](assets/clean_architecture_basics.md), [Todo App project](assets/project_todo_app.md).
 
-## Quick Tips
-
-- Keep business logic in provider classes instead of UI widgets.
-- Use `read` for actions and `watch` for reactive UI.
-- Start simple before introducing larger state architectures.
-
----
-
-## Things to Avoid
-
-- Do not put large UI concerns inside the provider model.
-- Avoid calling `watch` where you only need a one-time action.
-- Do not forget `notifyListeners()` after changing observable state.
-
----
-
-## See Also
-
-- [`setState Basics`](assets/setstate_basics.md)
-- [`ValueNotifier and ValueListenableBuilder`](assets/valuelistenablebuilder.md)
-- [`BLoC Pattern`](assets/bloc_usage.md)
+## Reference
+- Flutter docs, *Simple app state management*: https://docs.flutter.dev/data-and-backend/state-mgmt/simple
+- Package: provider – https://pub.dev/packages/provider

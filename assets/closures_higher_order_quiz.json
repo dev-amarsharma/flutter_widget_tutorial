@@ -1,0 +1,68 @@
+[
+  {
+    "que": "`ElevatedButton(onPressed: save(), ...)` – the problem?",
+    "options": [
+      "None",
+      "save must be async",
+      "onPressed needs a String",
+      "save runs during build instead of on tap"
+    ],
+    "ans": "d",
+    "explain": "Pass the function (`save`) or a lambda (`() => save()`), not its result."
+  },
+  {
+    "que": "What is a higher-order function?",
+    "options": [
+      "A function that takes or returns a function",
+      "An async function",
+      "A recursive function",
+      "A function inside a class"
+    ],
+    "ans": "a",
+    "explain": "`map`, `where` and `fold` take functions as arguments."
+  },
+  {
+    "que": "`[1, 2, 3].map((n) => n * 2)` returns…",
+    "options": [
+      "a Map",
+      "List<int> [2, 4, 6]",
+      "a lazy Iterable",
+      "6"
+    ],
+    "ans": "c",
+    "explain": "map/where are lazy; add `.toList()` when you need a List."
+  },
+  {
+    "que": "A closure is a function that…",
+    "options": [
+      "captures variables from the scope where it was created",
+      "runs on another isolate",
+      "cannot return values",
+      "has no name"
+    ],
+    "ans": "a",
+    "explain": "makeAdder(2) returns a function that still remembers base = 2."
+  },
+  {
+    "que": "`[1, 2, 3].fold(0, (t, n) => t + n)` is…",
+    "options": [
+      "3",
+      "[1, 3, 6]",
+      "6",
+      "0"
+    ],
+    "ans": "c",
+    "explain": "fold combines all items into one value, starting from 0."
+  },
+  {
+    "que": "Dart uses lexical scoping, which means…",
+    "options": [
+      "a function sees variables from where it is written",
+      "all variables are global",
+      "scope is decided at runtime",
+      "closures can't see outer variables"
+    ],
+    "ans": "a",
+    "explain": "Scope is determined by code structure at compile time."
+  }
+]

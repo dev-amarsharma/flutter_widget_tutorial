@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Fastest way to see which widget overflows or misaligns:",
+    "options": [
+      "print statements",
+      "Restart the phone",
+      "Read the APK",
+      "DevTools Widget Inspector / layout explorer"
+    ],
+    "ans": "d",
+    "explain": "The inspector shows the tree, sizes and constraints."
+  },
+  {
+    "que": "Pause execution on a line and inspect variables:",
+    "options": [
+      "debugPrint",
+      "assert(false)",
+      "hot reload",
+      "A breakpoint in the IDE debugger"
+    ],
+    "ans": "d",
+    "explain": "Breakpoints let you step through code."
+  },
+  {
+    "que": "Why prefer debugPrint over print for long output?",
+    "options": [
+      "It is faster in release",
+      "It writes to a file",
+      "It throttles output so lines aren't dropped on Android",
+      "It is colourful"
+    ],
+    "ans": "c",
+    "explain": "Long logs can be truncated with print."
+  },
+  {
+    "que": "Measure real frame times reliably in…",
+    "options": [
+      "release mode only on web",
+      "profile mode on a real device",
+      "debug mode on an emulator",
+      "hot restart"
+    ],
+    "ans": "b",
+    "explain": "Debug mode adds overhead."
+  },
+  {
+    "que": "'A RenderFlex overflowed by 40 pixels' means…",
+    "options": [
+      "A Row/Column's children are bigger than the space given",
+      "A network error",
+      "A missing asset",
+      "Out of memory"
+    ],
+    "ans": "a",
+    "explain": "Fix with Expanded, Flexible, wrapping or scrolling."
+  },
+  {
+    "que": "Find a memory leak from a controller you forgot to dispose:",
+    "options": [
+      "Performance overlay",
+      "DevTools Memory tab",
+      "flutter clean",
+      "Lint rules only"
+    ],
+    "ans": "b",
+    "explain": "Watch objects that keep growing between snapshots."
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Briefly confirm 'Saved' with an Undo option:",
+    "options": [
+      "SnackBar with action",
+      "Tooltip",
+      "AlertDialog",
+      "Bottom sheet"
+    ],
+    "ans": "a",
+    "explain": "SnackBars are short, non-blocking feedback."
+  },
+  {
+    "que": "Show a SnackBar with…",
+    "options": [
+      "Scaffold.of(context).show",
+      "ScaffoldMessenger.of(context).showSnackBar",
+      "showSnackBar(context)",
+      "Navigator.push"
+    ],
+    "ans": "b",
+    "explain": "ScaffoldMessenger survives route changes."
+  },
+  {
+    "que": "showDialog<bool> returns null when…",
+    "options": [
+      "always",
+      "never",
+      "they pressed OK",
+      "the user tapped outside to dismiss"
+    ],
+    "ans": "d",
+    "explain": "Treat null as 'no decision'."
+  },
+  {
+    "que": "Force the user to choose in a dialog:",
+    "options": [
+      "barrierDismissible: false",
+      "barrierColor",
+      "modal: true",
+      "useSafeArea"
+    ],
+    "ans": "a",
+    "explain": "Tapping outside won't close it."
+  },
+  {
+    "que": "Tall bottom sheet with a text field needs…",
+    "options": [
+      "showDragHandle",
+      "enableDrag: false",
+      "isScrollControlled: true",
+      "isDismissible"
+    ],
+    "ans": "c",
+    "explain": "Lets the sheet use more height and move with the keyboard."
+  },
+  {
+    "que": "Inside a dialog builder, which context pops it?",
+    "options": [
+      "the builder's own context",
+      "the page's outer context",
+      "none",
+      "a global key"
+    ],
+    "ans": "a",
+    "explain": "Use the context the builder gives you."
+  }
+]

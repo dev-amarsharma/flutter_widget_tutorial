@@ -1,0 +1,68 @@
+[
+  {
+    "que": "Random die value from 1 to 6:",
+    "options": [
+      "Random().nextInt(6) + 1",
+      "Random(6)",
+      "Random().nextInt(6)",
+      "Random().nextInt(7)"
+    ],
+    "ans": "a",
+    "explain": "nextInt(6) returns 0..5."
+  },
+  {
+    "que": "Screen doesn't update after rolling. Likely cause:",
+    "options": [
+      "Too many dice",
+      "Wrong image",
+      "Missing const",
+      "Values changed outside setState"
+    ],
+    "ans": "d",
+    "explain": "setState schedules a rebuild."
+  },
+  {
+    "que": "'Unable to load asset' usually means…",
+    "options": [
+      "The image is not listed under flutter: assets: in pubspec.yaml",
+      "Network down",
+      "Too big",
+      "Wrong Dart version"
+    ],
+    "ans": "a",
+    "explain": "Register asset folders in pubspec."
+  },
+  {
+    "que": "Two dice sharing the width equally:",
+    "options": [
+      "Column",
+      "Stack",
+      "Wrap with spacing",
+      "Row with two Expanded children"
+    ],
+    "ans": "d",
+    "explain": "Expanded splits free space."
+  },
+  {
+    "que": "Make the die image itself tappable:",
+    "options": [
+      "Use Text",
+      "Use a Form",
+      "Wrap it in GestureDetector or InkWell",
+      "Set image.onTap"
+    ],
+    "ans": "c",
+    "explain": "Image has no tap callback."
+  },
+  {
+    "que": "The dice values belong in…",
+    "options": [
+      "fields of a State object",
+      "a StatelessWidget",
+      "pubspec.yaml",
+      "global constants"
+    ],
+    "ans": "a",
+    "explain": "Values that change over time are state."
+  }
+]

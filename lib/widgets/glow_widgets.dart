@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../theme/glow_theme.dart';
 
-/// Full-screen night-forest backdrop: deep gradient, a soft glow at the top
+/// Full-screen violet-nebula backdrop: deep gradient, a soft glow at the top
 /// tinted by [accent], and a faint hex pattern at the bottom.
 class GlowBackground extends StatelessWidget {
   final Widget child;
@@ -24,7 +24,7 @@ class GlowBackground extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF0D3A2E), GlowColors.forest, GlowColors.deepNight],
+          colors: [Color(0xFF2A1650), GlowColors.forest, GlowColors.deepNight],
           stops: [0, 0.45, 1],
         ),
       ),
