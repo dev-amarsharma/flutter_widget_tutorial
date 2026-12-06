@@ -62,6 +62,9 @@ void main() {
       expect(find.text('PRO DAY PASS'), findsOneWidget);
       expect(find.textContaining('Everything unlocked until'), findsOneWidget);
       expect(find.text('Go Pro'), findsNothing);
+      // Clear the pass inside the test so its expiry timer is cancelled
+      // before flutter_test checks for pending timers.
+      purchaseService.debugSetPassUntil(null);
       await tester.pumpWidget(const SizedBox());
     }),
   );

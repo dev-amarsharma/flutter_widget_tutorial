@@ -131,6 +131,9 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.textContaining('day pass is active until'), findsOneWidget);
       expect(find.text("You're Pro"), findsNothing);
+      // Clear the pass inside the test so its expiry timer is cancelled
+      // before flutter_test checks for pending timers.
+      purchaseService.debugSetPassUntil(null);
     }),
   );
 
