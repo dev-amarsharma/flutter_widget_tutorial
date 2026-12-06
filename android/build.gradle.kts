@@ -12,15 +12,17 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+// Older plugins (e.g. share_plus 7.x) hard-code compileSdk 33 in their own
+// build files, which runs after plugins.withId; force it once they're evaluated.
 subprojects {
-    project.evaluationDependsOn(":app")
+    val forceCompileSdk: Project.() -> Unit = {
+        extensions.findByType(com.android.build.gradle.LibraryExtension::class.java)
+            ?.compileSdk = 36
+    }
+    if (state.executed) forceCompileSdk() else afterEvaluate { forceCompileSdk() }
 }
 subprojects {
-    plugins.withId("com.android.library") {
-        extensions.configure<com.android.build.gradle.LibraryExtension> {
-            compileSdk = 36
-        }
-    }
+    project.evaluationDependsOn(":app")
 }
 
 tasks.register<Delete>("clean") {

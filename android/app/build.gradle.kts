@@ -31,7 +31,7 @@ android {
     // Pinned: url_launcher / in_app_purchase / google_mobile_ads pull in
     // AndroidX libraries that require API 36.
     compileSdk = 36
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
