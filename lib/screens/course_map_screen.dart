@@ -2181,9 +2181,13 @@ class _BridgeTag extends StatelessWidget {
               color: color,
             ),
             const SizedBox(width: 4),
-            Text(
-              data.titleOf(otherTopic),
-              style: GlowText.body(size: 11.5, color: color),
+            Flexible(
+              child: Text(
+                data.titleOf(otherTopic),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GlowText.body(size: 11.5, color: color),
+              ),
             ),
           ],
         ),

@@ -71,7 +71,7 @@ void main() {
 
     test('lessons can be found by asset path', () {
       expect(
-        premiumAccess.isTopicLocked(assetPath: 'assets/clean_architecture.md'),
+        premiumAccess.isTopicLocked(assetPath: 'assets/dijkstra.md'),
         isTrue,
       );
     });
@@ -103,10 +103,10 @@ void main() {
     });
 
     test('counts Pro content for the paywall copy', () {
-      expect(premiumAccess.proTrackCount, 6);
-      expect(premiumAccess.totalTrackCount, 10);
-      // 69 lessons in Pro tracks minus one free preview per track.
-      expect(premiumAccess.proLessonCount, 63);
+      expect(premiumAccess.proTrackCount, 9);
+      expect(premiumAccess.totalTrackCount, 13);
+      // 68 lessons in Pro tracks minus one free preview per track.
+      expect(premiumAccess.proLessonCount, 59);
     });
   });
 
