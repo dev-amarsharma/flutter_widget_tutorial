@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Auxiliary space means...",
+    "options": [
+      "Input size only",
+      "Extra memory used beyond the input",
+      "Disk space",
+      "CPU cache size"
+    ],
+    "ans": "b",
+    "explain": "It counts memory the algorithm allocates in addition to the input."
+  },
+  {
+    "que": "Space complexity of reversing an array in place with two indices?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(1)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "Only a few variables are used."
+  },
+  {
+    "que": "A recursive function with recursion depth n uses how much stack space?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "Each active call holds a stack frame."
+  },
+  {
+    "que": "Recursive binary search uses...",
+    "options": [
+      "O(1) stack",
+      "O(log n) stack",
+      "O(n) stack",
+      "O(n log n) stack"
+    ],
+    "ans": "b",
+    "explain": "Depth equals the number of halvings, log n."
+  },
+  {
+    "que": "What error does Java throw when recursion is too deep?",
+    "options": [
+      "OutOfMemoryError only",
+      "StackOverflowError",
+      "IllegalStateException",
+      "ArithmeticException"
+    ],
+    "ans": "b",
+    "explain": "The thread's call stack runs out."
+  },
+  {
+    "que": "Using a HashSet to detect duplicates trades...",
+    "options": [
+      "time for space: O(n) time, O(n) space",
+      "space for time: O(n²) time, O(1) space",
+      "nothing",
+      "O(1) time and space"
+    ],
+    "ans": "a",
+    "explain": "Extra memory buys linear time."
+  },
+  {
+    "que": "An n × n boolean matrix uses...",
+    "options": [
+      "O(n)",
+      "O(n²)",
+      "O(log n)",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "n·n cells."
+  },
+  {
+    "que": "Why are `List<Integer>` elements costlier than `int[]` elements?",
+    "options": [
+      "They are slower to sort",
+      "Each Integer is a separate object with header overhead",
+      "They are stored on disk",
+      "They cannot be null"
+    ],
+    "ans": "b",
+    "explain": "Boxed objects carry headers and a reference each."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Floyd's cycle detection uses...",
+    "options": [
+      "A hash set",
+      "Two pointers moving at different speeds",
+      "Sorting",
+      "Recursion only"
+    ],
+    "ans": "b",
+    "explain": "Slow moves 1 step, fast moves 2."
+  },
+  {
+    "que": "Space used by iterative list reversal?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "a",
+    "explain": "Only three references."
+  },
+  {
+    "que": "To find the n-th node from the end in one pass you...",
+    "options": [
+      "Count, then walk again",
+      "Move fast n steps ahead, then move both",
+      "Reverse the list",
+      "Use a stack"
+    ],
+    "ans": "b",
+    "explain": "The gap of n makes slow stop at the right node."
+  },
+  {
+    "que": "After fast and slow meet in a cycle, how do you find the cycle start?",
+    "options": [
+      "Return the meeting point",
+      "Move one pointer to the head and advance both one step at a time",
+      "Count the cycle length only",
+      "Reverse the list"
+    ],
+    "ans": "b",
+    "explain": "They meet again at the start of the loop."
+  },
+  {
+    "que": "A dummy head is most useful for...",
+    "options": [
+      "Detecting cycles",
+      "Building a result list without special-casing the first node",
+      "Finding the middle",
+      "Hashing"
+    ],
+    "ans": "b",
+    "explain": "tail.next = ... works from the start."
+  },
+  {
+    "que": "The middle of a list is found when fast reaches the end and slow has moved...",
+    "options": [
+      "n steps",
+      "n/2 steps",
+      "log n steps",
+      "2n steps"
+    ],
+    "ans": "b",
+    "explain": "Fast moves twice as fast."
+  },
+  {
+    "que": "Checking a palindrome list in O(1) space requires...",
+    "options": [
+      "Copying to an array",
+      "Reversing the second half",
+      "A stack",
+      "Sorting"
+    ],
+    "ans": "b",
+    "explain": "Compare the first half with the reversed second half."
+  },
+  {
+    "que": "Merging two sorted lists of sizes m and n costs...",
+    "options": [
+      "O(m·n)",
+      "O(m + n)",
+      "O(log(m + n))",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "Each node is linked once."
+  }
+]

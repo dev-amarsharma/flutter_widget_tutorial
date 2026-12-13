@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In a right-threaded tree, a null right link is replaced by...",
+    "options": [
+      "The parent",
+      "The in-order successor",
+      "The root",
+      "The left child"
+    ],
+    "ans": "b",
+    "explain": "That lets in-order traversal continue without a stack."
+  },
+  {
+    "que": "Why does a threaded node need a boolean flag?",
+    "options": [
+      "For sorting",
+      "To tell a real child from a thread",
+      "To mark deleted nodes",
+      "For balancing"
+    ],
+    "ans": "b",
+    "explain": "Both look like references."
+  },
+  {
+    "que": "Space complexity of Morris in-order traversal?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(h)",
+      "O(n)"
+    ],
+    "ans": "a",
+    "explain": "Temporary threads replace the stack."
+  },
+  {
+    "que": "In an expression tree, leaves contain...",
+    "options": [
+      "Operators",
+      "Operands",
+      "Parentheses",
+      "Nothing"
+    ],
+    "ans": "b",
+    "explain": "Operators are internal nodes."
+  },
+  {
+    "que": "Post-order traversal of an expression tree yields...",
+    "options": [
+      "Infix",
+      "Prefix",
+      "Postfix",
+      "Sorted output"
+    ],
+    "ans": "c",
+    "explain": "Operands before their operator."
+  },
+  {
+    "que": "Building an expression tree from postfix, an operator pops...",
+    "options": [
+      "One node",
+      "Two nodes: right first, then left",
+      "Two nodes: left first",
+      "All nodes"
+    ],
+    "ans": "b",
+    "explain": "The top of the stack is the right operand."
+  },
+  {
+    "que": "Evaluate `3 4 + 2 5 - *`.",
+    "options": [
+      "21",
+      "-21",
+      "9",
+      "-9"
+    ],
+    "ans": "b",
+    "explain": "(3 + 4) × (2 − 5) = 7 × −3 = −21."
+  },
+  {
+    "que": "How many null links does a binary tree with n nodes waste?",
+    "options": [
+      "n − 1",
+      "n",
+      "n + 1",
+      "2n"
+    ],
+    "ans": "c",
+    "explain": "Threads reuse these n + 1 links."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Dijkstra's algorithm requires edge weights to be...",
+    "options": [
+      "Positive integers only",
+      "Non-negative",
+      "Negative",
+      "Equal"
+    ],
+    "ans": "b",
+    "explain": "A settled vertex must never get cheaper later."
+  },
+  {
+    "que": "Complexity with a binary heap?",
+    "options": [
+      "O(V²)",
+      "O((V + E) log V)",
+      "O(VE)",
+      "O(V³)"
+    ],
+    "ans": "b",
+    "explain": "Each relaxation may push into the heap."
+  },
+  {
+    "que": "Which vertex does Dijkstra settle next?",
+    "options": [
+      "The one with most edges",
+      "The unsettled vertex with the smallest tentative distance",
+      "A random vertex",
+      "The last relaxed vertex"
+    ],
+    "ans": "b",
+    "explain": "That greedy choice is safe with non-negative weights."
+  },
+  {
+    "que": "Java's PriorityQueue lacks decrease-key, so Dijkstra implementations...",
+    "options": [
+      "Cannot be written",
+      "Insert duplicates and skip stale entries",
+      "Use a TreeSet only",
+      "Sort the queue each time"
+    ],
+    "ans": "b",
+    "explain": "Lazy deletion."
+  },
+  {
+    "que": "With edges A→B 4, A→C 1, C→B 2, B→D 1, the distance A→D is...",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "3"
+    ],
+    "ans": "b",
+    "explain": "A→C→B→D = 1 + 2 + 1."
+  },
+  {
+    "que": "What fails when Dijkstra meets negative edges?",
+    "options": [
+      "Nothing",
+      "Settled vertices may have wrong distances",
+      "It loops forever",
+      "It throws an exception"
+    ],
+    "ans": "b",
+    "explain": "A cheaper path via a negative edge is found too late."
+  },
+  {
+    "que": "A* search adds what to Dijkstra?",
+    "options": [
+      "Negative weights",
+      "A heuristic estimate to the goal",
+      "All-pairs output",
+      "Union-find"
+    ],
+    "ans": "b",
+    "explain": "It prioritises promising vertices."
+  },
+  {
+    "que": "Why use long distances?",
+    "options": [
+      "Faster",
+      "Avoid overflow when adding weights to large values",
+      "Required by PriorityQueue",
+      "To store vertices"
+    ],
+    "ans": "b",
+    "explain": "Integer.MAX_VALUE + w overflows."
+  }
+]

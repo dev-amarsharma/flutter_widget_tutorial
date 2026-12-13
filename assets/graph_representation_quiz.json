@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Space used by an adjacency matrix?",
+    "options": [
+      "O(V)",
+      "O(E)",
+      "O(V + E)",
+      "O(V²)"
+    ],
+    "ans": "d",
+    "explain": "A V × V table."
+  },
+  {
+    "que": "Space used by adjacency lists?",
+    "options": [
+      "O(V²)",
+      "O(V + E)",
+      "O(E²)",
+      "O(V log V)"
+    ],
+    "ans": "b",
+    "explain": "One list entry per edge end plus one list per vertex."
+  },
+  {
+    "que": "Checking whether edge (u, v) exists is O(1) with...",
+    "options": [
+      "Adjacency list",
+      "Adjacency matrix",
+      "Edge list",
+      "None"
+    ],
+    "ans": "b",
+    "explain": "Direct index adj[u][v]."
+  },
+  {
+    "que": "Which representation suits sparse graphs best?",
+    "options": [
+      "Matrix",
+      "Adjacency list",
+      "Incidence matrix",
+      "None"
+    ],
+    "ans": "b",
+    "explain": "Space and iteration scale with E."
+  },
+  {
+    "que": "For an undirected graph the adjacency matrix is...",
+    "options": [
+      "Diagonal",
+      "Symmetric",
+      "Triangular",
+      "Sparse always"
+    ],
+    "ans": "b",
+    "explain": "adj[u][v] == adj[v][u]."
+  },
+  {
+    "que": "Kruskal's algorithm naturally uses...",
+    "options": [
+      "Adjacency matrix",
+      "Edge list",
+      "Adjacency list only",
+      "Parent array"
+    ],
+    "ans": "b",
+    "explain": "It sorts all edges by weight."
+  },
+  {
+    "que": "Iterating the neighbours of u with a matrix costs...",
+    "options": [
+      "O(deg u)",
+      "O(V)",
+      "O(E)",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "Scan the whole row."
+  },
+  {
+    "que": "In an undirected adjacency list, edge {u, v} is stored...",
+    "options": [
+      "Once in u's list",
+      "In both u's and v's lists",
+      "In a separate edge list",
+      "Nowhere"
+    ],
+    "ans": "b",
+    "explain": "Each endpoint lists the other."
+  }
+]

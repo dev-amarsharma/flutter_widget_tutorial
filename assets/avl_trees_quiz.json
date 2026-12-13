@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In an AVL tree, the balance factor of every node is...",
+    "options": [
+      "0 only",
+      "−1, 0 or +1",
+      "Any value",
+      "Between −2 and 2"
+    ],
+    "ans": "b",
+    "explain": "Heights of subtrees differ by at most one."
+  },
+  {
+    "que": "Inserting 10, 20, 30 into an empty AVL tree triggers...",
+    "options": [
+      "A right rotation",
+      "A left rotation",
+      "A left-right rotation",
+      "No rotation"
+    ],
+    "ans": "b",
+    "explain": "Right-Right case at 10."
+  },
+  {
+    "que": "The Left-Right case is fixed by...",
+    "options": [
+      "One right rotation",
+      "Left rotation on the left child, then right rotation on the node",
+      "Two left rotations",
+      "Recolouring"
+    ],
+    "ans": "b",
+    "explain": "First straighten the zig-zag, then rotate."
+  },
+  {
+    "que": "Height of an AVL tree with n nodes is at most about...",
+    "options": [
+      "n",
+      "√n",
+      "1.44 log₂ n",
+      "2n"
+    ],
+    "ans": "c",
+    "explain": "Hence guaranteed O(log n) operations."
+  },
+  {
+    "que": "Search in an AVL tree costs...",
+    "options": [
+      "O(1)",
+      "O(log n) worst case",
+      "O(n) worst case",
+      "O(n log n)"
+    ],
+    "ans": "b",
+    "explain": "The tree is always balanced."
+  },
+  {
+    "que": "After a right rotation at y (x = y.left), which height should be updated first?",
+    "options": [
+      "x",
+      "y",
+      "Either",
+      "Neither"
+    ],
+    "ans": "b",
+    "explain": "y is now x's child, so its height feeds x's."
+  },
+  {
+    "que": "Compared with red-black trees, AVL trees are...",
+    "options": [
+      "Less balanced",
+      "More strictly balanced",
+      "Not BSTs",
+      "Unordered"
+    ],
+    "ans": "b",
+    "explain": "Faster lookups, more rotations on updates."
+  },
+  {
+    "que": "Inserting 30, 20, 25 results in root...",
+    "options": [
+      "20",
+      "25",
+      "30",
+      "None"
+    ],
+    "ans": "b",
+    "explain": "Left-Right case: double rotation brings 25 up."
+  }
+]

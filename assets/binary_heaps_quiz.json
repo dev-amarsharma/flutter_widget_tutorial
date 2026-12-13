@@ -1,0 +1,101 @@
+[
+  {
+    "que": "In a 0-based array heap, the parent of index i is...",
+    "options": [
+      "i / 2",
+      "(i − 1) / 2",
+      "2i + 1",
+      "i − 1"
+    ],
+    "ans": "b",
+    "explain": "Children are 2i + 1 and 2i + 2."
+  },
+  {
+    "que": "Where is the minimum element of a min-heap?",
+    "options": [
+      "Last index",
+      "Index 0 (the root)",
+      "Any leaf",
+      "Middle of the array"
+    ],
+    "ans": "b",
+    "explain": "Heap order puts the smallest at the root."
+  },
+  {
+    "que": "Insert into a heap places the new element...",
+    "options": [
+      "At the root and sifts down",
+      "At the end and sifts up",
+      "In sorted position",
+      "Anywhere"
+    ],
+    "ans": "b",
+    "explain": "Keeps the complete shape, then restores order."
+  },
+  {
+    "que": "Building a heap from n elements with heapify costs...",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "ans": "b",
+    "explain": "Most nodes are near the bottom and sift only a little."
+  },
+  {
+    "que": "After poll(), which element moves to the root before sifting down?",
+    "options": [
+      "The smallest child",
+      "The last element",
+      "A random leaf",
+      "The second element"
+    ],
+    "ans": "b",
+    "explain": "This keeps the tree complete."
+  },
+  {
+    "que": "Searching for an arbitrary key in a heap costs...",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "ans": "c",
+    "explain": "Heaps are only partially ordered."
+  },
+  {
+    "que": "Is [10, 20, 15, 12, 25] a valid min-heap?",
+    "options": [
+      "Yes",
+      "No, 12 is a child of 20",
+      "No, 15 < 20",
+      "Yes, it is sorted"
+    ],
+    "ans": "b",
+    "explain": "Index 3 (12) is a child of index 1 (20)."
+  },
+  {
+    "que": "In a max-heap, the minimum element is...",
+    "options": [
+      "At the root",
+      "In one of the leaves",
+      "At index 1",
+      "Not present"
+    ],
+    "ans": "b",
+    "explain": "Any internal node has a smaller child."
+  },
+  {
+    "que": "Height of a heap with n elements?",
+    "options": [
+      "n",
+      "⌊log₂ n⌋",
+      "√n",
+      "n/2"
+    ],
+    "ans": "b",
+    "explain": "It is a complete binary tree."
+  }
+]

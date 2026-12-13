@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Time complexity of next-greater-element with a monotonic stack?",
+    "options": [
+      "O(n²)",
+      "O(n log n)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "ans": "c",
+    "explain": "Each index is pushed and popped at most once."
+  },
+  {
+    "que": "For next GREATER element, the stack holds values in...",
+    "options": [
+      "Increasing order",
+      "Decreasing order",
+      "Random order",
+      "Sorted by index only"
+    ],
+    "ans": "b",
+    "explain": "A larger value pops all smaller ones it answers."
+  },
+  {
+    "que": "Stock span for prices {100, 80, 60, 70} on the last day?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "ans": "b",
+    "explain": "70 ≥ 60, but 80 > 70, so span = 2."
+  },
+  {
+    "que": "Largest rectangle in histogram {2, 1, 5, 6, 2, 3}?",
+    "options": [
+      "6",
+      "10",
+      "12",
+      "8"
+    ],
+    "ans": "b",
+    "explain": "Height 5 over width 2."
+  },
+  {
+    "que": "Why push indices rather than values?",
+    "options": [
+      "Indices are smaller",
+      "To compute distances and widths",
+      "Java cannot store ints",
+      "Faster comparison"
+    ],
+    "ans": "b",
+    "explain": "Positions are needed for spans and widths."
+  },
+  {
+    "que": "In the histogram algorithm, what does processing i = n with height 0 do?",
+    "options": [
+      "Nothing",
+      "Flushes the remaining bars from the stack",
+      "Causes an exception",
+      "Sorts the bars"
+    ],
+    "ans": "b",
+    "explain": "A sentinel forces every remaining bar to be evaluated."
+  },
+  {
+    "que": "Brute-force histogram rectangle costs...",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(2ⁿ)"
+    ],
+    "ans": "c",
+    "explain": "Expand around every bar."
+  },
+  {
+    "que": "Daily temperatures {73, 74, 75, 71} gives...",
+    "options": [
+      "{1, 1, 0, 0}",
+      "{1, 1, 1, 0}",
+      "{3, 2, 1, 0}",
+      "{0, 0, 0, 0}"
+    ],
+    "ans": "a",
+    "explain": "73→74 (1 day), 74→75 (1 day), none warmer after 75 or 71."
+  }
+]

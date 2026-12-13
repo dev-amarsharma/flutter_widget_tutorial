@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Maximum number of nodes in a binary tree of height h (edges)?",
+    "options": [
+      "2^h",
+      "2^(h+1) − 1",
+      "h²",
+      "2h + 1"
+    ],
+    "ans": "b",
+    "explain": "A perfect tree: 1 + 2 + 4 + ... + 2^h."
+  },
+  {
+    "que": "In array form, the left child of index i is at...",
+    "options": [
+      "2i",
+      "2i + 1",
+      "i + 1",
+      "(i − 1) / 2"
+    ],
+    "ans": "b",
+    "explain": "With 0-based indexing: left = 2i + 1, right = 2i + 2."
+  },
+  {
+    "que": "A complete binary tree is...",
+    "options": [
+      "Every node has 0 or 2 children",
+      "All levels full except maybe the last, filled left to right",
+      "All leaves at different levels",
+      "A skewed tree"
+    ],
+    "ans": "b",
+    "explain": "That is why it maps neatly to an array."
+  },
+  {
+    "que": "How many null links does a binary tree with n nodes have?",
+    "options": [
+      "n",
+      "n − 1",
+      "n + 1",
+      "2n"
+    ],
+    "ans": "c",
+    "explain": "2n link slots minus n − 1 edges."
+  },
+  {
+    "que": "Minimum height of a binary tree with n nodes?",
+    "options": [
+      "n − 1",
+      "⌊log₂ n⌋",
+      "√n",
+      "n/2"
+    ],
+    "ans": "b",
+    "explain": "Achieved by a complete tree."
+  },
+  {
+    "que": "Time to compute the size of a binary tree recursively?",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "Every node is visited once."
+  },
+  {
+    "que": "In a full binary tree with i internal nodes, leaves =",
+    "options": [
+      "i",
+      "i + 1",
+      "2i",
+      "i − 1"
+    ],
+    "ans": "b",
+    "explain": "Each internal node adds one extra leaf."
+  },
+  {
+    "que": "Which structure uses a complete binary tree stored in an array?",
+    "options": [
+      "BST",
+      "Binary heap",
+      "Trie",
+      "Skip list"
+    ],
+    "ans": "b",
+    "explain": "Heaps rely on the array layout."
+  }
+]

@@ -1,572 +1,457 @@
 {
   "version": 1,
-  "title": "Android with Kotlin",
+  "title": "Data Structures & Algorithms",
   "subtitle": "One map for the whole course: what to learn, in which order, and how it connects.",
   "stages": [
     {
       "id": "s1",
-      "title": "Speak Kotlin",
+      "title": "Think like an analyst",
       "trackIds": [
-        "kotlin_foundations"
+        "foundations"
       ],
-      "goal": "Read and write idiomatic Kotlin: types, null safety, functions, collections, classes and coroutines.",
-      "milestone": "You can model a small app's data and logic in pure Kotlin."
+      "goal": "Measure algorithms with Big-O and solve recurrences.",
+      "milestone": "You can state the time and space cost of any loop or recursive function."
     },
     {
       "id": "s2",
-      "title": "Draw screens",
+      "title": "Think recursively",
       "trackIds": [
-        "compose_basics"
+        "recursion"
       ],
-      "goal": "Build static UIs with composables, modifiers, layouts, lists and Material 3.",
-      "milestone": "You can rebuild any simple screen from a design."
+      "goal": "Break problems into smaller copies and search with backtracking.",
+      "milestone": "You can write recursive and backtracking solutions without fear."
     },
     {
       "id": "s3",
-      "title": "Make it alive",
+      "title": "Line things up",
       "trackIds": [
-        "state_and_navigation",
-        "android_core"
+        "linear_structures",
+        "stacks_queues"
       ],
-      "goal": "Add state, ViewModels, side effects and navigation; understand the Android platform around your UI.",
-      "milestone": "A multi-screen app that survives rotation."
+      "goal": "Arrays, linked lists, stacks and queues from scratch in Java.",
+      "milestone": "You can implement and pick the right linear structure."
     },
     {
       "id": "s4",
-      "title": "Connect to data",
+      "title": "Branch out",
       "trackIds": [
-        "data_and_network"
+        "trees",
+        "heaps_sets"
       ],
-      "goal": "Coroutines + Flow in depth, Retrofit, serialization, Room, DataStore, paging and offline-first.",
-      "milestone": "An app that loads, caches and syncs real data."
+      "goal": "Hierarchies: binary trees, BSTs, AVL, heaps and union-find.",
+      "milestone": "You can solve tree problems recursively and keep trees balanced."
     },
     {
       "id": "s5",
-      "title": "Build it right",
+      "title": "Order & find",
       "trackIds": [
-        "architecture",
-        "testing"
+        "sorting",
+        "searching",
+        "hashing"
       ],
-      "goal": "Structure apps with MVVM / clean layers and Hilt, then prove they work with tests.",
-      "milestone": "A modular, tested codebase."
+      "goal": "Sort, search, select and hash with the right complexity.",
+      "milestone": "You know which sort or lookup to use and why."
     },
     {
       "id": "s6",
-      "title": "Polish & ship",
+      "title": "Connect & match",
       "trackIds": [
-        "advanced_compose",
-        "performance_and_release"
+        "graphs",
+        "strings"
       ],
-      "goal": "Animations, custom drawing and performance; then release, monitor and analyse.",
-      "milestone": "A fast, delightful app on the Play Store."
+      "goal": "Graph traversals, shortest paths, spanning trees and string matching.",
+      "milestone": "You can model a problem as a graph or a string search."
     },
     {
       "id": "s7",
-      "title": "Boss levels",
+      "title": "Design like a pro",
       "trackIds": [
-        "projects"
+        "design_techniques",
+        "advanced_topics"
       ],
-      "goal": "Combine everything in complete projects, from a todo list to a social app.",
-      "milestone": "A portfolio of real apps."
+      "goal": "Greedy, divide & conquer, DP, complexity classes and interview patterns.",
+      "milestone": "You can recognise the technique a new problem needs."
     }
   ],
   "tracks": {
-    "kotlin_foundations": {
-      "label": "Kotlin",
-      "hook": "Values → Decisions → Nulls → Functions → Collections → Objects → Async",
+    "foundations": {
+      "label": "Analysis",
+      "hook": "Data → Algorithm → Growth → Big-O → Recurrences",
+      "modules": [
+        {
+          "title": "What is DSA",
+          "summary": "Name the building blocks.",
+          "topicIds": [
+            "dsa_intro",
+            "algorithms_intro"
+          ]
+        },
+        {
+          "title": "Measuring cost",
+          "summary": "Count steps, not seconds.",
+          "topicIds": [
+            "running_time_analysis",
+            "asymptotic_notation",
+            "analyzing_loops",
+            "space_complexity"
+          ]
+        },
+        {
+          "title": "Recurrences",
+          "summary": "Solve the cost of self-similar code.",
+          "topicIds": [
+            "master_theorem",
+            "amortized_analysis"
+          ]
+        }
+      ]
+    },
+    "recursion": {
+      "label": "Recursion",
+      "hook": "Base case → Recursive step → Call stack → Try & undo",
+      "modules": [
+        {
+          "title": "Recursion",
+          "summary": "Solve a problem with a smaller copy of itself.",
+          "topicIds": [
+            "recursion_basics",
+            "recursion_vs_iteration",
+            "recursion_problems"
+          ]
+        },
+        {
+          "title": "Backtracking",
+          "summary": "Explore choices, undo the bad ones.",
+          "topicIds": [
+            "backtracking",
+            "backtracking_problems"
+          ]
+        }
+      ]
+    },
+    "linear_structures": {
+      "label": "Lists",
+      "hook": "Array → Dynamic array → Nodes → Two links → Circle → Tricks",
+      "modules": [
+        {
+          "title": "Arrays",
+          "summary": "Index anything in O(1).",
+          "topicIds": [
+            "arrays_basics"
+          ]
+        },
+        {
+          "title": "Linked lists",
+          "summary": "Nodes that point to the next node.",
+          "topicIds": [
+            "singly_linked_list",
+            "doubly_linked_list",
+            "circular_linked_list",
+            "advanced_linked_lists"
+          ]
+        },
+        {
+          "title": "Problems",
+          "summary": "Pointer tricks interviewers love.",
+          "topicIds": [
+            "linked_list_problems"
+          ]
+        }
+      ]
+    },
+    "stacks_queues": {
+      "label": "Stacks & Queues",
+      "hook": "LIFO → Implement → Expressions → FIFO → Circular → Deque",
+      "modules": [
+        {
+          "title": "Stacks",
+          "summary": "Last in, first out.",
+          "topicIds": [
+            "stack_basics",
+            "stack_implementation",
+            "stack_problems",
+            "monotonic_stack"
+          ]
+        },
+        {
+          "title": "Queues",
+          "summary": "First in, first out.",
+          "topicIds": [
+            "queue_basics",
+            "queue_implementation",
+            "deque_problems"
+          ]
+        }
+      ]
+    },
+    "trees": {
+      "label": "Trees",
+      "hook": "Nodes → Binary → Traverse → Search tree → Balance",
+      "modules": [
+        {
+          "title": "Tree basics",
+          "summary": "Vocabulary and binary trees.",
+          "topicIds": [
+            "tree_basics",
+            "binary_trees",
+            "tree_traversals",
+            "binary_tree_problems"
+          ]
+        },
+        {
+          "title": "More trees",
+          "summary": "Many children and special trees.",
+          "topicIds": [
+            "generic_trees",
+            "threaded_expression_trees"
+          ]
+        },
+        {
+          "title": "Search trees",
+          "summary": "Ordered trees for fast lookup.",
+          "topicIds": [
+            "binary_search_trees",
+            "bst_problems",
+            "avl_trees",
+            "other_balanced_trees"
+          ]
+        }
+      ]
+    },
+    "heaps_sets": {
+      "label": "Heaps & Sets",
+      "hook": "Priority → Heap shape → Sift → Union → Find",
+      "modules": [
+        {
+          "title": "Priority queues",
+          "summary": "Always serve the most important item.",
+          "topicIds": [
+            "priority_queues",
+            "binary_heaps",
+            "heap_problems"
+          ]
+        },
+        {
+          "title": "Disjoint sets",
+          "summary": "Group items and ask 'same group?'.",
+          "topicIds": [
+            "disjoint_sets",
+            "union_find_optimizations"
+          ]
+        }
+      ]
+    },
+    "graphs": {
+      "label": "Graphs",
+      "hook": "Vertices → Store → BFS / DFS → Order → Shortest → Spanning",
+      "modules": [
+        {
+          "title": "Graph basics",
+          "summary": "Vertices, edges and how to store them.",
+          "topicIds": [
+            "graph_basics",
+            "graph_representation"
+          ]
+        },
+        {
+          "title": "Traversals",
+          "summary": "Visit every vertex once.",
+          "topicIds": [
+            "bfs",
+            "dfs",
+            "topological_sort"
+          ]
+        },
+        {
+          "title": "Optimisation",
+          "summary": "Cheapest paths and trees.",
+          "topicIds": [
+            "shortest_path_unweighted",
+            "dijkstra",
+            "bellman_ford",
+            "minimum_spanning_tree",
+            "graph_problems"
+          ]
+        }
+      ]
+    },
+    "sorting": {
+      "label": "Sorting",
+      "hook": "Classify → Simple O(n²) → Divide O(n log n) → Linear O(n)",
       "modules": [
         {
           "title": "Basics",
-          "summary": "Declare values and know their types.",
+          "summary": "Why and how we classify sorts.",
           "topicIds": [
-            "kotlin_variables",
-            "val_vs_var",
-            "type_inference",
-            "primitive_types",
-            "strings_templates",
-            "operators_kotlin",
-            "type_casting"
+            "sorting_intro"
           ]
         },
         {
-          "title": "Control flow",
-          "summary": "Decide and repeat with expressions.",
+          "title": "Simple sorts",
+          "summary": "Easy, in-place, O(n²).",
           "topicIds": [
-            "if_when",
-            "loops_kotlin",
-            "ranges"
+            "bubble_sort",
+            "selection_sort",
+            "insertion_sort",
+            "shell_sort"
           ]
         },
         {
-          "title": "Null safety",
-          "summary": "Make missing values explicit and safe.",
+          "title": "Fast sorts",
+          "summary": "O(n log n) comparison sorts.",
           "topicIds": [
-            "null_safety",
-            "lateinit_lazy"
+            "merge_sort",
+            "quick_sort",
+            "heap_sort"
           ]
         },
         {
-          "title": "Functions",
-          "summary": "Name behaviour, pass it around, extend types.",
+          "title": "Beyond comparisons",
+          "summary": "Linear sorts, comparison and practice.",
           "topicIds": [
-            "functions_kotlin",
-            "default_named_args",
-            "lambdas",
-            "higher_order_functions",
-            "extensions",
-            "scope_functions",
-            "inline_functions"
-          ]
-        },
-        {
-          "title": "Collections",
-          "summary": "Store many values and transform them in pipelines.",
-          "topicIds": [
-            "collections_list",
-            "collections_set",
-            "collections_map",
-            "collection_operations"
-          ]
-        },
-        {
-          "title": "Classes & objects",
-          "summary": "Model data, states and contracts.",
-          "topicIds": [
-            "classes_constructors",
-            "inheritance_interfaces",
-            "visibility_modifiers",
-            "data_classes",
-            "enums_kotlin",
-            "sealed_classes",
-            "object_keyword",
-            "companion_object",
-            "delegation",
-            "generics_kotlin"
-          ]
-        },
-        {
-          "title": "Errors & concurrency",
-          "summary": "Fail safely and wait without blocking.",
-          "topicIds": [
-            "exception_handling",
-            "coroutines_intro",
-            "suspend_functions"
+            "linear_sorting",
+            "sorting_comparison",
+            "sorting_problems"
           ]
         }
       ]
     },
-    "compose_basics": {
-      "label": "Compose",
-      "hook": "Function → Element → Modifier → Layout → List → Input → Screen → Theme",
+    "searching": {
+      "label": "Searching",
+      "hook": "Scan → Halve → Guess position → Select k-th",
       "modules": [
         {
-          "title": "Getting started",
-          "summary": "What a composable is and how it reaches the screen.",
+          "title": "Searching",
+          "summary": "Find an item fast.",
           "topicIds": [
-            "compose_intro",
-            "setcontent",
-            "composable_basics",
-            "preview_compose"
+            "linear_search",
+            "binary_search",
+            "interpolation_search",
+            "searching_problems"
           ]
         },
         {
-          "title": "Elements",
-          "summary": "The basic building blocks.",
+          "title": "Selection",
+          "summary": "Find the k-th smallest without sorting everything.",
           "topicIds": [
-            "text_compose",
-            "image_compose",
-            "icon_compose",
-            "button_compose"
-          ]
-        },
-        {
-          "title": "Modifiers",
-          "summary": "Size, spacing, look and interaction.",
-          "topicIds": [
-            "modifier_basics",
-            "padding_size",
-            "background_border",
-            "clickable",
-            "scrollable"
-          ]
-        },
-        {
-          "title": "Layouts",
-          "summary": "Place things in rows, columns and stacks.",
-          "topicIds": [
-            "column_compose",
-            "row_compose",
-            "box_compose",
-            "spacer"
-          ]
-        },
-        {
-          "title": "Lists",
-          "summary": "Lazy, efficient scrolling collections.",
-          "topicIds": [
-            "lazycolumn",
-            "lazyrow",
-            "grid_lazy"
-          ]
-        },
-        {
-          "title": "Input",
-          "summary": "Let users type, toggle, pick and confirm.",
-          "topicIds": [
-            "textfield_compose",
-            "checkbox_switch",
-            "radio_button",
-            "slider_compose",
-            "dialog_compose"
-          ]
-        },
-        {
-          "title": "Screen structure",
-          "summary": "Scaffold, app bars and navigation bars.",
-          "topicIds": [
-            "scaffold_compose",
-            "topappbar",
-            "bottom_navigation"
-          ]
-        },
-        {
-          "title": "Theming",
-          "summary": "Material 3 colours, type, shapes and dark mode.",
-          "topicIds": [
-            "material3_theme",
-            "dark_mode",
-            "typography_compose",
-            "shapes_compose",
-            "colors_compose"
+            "selection_algorithms",
+            "median_of_medians"
           ]
         }
       ]
     },
-    "state_and_navigation": {
-      "label": "State & Nav",
-      "hook": "Remember → Hoist → ViewModel → Flow → Effects → Navigate",
+    "hashing": {
+      "label": "Hashing",
+      "hook": "Key → Hash → Bucket → Collide → Resolve",
       "modules": [
         {
-          "title": "Compose state",
-          "summary": "How UI reacts to changing values.",
+          "title": "Symbol tables",
+          "summary": "Store values by key.",
           "topicIds": [
-            "state_intro",
-            "remember",
-            "remember_saveable",
-            "mutable_state",
-            "derived_state",
-            "state_hoisting"
+            "symbol_tables",
+            "hashing_basics"
           ]
         },
         {
-          "title": "ViewModel & flows",
-          "summary": "Keep state outside the UI and stream it in.",
+          "title": "Collisions",
+          "summary": "When two keys land together.",
           "topicIds": [
-            "viewmodel_basics",
-            "livedata_vs_stateflow",
-            "stateflow",
-            "sharedflow",
-            "collect_as_state"
+            "separate_chaining",
+            "open_addressing"
           ]
         },
         {
-          "title": "Side effects",
-          "summary": "Run work tied to composition safely.",
+          "title": "Applied",
+          "summary": "Real hash tables and probabilistic sets.",
           "topicIds": [
-            "side_effects",
-            "launchedeffect",
-            "disposableeffect",
-            "remembercoroutinescope"
-          ]
-        },
-        {
-          "title": "Navigation",
-          "summary": "Move between screens with arguments and deep links.",
-          "topicIds": [
-            "navigation_compose",
-            "navhost",
-            "nav_arguments",
-            "deep_links",
-            "backstack",
-            "multiple_nav_graphs"
+            "bloom_filters",
+            "hashing_problems"
           ]
         }
       ]
     },
-    "android_core": {
-      "label": "Android",
-      "hook": "Lifecycle → Components → Context → Config → Build",
+    "strings": {
+      "label": "Strings",
+      "hook": "Brute force → Rolling hash → Prefix table → Skip → Trie",
       "modules": [
         {
-          "title": "App components",
-          "summary": "Activities, fragments and intents.",
+          "title": "Pattern matching",
+          "summary": "Find a pattern in a text.",
           "topicIds": [
-            "activity_lifecycle",
-            "fragment_basics",
-            "intent_basics"
+            "string_matching",
+            "rabin_karp",
+            "kmp_algorithm",
+            "boyer_moore"
           ]
         },
         {
-          "title": "Platform",
-          "summary": "Permissions, context, resources and config changes.",
+          "title": "String structures",
+          "summary": "Store many strings for fast lookup.",
           "topicIds": [
-            "permissions_android",
-            "context_usage",
-            "resources_android",
-            "configuration_changes"
-          ]
-        },
-        {
-          "title": "Build system",
-          "summary": "Gradle, variants, modules and shrinking.",
-          "topicIds": [
-            "gradle_basics",
-            "build_variants",
-            "multimodule_setup",
-            "proguard_r8"
+            "tries",
+            "ternary_search_trees",
+            "suffix_trees",
+            "string_problems"
           ]
         }
       ]
     },
-    "data_and_network": {
-      "label": "Data",
-      "hook": "Async → Stream → Fetch → Parse → Store → Page → Sync",
+    "design_techniques": {
+      "label": "Design",
+      "hook": "Classify → Greedy → Divide & conquer → Remember (DP)",
       "modules": [
         {
-          "title": "Async in depth",
-          "summary": "Coroutines, dispatchers and Flow.",
+          "title": "Overview",
+          "summary": "Pick a strategy.",
           "topicIds": [
-            "coroutines_basics",
-            "dispatcher_context",
-            "flow_basics",
-            "flow_operators",
-            "error_handling_flow"
+            "design_techniques_intro"
           ]
         },
         {
-          "title": "Networking",
-          "summary": "Call APIs with Retrofit and interceptors.",
+          "title": "Greedy",
+          "summary": "Take the best choice now.",
           "topicIds": [
-            "retrofit_setup",
-            "api_calls",
-            "interceptors"
+            "greedy_algorithms",
+            "greedy_problems"
           ]
         },
         {
-          "title": "Serialization",
-          "summary": "Turn JSON into Kotlin objects.",
+          "title": "Divide and conquer",
+          "summary": "Split, solve, combine.",
           "topicIds": [
-            "serialization_kotlinx",
-            "moshi_gson",
-            "json_parsing"
+            "divide_and_conquer",
+            "divide_conquer_problems"
           ]
         },
         {
-          "title": "Paging",
-          "summary": "Load big lists page by page.",
+          "title": "Dynamic programming",
+          "summary": "Never solve the same subproblem twice.",
           "topicIds": [
-            "pagination_basics",
-            "paging3"
-          ]
-        },
-        {
-          "title": "Local storage",
-          "summary": "Room databases and DataStore.",
-          "topicIds": [
-            "room_setup",
-            "entity_dao",
-            "room_relations",
-            "datastore_preferences",
-            "datastore_proto"
-          ]
-        },
-        {
-          "title": "Sync strategies",
-          "summary": "Cache and work offline-first.",
-          "topicIds": [
-            "caching_strategies",
-            "offline_first"
+            "dynamic_programming",
+            "dp_sequences",
+            "dp_knapsack",
+            "dp_grids_matrices"
           ]
         }
       ]
     },
-    "architecture": {
-      "label": "Architecture",
-      "hook": "Layers → Repository → Use case → Inject → Modularise",
+    "advanced_topics": {
+      "label": "Beyond",
+      "hook": "P vs NP → Bits → Pointers → Windows",
       "modules": [
         {
-          "title": "Layers",
-          "summary": "Separate UI, domain and data.",
+          "title": "Theory",
+          "summary": "What is hard to compute.",
           "topicIds": [
-            "mvvm_architecture",
-            "clean_architecture",
-            "usecases_domain",
-            "repository_pattern"
+            "complexity_classes"
           ]
         },
         {
-          "title": "Dependency injection",
-          "summary": "Provide dependencies instead of creating them.",
+          "title": "Tricks",
+          "summary": "Patterns that appear everywhere.",
           "topicIds": [
-            "dependency_injection_intro",
-            "hilt_setup",
-            "hilt_viewmodel"
-          ]
-        },
-        {
-          "title": "Scaling up",
-          "summary": "Split big apps into modules and features.",
-          "topicIds": [
-            "multi_module_architecture",
-            "feature_based_architecture",
-            "modularization"
-          ]
-        }
-      ]
-    },
-    "advanced_compose": {
-      "label": "Adv. Compose",
-      "hook": "Move → Touch → Draw → Optimise",
-      "modules": [
-        {
-          "title": "Animation",
-          "summary": "Animate values, states and transitions.",
-          "topicIds": [
-            "animation_basics",
-            "animate_state",
-            "transition_api",
-            "infinite_animation"
-          ]
-        },
-        {
-          "title": "Gestures",
-          "summary": "Handle taps, drags and pointers.",
-          "topicIds": [
-            "gesture_detection",
-            "pointer_input"
-          ]
-        },
-        {
-          "title": "Custom drawing",
-          "summary": "Layouts and pixels of your own.",
-          "topicIds": [
-            "custom_layout",
-            "canvas_compose",
-            "draw_scope",
-            "graphics_layer"
-          ]
-        },
-        {
-          "title": "Performance",
-          "summary": "Recompose less, render faster.",
-          "topicIds": [
-            "performance_compose",
-            "recomposition",
-            "remember_optimization"
-          ]
-        }
-      ]
-    },
-    "testing": {
-      "label": "Testing",
-      "hook": "Unit → Async → UI → Whole app → Measure",
-      "modules": [
-        {
-          "title": "Unit tests",
-          "summary": "Test logic with JUnit and MockK.",
-          "topicIds": [
-            "unit_testing",
-            "junit_basics",
-            "mockk_usage"
-          ]
-        },
-        {
-          "title": "Async tests",
-          "summary": "Test coroutines and flows deterministically.",
-          "topicIds": [
-            "coroutines_testing",
-            "flow_testing"
-          ]
-        },
-        {
-          "title": "UI tests",
-          "summary": "Test Compose and View screens.",
-          "topicIds": [
-            "compose_testing",
-            "ui_testing",
-            "espresso_basics"
-          ]
-        },
-        {
-          "title": "Big picture",
-          "summary": "Integration tests and coverage.",
-          "topicIds": [
-            "integration_testing",
-            "test_coverage"
-          ]
-        }
-      ]
-    },
-    "performance_and_release": {
-      "label": "Ship it",
-      "hook": "Fast → Lean → Packaged → Shipped → Watched",
-      "modules": [
-        {
-          "title": "Speed",
-          "summary": "Start fast and stay smooth.",
-          "topicIds": [
-            "app_startup",
-            "baseline_profiles",
-            "profiling_android"
-          ]
-        },
-        {
-          "title": "Resources",
-          "summary": "No leaks, no battery drain.",
-          "topicIds": [
-            "memory_leaks",
-            "battery_optimization"
-          ]
-        },
-        {
-          "title": "Release",
-          "summary": "Package and publish automatically.",
-          "topicIds": [
-            "apk_vs_aab",
-            "play_store_release",
-            "ci_cd_android"
-          ]
-        },
-        {
-          "title": "Monitoring",
-          "summary": "Know what happens in production.",
-          "topicIds": [
-            "crashlytics",
-            "analytics"
-          ]
-        }
-      ]
-    },
-    "projects": {
-      "label": "Projects",
-      "hook": "Each project adds one big new skill",
-      "modules": [
-        {
-          "title": "Starter projects",
-          "summary": "Local data, lists and forms.",
-          "topicIds": [
-            "project_todo_app",
-            "project_notes_app",
-            "project_expense_tracker"
-          ]
-        },
-        {
-          "title": "Connected projects",
-          "summary": "Real-time data, payments and feeds.",
-          "topicIds": [
-            "project_chat_app",
-            "project_ecommerce_app",
-            "project_social_app"
+            "bit_manipulation",
+            "two_pointers_sliding_window"
           ]
         }
       ]
@@ -574,159 +459,144 @@
   },
   "connections": [
     {
-      "from": "lambdas",
-      "to": "composable_basics",
-      "label": "Composables take trailing lambdas"
+      "from": "asymptotic_notation",
+      "to": "binary_search",
+      "label": "O(log n): halve the input each step"
     },
     {
-      "from": "default_named_args",
-      "to": "modifier_basics",
-      "label": "modifier: Modifier = Modifier"
+      "from": "master_theorem",
+      "to": "merge_sort",
+      "label": "T(n) = 2T(n/2) + n → O(n log n)"
     },
     {
-      "from": "extensions",
-      "to": "modifier_basics",
-      "label": "Modifier chains are extensions"
+      "from": "amortized_analysis",
+      "to": "arrays_basics",
+      "label": "Doubling makes append O(1) amortized"
     },
     {
-      "from": "collections_list",
-      "to": "lazycolumn",
-      "label": "LazyColumn renders lists"
+      "from": "recursion_basics",
+      "to": "tree_traversals",
+      "label": "Traversals are recursive by nature"
     },
     {
-      "from": "delegation",
-      "to": "remember",
-      "label": "var x by remember { }"
+      "from": "recursion_basics",
+      "to": "stack_basics",
+      "label": "Recursion uses the call stack"
     },
     {
-      "from": "data_classes",
-      "to": "state_hoisting",
-      "label": "UI state = data class + copy()"
+      "from": "backtracking",
+      "to": "dfs",
+      "label": "DFS is backtracking on a graph"
     },
     {
-      "from": "sealed_classes",
-      "to": "viewmodel_basics",
-      "label": "Loading / Success / Error states"
+      "from": "singly_linked_list",
+      "to": "stack_implementation",
+      "label": "A linked list makes an unbounded stack"
     },
     {
-      "from": "visibility_modifiers",
-      "to": "stateflow",
-      "label": "private Mutable, public read-only"
+      "from": "singly_linked_list",
+      "to": "separate_chaining",
+      "label": "Each bucket is a linked list"
     },
     {
-      "from": "coroutines_intro",
-      "to": "launchedeffect",
-      "label": "Effects launch coroutines"
+      "from": "stack_basics",
+      "to": "dfs",
+      "label": "Iterative DFS uses a stack"
     },
     {
-      "from": "suspend_functions",
-      "to": "coroutines_basics",
-      "label": "Deep dive into coroutines"
+      "from": "queue_basics",
+      "to": "bfs",
+      "label": "BFS uses a queue"
     },
     {
-      "from": "collection_operations",
-      "to": "flow_operators",
-      "label": "Same operators, over time"
+      "from": "tree_traversals",
+      "to": "bfs",
+      "label": "Level order = BFS on a tree"
     },
     {
-      "from": "exception_handling",
-      "to": "error_handling_flow",
-      "label": "catch & retry in Flow"
+      "from": "binary_trees",
+      "to": "binary_heaps",
+      "label": "A heap is a complete binary tree"
     },
     {
-      "from": "generics_kotlin",
-      "to": "api_calls",
-      "label": "Response<T>, Result<T>"
+      "from": "binary_heaps",
+      "to": "heap_sort",
+      "label": "Build a heap, then pop the max"
     },
     {
-      "from": "inheritance_interfaces",
-      "to": "repository_pattern",
-      "label": "Repositories are interfaces"
+      "from": "binary_heaps",
+      "to": "dijkstra",
+      "label": "Priority queue picks the next vertex"
     },
     {
-      "from": "object_keyword",
-      "to": "dependency_injection_intro",
-      "label": "From singletons to DI"
+      "from": "disjoint_sets",
+      "to": "minimum_spanning_tree",
+      "label": "Kruskal joins sets"
     },
     {
-      "from": "activity_lifecycle",
-      "to": "viewmodel_basics",
-      "label": "ViewModel outlives rotation"
+      "from": "binary_search_trees",
+      "to": "symbol_tables",
+      "label": "A BST is an ordered symbol table"
     },
     {
-      "from": "configuration_changes",
-      "to": "remember_saveable",
-      "label": "Survive config changes"
+      "from": "quick_sort",
+      "to": "selection_algorithms",
+      "label": "Quickselect reuses partition"
     },
     {
-      "from": "stateflow",
-      "to": "collect_as_state",
-      "label": "Collect flows in UI"
+      "from": "sorting_intro",
+      "to": "binary_search",
+      "label": "Binary search needs sorted input"
     },
     {
-      "from": "room_setup",
-      "to": "offline_first",
-      "label": "Local DB as source of truth"
+      "from": "hashing_basics",
+      "to": "rabin_karp",
+      "label": "Rolling hash compares windows fast"
     },
     {
-      "from": "viewmodel_basics",
-      "to": "mvvm_architecture",
-      "label": "The VM in MVVM"
+      "from": "tries",
+      "to": "string_problems",
+      "label": "Prefix queries on many words"
     },
     {
-      "from": "hilt_setup",
-      "to": "hilt_viewmodel",
-      "label": "Inject into ViewModels"
+      "from": "divide_and_conquer",
+      "to": "merge_sort",
+      "label": "Split, sort halves, merge"
     },
     {
-      "from": "coroutines_basics",
-      "to": "coroutines_testing",
-      "label": "runTest & test dispatchers"
+      "from": "recursion_problems",
+      "to": "dynamic_programming",
+      "label": "Memoize the recursive Fibonacci"
     },
     {
-      "from": "flow_basics",
-      "to": "flow_testing",
-      "label": "Test flows"
+      "from": "greedy_algorithms",
+      "to": "minimum_spanning_tree",
+      "label": "Prim and Kruskal are greedy"
     },
     {
-      "from": "composable_basics",
-      "to": "compose_testing",
-      "label": "Test composables"
+      "from": "greedy_algorithms",
+      "to": "dijkstra",
+      "label": "Dijkstra greedily settles the nearest vertex"
     },
     {
-      "from": "recomposition",
-      "to": "remember_optimization",
-      "label": "Skip needless work"
+      "from": "topological_sort",
+      "to": "dynamic_programming",
+      "label": "DP on a DAG follows topological order"
     },
     {
-      "from": "lazycolumn",
-      "to": "paging3",
-      "label": "Paged lists in LazyColumn"
+      "from": "bit_manipulation",
+      "to": "hashing_basics",
+      "label": "Hash functions mix bits"
     },
     {
-      "from": "memory_leaks",
-      "to": "context_usage",
-      "label": "Wrong Context = leak"
+      "from": "two_pointers_sliding_window",
+      "to": "searching_problems",
+      "label": "Two-sum on a sorted array"
     },
     {
-      "from": "gradle_basics",
-      "to": "ci_cd_android",
-      "label": "Builds run in CI"
-    },
-    {
-      "from": "room_setup",
-      "to": "project_notes_app",
-      "label": "Notes are stored in Room"
-    },
-    {
-      "from": "api_calls",
-      "to": "project_ecommerce_app",
-      "label": "Product catalogue from an API"
-    },
-    {
-      "from": "sharedflow",
-      "to": "project_chat_app",
-      "label": "Live message events"
+      "from": "complexity_classes",
+      "to": "dp_knapsack",
+      "label": "0/1 knapsack is NP-hard, DP is pseudo-polynomial"
     }
   ]
 }

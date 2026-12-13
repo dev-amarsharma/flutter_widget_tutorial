@@ -1,0 +1,90 @@
+[
+  {
+    "que": "What stops a recursive method from calling itself forever?",
+    "options": [
+      "The return type",
+      "The base case",
+      "A for loop",
+      "The JVM"
+    ],
+    "ans": "b",
+    "explain": "The base case answers directly without recursing."
+  },
+  {
+    "que": "What error does infinite recursion cause in Java?",
+    "options": [
+      "OutOfMemoryError",
+      "StackOverflowError",
+      "NullPointerException",
+      "ClassCastException"
+    ],
+    "ans": "b",
+    "explain": "Each call adds a stack frame until the stack is full."
+  },
+  {
+    "que": "Space complexity of recursive factorial(n)?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "n frames are on the stack at the deepest point."
+  },
+  {
+    "que": "`power(x, n)` that halves n each call runs in...",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n²)",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "n halves each time."
+  },
+  {
+    "que": "Why store `power(x, n/2)` in a variable `half`?",
+    "options": [
+      "Style only",
+      "To avoid making the same recursive call twice",
+      "Java requires it",
+      "To prevent overflow"
+    ],
+    "ans": "b",
+    "explain": "Calling it twice makes T(n) = 2T(n/2) + 1 = O(n)."
+  },
+  {
+    "que": "`countDownUp(3)` prints...",
+    "options": [
+      "3 2 1",
+      "1 2 3",
+      "3 2 1 1 2 3",
+      "1 2 3 3 2 1"
+    ],
+    "ans": "c",
+    "explain": "Prints before the call going down, then after the call coming back."
+  },
+  {
+    "que": "What is the 'leap of faith' in recursion?",
+    "options": [
+      "Skipping the base case",
+      "Assuming the smaller call works and building on it",
+      "Using a global variable",
+      "Using try/catch"
+    ],
+    "ans": "b",
+    "explain": "It mirrors mathematical induction."
+  },
+  {
+    "que": "Which input breaks `factorial` with base case `if (n == 0) return 1`?",
+    "options": [
+      "0",
+      "1",
+      "5",
+      "-1"
+    ],
+    "ans": "d",
+    "explain": "-1 never reaches 0, so it recurses forever."
+  }
+]

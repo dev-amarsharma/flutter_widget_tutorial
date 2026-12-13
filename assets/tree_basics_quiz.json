@@ -1,0 +1,90 @@
+[
+  {
+    "que": "How many edges does a tree with n nodes have?",
+    "options": [
+      "n",
+      "n − 1",
+      "n + 1",
+      "2n"
+    ],
+    "ans": "b",
+    "explain": "Every node except the root has exactly one parent edge."
+  },
+  {
+    "que": "A node with no children is called...",
+    "options": [
+      "Root",
+      "Leaf",
+      "Internal node",
+      "Sibling"
+    ],
+    "ans": "b",
+    "explain": "Leaves are at the bottom."
+  },
+  {
+    "que": "Depth of a node is the number of edges from...",
+    "options": [
+      "The node to its deepest leaf",
+      "The root to the node",
+      "The node to its sibling",
+      "The leftmost leaf"
+    ],
+    "ans": "b",
+    "explain": "Depth is measured from the root."
+  },
+  {
+    "que": "Height of a leaf (edge convention)?",
+    "options": [
+      "0",
+      "1",
+      "-1",
+      "Depends on depth"
+    ],
+    "ans": "a",
+    "explain": "No edges below a leaf."
+  },
+  {
+    "que": "Nodes that share the same parent are...",
+    "options": [
+      "Ancestors",
+      "Descendants",
+      "Siblings",
+      "Leaves"
+    ],
+    "ans": "c",
+    "explain": "Siblings."
+  },
+  {
+    "que": "Which Java collection is backed by a red-black tree?",
+    "options": [
+      "HashMap",
+      "TreeMap",
+      "ArrayList",
+      "ArrayDeque"
+    ],
+    "ans": "b",
+    "explain": "TreeMap keeps keys sorted in a balanced BST."
+  },
+  {
+    "que": "A skew tree is one in which...",
+    "options": [
+      "All leaves are at the same level",
+      "Every node has only one child",
+      "Every node has two children",
+      "The root has no children"
+    ],
+    "ans": "b",
+    "explain": "It degenerates into a linked list."
+  },
+  {
+    "que": "Can a tree contain a cycle?",
+    "options": [
+      "Yes",
+      "No",
+      "Only binary trees",
+      "Only if it has one root"
+    ],
+    "ans": "b",
+    "explain": "There is exactly one path between any two nodes."
+  }
+]

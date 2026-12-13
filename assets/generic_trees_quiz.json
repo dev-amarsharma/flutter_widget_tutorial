@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In first-child/next-sibling form, each node stores...",
+    "options": [
+      "All its children",
+      "Its first child and its next sibling",
+      "Its parent only",
+      "Left and right children by value"
+    ],
+    "ans": "b",
+    "explain": "Two references represent any number of children."
+  },
+  {
+    "que": "A generic tree stored as first-child/next-sibling looks like a...",
+    "options": [
+      "Linked list",
+      "Binary tree",
+      "Graph with cycles",
+      "Heap"
+    ],
+    "ans": "b",
+    "explain": "First child = left, next sibling = right."
+  },
+  {
+    "que": "Counting the children of a node in FCNS form costs...",
+    "options": [
+      "O(1)",
+      "O(number of children)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "ans": "b",
+    "explain": "Walk the sibling chain."
+  },
+  {
+    "que": "Total nodes in a full k-ary tree with n internal nodes?",
+    "options": [
+      "k·n",
+      "k·n + 1",
+      "n + k",
+      "kⁿ"
+    ],
+    "ans": "b",
+    "explain": "Each internal node contributes k children, plus the root."
+  },
+  {
+    "que": "Disadvantage of a fixed child array per node?",
+    "options": [
+      "Too slow",
+      "Wastes memory and limits the degree",
+      "Cannot store integers",
+      "Breaks recursion"
+    ],
+    "ans": "b",
+    "explain": "Most slots stay empty."
+  },
+  {
+    "que": "In a parent array, the root has parent value...",
+    "options": [
+      "0",
+      "-1",
+      "itself",
+      "n"
+    ],
+    "ans": "b",
+    "explain": "−1 marks no parent."
+  },
+  {
+    "que": "Level-order on an N-ary tree uses...",
+    "options": [
+      "A stack",
+      "A queue, adding all children of each node",
+      "Recursion only",
+      "A heap"
+    ],
+    "ans": "b",
+    "explain": "Same BFS idea as binary trees."
+  },
+  {
+    "que": "Sum of an FCNS tree recursively adds...",
+    "options": [
+      "data + sum(firstChild)",
+      "data + sum(firstChild) + sum(nextSibling)",
+      "data + sum(parent)",
+      "Only leaf values"
+    ],
+    "ans": "b",
+    "explain": "Siblings must be included too."
+  }
+]

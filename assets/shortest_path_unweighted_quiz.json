@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Best algorithm for shortest paths in an unweighted graph?",
+    "options": [
+      "DFS",
+      "BFS",
+      "Dijkstra",
+      "Floyd-Warshall"
+    ],
+    "ans": "b",
+    "explain": "BFS is O(V + E) and exact when all edges cost 1."
+  },
+  {
+    "que": "Why is the first time BFS reaches a vertex the shortest distance?",
+    "options": [
+      "Random luck",
+      "BFS processes vertices in non-decreasing distance order",
+      "Because of recursion",
+      "Because edges are sorted"
+    ],
+    "ans": "b",
+    "explain": "Levels expand outward one step at a time."
+  },
+  {
+    "que": "In 0-1 BFS, a neighbour reached by a 0-weight edge is pushed...",
+    "options": [
+      "To the back",
+      "To the front",
+      "Nowhere",
+      "Into a heap"
+    ],
+    "ans": "b",
+    "explain": "It has the same distance as the current vertex."
+  },
+  {
+    "que": "Multi-source BFS starts by...",
+    "options": [
+      "Running BFS from each source separately",
+      "Putting all sources in the queue at distance 0",
+      "Sorting sources",
+      "Using DFS"
+    ],
+    "ans": "b",
+    "explain": "One pass gives distance to the nearest source."
+  },
+  {
+    "que": "Word ladder hit → cog via hot, dot, dog has length...",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "ans": "b",
+    "explain": "Counting words: hit, hot, dot, dog, cog."
+  },
+  {
+    "que": "Which is NOT appropriate for graphs with differing positive weights?",
+    "options": [
+      "Dijkstra",
+      "Plain BFS",
+      "Bellman-Ford",
+      "Floyd-Warshall"
+    ],
+    "ans": "b",
+    "explain": "BFS ignores weights."
+  },
+  {
+    "que": "Minimum knight moves from (0,0) to (7,7) on a chessboard?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "ans": "b",
+    "explain": "A BFS over the board gives 6."
+  },
+  {
+    "que": "0-1 BFS runs in...",
+    "options": [
+      "O(V + E)",
+      "O(E log V)",
+      "O(V²)",
+      "O(VE)"
+    ],
+    "ans": "a",
+    "explain": "Each vertex's best distance is settled like BFS."
+  }
+]

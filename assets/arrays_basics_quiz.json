@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Why is array access by index O(1)?",
+    "options": [
+      "Arrays are sorted",
+      "Address = base + index × element size",
+      "Java caches arrays",
+      "Arrays use hashing"
+    ],
+    "ans": "b",
+    "explain": "Contiguous equal-size elements allow direct address computation."
+  },
+  {
+    "que": "Inserting at the front of an array of n elements costs...",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "All elements shift one place right."
+  },
+  {
+    "que": "By roughly what factor does Java's ArrayList grow when full?",
+    "options": [
+      "+1 element",
+      "1.5×",
+      "10×",
+      "It never grows"
+    ],
+    "ans": "b",
+    "explain": "newCapacity = old + old/2."
+  },
+  {
+    "que": "How should you compare the contents of two int arrays?",
+    "options": [
+      "a == b",
+      "a.equals(b)",
+      "Arrays.equals(a, b)",
+      "a.compareTo(b)"
+    ],
+    "ans": "c",
+    "explain": "== and equals on arrays compare references."
+  },
+  {
+    "que": "Removing index 0 from an ArrayList inside a loop over n items costs...",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(1)"
+    ],
+    "ans": "c",
+    "explain": "Each removal shifts the remaining elements."
+  },
+  {
+    "que": "Which structure is more cache-friendly?",
+    "options": [
+      "Linked list",
+      "Array",
+      "Both equally",
+      "Neither"
+    ],
+    "ans": "b",
+    "explain": "Contiguous memory is prefetched efficiently."
+  },
+  {
+    "que": "`Arrays.binarySearch` requires the array to be...",
+    "options": [
+      "Unsorted",
+      "Sorted",
+      "Of objects",
+      "Of length 2ⁿ"
+    ],
+    "ans": "b",
+    "explain": "Binary search depends on order."
+  },
+  {
+    "que": "Rotating an array by k with three reversals uses extra space...",
+    "options": [
+      "O(1)",
+      "O(k)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "ans": "a",
+    "explain": "Reversals swap in place."
+  }
+]

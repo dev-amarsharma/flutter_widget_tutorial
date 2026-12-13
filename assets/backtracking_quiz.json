@@ -1,0 +1,90 @@
+[
+  {
+    "que": "What are the three steps of backtracking?",
+    "options": [
+      "Sort, search, return",
+      "Choose, explore, un-choose",
+      "Divide, conquer, combine",
+      "Push, pop, peek"
+    ],
+    "ans": "b",
+    "explain": "Make a choice, recurse, then undo it."
+  },
+  {
+    "que": "What is pruning?",
+    "options": [
+      "Deleting the tree",
+      "Skipping branches that cannot lead to a valid solution",
+      "Sorting the input",
+      "Memoising results"
+    ],
+    "ans": "b",
+    "explain": "Pruning cuts invalid subtrees early."
+  },
+  {
+    "que": "How many binary strings of length n exist?",
+    "options": [
+      "n",
+      "n²",
+      "2ⁿ",
+      "n!"
+    ],
+    "ans": "c",
+    "explain": "Two choices per position."
+  },
+  {
+    "que": "How many permutations of n distinct items?",
+    "options": [
+      "2ⁿ",
+      "n!",
+      "n²",
+      "nⁿ"
+    ],
+    "ans": "b",
+    "explain": "n choices, then n−1, ..."
+  },
+  {
+    "que": "Why `out.add(new ArrayList<>(cur))` instead of `out.add(cur)`?",
+    "options": [
+      "It is faster",
+      "cur keeps changing; we need a snapshot",
+      "ArrayList is immutable",
+      "To sort the list"
+    ],
+    "ans": "b",
+    "explain": "Otherwise all stored results point to the same list."
+  },
+  {
+    "que": "Strings of length n over k symbols number...",
+    "options": [
+      "kⁿ",
+      "nᵏ",
+      "k·n",
+      "n!"
+    ],
+    "ans": "a",
+    "explain": "k choices for each of n positions."
+  },
+  {
+    "que": "Backtracking is best described as...",
+    "options": [
+      "A greedy algorithm",
+      "Brute force with early abandonment of bad branches",
+      "Dynamic programming",
+      "Hashing"
+    ],
+    "ans": "b",
+    "explain": "It explores systematically but prunes."
+  },
+  {
+    "que": "Which problem is a classic backtracking problem?",
+    "options": [
+      "Binary search",
+      "N-Queens",
+      "Heap sort",
+      "Dijkstra"
+    ],
+    "ans": "b",
+    "explain": "Place queens row by row, backtrack on conflicts."
+  }
+]

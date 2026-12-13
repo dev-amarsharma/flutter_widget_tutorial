@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Which property says an algorithm must eventually stop?",
+    "options": [
+      "Definiteness",
+      "Finiteness",
+      "Effectiveness",
+      "Output"
+    ],
+    "ans": "b",
+    "explain": "Finiteness: it terminates after a finite number of steps."
+  },
+  {
+    "que": "What are the two main criteria for judging an algorithm?",
+    "options": [
+      "Length and readability",
+      "Correctness and efficiency",
+      "Language and compiler",
+      "Input and output size"
+    ],
+    "ans": "b",
+    "explain": "An algorithm must be correct, then we compare efficiency (time and space)."
+  },
+  {
+    "que": "How many checks does trial division up to √n need for n ≈ 10⁹?",
+    "options": [
+      "About 10⁹",
+      "About 31,623",
+      "About 30",
+      "Exactly 2"
+    ],
+    "ans": "b",
+    "explain": "√(10⁹) ≈ 31,623."
+  },
+  {
+    "que": "Why cast to `long` in `(long) d * d <= n`?",
+    "options": [
+      "To make it faster",
+      "`d * d` can overflow `int`",
+      "Java requires long in loops",
+      "To round the result"
+    ],
+    "ans": "b",
+    "explain": "Squaring an int close to 46,341 overflows 32 bits."
+  },
+  {
+    "que": "Pseudocode is mainly used to...",
+    "options": [
+      "Run programs faster",
+      "Describe the logic independent of a language",
+      "Replace testing",
+      "Compile Java"
+    ],
+    "ans": "b",
+    "explain": "It captures the idea before language details."
+  },
+  {
+    "que": "Definiteness means each step is...",
+    "options": [
+      "Fast",
+      "Optional",
+      "Precise and unambiguous",
+      "Recursive"
+    ],
+    "ans": "c",
+    "explain": "Every instruction must have exactly one meaning."
+  },
+  {
+    "que": "`max(int[] a)` that starts with `best = a[0]` fails for which input?",
+    "options": [
+      "{5}",
+      "{-3, -1}",
+      "An empty array",
+      "{2, 2, 2}"
+    ],
+    "ans": "c",
+    "explain": "`a[0]` throws ArrayIndexOutOfBoundsException on an empty array."
+  },
+  {
+    "que": "Two correct algorithms solve the same problem. What decides between them?",
+    "options": [
+      "Which is older",
+      "Efficiency in time and memory",
+      "Number of variables",
+      "Which uses recursion"
+    ],
+    "ans": "b",
+    "explain": "When both are correct, compare their efficiency."
+  }
+]

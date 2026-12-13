@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Why register a node in the map before recursing when cloning a graph?",
+    "options": [
+      "Speed",
+      "To handle cycles without infinite recursion",
+      "To sort neighbours",
+      "Java requires it"
+    ],
+    "ans": "b",
+    "explain": "A neighbour may lead back to this node."
+  },
+  {
+    "que": "Kosaraju's algorithm finds...",
+    "options": [
+      "Shortest paths",
+      "Strongly connected components",
+      "MSTs",
+      "Bridges"
+    ],
+    "ans": "b",
+    "explain": "Two DFS passes, one on the reversed graph."
+  },
+  {
+    "que": "An undirected connected graph has an Euler circuit if...",
+    "options": [
+      "All degrees are even",
+      "Exactly two odd degrees",
+      "It is a tree",
+      "It is bipartite"
+    ],
+    "ans": "a",
+    "explain": "Every visit in must leave by another edge."
+  },
+  {
+    "que": "An Euler path uses every...",
+    "options": [
+      "Vertex once",
+      "Edge once",
+      "Vertex twice",
+      "Cycle once"
+    ],
+    "ans": "b",
+    "explain": "Hamiltonian paths are about vertices."
+  },
+  {
+    "que": "Finding a Hamiltonian path is...",
+    "options": [
+      "O(V + E)",
+      "O(V²)",
+      "NP-complete",
+      "O(E log V)"
+    ],
+    "ans": "c",
+    "explain": "No polynomial algorithm is known."
+  },
+  {
+    "que": "A graph is a tree if it is connected and has...",
+    "options": [
+      "V edges",
+      "V − 1 edges",
+      "No leaves",
+      "2V edges"
+    ],
+    "ans": "b",
+    "explain": "Connected with V − 1 edges implies acyclic."
+  },
+  {
+    "que": "Rotting oranges is solved with...",
+    "options": [
+      "DFS from each orange",
+      "Multi-source BFS",
+      "Dijkstra",
+      "Kruskal"
+    ],
+    "ans": "b",
+    "explain": "All rotten oranges spread in parallel, minute by minute."
+  },
+  {
+    "que": "Exact TSP by DP over subsets costs...",
+    "options": [
+      "O(n²)",
+      "O(2ⁿ · n²)",
+      "O(n!)",
+      "O(n log n)"
+    ],
+    "ans": "b",
+    "explain": "Held-Karp dynamic programming."
+  }
+]

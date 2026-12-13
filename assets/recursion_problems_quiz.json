@@ -1,0 +1,90 @@
+[
+  {
+    "que": "How many moves does Towers of Hanoi need for n discs?",
+    "options": [
+      "n²",
+      "2n",
+      "2ⁿ − 1",
+      "n!"
+    ],
+    "ans": "c",
+    "explain": "T(n) = 2T(n−1) + 1 solves to 2ⁿ − 1."
+  },
+  {
+    "que": "Time complexity of naive recursive Fibonacci?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "Exponential, about O(1.618ⁿ)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "Two overlapping calls per level."
+  },
+  {
+    "que": "Memoised Fibonacci runs in...",
+    "options": [
+      "O(2ⁿ)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "ans": "b",
+    "explain": "Each value is computed once."
+  },
+  {
+    "que": "gcd(48, 18) equals...",
+    "options": [
+      "2",
+      "3",
+      "6",
+      "9"
+    ],
+    "ans": "c",
+    "explain": "48 → 18 → 12 → 6 → 0."
+  },
+  {
+    "que": "Recursive isSorted(a, n) uses how much stack?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "One frame per element checked."
+  },
+  {
+    "que": "Why write `lo + (hi - lo) / 2` instead of `(lo + hi) / 2`?",
+    "options": [
+      "It is faster",
+      "It avoids integer overflow",
+      "It rounds up",
+      "Java requires it"
+    ],
+    "ans": "b",
+    "explain": "lo + hi can exceed Integer.MAX_VALUE."
+  },
+  {
+    "que": "T(n) = T(n/2) + 1 describes...",
+    "options": [
+      "Merge sort",
+      "Binary search",
+      "Hanoi",
+      "Bubble sort"
+    ],
+    "ans": "b",
+    "explain": "One call on half the input plus constant work."
+  },
+  {
+    "que": "In Hanoi, what moves between the two recursive calls?",
+    "options": [
+      "The smallest disc",
+      "The largest disc",
+      "All discs",
+      "Nothing"
+    ],
+    "ans": "b",
+    "explain": "After clearing n−1 discs, the largest disc moves to the target."
+  }
+]

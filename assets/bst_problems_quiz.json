@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Why is checking only left.key < node.key < right.key not enough to validate a BST?",
+    "options": [
+      "It is too slow",
+      "A deeper descendant can violate an ancestor's bound",
+      "Java forbids it",
+      "It fails on leaves"
+    ],
+    "ans": "b",
+    "explain": "Every key in the subtree must respect all ancestors."
+  },
+  {
+    "que": "LCA of a and b in a BST is the first node where...",
+    "options": [
+      "Both keys are smaller",
+      "Both keys are larger",
+      "The keys split to different sides (or one equals the node)",
+      "The node is a leaf"
+    ],
+    "ans": "c",
+    "explain": "That node lies between a and b."
+  },
+  {
+    "que": "k-th smallest element uses which traversal?",
+    "options": [
+      "Pre-order",
+      "In-order",
+      "Post-order",
+      "Level-order"
+    ],
+    "ans": "b",
+    "explain": "In-order visits keys in increasing order."
+  },
+  {
+    "que": "floor(x) in a BST returns...",
+    "options": [
+      "Smallest key ≥ x",
+      "Largest key ≤ x",
+      "The root",
+      "x rounded down"
+    ],
+    "ans": "b",
+    "explain": "Floor is the largest key not exceeding x."
+  },
+  {
+    "que": "Building a balanced BST from a sorted array picks which element as root?",
+    "options": [
+      "First",
+      "Last",
+      "Middle",
+      "Random"
+    ],
+    "ans": "c",
+    "explain": "Middle splits the rest evenly."
+  },
+  {
+    "que": "Range query cost in a balanced BST with k results?",
+    "options": [
+      "O(n)",
+      "O(log n + k)",
+      "O(k²)",
+      "O(n log n)"
+    ],
+    "ans": "b",
+    "explain": "Pruning avoids irrelevant subtrees."
+  },
+  {
+    "que": "Why use long bounds in isBST?",
+    "options": [
+      "Speed",
+      "To allow keys equal to Integer.MIN_VALUE/MAX_VALUE",
+      "Required by recursion",
+      "Memory"
+    ],
+    "ans": "b",
+    "explain": "int bounds would reject valid extreme keys."
+  },
+  {
+    "que": "k-th largest uses...",
+    "options": [
+      "In-order",
+      "Reverse in-order (right, node, left)",
+      "Level-order",
+      "Post-order"
+    ],
+    "ans": "b",
+    "explain": "Visits keys from largest to smallest."
+  }
+]

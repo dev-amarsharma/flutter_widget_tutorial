@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In a fixed array stack, what is `top` when the stack is empty (common convention)?",
+    "options": [
+      "0",
+      "-1",
+      "capacity",
+      "null"
+    ],
+    "ans": "b",
+    "explain": "top is the index of the last element; −1 means none."
+  },
+  {
+    "que": "Why double the array instead of growing by 1?",
+    "options": [
+      "Less memory",
+      "n pushes cost O(n) total instead of O(n²)",
+      "Java requires it",
+      "It sorts the data"
+    ],
+    "ans": "b",
+    "explain": "Geometric growth gives amortized O(1)."
+  },
+  {
+    "que": "When should a doubling stack shrink?",
+    "options": [
+      "When half full",
+      "When a quarter full",
+      "Never",
+      "On every pop"
+    ],
+    "ans": "b",
+    "explain": "Shrinking at ½ causes thrashing at the boundary."
+  },
+  {
+    "que": "In a linked-list stack, push and pop happen at...",
+    "options": [
+      "The tail",
+      "The head",
+      "The middle",
+      "Random positions"
+    ],
+    "ans": "b",
+    "explain": "The head gives O(1) for both."
+  },
+  {
+    "que": "Which implementation guarantees O(1) worst case per push?",
+    "options": [
+      "Doubling array",
+      "Linked list",
+      "Both",
+      "Neither"
+    ],
+    "ans": "b",
+    "explain": "Arrays occasionally resize in O(n)."
+  },
+  {
+    "que": "In 'two stacks in one array', overflow happens when...",
+    "options": [
+      "Either stack has n/2 items",
+      "The two tops meet",
+      "The array is half full",
+      "Never"
+    ],
+    "ans": "b",
+    "explain": "Space is shared flexibly."
+  },
+  {
+    "que": "MinStack keeps a second stack of...",
+    "options": [
+      "All elements sorted",
+      "Current minimums",
+      "Maximums",
+      "Indices"
+    ],
+    "ans": "b",
+    "explain": "Its top is always the current minimum."
+  },
+  {
+    "que": "Why set `data[size] = null` after pop in a generic array stack?",
+    "options": [
+      "Faster pop",
+      "Avoid holding a reference that prevents garbage collection",
+      "Required by generics",
+      "To shrink"
+    ],
+    "ans": "b",
+    "explain": "Loitering references leak memory."
+  }
+]

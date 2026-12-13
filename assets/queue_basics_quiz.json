@@ -1,0 +1,90 @@
+[
+  {
+    "que": "A queue follows which order?",
+    "options": [
+      "LIFO",
+      "FIFO",
+      "Sorted",
+      "Random"
+    ],
+    "ans": "b",
+    "explain": "First In, First Out."
+  },
+  {
+    "que": "Which Queue method returns null instead of throwing when empty?",
+    "options": [
+      "remove()",
+      "element()",
+      "poll()",
+      "pop()"
+    ],
+    "ans": "c",
+    "explain": "poll returns null on an empty queue."
+  },
+  {
+    "que": "Is `PriorityQueue` a FIFO queue?",
+    "options": [
+      "Yes",
+      "No, it orders by priority",
+      "Only for Strings",
+      "Only when sorted"
+    ],
+    "ans": "b",
+    "explain": "It always serves the smallest element (by comparator)."
+  },
+  {
+    "que": "Which algorithm relies on a queue?",
+    "options": [
+      "DFS",
+      "BFS",
+      "Quick sort",
+      "Binary search"
+    ],
+    "ans": "b",
+    "explain": "BFS explores level by level."
+  },
+  {
+    "que": "After offer A, offer B, poll, offer C, peek returns...",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "null"
+    ],
+    "ans": "b",
+    "explain": "A was removed; B is at the front."
+  },
+  {
+    "que": "Can `ArrayDeque` store null?",
+    "options": [
+      "Yes",
+      "No, it throws NullPointerException",
+      "Only at the front",
+      "Only at the rear"
+    ],
+    "ans": "b",
+    "explain": "null is used internally as an 'empty slot' marker."
+  },
+  {
+    "que": "Which queue suits a producer–consumer between threads?",
+    "options": [
+      "ArrayDeque",
+      "LinkedBlockingQueue",
+      "PriorityQueue",
+      "TreeSet"
+    ],
+    "ans": "b",
+    "explain": "Blocking queues wait when empty or full."
+  },
+  {
+    "que": "Cost of enqueue and dequeue in a well-implemented queue?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "ans": "a",
+    "explain": "Both ends are directly accessible."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Which property is NOT required for an equivalence relation?",
+    "options": [
+      "Reflexive",
+      "Symmetric",
+      "Transitive",
+      "Antisymmetric"
+    ],
+    "ans": "d",
+    "explain": "Antisymmetry belongs to partial orders."
+  },
+  {
+    "que": "find(x) returns...",
+    "options": [
+      "The size of x's set",
+      "The representative (root) of x's set",
+      "x's parent only",
+      "The number of sets"
+    ],
+    "ans": "b",
+    "explain": "Two elements are connected if their representatives match."
+  },
+  {
+    "que": "In quick find, union costs...",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "Every member of one set must be relabelled."
+  },
+  {
+    "que": "In quick union without optimisations, find costs in the worst case...",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(α(n))"
+    ],
+    "ans": "c",
+    "explain": "Trees can degenerate into chains."
+  },
+  {
+    "que": "Union-find detects a cycle when an edge connects...",
+    "options": [
+      "Two different sets",
+      "Two vertices already in the same set",
+      "A vertex to itself only",
+      "Leaves"
+    ],
+    "ans": "b",
+    "explain": "There is already a path between them."
+  },
+  {
+    "que": "Five people with friendships {0,1}, {1,2}, {3,4} form how many groups?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "ans": "b",
+    "explain": "{0,1,2} and {3,4}."
+  },
+  {
+    "que": "Which algorithm relies on union-find?",
+    "options": [
+      "Dijkstra",
+      "Kruskal",
+      "Prim",
+      "BFS"
+    ],
+    "ans": "b",
+    "explain": "Kruskal adds an edge only if it joins two different components."
+  },
+  {
+    "que": "In the parent array, a root is identified by...",
+    "options": [
+      "parent[x] == -1 always",
+      "parent[x] == x",
+      "x == 0",
+      "The largest index"
+    ],
+    "ans": "b",
+    "explain": "In this implementation a root points to itself."
+  }
+]

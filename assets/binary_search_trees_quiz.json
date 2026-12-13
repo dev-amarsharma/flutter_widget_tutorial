@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In a BST, every key in the left subtree is...",
+    "options": [
+      "Larger than the node",
+      "Smaller than the node",
+      "Equal to the node",
+      "Unordered"
+    ],
+    "ans": "b",
+    "explain": "Left < node < right."
+  },
+  {
+    "que": "In-order traversal of a BST outputs keys...",
+    "options": [
+      "In insertion order",
+      "In sorted order",
+      "Reversed",
+      "Level by level"
+    ],
+    "ans": "b",
+    "explain": "Left, root, right respects the ordering."
+  },
+  {
+    "que": "Worst-case search time in an unbalanced BST?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "ans": "c",
+    "explain": "A skewed tree has height n − 1."
+  },
+  {
+    "que": "Inserting 1, 2, 3, 4, 5 in order into an empty BST produces...",
+    "options": [
+      "A balanced tree",
+      "A right-skewed tree",
+      "A complete tree",
+      "A heap"
+    ],
+    "ans": "b",
+    "explain": "Each key goes to the right of the previous one."
+  },
+  {
+    "que": "When deleting a node with two children, you replace it with...",
+    "options": [
+      "Its left child",
+      "Its in-order successor (or predecessor)",
+      "The root",
+      "Any leaf"
+    ],
+    "ans": "b",
+    "explain": "The successor keeps the BST property."
+  },
+  {
+    "que": "Where is the minimum key of a BST?",
+    "options": [
+      "At the root",
+      "The leftmost node",
+      "The rightmost node",
+      "Any leaf"
+    ],
+    "ans": "b",
+    "explain": "Keep going left."
+  },
+  {
+    "que": "Which Java class is a balanced BST?",
+    "options": [
+      "HashMap",
+      "TreeMap",
+      "LinkedHashMap",
+      "ArrayList"
+    ],
+    "ans": "b",
+    "explain": "TreeMap is a red-black tree."
+  },
+  {
+    "que": "`TreeMap.floorKey(k)` returns...",
+    "options": [
+      "The smallest key ≥ k",
+      "The largest key ≤ k",
+      "The first key",
+      "The key's hash"
+    ],
+    "ans": "b",
+    "explain": "Floor = largest key not greater than k."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Can every recursive algorithm be written iteratively?",
+    "options": [
+      "No, never",
+      "Yes, using an explicit stack if needed",
+      "Only tail-recursive ones",
+      "Only for arrays"
+    ],
+    "ans": "b",
+    "explain": "An explicit stack can simulate the call stack."
+  },
+  {
+    "que": "Does the JVM perform tail-call optimisation?",
+    "options": [
+      "Yes, always",
+      "No",
+      "Only with -O flag",
+      "Only for static methods"
+    ],
+    "ans": "b",
+    "explain": "Java does not eliminate tail calls; convert them to loops."
+  },
+  {
+    "que": "Which Java class is recommended for an explicit stack?",
+    "options": [
+      "Stack",
+      "ArrayDeque",
+      "Vector",
+      "TreeSet"
+    ],
+    "ans": "b",
+    "explain": "ArrayDeque is faster and not synchronised; `Stack` is legacy."
+  },
+  {
+    "que": "Main memory drawback of recursion?",
+    "options": [
+      "It uses the heap",
+      "Each call uses a stack frame, O(depth) space",
+      "It cannot return values",
+      "It blocks threads"
+    ],
+    "ans": "b",
+    "explain": "Deep recursion can overflow the stack."
+  },
+  {
+    "que": "In iterative pre-order, why push the right child before the left?",
+    "options": [
+      "Random choice",
+      "So the left child is popped and visited first",
+      "To save memory",
+      "To sort values"
+    ],
+    "ans": "b",
+    "explain": "A stack is LIFO."
+  },
+  {
+    "que": "Which problem is most naturally recursive?",
+    "options": [
+      "Summing an array",
+      "Towers of Hanoi",
+      "Counting to 10",
+      "Reading a file line by line"
+    ],
+    "ans": "b",
+    "explain": "It is defined in terms of smaller towers."
+  },
+  {
+    "que": "A tail call is...",
+    "options": [
+      "A call in a catch block",
+      "A recursive call that is the method's last action",
+      "Any call to a static method",
+      "A call with no parameters"
+    ],
+    "ans": "b",
+    "explain": "Nothing remains to do after it returns."
+  },
+  {
+    "que": "Iterative factorial uses how much extra space?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n!)"
+    ],
+    "ans": "a",
+    "explain": "Just a counter and an accumulator."
+  }
+]

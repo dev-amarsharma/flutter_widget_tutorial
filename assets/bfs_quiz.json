@@ -1,0 +1,90 @@
+[
+  {
+    "que": "BFS uses which data structure?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Heap",
+      "Hash map only"
+    ],
+    "ans": "b",
+    "explain": "FIFO gives level-by-level order."
+  },
+  {
+    "que": "Time complexity of BFS with adjacency lists?",
+    "options": [
+      "O(V)",
+      "O(E)",
+      "O(V + E)",
+      "O(V²)"
+    ],
+    "ans": "c",
+    "explain": "Each vertex and edge is processed once."
+  },
+  {
+    "que": "BFS finds shortest paths in...",
+    "options": [
+      "Weighted graphs",
+      "Unweighted graphs",
+      "Negative-weight graphs",
+      "Only trees"
+    ],
+    "ans": "b",
+    "explain": "Each edge counts as one step."
+  },
+  {
+    "que": "When should a vertex be marked visited in BFS?",
+    "options": [
+      "When dequeued",
+      "When enqueued",
+      "Never",
+      "After all neighbours"
+    ],
+    "ans": "b",
+    "explain": "Prevents duplicate enqueues."
+  },
+  {
+    "que": "How do you count connected components with BFS?",
+    "options": [
+      "Run once from 0",
+      "Start a BFS from every unvisited vertex and count starts",
+      "Count edges",
+      "Sort vertices"
+    ],
+    "ans": "b",
+    "explain": "Each new start is a new component."
+  },
+  {
+    "que": "A graph is bipartite if BFS 2-colouring finds...",
+    "options": [
+      "A self-loop",
+      "No edge between same-coloured vertices",
+      "A cycle of length 4",
+      "More than two components"
+    ],
+    "ans": "b",
+    "explain": "Odd cycles cause conflicts."
+  },
+  {
+    "que": "BFS on an adjacency matrix costs...",
+    "options": [
+      "O(V + E)",
+      "O(V²)",
+      "O(E log V)",
+      "O(V)"
+    ],
+    "ans": "b",
+    "explain": "Neighbour scans are O(V) each."
+  },
+  {
+    "que": "To rebuild the path to a target after BFS you use...",
+    "options": [
+      "dist[]",
+      "parent[]",
+      "The queue",
+      "The visited array"
+    ],
+    "ans": "b",
+    "explain": "Follow parents back to the source."
+  }
+]

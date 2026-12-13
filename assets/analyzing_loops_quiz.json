@@ -1,0 +1,101 @@
+[
+  {
+    "que": "Complexity of `for (i = 1; i < n; i *= 2)`?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(√n)"
+    ],
+    "ans": "b",
+    "explain": "i doubles; it reaches n after log₂ n steps."
+  },
+  {
+    "que": "Two nested loops each running n times give...",
+    "options": [
+      "O(2n)",
+      "O(n²)",
+      "O(n log n)",
+      "O(n)"
+    ],
+    "ans": "b",
+    "explain": "Nested loops multiply."
+  },
+  {
+    "que": "A triangular loop `for i<n, for j=i..n` is...",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(n³)"
+    ],
+    "ans": "c",
+    "explain": "n(n+1)/2 iterations is quadratic."
+  },
+  {
+    "que": "An O(n) block followed by an O(n²) block is...",
+    "options": [
+      "O(n³)",
+      "O(n²)",
+      "O(n)",
+      "O(n + n²) is the simplest form"
+    ],
+    "ans": "b",
+    "explain": "Consecutive blocks add; keep the dominant term."
+  },
+  {
+    "que": "`for (i = 1; i * i <= n; i++)` runs about...",
+    "options": [
+      "n times",
+      "log n times",
+      "√n times",
+      "n² times"
+    ],
+    "ans": "c",
+    "explain": "It stops when i exceeds √n."
+  },
+  {
+    "que": "Outer loop doubles i, inner loop runs i times. Total?",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "ans": "b",
+    "explain": "1 + 2 + 4 + ... + n < 2n."
+  },
+  {
+    "que": "Why can `LinkedList.get(i)` in a loop be dangerous?",
+    "options": [
+      "It throws exceptions",
+      "Each get is O(n), so the loop becomes O(n²)",
+      "It is not allowed",
+      "It copies the list"
+    ],
+    "ans": "b",
+    "explain": "Linked lists must walk from the head to reach index i."
+  },
+  {
+    "que": "Building a String with `+=` inside a loop of n iterations costs...",
+    "options": [
+      "O(n)",
+      "O(n²)",
+      "O(log n)",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "Each concatenation copies the whole string. Use StringBuilder."
+  },
+  {
+    "que": "Inner loop runs a fixed 100 times inside an n loop. Complexity?",
+    "options": [
+      "O(100n²)",
+      "O(n²)",
+      "O(n)",
+      "O(1)"
+    ],
+    "ans": "c",
+    "explain": "100 is a constant factor."
+  }
+]

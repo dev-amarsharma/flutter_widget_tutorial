@@ -1,0 +1,101 @@
+[
+  {
+    "que": "f(n) = O(g(n)) means f grows...",
+    "options": [
+      "at least as fast as g",
+      "no faster than g (up to a constant)",
+      "exactly like g",
+      "slower than any polynomial"
+    ],
+    "ans": "b",
+    "explain": "Big-O is an upper bound."
+  },
+  {
+    "que": "Which notation gives a tight bound?",
+    "options": [
+      "O",
+      "Ω",
+      "Θ",
+      "o"
+    ],
+    "ans": "c",
+    "explain": "Θ is both an upper and a lower bound."
+  },
+  {
+    "que": "Simplify O(3n² + 10n + 7).",
+    "options": [
+      "O(3n²)",
+      "O(n² + n)",
+      "O(n²)",
+      "O(n)"
+    ],
+    "ans": "c",
+    "explain": "Drop constants and lower-order terms."
+  },
+  {
+    "que": "Is 3n + 8 = O(n)?",
+    "options": [
+      "No",
+      "Yes, e.g. c = 4, n₀ = 8",
+      "Only for n < 8",
+      "Only in the best case"
+    ],
+    "ans": "b",
+    "explain": "3n + 8 ≤ 4n for n ≥ 8."
+  },
+  {
+    "que": "O(n) + O(n²) equals...",
+    "options": [
+      "O(n³)",
+      "O(n²)",
+      "O(n)",
+      "O(2n²)"
+    ],
+    "ans": "b",
+    "explain": "A sum is dominated by its largest term."
+  },
+  {
+    "que": "Does the base of a logarithm matter in Big-O?",
+    "options": [
+      "Yes, always",
+      "No, bases differ by a constant factor",
+      "Only for base 2",
+      "Only for base 10"
+    ],
+    "ans": "b",
+    "explain": "log_a n = log_b n / log_b a."
+  },
+  {
+    "que": "f = O(g) is equivalent to...",
+    "options": [
+      "g = O(f)",
+      "g = Ω(f)",
+      "f = Θ(g)",
+      "f = Ω(g)"
+    ],
+    "ans": "b",
+    "explain": "Transpose symmetry."
+  },
+  {
+    "que": "Linear search's best case is...",
+    "options": [
+      "Θ(1)",
+      "Θ(log n)",
+      "Θ(n)",
+      "Θ(n²)"
+    ],
+    "ans": "a",
+    "explain": "The key can be the first element."
+  },
+  {
+    "que": "Is n³ = O(n²)?",
+    "options": [
+      "Yes",
+      "No",
+      "Only for small n",
+      "Only if n is even"
+    ],
+    "ans": "b",
+    "explain": "n³ / n² = n is unbounded, so no constant c works."
+  }
+]

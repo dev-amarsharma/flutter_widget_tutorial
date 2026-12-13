@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In a circular queue, the next rear index is...",
+    "options": [
+      "front + size",
+      "(front + size) % capacity",
+      "size - front",
+      "capacity - 1"
+    ],
+    "ans": "b",
+    "explain": "Modulo wraps around the end."
+  },
+  {
+    "que": "Why keep a size counter in a circular queue?",
+    "options": [
+      "Faster dequeue",
+      "To tell full from empty",
+      "Java requires it",
+      "To sort"
+    ],
+    "ans": "b",
+    "explain": "front == rear is ambiguous otherwise."
+  },
+  {
+    "que": "In a linked-list queue, enqueue happens at...",
+    "options": [
+      "The head",
+      "The tail",
+      "The middle",
+      "Either end"
+    ],
+    "ans": "b",
+    "explain": "Dequeue at the head, enqueue at the tail: both O(1)."
+  },
+  {
+    "que": "What must happen when a linked queue becomes empty after dequeue?",
+    "options": [
+      "Set head to tail",
+      "Set tail to null",
+      "Nothing",
+      "Throw an exception"
+    ],
+    "ans": "b",
+    "explain": "Otherwise tail points to a removed node."
+  },
+  {
+    "que": "Dequeue by shifting all elements left costs...",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "Every element moves."
+  },
+  {
+    "que": "Capacity 4, front = 3, size = 2. Next enqueue index?",
+    "options": [
+      "5",
+      "1",
+      "0",
+      "3"
+    ],
+    "ans": "b",
+    "explain": "(3 + 2) % 4 = 1."
+  },
+  {
+    "que": "Which Java class is a resizable circular array?",
+    "options": [
+      "LinkedList",
+      "ArrayDeque",
+      "Vector",
+      "PriorityQueue"
+    ],
+    "ans": "b",
+    "explain": "ArrayDeque uses head/tail indices on a power-of-two array."
+  },
+  {
+    "que": "A stack built from two queues with costly push has push cost...",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "ans": "b",
+    "explain": "All existing items are moved behind the new one."
+  }
+]

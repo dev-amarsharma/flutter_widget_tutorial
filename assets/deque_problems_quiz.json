@@ -1,0 +1,90 @@
+[
+  {
+    "que": "A deque allows O(1) insertion and removal at...",
+    "options": [
+      "The front only",
+      "The back only",
+      "Both ends",
+      "Any index"
+    ],
+    "ans": "c",
+    "explain": "Double-ended queue."
+  },
+  {
+    "que": "Sliding window maximum with a monotonic deque runs in...",
+    "options": [
+      "O(nk)",
+      "O(n log k)",
+      "O(n)",
+      "O(k)"
+    ],
+    "ans": "c",
+    "explain": "Each index enters and leaves once."
+  },
+  {
+    "que": "In sliding window maximum, the deque stores values in...",
+    "options": [
+      "Increasing order",
+      "Decreasing order",
+      "Insertion order",
+      "Random order"
+    ],
+    "ans": "b",
+    "explain": "The front is the maximum of the window."
+  },
+  {
+    "que": "Why remove the front index when `dq.peekFirst() <= i - k`?",
+    "options": [
+      "It is the minimum",
+      "It has left the window",
+      "It is a duplicate",
+      "To sort"
+    ],
+    "ans": "b",
+    "explain": "Only indices within the last k positions count."
+  },
+  {
+    "que": "Max of each window of size 3 in {1,3,-1,-3,5,3,6,7}?",
+    "options": [
+      "{3,3,5,5,6,7}",
+      "{1,3,5,5,6,7}",
+      "{3,3,3,5,6,7}",
+      "{3,5,5,6,7,7}"
+    ],
+    "ans": "a",
+    "explain": "Windows: [1,3,-1]=3, [3,-1,-3]=3, [-1,-3,5]=5, ..."
+  },
+  {
+    "que": "To reverse a queue you can use...",
+    "options": [
+      "Another queue only",
+      "A stack",
+      "A heap",
+      "A hash map"
+    ],
+    "ans": "b",
+    "explain": "LIFO order reverses FIFO order."
+  },
+  {
+    "que": "firstNonRepeating(\"aabc\") outputs...",
+    "options": [
+      "\"a#bb\"",
+      "\"aabc\"",
+      "\"a#bc\"",
+      "\"####\""
+    ],
+    "ans": "a",
+    "explain": "After 'aa' nothing is unique; then b stays first non-repeating."
+  },
+  {
+    "que": "Which ArrayDeque method adds to the front?",
+    "options": [
+      "offer",
+      "offerLast",
+      "offerFirst",
+      "add"
+    ],
+    "ans": "c",
+    "explain": "offerFirst / addFirst / push work on the head."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Cost of inserting at the head of a singly linked list?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "a",
+    "explain": "Create a node and point it at the old head."
+  },
+  {
+    "que": "Cost of accessing the k-th element?",
+    "options": [
+      "O(1)",
+      "O(k)",
+      "O(log k)",
+      "O(k²)"
+    ],
+    "ans": "b",
+    "explain": "You must follow k next references."
+  },
+  {
+    "que": "Correct order when inserting `node` after `prev`?",
+    "options": [
+      "prev.next = node; node.next = prev.next",
+      "node.next = prev.next; prev.next = node",
+      "Either order works",
+      "node.next = null; prev.next = node"
+    ],
+    "ans": "b",
+    "explain": "Otherwise the rest of the list is lost."
+  },
+  {
+    "que": "Deleting the last node of a singly linked list costs O(n) because...",
+    "options": [
+      "Nodes are sorted",
+      "You need the node before it",
+      "Java must garbage-collect",
+      "Tails are immutable"
+    ],
+    "ans": "b",
+    "explain": "There is no back pointer."
+  },
+  {
+    "que": "`java.util.LinkedList` is...",
+    "options": [
+      "Singly linked",
+      "Doubly linked",
+      "Array-backed",
+      "A skip list"
+    ],
+    "ans": "b",
+    "explain": "It is doubly linked and implements Deque."
+  },
+  {
+    "que": "What does a dummy head node help with?",
+    "options": [
+      "Faster search",
+      "Removing special cases for the first node",
+      "Saving memory",
+      "Sorting"
+    ],
+    "ans": "b",
+    "explain": "Every real node then has a predecessor."
+  },
+  {
+    "que": "Extra memory per node compared with an array element?",
+    "options": [
+      "None",
+      "One reference (plus object header)",
+      "Two arrays",
+      "A hash code"
+    ],
+    "ans": "b",
+    "explain": "Each node stores a next reference."
+  },
+  {
+    "que": "What happens to an unlinked node in Java?",
+    "options": [
+      "Memory leak",
+      "It must be freed manually",
+      "The garbage collector reclaims it",
+      "It stays in the list"
+    ],
+    "ans": "c",
+    "explain": "No references → eligible for GC."
+  }
+]

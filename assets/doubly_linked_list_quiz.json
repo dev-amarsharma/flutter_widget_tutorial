@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Cost of deleting a node from a doubly linked list when you hold a reference to it?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "a",
+    "explain": "Its prev and next are known; relink them."
+  },
+  {
+    "que": "How many references change when inserting a node in the middle?",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "6"
+    ],
+    "ans": "c",
+    "explain": "node.prev, node.next, a.next, b.prev."
+  },
+  {
+    "que": "What do sentinel nodes remove?",
+    "options": [
+      "The need for a size field",
+      "Null checks at the ends",
+      "The prev pointer",
+      "Garbage collection"
+    ],
+    "ans": "b",
+    "explain": "Every real node always has non-null neighbours."
+  },
+  {
+    "que": "Which Java class combines a hash table with a doubly linked list?",
+    "options": [
+      "TreeMap",
+      "LinkedHashMap",
+      "HashSet",
+      "ArrayDeque"
+    ],
+    "ans": "b",
+    "explain": "It keeps insertion or access order."
+  },
+  {
+    "que": "Main disadvantage of a doubly vs singly linked list?",
+    "options": [
+      "Slower search",
+      "Extra memory for prev references",
+      "Cannot add at head",
+      "Not iterable"
+    ],
+    "ans": "b",
+    "explain": "One extra reference per node."
+  },
+  {
+    "que": "In an LRU cache, which entry is evicted?",
+    "options": [
+      "Most recently used",
+      "Least recently used",
+      "Largest key",
+      "Random"
+    ],
+    "ans": "b",
+    "explain": "LRU = least recently used."
+  },
+  {
+    "que": "To reverse a doubly linked list you...",
+    "options": [
+      "Sort it",
+      "Swap prev and next in every node",
+      "Copy it to an array",
+      "Only change the head"
+    ],
+    "ans": "b",
+    "explain": "Then the old tail becomes the head."
+  },
+  {
+    "que": "Removing the last element with a tail reference costs...",
+    "options": [
+      "O(n) for singly and O(1) for doubly",
+      "O(1) for both",
+      "O(n) for both",
+      "O(log n)"
+    ],
+    "ans": "a",
+    "explain": "Doubly lists know the tail's previous node."
+  }
+]

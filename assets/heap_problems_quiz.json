@@ -1,0 +1,90 @@
+[
+  {
+    "que": "To find the k-th largest element efficiently you keep...",
+    "options": [
+      "A max-heap of all elements",
+      "A min-heap of size k",
+      "A sorted array",
+      "A stack"
+    ],
+    "ans": "b",
+    "explain": "Its root is the k-th largest."
+  },
+  {
+    "que": "Merging k sorted lists with N total nodes using a heap costs...",
+    "options": [
+      "O(Nk)",
+      "O(N log k)",
+      "O(N log N)",
+      "O(k log N)"
+    ],
+    "ans": "b",
+    "explain": "Each node passes through a heap of size k."
+  },
+  {
+    "que": "Running median uses...",
+    "options": [
+      "One min-heap",
+      "A max-heap for the lower half and a min-heap for the upper half",
+      "Two stacks",
+      "A sorted linked list"
+    ],
+    "ans": "b",
+    "explain": "The tops of the heaps are the middle values."
+  },
+  {
+    "que": "After adding 5, 15, 1, 3, the median is...",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "8"
+    ],
+    "ans": "b",
+    "explain": "Sorted: 1 3 5 15 → (3 + 5) / 2 = 4."
+  },
+  {
+    "que": "Minimum cost to connect ropes {4, 3, 2, 6}?",
+    "options": [
+      "15",
+      "29",
+      "25",
+      "33"
+    ],
+    "ans": "b",
+    "explain": "2+3=5, 4+5=9, 6+9=15 → 5+9+15 = 29."
+  },
+  {
+    "que": "Sorting an array where each item is at most k away from its position costs...",
+    "options": [
+      "O(n log n)",
+      "O(n log k)",
+      "O(nk)",
+      "O(n)"
+    ],
+    "ans": "b",
+    "explain": "A heap of size k + 1 suffices."
+  },
+  {
+    "que": "For k closest points, the heap should be ordered by distance as a...",
+    "options": [
+      "Min-heap",
+      "Max-heap (evict the farthest)",
+      "Either",
+      "Neither"
+    ],
+    "ans": "b",
+    "explain": "Keep the k nearest; the farthest of them is on top."
+  },
+  {
+    "que": "Connecting ropes by always merging the two shortest is the same idea as...",
+    "options": [
+      "Binary search",
+      "Huffman coding",
+      "Quick sort",
+      "DFS"
+    ],
+    "ans": "b",
+    "explain": "Both greedily combine the two smallest weights."
+  }
+]

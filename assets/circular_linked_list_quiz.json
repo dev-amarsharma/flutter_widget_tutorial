@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In a circular singly linked list, the last node's next is...",
+    "options": [
+      "null",
+      "itself",
+      "the first node",
+      "the middle node"
+    ],
+    "ans": "c",
+    "explain": "That is what makes it circular."
+  },
+  {
+    "que": "Why keep a tail reference instead of a head?",
+    "options": [
+      "It uses less memory",
+      "tail.next is the head, so both ends are O(1)",
+      "Head is not allowed",
+      "It sorts the list"
+    ],
+    "ans": "b",
+    "explain": "One reference reaches both ends."
+  },
+  {
+    "que": "Which loop is natural for traversing a circular list?",
+    "options": [
+      "while (cur != null)",
+      "do { } while (cur != start)",
+      "for-each",
+      "recursion only"
+    ],
+    "ans": "b",
+    "explain": "Visit the start node, then stop when you return to it."
+  },
+  {
+    "que": "A circular list with one node has node.next equal to...",
+    "options": [
+      "null",
+      "the node itself",
+      "head.prev",
+      "tail.prev"
+    ],
+    "ans": "b",
+    "explain": "It points to itself."
+  },
+  {
+    "que": "Which scheduling strategy uses a circular list naturally?",
+    "options": [
+      "Shortest job first",
+      "Round-robin",
+      "Priority scheduling",
+      "FIFO only"
+    ],
+    "ans": "b",
+    "explain": "Each process gets a turn in a cycle."
+  },
+  {
+    "que": "Who survives the Josephus problem with n = 7, m = 3?",
+    "options": [
+      "1",
+      "3",
+      "4",
+      "7"
+    ],
+    "ans": "c",
+    "explain": "Elimination order 3, 6, 2, 7, 5, 1; 4 survives."
+  },
+  {
+    "que": "Using `while (cur != null)` on a circular list causes...",
+    "options": [
+      "NullPointerException",
+      "An infinite loop",
+      "Correct traversal",
+      "Compile error"
+    ],
+    "ans": "b",
+    "explain": "There is no null to stop at."
+  },
+  {
+    "que": "Rotating a circular list (head goes to back) with a tail pointer costs...",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "ans": "a",
+    "explain": "Just move tail = tail.next."
+  }
+]

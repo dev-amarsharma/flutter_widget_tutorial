@@ -1,0 +1,90 @@
+[
+  {
+    "que": "A stack follows which order?",
+    "options": [
+      "FIFO",
+      "LIFO",
+      "Priority",
+      "Random"
+    ],
+    "ans": "b",
+    "explain": "Last In, First Out."
+  },
+  {
+    "que": "Cost of push and pop?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "ans": "a",
+    "explain": "Both only touch the top."
+  },
+  {
+    "que": "Which class should you use for a stack in modern Java?",
+    "options": [
+      "java.util.Stack",
+      "ArrayDeque",
+      "Vector",
+      "TreeSet"
+    ],
+    "ans": "b",
+    "explain": "ArrayDeque is faster and recommended by the Javadoc."
+  },
+  {
+    "que": "Popping from an empty stack is called...",
+    "options": [
+      "Overflow",
+      "Underflow",
+      "Collision",
+      "Deadlock"
+    ],
+    "ans": "b",
+    "explain": "There is nothing to remove."
+  },
+  {
+    "que": "After push 1, push 2, pop, push 3, the top is...",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "empty"
+    ],
+    "ans": "c",
+    "explain": "2 was popped; 3 is now on top."
+  },
+  {
+    "que": "Which is NOT a typical stack application?",
+    "options": [
+      "Undo",
+      "Balancing parentheses",
+      "Round-robin scheduling",
+      "Function call management"
+    ],
+    "ans": "c",
+    "explain": "Round-robin uses a queue or circular list."
+  },
+  {
+    "que": "`ArrayDeque.peek()` on an empty deque returns...",
+    "options": [
+      "0",
+      "null",
+      "throws an exception",
+      "-1"
+    ],
+    "ans": "b",
+    "explain": "peek returns null; pop throws."
+  },
+  {
+    "que": "Why is java.util.Stack discouraged?",
+    "options": [
+      "It is not generic",
+      "It extends Vector: synchronised and exposes index access",
+      "It cannot push",
+      "It is removed from Java"
+    ],
+    "ans": "b",
+    "explain": "Legacy design with overhead and leaky abstraction."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "A directed acyclic graph is abbreviated...",
+    "options": [
+      "DFS",
+      "DAG",
+      "BST",
+      "MST"
+    ],
+    "ans": "b",
+    "explain": "Directed, no cycles."
+  },
+  {
+    "que": "Sum of all vertex degrees in an undirected graph equals...",
+    "options": [
+      "E",
+      "2E",
+      "V",
+      "V + E"
+    ],
+    "ans": "b",
+    "explain": "Each edge adds 1 to two degrees."
+  },
+  {
+    "que": "How many edges does a tree with V vertices have?",
+    "options": [
+      "V",
+      "V − 1",
+      "V + 1",
+      "2V"
+    ],
+    "ans": "b",
+    "explain": "Connected and acyclic."
+  },
+  {
+    "que": "Maximum edges in a simple undirected graph?",
+    "options": [
+      "V²",
+      "V(V − 1)/2",
+      "2V",
+      "V − 1"
+    ],
+    "ans": "b",
+    "explain": "One edge per unordered pair."
+  },
+  {
+    "que": "A directed graph where every pair has paths both ways is...",
+    "options": [
+      "Weakly connected",
+      "Strongly connected",
+      "Bipartite",
+      "Complete"
+    ],
+    "ans": "b",
+    "explain": "Strong connectivity requires both directions."
+  },
+  {
+    "que": "A graph whose vertices split into two groups with edges only between groups is...",
+    "options": [
+      "Complete",
+      "Bipartite",
+      "Cyclic",
+      "Dense"
+    ],
+    "ans": "b",
+    "explain": "Bipartite graphs are 2-colourable."
+  },
+  {
+    "que": "A sparse graph has E close to...",
+    "options": [
+      "V²",
+      "V",
+      "2^V",
+      "1"
+    ],
+    "ans": "b",
+    "explain": "Few edges relative to V²."
+  },
+  {
+    "que": "Degrees {3, 3, 2, 2, 2} imply how many edges?",
+    "options": [
+      "5",
+      "6",
+      "12",
+      "10"
+    ],
+    "ans": "b",
+    "explain": "12 / 2 = 6."
+  }
+]

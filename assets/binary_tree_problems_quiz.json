@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Diameter computed with a single height pass costs...",
+    "options": [
+      "O(n²)",
+      "O(n log n)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "ans": "c",
+    "explain": "Heights are returned upward while the best path is tracked."
+  },
+  {
+    "que": "In the LCA algorithm, if both recursive calls return non-null, the LCA is...",
+    "options": [
+      "The left result",
+      "The right result",
+      "The current root",
+      "null"
+    ],
+    "ans": "c",
+    "explain": "a and b are in different subtrees."
+  },
+  {
+    "que": "Why return -1 from checkBalanced?",
+    "options": [
+      "To signal an unbalanced subtree and stop early",
+      "Height of a leaf",
+      "To mark null",
+      "For sorting"
+    ],
+    "ans": "a",
+    "explain": "It avoids recomputing heights (O(n) total)."
+  },
+  {
+    "que": "Which traversal finds the minimum depth fastest on wide trees?",
+    "options": [
+      "Pre-order",
+      "In-order",
+      "Level-order (BFS)",
+      "Post-order"
+    ],
+    "ans": "c",
+    "explain": "BFS stops at the first leaf encountered."
+  },
+  {
+    "que": "In max path sum, negative child gains are...",
+    "options": [
+      "Added anyway",
+      "Replaced by 0",
+      "Multiplied by -1",
+      "Returned immediately"
+    ],
+    "ans": "b",
+    "explain": "A negative branch only lowers the sum, so skip it."
+  },
+  {
+    "que": "A symmetric tree compares...",
+    "options": [
+      "left.left with right.left",
+      "left.left with right.right",
+      "left with left",
+      "Only roots"
+    ],
+    "ans": "b",
+    "explain": "Mirror positions must match."
+  },
+  {
+    "que": "To compute vertical sums you track...",
+    "options": [
+      "Depth only",
+      "A column index (left −1, right +1)",
+      "The parent",
+      "Subtree size"
+    ],
+    "ans": "b",
+    "explain": "Nodes in the same column share an index."
+  },
+  {
+    "que": "A node with one child is a leaf?",
+    "options": [
+      "Yes",
+      "No",
+      "Only if it's the root",
+      "Only in full trees"
+    ],
+    "ans": "b",
+    "explain": "A leaf has no children at all."
+  }
+]

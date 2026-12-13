@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Amortized analysis gives...",
+    "options": [
+      "An expected cost over random inputs",
+      "A worst-case bound averaged over a sequence of operations",
+      "The best-case cost",
+      "The cost of one operation only"
+    ],
+    "ans": "b",
+    "explain": "It is worst-case, over sequences."
+  },
+  {
+    "que": "Amortized cost of `ArrayList.add`?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(1)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "Geometric growth makes resizes rare."
+  },
+  {
+    "que": "If a dynamic array grows by +1 on each resize, n adds cost...",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(1)"
+    ],
+    "ans": "c",
+    "explain": "1 + 2 + ... + n copies."
+  },
+  {
+    "que": "Which is NOT an amortized analysis method?",
+    "options": [
+      "Aggregate",
+      "Accounting",
+      "Potential",
+      "Greedy"
+    ],
+    "ans": "d",
+    "explain": "Greedy is an algorithm design technique."
+  },
+  {
+    "que": "A stack supports push, pop and multiPop(k). n operations cost in total...",
+    "options": [
+      "O(n²)",
+      "O(n)",
+      "O(n log n)",
+      "O(k·n)"
+    ],
+    "ans": "b",
+    "explain": "Each element is popped at most once after being pushed."
+  },
+  {
+    "que": "When doubling from capacity 1 to n, the total number of copied elements is less than...",
+    "options": [
+      "n",
+      "n log n",
+      "n²",
+      "log n"
+    ],
+    "ans": "a",
+    "explain": "1 + 2 + 4 + ... + n/2 < n."
+  },
+  {
+    "que": "For hard real-time code that must never pause, you should...",
+    "options": [
+      "Rely on amortized O(1)",
+      "Pre-size the collection",
+      "Use recursion",
+      "Use LinkedList.get"
+    ],
+    "ans": "b",
+    "explain": "Pre-sizing avoids an expensive resize at a bad moment."
+  },
+  {
+    "que": "Incrementing a binary counter n times costs...",
+    "options": [
+      "O(n log n)",
+      "O(n) total",
+      "O(n²)",
+      "O(2ⁿ)"
+    ],
+    "ans": "b",
+    "explain": "Bit i flips n / 2^i times; the sum is under 2n."
+  }
+]

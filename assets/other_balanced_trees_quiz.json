@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Which tree does java.util.TreeMap use?",
+    "options": [
+      "AVL",
+      "Red-black",
+      "Splay",
+      "B-tree"
+    ],
+    "ans": "b",
+    "explain": "TreeMap is a red-black tree."
+  },
+  {
+    "que": "In a red-black tree, a red node's children must be...",
+    "options": [
+      "Red",
+      "Black",
+      "Null",
+      "Either"
+    ],
+    "ans": "b",
+    "explain": "No two consecutive red nodes."
+  },
+  {
+    "que": "The height of a red-black tree is at most...",
+    "options": [
+      "log n",
+      "1.44 log n",
+      "2 log(n + 1)",
+      "n"
+    ],
+    "ans": "c",
+    "explain": "Longest path ≤ twice the shortest."
+  },
+  {
+    "que": "A splay tree moves an accessed node...",
+    "options": [
+      "To a leaf",
+      "To the root",
+      "To the left",
+      "Nowhere"
+    ],
+    "ans": "b",
+    "explain": "Splaying improves locality."
+  },
+  {
+    "que": "Why do databases prefer B+ trees?",
+    "options": [
+      "They use less CPU",
+      "Wide nodes match disk pages, so few disk reads",
+      "They are binary",
+      "They need no sorting"
+    ],
+    "ans": "b",
+    "explain": "Height is O(log_m n) with large m."
+  },
+  {
+    "que": "Storing subtree size in each node enables...",
+    "options": [
+      "Faster insert",
+      "Finding the k-th smallest in O(log n)",
+      "Hashing",
+      "Cycle detection"
+    ],
+    "ans": "b",
+    "explain": "Order statistics via sizes."
+  },
+  {
+    "que": "Since Java 8, a HashMap bucket with many collisions becomes a...",
+    "options": [
+      "Linked list",
+      "Red-black tree",
+      "Skip list",
+      "Array"
+    ],
+    "ans": "b",
+    "explain": "Treeification bounds lookups at O(log n)."
+  },
+  {
+    "que": "Splay tree operations are...",
+    "options": [
+      "Worst-case O(log n)",
+      "Amortized O(log n)",
+      "Always O(1)",
+      "O(n) average"
+    ],
+    "ans": "b",
+    "explain": "A single operation can be O(n)."
+  }
+]

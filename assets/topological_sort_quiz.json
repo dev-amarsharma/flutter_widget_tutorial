@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Topological sort applies to...",
+    "options": [
+      "Any graph",
+      "Directed acyclic graphs",
+      "Undirected trees only",
+      "Weighted graphs only"
+    ],
+    "ans": "b",
+    "explain": "A cycle makes an order impossible."
+  },
+  {
+    "que": "Kahn's algorithm starts with vertices whose in-degree is...",
+    "options": [
+      "Maximum",
+      "0",
+      "1",
+      "Equal to out-degree"
+    ],
+    "ans": "b",
+    "explain": "They have no prerequisites."
+  },
+  {
+    "que": "How does Kahn's algorithm detect a cycle?",
+    "options": [
+      "A vertex is visited twice",
+      "Fewer than V vertices are output",
+      "The queue overflows",
+      "In-degree becomes negative"
+    ],
+    "ans": "b",
+    "explain": "Vertices on a cycle never reach in-degree 0."
+  },
+  {
+    "que": "DFS-based topological order is...",
+    "options": [
+      "Pre-order",
+      "Reverse of finish (post-)order",
+      "In-order",
+      "Level order"
+    ],
+    "ans": "b",
+    "explain": "A vertex finishes after everything it points to."
+  },
+  {
+    "que": "Complexity of topological sort?",
+    "options": [
+      "O(V log V)",
+      "O(V + E)",
+      "O(V²)",
+      "O(E log E)"
+    ],
+    "ans": "b",
+    "explain": "Linear in the graph size."
+  },
+  {
+    "que": "If course B requires course A, the edge is...",
+    "options": [
+      "B → A",
+      "A → B",
+      "Both ways",
+      "No edge"
+    ],
+    "ans": "b",
+    "explain": "A must come before B."
+  },
+  {
+    "que": "Can a DAG have more than one topological order?",
+    "options": [
+      "No",
+      "Yes",
+      "Only if it has one source",
+      "Only if E = V − 1"
+    ],
+    "ans": "b",
+    "explain": "Independent vertices can be ordered freely."
+  },
+  {
+    "que": "Shortest paths in a DAG with negative weights can be found in...",
+    "options": [
+      "O(V + E) using topological order",
+      "Not at all",
+      "Only with Dijkstra",
+      "O(V³) only"
+    ],
+    "ans": "a",
+    "explain": "Relax edges in topological order."
+  }
+]

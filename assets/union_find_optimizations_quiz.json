@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Union by rank attaches...",
+    "options": [
+      "The higher-rank root under the lower",
+      "The lower-rank root under the higher-rank root",
+      "Always the first under the second",
+      "Random roots"
+    ],
+    "ans": "b",
+    "explain": "This keeps trees shallow."
+  },
+  {
+    "que": "Path compression makes each node on the find path point to...",
+    "options": [
+      "Its grandparent only",
+      "The root",
+      "Itself",
+      "Its child"
+    ],
+    "ans": "b",
+    "explain": "Future finds become one hop."
+  },
+  {
+    "que": "With both optimisations, amortized cost per operation is...",
+    "options": [
+      "O(log n)",
+      "O(α(n)), practically constant",
+      "O(n)",
+      "O(√n)"
+    ],
+    "ans": "b",
+    "explain": "Inverse Ackermann grows incredibly slowly."
+  },
+  {
+    "que": "With union by size, tree height is at most...",
+    "options": [
+      "n",
+      "√n",
+      "log₂ n",
+      "1"
+    ],
+    "ans": "c",
+    "explain": "A node's tree doubles each time its depth grows."
+  },
+  {
+    "que": "When does rank increase in union by rank?",
+    "options": [
+      "Every union",
+      "Only when the two roots have equal rank",
+      "When find is called",
+      "Never"
+    ],
+    "ans": "b",
+    "explain": "Linking unequal ranks does not raise the height bound."
+  },
+  {
+    "que": "Path halving sets parent[x] to...",
+    "options": [
+      "The root",
+      "parent[parent[x]]",
+      "x",
+      "0"
+    ],
+    "ans": "b",
+    "explain": "Point to the grandparent while walking up."
+  },
+  {
+    "que": "For any practical n, α(n) is at most about...",
+    "options": [
+      "1",
+      "4",
+      "log n",
+      "n"
+    ],
+    "ans": "b",
+    "explain": "Even for astronomically large n."
+  },
+  {
+    "que": "Why prefer iterative find on huge inputs?",
+    "options": [
+      "It is shorter",
+      "Recursion on long chains can overflow the stack",
+      "It compresses more",
+      "It is required for rank"
+    ],
+    "ans": "b",
+    "explain": "Before compression, chains can be long."
+  }
+]

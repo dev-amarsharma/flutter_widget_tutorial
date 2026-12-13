@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In-order traversal visits nodes in which order?",
+    "options": [
+      "Root, Left, Right",
+      "Left, Root, Right",
+      "Left, Right, Root",
+      "Level by level"
+    ],
+    "ans": "b",
+    "explain": "The root sits between its subtrees."
+  },
+  {
+    "que": "Which traversal of a BST gives sorted output?",
+    "options": [
+      "Pre-order",
+      "In-order",
+      "Post-order",
+      "Level-order"
+    ],
+    "ans": "b",
+    "explain": "Left < root < right."
+  },
+  {
+    "que": "Level-order traversal uses a...",
+    "options": [
+      "Stack",
+      "Queue",
+      "Heap",
+      "Hash map"
+    ],
+    "ans": "b",
+    "explain": "FIFO processes nodes level by level."
+  },
+  {
+    "que": "Which traversal is used to delete a tree safely?",
+    "options": [
+      "Pre-order",
+      "In-order",
+      "Post-order",
+      "Level-order"
+    ],
+    "ans": "c",
+    "explain": "Children are handled before their parent."
+  },
+  {
+    "que": "Pre-order of a tree with root 1, left 2 (children 4, 5), right 3 (right child 6)?",
+    "options": [
+      "1 2 4 5 3 6",
+      "4 2 5 1 3 6",
+      "4 5 2 6 3 1",
+      "1 2 3 4 5 6"
+    ],
+    "ans": "a",
+    "explain": "Root, then whole left subtree, then right."
+  },
+  {
+    "que": "Which pair uniquely rebuilds a binary tree with distinct keys?",
+    "options": [
+      "Pre-order + post-order",
+      "In-order + pre-order",
+      "Level-order alone",
+      "Post-order alone"
+    ],
+    "ans": "b",
+    "explain": "In-order splits left/right; pre-order gives roots."
+  },
+  {
+    "que": "Space used by recursive traversal of a skewed tree with n nodes?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "Recursion depth equals the height, n."
+  },
+  {
+    "que": "Pre-order A B D E C F with in-order D B E A F C gives post-order...",
+    "options": [
+      "D E B F C A",
+      "D B E F C A",
+      "A B C D E F",
+      "E D B F C A"
+    ],
+    "ans": "a",
+    "explain": "Left subtree D E B, right subtree F C, root A last."
+  }
+]

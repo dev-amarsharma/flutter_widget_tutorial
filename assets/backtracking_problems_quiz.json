@@ -1,0 +1,90 @@
+[
+  {
+    "que": "How many solutions does the 8-Queens problem have?",
+    "options": [
+      "8",
+      "64",
+      "92",
+      "40320"
+    ],
+    "ans": "c",
+    "explain": "There are 92 distinct placements."
+  },
+  {
+    "que": "In N-Queens, why use boolean arrays for columns and diagonals?",
+    "options": [
+      "To save memory",
+      "To check attacks in O(1)",
+      "Java requires it",
+      "To sort queens"
+    ],
+    "ans": "b",
+    "explain": "Each check becomes an array lookup."
+  },
+  {
+    "que": "Two cells (r1,c1) and (r2,c2) share an anti-diagonal when...",
+    "options": [
+      "r1 − c1 = r2 − c2",
+      "r1 + c1 = r2 + c2",
+      "r1 = r2",
+      "c1 = c2"
+    ],
+    "ans": "b",
+    "explain": "The sum r + c is constant along an anti-diagonal."
+  },
+  {
+    "que": "In word search, why restore `g[r][c] = saved`?",
+    "options": [
+      "To print the grid",
+      "So other paths can use that cell again",
+      "To avoid exceptions",
+      "To speed up recursion"
+    ],
+    "ans": "b",
+    "explain": "Un-choose: free the cell for other branches."
+  },
+  {
+    "que": "Worst-case time of backtracking subset sum?",
+    "options": [
+      "O(n)",
+      "O(n²)",
+      "O(2ⁿ)",
+      "O(n log n)"
+    ],
+    "ans": "c",
+    "explain": "Each element is taken or skipped."
+  },
+  {
+    "que": "In combination sum with reuse, the recursive call passes...",
+    "options": [
+      "i + 1",
+      "i",
+      "0",
+      "start + 1"
+    ],
+    "ans": "b",
+    "explain": "Passing i lets the same candidate be used again."
+  },
+  {
+    "que": "How many solutions does 4-Queens have?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "4"
+    ],
+    "ans": "c",
+    "explain": "Two mirror-image solutions."
+  },
+  {
+    "que": "A common way to skip duplicate combinations is...",
+    "options": [
+      "Shuffle input",
+      "Sort input and skip a[i] == a[i−1] at the same depth",
+      "Use a stack",
+      "Reverse the array"
+    ],
+    "ans": "b",
+    "explain": "Equal neighbours at one level would repeat branches."
+  }
+]

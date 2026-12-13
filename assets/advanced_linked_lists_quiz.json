@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Expected search time in a skip list?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(√n)",
+      "O(n)"
+    ],
+    "ans": "b",
+    "explain": "Each level halves the candidates on average."
+  },
+  {
+    "que": "How is a node's level chosen in a skip list?",
+    "options": [
+      "By its key",
+      "By coin flips (probability ½ per level)",
+      "Always the maximum",
+      "By insertion order"
+    ],
+    "ans": "b",
+    "explain": "Randomisation keeps levels balanced on average."
+  },
+  {
+    "que": "Which Java class is a skip list?",
+    "options": [
+      "TreeMap",
+      "ConcurrentSkipListMap",
+      "HashMap",
+      "LinkedList"
+    ],
+    "ans": "b",
+    "explain": "It is a sorted, concurrent skip list."
+  },
+  {
+    "que": "What does each node of an unrolled linked list store?",
+    "options": [
+      "One element",
+      "A small array of elements",
+      "Only keys",
+      "A hash table"
+    ],
+    "ans": "b",
+    "explain": "Blocks improve cache use and reduce pointer overhead."
+  },
+  {
+    "que": "With block size √n, accessing the k-th element of an unrolled list costs...",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(√n)",
+      "O(n)"
+    ],
+    "ans": "c",
+    "explain": "Skip about √n blocks, then index within a block."
+  },
+  {
+    "que": "An XOR linked list stores in each node...",
+    "options": [
+      "prev + next",
+      "prev XOR next",
+      "Only next",
+      "A hash of the node"
+    ],
+    "ans": "b",
+    "explain": "One field encodes both neighbours."
+  },
+  {
+    "que": "Why can't you build an XOR list in Java?",
+    "options": [
+      "Java lacks XOR",
+      "References are not integers and objects can move",
+      "Lists must be generic",
+      "It is too slow"
+    ],
+    "ans": "b",
+    "explain": "There is no pointer arithmetic on references."
+  },
+  {
+    "que": "Skip list bounds of O(log n) are...",
+    "options": [
+      "Worst case",
+      "Expected (probabilistic)",
+      "Amortized",
+      "Best case only"
+    ],
+    "ans": "b",
+    "explain": "A very unlucky sequence of flips could degrade it."
+  }
+]

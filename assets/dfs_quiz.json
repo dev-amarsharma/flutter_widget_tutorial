@@ -1,0 +1,90 @@
+[
+  {
+    "que": "DFS uses which structure (explicitly or implicitly)?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Heap",
+      "Deque only"
+    ],
+    "ans": "b",
+    "explain": "Recursion uses the call stack."
+  },
+  {
+    "que": "In a directed graph, a cycle exists if DFS finds a...",
+    "options": [
+      "Tree edge",
+      "Back edge to a grey (on-stack) vertex",
+      "Cross edge",
+      "Forward edge"
+    ],
+    "ans": "b",
+    "explain": "The ancestor is still being explored."
+  },
+  {
+    "que": "Time complexity of DFS with adjacency lists?",
+    "options": [
+      "O(V)",
+      "O(V + E)",
+      "O(V²)",
+      "O(E log V)"
+    ],
+    "ans": "b",
+    "explain": "Each vertex and edge once."
+  },
+  {
+    "que": "For an undirected graph, DFS detects a cycle when it reaches...",
+    "options": [
+      "Any visited vertex",
+      "A visited vertex that is not the parent",
+      "A leaf",
+      "The source"
+    ],
+    "ans": "b",
+    "explain": "The parent edge is not a cycle."
+  },
+  {
+    "que": "Edge u→v is a bridge when...",
+    "options": [
+      "low[v] > disc[u]",
+      "low[v] < disc[u]",
+      "disc[v] = 0",
+      "u is the root"
+    ],
+    "ans": "a",
+    "explain": "v's subtree cannot reach u or above without this edge."
+  },
+  {
+    "que": "The DFS root is an articulation point when...",
+    "options": [
+      "It has a back edge",
+      "It has two or more DFS children",
+      "It has degree 1",
+      "Always"
+    ],
+    "ans": "b",
+    "explain": "Removing it disconnects its child subtrees."
+  },
+  {
+    "que": "Which does BFS do that DFS does not?",
+    "options": [
+      "Detect cycles",
+      "Find shortest paths in unweighted graphs",
+      "Topological sort",
+      "Visit all vertices"
+    ],
+    "ans": "b",
+    "explain": "DFS paths are not necessarily shortest."
+  },
+  {
+    "que": "Why might recursive DFS fail on a graph with 10⁶ vertices in a line?",
+    "options": [
+      "Too many edges",
+      "StackOverflowError from deep recursion",
+      "Integer overflow",
+      "It cannot handle lines"
+    ],
+    "ans": "b",
+    "explain": "Use an explicit stack."
+  }
+]

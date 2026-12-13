@@ -1,0 +1,90 @@
+[
+  {
+    "que": "A min priority queue's delete operation removes...",
+    "options": [
+      "The oldest element",
+      "The smallest key",
+      "The largest key",
+      "A random element"
+    ],
+    "ans": "b",
+    "explain": "Min PQ serves the smallest key first."
+  },
+  {
+    "que": "Java's PriorityQueue is by default a...",
+    "options": [
+      "Max-heap",
+      "Min-heap",
+      "Sorted list",
+      "Red-black tree"
+    ],
+    "ans": "b",
+    "explain": "Natural ordering, smallest first."
+  },
+  {
+    "que": "How do you make a max-heap with PriorityQueue?",
+    "options": [
+      "new PriorityQueue<>(true)",
+      "new PriorityQueue<>(Comparator.reverseOrder())",
+      "Use TreeMap",
+      "Not possible"
+    ],
+    "ans": "b",
+    "explain": "Reverse the comparator."
+  },
+  {
+    "que": "Cost of PriorityQueue.peek()?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "ans": "a",
+    "explain": "The minimum is at the root (index 0)."
+  },
+  {
+    "que": "Iterating over a PriorityQueue gives elements in...",
+    "options": [
+      "Sorted order",
+      "Heap array order (not sorted)",
+      "Insertion order",
+      "Reverse order"
+    ],
+    "ans": "b",
+    "explain": "Only repeated poll() yields sorted order."
+  },
+  {
+    "que": "Why avoid `(a, b) -> a - b` as a comparator?",
+    "options": [
+      "It is slow",
+      "Subtraction can overflow for large values",
+      "It is not allowed",
+      "It sorts descending"
+    ],
+    "ans": "b",
+    "explain": "Use Integer.compare instead."
+  },
+  {
+    "que": "Top-k largest with a min-heap of size k costs...",
+    "options": [
+      "O(n log n)",
+      "O(n log k)",
+      "O(nk)",
+      "O(k)"
+    ],
+    "ans": "b",
+    "explain": "Each of n elements does an O(log k) heap operation."
+  },
+  {
+    "que": "Which algorithm uses a priority queue?",
+    "options": [
+      "Binary search",
+      "Dijkstra",
+      "Bubble sort",
+      "KMP"
+    ],
+    "ans": "b",
+    "explain": "It repeatedly picks the closest unvisited vertex."
+  }
+]

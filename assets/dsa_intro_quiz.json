@@ -1,0 +1,90 @@
+[
+  {
+    "que": "What does an Abstract Data Type (ADT) describe?",
+    "options": [
+      "How data is laid out in memory",
+      "The operations and their behaviour only",
+      "The Java class that stores the data",
+      "The time complexity of every operation"
+    ],
+    "ans": "b",
+    "explain": "An ADT is the 'what' (operations and behaviour). The data structure is the 'how'."
+  },
+  {
+    "que": "Which of these is a non-linear data structure?",
+    "options": [
+      "Array",
+      "Stack",
+      "Queue",
+      "Binary tree"
+    ],
+    "ans": "d",
+    "explain": "Trees and graphs organise data hierarchically or as networks, not in a single sequence."
+  },
+  {
+    "que": "In Java, which construct maps most naturally to an ADT?",
+    "options": [
+      "interface",
+      "enum",
+      "static method",
+      "package"
+    ],
+    "ans": "a",
+    "explain": "An interface lists operations without implementing them, exactly like an ADT."
+  },
+  {
+    "que": "`ArrayList` and `LinkedList` both implement which ADT?",
+    "options": [
+      "Map",
+      "Set",
+      "List",
+      "Deque only"
+    ],
+    "ans": "c",
+    "explain": "Both implement `java.util.List`, with very different performance characteristics."
+  },
+  {
+    "que": "Which is a primitive data type in Java?",
+    "options": [
+      "String",
+      "Integer",
+      "double",
+      "ArrayList"
+    ],
+    "ans": "c",
+    "explain": "`double` is primitive. `String`, `Integer` and `ArrayList` are classes (reference types)."
+  },
+  {
+    "que": "Why set `data[size] = null` after popping from an array-based stack?",
+    "options": [
+      "To make pop faster",
+      "To let the garbage collector reclaim the object",
+      "Java requires it",
+      "To shrink the array"
+    ],
+    "ans": "b",
+    "explain": "Leaving the reference would keep the object alive (a 'loitering' reference)."
+  },
+  {
+    "que": "What should you decide first when choosing a data structure?",
+    "options": [
+      "The programming language",
+      "The operations you need and how often",
+      "The variable names",
+      "The number of classes"
+    ],
+    "ans": "b",
+    "explain": "Structures are chosen by which operations must be fast."
+  },
+  {
+    "que": "Which family does a queue belong to?",
+    "options": [
+      "Linear",
+      "Hierarchical",
+      "Network",
+      "Hashed"
+    ],
+    "ans": "a",
+    "explain": "Queue elements are accessed in sequence (first in, first out)."
+  }
+]

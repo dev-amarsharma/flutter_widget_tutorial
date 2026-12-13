@@ -1,0 +1,101 @@
+[
+  {
+    "que": "Solve T(n) = 2T(n/2) + n.",
+    "options": [
+      "Θ(n)",
+      "Θ(n log n)",
+      "Θ(n²)",
+      "Θ(log n)"
+    ],
+    "ans": "b",
+    "explain": "a = b^k = 2, p = 0 → Θ(n log n)."
+  },
+  {
+    "que": "Solve T(n) = T(n/2) + 1.",
+    "options": [
+      "Θ(1)",
+      "Θ(log n)",
+      "Θ(n)",
+      "Θ(n log n)"
+    ],
+    "ans": "b",
+    "explain": "Binary search: a = 1 = 2⁰."
+  },
+  {
+    "que": "Solve T(n) = 4T(n/2) + n.",
+    "options": [
+      "Θ(n)",
+      "Θ(n log n)",
+      "Θ(n²)",
+      "Θ(n³)"
+    ],
+    "ans": "c",
+    "explain": "a = 4 > 2¹, so Θ(n^log₂4) = Θ(n²)."
+  },
+  {
+    "que": "Solve T(n) = 3T(n/2) + n².",
+    "options": [
+      "Θ(n²)",
+      "Θ(n^1.58)",
+      "Θ(n² log n)",
+      "Θ(n³)"
+    ],
+    "ans": "a",
+    "explain": "a = 3 < b^k = 4 → root dominates: Θ(n²)."
+  },
+  {
+    "que": "In T(n) = aT(n/b) + f(n), what is a?",
+    "options": [
+      "The size reduction factor",
+      "The number of subproblems",
+      "The combine cost",
+      "The base case"
+    ],
+    "ans": "b",
+    "explain": "a = how many recursive calls are made."
+  },
+  {
+    "que": "Solve T(n) = 2T(n − 1) + 1.",
+    "options": [
+      "O(n)",
+      "O(n²)",
+      "O(2ⁿ)",
+      "O(n log n)"
+    ],
+    "ans": "c",
+    "explain": "Subtract-and-conquer with a = 2 > 1: O(2ⁿ) (Towers of Hanoi)."
+  },
+  {
+    "que": "Solve T(n) = T(n − 1) + n.",
+    "options": [
+      "O(n)",
+      "O(n²)",
+      "O(n log n)",
+      "O(2ⁿ)"
+    ],
+    "ans": "b",
+    "explain": "a = 1, k = 1 → O(n^(k+1)) = O(n²)."
+  },
+  {
+    "que": "Which recurrence can the basic Master Theorem NOT solve directly?",
+    "options": [
+      "T(n) = 2T(n/2) + n",
+      "T(n) = T(n/3) + T(2n/3) + n",
+      "T(n) = 8T(n/2) + n²",
+      "T(n) = T(n/2) + 1"
+    ],
+    "ans": "b",
+    "explain": "Uneven splits need a recursion tree."
+  },
+  {
+    "que": "Solve T(n) = 2T(n/2) + n log n.",
+    "options": [
+      "Θ(n log n)",
+      "Θ(n log² n)",
+      "Θ(n²)",
+      "Θ(n)"
+    ],
+    "ans": "b",
+    "explain": "a = b^k, p = 1 → Θ(n log^(p+1) n)."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "How many edges does a spanning tree of V vertices have?",
+    "options": [
+      "V",
+      "V − 1",
+      "E",
+      "2V"
+    ],
+    "ans": "b",
+    "explain": "It is a tree on all V vertices."
+  },
+  {
+    "que": "Kruskal's algorithm uses which helper structure?",
+    "options": [
+      "Stack",
+      "Union-find",
+      "Trie",
+      "Deque"
+    ],
+    "ans": "b",
+    "explain": "To check whether an edge joins two components."
+  },
+  {
+    "que": "Kruskal processes edges in order of...",
+    "options": [
+      "Insertion",
+      "Increasing weight",
+      "Decreasing weight",
+      "Vertex number"
+    ],
+    "ans": "b",
+    "explain": "Cheapest first (greedy)."
+  },
+  {
+    "que": "Prim's algorithm grows...",
+    "options": [
+      "Many trees",
+      "One tree from a start vertex",
+      "Shortest paths",
+      "A heap of vertices only"
+    ],
+    "ans": "b",
+    "explain": "It always adds the cheapest edge leaving the tree."
+  },
+  {
+    "que": "Total MST weight for A-B 4, A-C 1, B-C 2, B-D 5, C-D 8?",
+    "options": [
+      "7",
+      "8",
+      "11",
+      "12"
+    ],
+    "ans": "b",
+    "explain": "A-C 1 + B-C 2 + B-D 5."
+  },
+  {
+    "que": "Which is better for dense graphs?",
+    "options": [
+      "Kruskal",
+      "Prim (array version O(V²))",
+      "Bellman-Ford",
+      "BFS"
+    ],
+    "ans": "b",
+    "explain": "No need to sort ~V² edges."
+  },
+  {
+    "que": "Is an MST unique when all edge weights are distinct?",
+    "options": [
+      "Yes",
+      "No",
+      "Only for trees",
+      "Only if V is even"
+    ],
+    "ans": "a",
+    "explain": "The cut property then forces each choice."
+  },
+  {
+    "que": "Does the MST give shortest paths between vertices?",
+    "options": [
+      "Always",
+      "No, not in general",
+      "Only from the root",
+      "Only in DAGs"
+    ],
+    "ans": "b",
+    "explain": "MST minimises total weight, not individual paths."
+  }
+]

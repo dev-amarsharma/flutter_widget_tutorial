@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Why do we express running time as a function f(n) of input size?",
+    "options": [
+      "It is easier to type",
+      "It is independent of the machine and coding style",
+      "Java requires it",
+      "It gives exact seconds"
+    ],
+    "ans": "b",
+    "explain": "Counting steps as a function of n compares algorithms, not computers."
+  },
+  {
+    "que": "Which grows fastest?",
+    "options": [
+      "n³",
+      "n log n",
+      "2ⁿ",
+      "n²"
+    ],
+    "ans": "c",
+    "explain": "Exponential growth beats every polynomial for large n."
+  },
+  {
+    "que": "What is the dominant term of n² + 100n + 500?",
+    "options": [
+      "500",
+      "100n",
+      "n²",
+      "All are equal"
+    ],
+    "ans": "c",
+    "explain": "For large n, n² dominates."
+  },
+  {
+    "que": "Linear search's worst case happens when...",
+    "options": [
+      "The key is first",
+      "The key is in the middle",
+      "The key is absent",
+      "The array is sorted"
+    ],
+    "ans": "c",
+    "explain": "It must scan all n elements."
+  },
+  {
+    "que": "Which case is usually reported as an algorithm's complexity?",
+    "options": [
+      "Best",
+      "Average",
+      "Worst",
+      "Random"
+    ],
+    "ans": "c",
+    "explain": "The worst case is a guarantee for every input."
+  },
+  {
+    "que": "Merge sort's rate of growth is...",
+    "options": [
+      "n",
+      "n log n",
+      "n²",
+      "log n"
+    ],
+    "ans": "b",
+    "explain": "Divide in halves (log n levels), merge n elements per level."
+  },
+  {
+    "que": "Roughly how large can n be for an O(n²) algorithm to finish in about a second?",
+    "options": [
+      "~25",
+      "~500",
+      "~10⁴",
+      "~10⁸"
+    ],
+    "ans": "c",
+    "explain": "10⁴ squared is 10⁸ steps."
+  },
+  {
+    "que": "Correct order from slowest to fastest growth?",
+    "options": [
+      "log n < 1 < n",
+      "1 < log n < n < n log n",
+      "n < log n < n²",
+      "n² < n log n < n"
+    ],
+    "ans": "b",
+    "explain": "Constant, logarithmic, linear, linearithmic."
+  }
+]

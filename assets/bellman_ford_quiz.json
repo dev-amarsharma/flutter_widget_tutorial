@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Bellman-Ford time complexity?",
+    "options": [
+      "O(V + E)",
+      "O(E log V)",
+      "O(VE)",
+      "O(V³)"
+    ],
+    "ans": "c",
+    "explain": "V − 1 rounds over all E edges."
+  },
+  {
+    "que": "How many relaxation rounds are needed in Bellman-Ford?",
+    "options": [
+      "1",
+      "V − 1",
+      "E",
+      "log V"
+    ],
+    "ans": "b",
+    "explain": "A shortest simple path has at most V − 1 edges."
+  },
+  {
+    "que": "How does Bellman-Ford detect a negative cycle?",
+    "options": [
+      "A vertex is unreachable",
+      "An edge still relaxes in the V-th round",
+      "dist becomes 0",
+      "The graph is disconnected"
+    ],
+    "ans": "b",
+    "explain": "Distances keep decreasing only if a negative cycle exists."
+  },
+  {
+    "que": "Floyd-Warshall solves...",
+    "options": [
+      "Single-source with non-negative weights",
+      "All-pairs shortest paths",
+      "Minimum spanning tree",
+      "Topological order"
+    ],
+    "ans": "b",
+    "explain": "It computes dist[i][j] for every pair."
+  },
+  {
+    "que": "In Floyd-Warshall, which loop must be outermost?",
+    "options": [
+      "i",
+      "j",
+      "k (intermediate vertex)",
+      "Any"
+    ],
+    "ans": "c",
+    "explain": "The DP adds one allowed intermediate vertex per round."
+  },
+  {
+    "que": "Floyd-Warshall time complexity?",
+    "options": [
+      "O(V²)",
+      "O(V³)",
+      "O(VE)",
+      "O(E log V)"
+    ],
+    "ans": "b",
+    "explain": "Three nested loops over V."
+  },
+  {
+    "que": "Currency arbitrage can be detected with Bellman-Ford using weights...",
+    "options": [
+      "r",
+      "-log(r)",
+      "1/r",
+      "r²"
+    ],
+    "ans": "b",
+    "explain": "A negative cycle means the product of rates exceeds 1."
+  },
+  {
+    "que": "Edges 0→1 (4), 0→2 (5), 1→2 (−3), 2→3 (2): dist to 3?",
+    "options": [
+      "7",
+      "3",
+      "6",
+      "4"
+    ],
+    "ans": "b",
+    "explain": "0→1→2→3 = 4 − 3 + 2 = 3."
+  }
+]
