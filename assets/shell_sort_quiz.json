@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Shell sort generalises which algorithm?",
+    "options": [
+      "Selection sort",
+      "Insertion sort",
+      "Merge sort",
+      "Quick sort"
+    ],
+    "ans": "b",
+    "explain": "It runs insertion sort on gapped subsequences."
+  },
+  {
+    "que": "What must the final gap be?",
+    "options": [
+      "0",
+      "1",
+      "n/2",
+      "Any prime"
+    ],
+    "ans": "b",
+    "explain": "Gap 1 is a full insertion sort, guaranteeing a sorted result."
+  },
+  {
+    "que": "Knuth's gap sequence is...",
+    "options": [
+      "n/2, n/4, ...",
+      "1, 4, 13, 40 (3h + 1)",
+      "Powers of 2",
+      "Fibonacci numbers"
+    ],
+    "ans": "b",
+    "explain": "h = 3h + 1."
+  },
+  {
+    "que": "Is Shell sort stable?",
+    "options": [
+      "Yes",
+      "No",
+      "Only with Knuth gaps",
+      "Only for strings"
+    ],
+    "ans": "b",
+    "explain": "Gapped moves can jump equal elements."
+  },
+  {
+    "que": "Worst case with Shell's original gaps (n/2, n/4, ...)?",
+    "options": [
+      "O(n log n)",
+      "O(n^1.5)",
+      "O(n²)",
+      "O(n)"
+    ],
+    "ans": "c",
+    "explain": "Poor gaps can leave most work to the last pass."
+  },
+  {
+    "que": "Extra space used by Shell sort?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "a",
+    "explain": "It is in-place and iterative."
+  },
+  {
+    "que": "Why is Shell sort faster than insertion sort?",
+    "options": [
+      "It uses recursion",
+      "Elements move long distances early",
+      "It is stable",
+      "It uses a heap"
+    ],
+    "ans": "b",
+    "explain": "Far-away inversions are fixed with few moves."
+  },
+  {
+    "que": "Knuth gaps used for n = 100?",
+    "options": [
+      "50, 25, 12, 6, 3, 1",
+      "40, 13, 4, 1",
+      "64, 32, 16, 8, 4, 2, 1",
+      "13, 4, 1"
+    ],
+    "ans": "b",
+    "explain": "The sequence stops growing once h ≥ n/3."
+  }
+]

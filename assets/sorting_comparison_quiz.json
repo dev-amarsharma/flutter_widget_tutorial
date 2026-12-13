@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Which sort guarantees O(n log n) with O(1) extra space?",
+    "options": [
+      "Merge sort",
+      "Quick sort",
+      "Heap sort",
+      "Counting sort"
+    ],
+    "ans": "c",
+    "explain": "Heap sort is in-place and worst-case optimal."
+  },
+  {
+    "que": "Best choice for sorting a linked list?",
+    "options": [
+      "Quick sort",
+      "Merge sort",
+      "Heap sort",
+      "Counting sort"
+    ],
+    "ans": "b",
+    "explain": "Merging works by relinking nodes."
+  },
+  {
+    "que": "Java's List.sort uses...",
+    "options": [
+      "Quick sort",
+      "TimSort",
+      "Heap sort",
+      "Radix sort"
+    ],
+    "ans": "b",
+    "explain": "A stable merge/insertion hybrid."
+  },
+  {
+    "que": "External sorting first...",
+    "options": [
+      "Sorts the whole file in RAM",
+      "Creates sorted runs that fit in memory",
+      "Uses radix sort only",
+      "Builds a BST on disk"
+    ],
+    "ans": "b",
+    "explain": "Then it merges the runs."
+  },
+  {
+    "que": "The k-way merge in external sorting uses a...",
+    "options": [
+      "Stack",
+      "Min-heap of run heads",
+      "Hash table",
+      "Trie"
+    ],
+    "ans": "b",
+    "explain": "Pick the smallest current element across runs."
+  },
+  {
+    "que": "For n = 10 nearly sorted items, the best simple choice is...",
+    "options": [
+      "Heap sort",
+      "Insertion sort",
+      "Radix sort",
+      "Merge sort"
+    ],
+    "ans": "b",
+    "explain": "Low overhead and adaptive."
+  },
+  {
+    "que": "TimSort runs in O(n) when the input is...",
+    "options": [
+      "Random",
+      "Already sorted",
+      "Reverse sorted only",
+      "All distinct"
+    ],
+    "ans": "b",
+    "explain": "It detects one long natural run."
+  },
+  {
+    "que": "Which is stable?",
+    "options": [
+      "Selection sort",
+      "Heap sort",
+      "Merge sort",
+      "Quick sort"
+    ],
+    "ans": "c",
+    "explain": "Merge sort keeps equal keys in order."
+  }
+]

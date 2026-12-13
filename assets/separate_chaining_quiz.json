@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In separate chaining, colliding keys are stored...",
+    "options": [
+      "In the next free slot",
+      "In a list attached to the same bucket",
+      "In a second hash table",
+      "Discarded"
+    ],
+    "ans": "b",
+    "explain": "Each bucket holds a chain."
+  },
+  {
+    "que": "Average cost of an unsuccessful search with load factor α?",
+    "options": [
+      "O(1)",
+      "O(1 + α)",
+      "O(log n)",
+      "O(n)"
+    ],
+    "ans": "b",
+    "explain": "Hash plus scanning an average chain."
+  },
+  {
+    "que": "Can a chained hash table have α > 1?",
+    "options": [
+      "No",
+      "Yes",
+      "Only for strings",
+      "Only when resizing"
+    ],
+    "ans": "b",
+    "explain": "Chains just get longer."
+  },
+  {
+    "que": "When does Java's HashMap convert a bucket into a tree?",
+    "options": [
+      "Always",
+      "When a bucket has 8+ entries (and capacity ≥ 64)",
+      "Never",
+      "When α > 1"
+    ],
+    "ans": "b",
+    "explain": "Treeification bounds bucket search to O(log n)."
+  },
+  {
+    "que": "Why must all entries be rehashed on resize?",
+    "options": [
+      "To sort them",
+      "Their bucket index depends on the table size",
+      "To free memory",
+      "Java requires it"
+    ],
+    "ans": "b",
+    "explain": "index = hash mod m changes with m."
+  },
+  {
+    "que": "Worst-case search in plain chaining?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "All keys in one chain."
+  },
+  {
+    "que": "A disadvantage of chaining compared with open addressing?",
+    "options": [
+      "Cannot delete",
+      "Extra memory and poor cache locality",
+      "α must stay below 1",
+      "Clustering"
+    ],
+    "ans": "b",
+    "explain": "Nodes are scattered in memory."
+  },
+  {
+    "que": "Keys 15 and 8 with h(k) = k mod 7 land in bucket...",
+    "options": [
+      "0",
+      "1",
+      "8",
+      "6"
+    ],
+    "ans": "b",
+    "explain": "Both leave remainder 1."
+  }
+]

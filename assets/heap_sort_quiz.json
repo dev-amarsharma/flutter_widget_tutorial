@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Heap sort's worst-case time?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "ans": "b",
+    "explain": "Each of n extractions costs O(log n)."
+  },
+  {
+    "que": "Extra space of heap sort?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "a",
+    "explain": "It sorts inside the array."
+  },
+  {
+    "que": "For ascending in-place heap sort, you build a...",
+    "options": [
+      "Min-heap",
+      "Max-heap",
+      "BST",
+      "Trie"
+    ],
+    "ans": "b",
+    "explain": "The max is swapped to the end each step."
+  },
+  {
+    "que": "Building the initial heap costs...",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "ans": "b",
+    "explain": "Bottom-up heapify is linear."
+  },
+  {
+    "que": "Is heap sort stable?",
+    "options": [
+      "Yes",
+      "No",
+      "Only for integers",
+      "Only when n is a power of 2"
+    ],
+    "ans": "b",
+    "explain": "Swaps between root and end reorder equal keys."
+  },
+  {
+    "que": "Why is heap sort often slower than quick sort in practice?",
+    "options": [
+      "Worse complexity",
+      "Poor cache locality",
+      "It is recursive",
+      "It needs extra memory"
+    ],
+    "ans": "b",
+    "explain": "Parent/child indices are far apart in memory."
+  },
+  {
+    "que": "Getting the k largest in order with a heap costs...",
+    "options": [
+      "O(n log n)",
+      "O(n + k log n)",
+      "O(nk)",
+      "O(k)"
+    ],
+    "ans": "b",
+    "explain": "Build once, extract k times."
+  },
+  {
+    "que": "Which sort is the fallback in introsort?",
+    "options": [
+      "Merge sort",
+      "Heap sort",
+      "Insertion sort",
+      "Bubble sort"
+    ],
+    "ans": "b",
+    "explain": "It guarantees O(n log n) with O(1) space."
+  }
+]

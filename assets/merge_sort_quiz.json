@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Merge sort's worst-case time?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "ans": "b",
+    "explain": "Always Θ(n log n)."
+  },
+  {
+    "que": "Extra space for array merge sort?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "The merge step needs a buffer."
+  },
+  {
+    "que": "Is merge sort stable?",
+    "options": [
+      "Yes, if ties take the left element",
+      "No",
+      "Only bottom-up",
+      "Only on linked lists"
+    ],
+    "ans": "a",
+    "explain": "Equal keys keep their order."
+  },
+  {
+    "que": "Recurrence for merge sort?",
+    "options": [
+      "T(n) = T(n − 1) + n",
+      "T(n) = 2T(n/2) + n",
+      "T(n) = T(n/2) + 1",
+      "T(n) = 2T(n − 1) + 1"
+    ],
+    "ans": "b",
+    "explain": "Two halves plus a linear merge."
+  },
+  {
+    "que": "Best algorithm to sort a singly linked list?",
+    "options": [
+      "Quick sort",
+      "Merge sort",
+      "Heap sort",
+      "Shell sort"
+    ],
+    "ans": "b",
+    "explain": "No random access needed; O(1) extra besides recursion."
+  },
+  {
+    "que": "Merging two sorted arrays of sizes m and n costs...",
+    "options": [
+      "O(m·n)",
+      "O(m + n)",
+      "O(log(m+n))",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "Each element is copied once."
+  },
+  {
+    "que": "Bottom-up merge sort avoids...",
+    "options": [
+      "Merging",
+      "Recursion",
+      "Extra memory",
+      "Comparisons"
+    ],
+    "ans": "b",
+    "explain": "It iterates over run sizes 1, 2, 4, ..."
+  },
+  {
+    "que": "Merge sort can count inversions because...",
+    "options": [
+      "It is stable",
+      "During merge, a right element smaller than left[i] is inverted with all remaining left elements",
+      "It uses a heap",
+      "It is in-place"
+    ],
+    "ans": "b",
+    "explain": "Add mid − i + 1 each time."
+  }
+]

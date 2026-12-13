@@ -1,0 +1,90 @@
+[
+  {
+    "que": "The load factor α of a hash table is...",
+    "options": [
+      "m / n",
+      "n / m (keys ÷ slots)",
+      "n × m",
+      "log n"
+    ],
+    "ans": "b",
+    "explain": "It measures how full the table is."
+  },
+  {
+    "que": "Java's HashMap resizes when the load factor exceeds...",
+    "options": [
+      "0.5",
+      "0.75",
+      "1.0",
+      "2.0"
+    ],
+    "ans": "b",
+    "explain": "Default load factor is 0.75."
+  },
+  {
+    "que": "If a.equals(b) is true, then...",
+    "options": [
+      "a.hashCode() may differ",
+      "a.hashCode() == b.hashCode() must hold",
+      "a == b",
+      "Nothing is required"
+    ],
+    "ans": "b",
+    "explain": "The equals/hashCode contract."
+  },
+  {
+    "que": "Why is `Math.abs(h) % m` dangerous?",
+    "options": [
+      "It's slow",
+      "Math.abs(Integer.MIN_VALUE) is negative",
+      "It ignores bits",
+      "It's not allowed"
+    ],
+    "ans": "b",
+    "explain": "Use floorMod or mask the sign bit."
+  },
+  {
+    "que": "Which property is NOT required of a good hash function?",
+    "options": [
+      "Deterministic",
+      "Uniform spread",
+      "Fast",
+      "Order-preserving"
+    ],
+    "ans": "d",
+    "explain": "Hashing deliberately scatters order."
+  },
+  {
+    "que": "Why are collisions unavoidable?",
+    "options": [
+      "Bad programming",
+      "More possible keys than slots (pigeonhole principle)",
+      "Java bug",
+      "Only with strings"
+    ],
+    "ans": "b",
+    "explain": "Compression forces sharing."
+  },
+  {
+    "que": "When is a hash table a poor choice?",
+    "options": [
+      "Counting words",
+      "Range queries on sorted keys",
+      "Deduplication",
+      "Caching"
+    ],
+    "ans": "b",
+    "explain": "Hash tables keep no order."
+  },
+  {
+    "que": "\"abc\".hashCode() is computed with base...",
+    "options": [
+      "2",
+      "10",
+      "31",
+      "256"
+    ],
+    "ans": "c",
+    "explain": "h = 31·h + c for each character."
+  }
+]

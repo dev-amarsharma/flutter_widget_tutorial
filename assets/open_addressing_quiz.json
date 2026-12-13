@@ -1,0 +1,90 @@
+[
+  {
+    "que": "In open addressing, colliding keys are stored...",
+    "options": [
+      "In linked lists",
+      "In other slots of the same array",
+      "In a second table only",
+      "On disk"
+    ],
+    "ans": "b",
+    "explain": "Probing finds another slot."
+  },
+  {
+    "que": "Linear probing suffers from...",
+    "options": [
+      "Secondary clustering",
+      "Primary clustering",
+      "No clustering",
+      "Stack overflow"
+    ],
+    "ans": "b",
+    "explain": "Filled runs grow and attract more keys."
+  },
+  {
+    "que": "Which probing method gives the best key spread?",
+    "options": [
+      "Linear",
+      "Quadratic",
+      "Double hashing",
+      "None"
+    ],
+    "ans": "c",
+    "explain": "Each key has its own step size."
+  },
+  {
+    "que": "Why can't you just empty a slot when deleting with open addressing?",
+    "options": [
+      "It's slow",
+      "It breaks probe chains for keys stored after it",
+      "Java forbids it",
+      "It changes the hash function"
+    ],
+    "ans": "b",
+    "explain": "Use tombstones or re-insert the cluster."
+  },
+  {
+    "que": "Can the load factor exceed 1 in open addressing?",
+    "options": [
+      "Yes",
+      "No",
+      "Only with double hashing",
+      "Only with tombstones"
+    ],
+    "ans": "b",
+    "explain": "There is one key per slot at most."
+  },
+  {
+    "que": "Expected unsuccessful linear-probing search at α = 0.9 is about...",
+    "options": [
+      "2 probes",
+      "8 probes",
+      "50 probes",
+      "1 probe"
+    ],
+    "ans": "c",
+    "explain": "½(1 + 1/(1 − α)²) ≈ 50.5."
+  },
+  {
+    "que": "In double hashing, h₂(k) must never be...",
+    "options": [
+      "Odd",
+      "0",
+      "Prime",
+      "Larger than 1"
+    ],
+    "ans": "b",
+    "explain": "A zero step never moves."
+  },
+  {
+    "que": "Cuckoo hashing guarantees...",
+    "options": [
+      "O(1) worst-case lookup",
+      "Sorted keys",
+      "No resizing",
+      "Stable iteration"
+    ],
+    "ans": "a",
+    "explain": "A key can only be in one of two places."
+  }
+]

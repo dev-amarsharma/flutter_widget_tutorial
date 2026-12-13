@@ -1,0 +1,90 @@
+[
+  {
+    "que": "After sorting intervals by start, two intervals overlap when...",
+    "options": [
+      "prev.end < cur.start",
+      "prev.end ≥ cur.start",
+      "prev.start > cur.end",
+      "They have equal length"
+    ],
+    "ans": "b",
+    "explain": "Then extend the previous end."
+  },
+  {
+    "que": "Dutch national flag sorts 0s, 1s and 2s in...",
+    "options": [
+      "O(n log n), O(n) space",
+      "O(n), O(1) space",
+      "O(n²)",
+      "O(n), O(n) space"
+    ],
+    "ans": "b",
+    "explain": "One pass with three pointers."
+  },
+  {
+    "que": "In the Dutch flag algorithm, after swapping a 2 with a[hi], you...",
+    "options": [
+      "Advance mid",
+      "Do not advance mid",
+      "Restart",
+      "Advance lo"
+    ],
+    "ans": "b",
+    "explain": "The swapped-in value is still unchecked."
+  },
+  {
+    "que": "Rooms needed for [[0,30],[5,10],[15,20]]?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "ans": "b",
+    "explain": "At most two meetings overlap at any time."
+  },
+  {
+    "que": "Largest number from {3, 30, 34, 5, 9}?",
+    "options": [
+      "\"9534330\"",
+      "\"9533430\"",
+      "\"3034359\"",
+      "\"9543330\""
+    ],
+    "ans": "a",
+    "explain": "Compare concatenations x+y vs y+x."
+  },
+  {
+    "que": "A cycle of length L in the permutation needs how many swaps?",
+    "options": [
+      "L",
+      "L − 1",
+      "L + 1",
+      "2L"
+    ],
+    "ans": "b",
+    "explain": "Each swap fixes one element; the last falls into place."
+  },
+  {
+    "que": "Minimum swaps to sort {4, 3, 2, 1}?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "ans": "b",
+    "explain": "Two 2-cycles: (4,1) and (3,2)."
+  },
+  {
+    "que": "Checking duplicates by sorting uses time...",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "ans": "b",
+    "explain": "Sort, then compare neighbours."
+  }
+]

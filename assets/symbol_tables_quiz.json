@@ -1,0 +1,90 @@
+[
+  {
+    "que": "A symbol table stores...",
+    "options": [
+      "Only keys",
+      "Key-value pairs",
+      "Only sorted values",
+      "Graphs"
+    ],
+    "ans": "b",
+    "explain": "Also called a map or dictionary."
+  },
+  {
+    "que": "Which implementation gives O(1) average get and put?",
+    "options": [
+      "Ordered array",
+      "Hash table",
+      "Balanced BST",
+      "Linked list"
+    ],
+    "ans": "b",
+    "explain": "Hashing jumps straight to a bucket."
+  },
+  {
+    "que": "Which Java map keeps keys sorted?",
+    "options": [
+      "HashMap",
+      "LinkedHashMap",
+      "TreeMap",
+      "EnumMap"
+    ],
+    "ans": "c",
+    "explain": "TreeMap is a red-black tree."
+  },
+  {
+    "que": "Which map preserves insertion order?",
+    "options": [
+      "HashMap",
+      "LinkedHashMap",
+      "TreeMap",
+      "IdentityHashMap"
+    ],
+    "ans": "b",
+    "explain": "It links entries in insertion (or access) order."
+  },
+  {
+    "que": "`map.merge(k, 1, Integer::sum)` does what?",
+    "options": [
+      "Removes k",
+      "Inserts 1 or adds 1 to the existing value",
+      "Sorts the map",
+      "Returns the sum of all values"
+    ],
+    "ans": "b",
+    "explain": "Handy for counting."
+  },
+  {
+    "que": "Ordered operations like floor and ceiling need...",
+    "options": [
+      "A hash table",
+      "A sorted structure like a BST",
+      "A queue",
+      "A stack"
+    ],
+    "ans": "b",
+    "explain": "Hash tables don't keep order."
+  },
+  {
+    "que": "Why are mutable keys dangerous in a HashMap?",
+    "options": [
+      "They are slow",
+      "Changing them changes the hash, so lookups fail",
+      "They cannot be null",
+      "They break iteration order"
+    ],
+    "ans": "b",
+    "explain": "The entry sits in the bucket of the old hash."
+  },
+  {
+    "que": "Put with an existing key in a standard symbol table...",
+    "options": [
+      "Throws",
+      "Replaces the value",
+      "Adds a duplicate",
+      "Is ignored"
+    ],
+    "ans": "b",
+    "explain": "Keys are unique."
+  }
+]

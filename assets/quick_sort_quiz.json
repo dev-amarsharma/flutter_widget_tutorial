@@ -1,0 +1,101 @@
+[
+  {
+    "que": "Quick sort's average time complexity?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "ans": "b",
+    "explain": "Random pivots split reasonably on average."
+  },
+  {
+    "que": "Worst case of quick sort?",
+    "options": [
+      "O(n log n)",
+      "O(n²)",
+      "O(n)",
+      "O(2ⁿ)"
+    ],
+    "ans": "b",
+    "explain": "When the pivot is always the min or max."
+  },
+  {
+    "que": "Which input triggers the worst case with a last-element pivot?",
+    "options": [
+      "Random",
+      "Already sorted",
+      "All distinct",
+      "Small arrays"
+    ],
+    "ans": "b",
+    "explain": "Each partition is maximally unbalanced."
+  },
+  {
+    "que": "Is quick sort stable?",
+    "options": [
+      "Yes",
+      "No",
+      "Only with Lomuto",
+      "Only with random pivots"
+    ],
+    "ans": "b",
+    "explain": "Partitioning swaps across equal keys."
+  },
+  {
+    "que": "After partitioning, the pivot is...",
+    "options": [
+      "At index 0",
+      "In its final sorted position",
+      "At the end",
+      "Removed"
+    ],
+    "ans": "b",
+    "explain": "Everything left is smaller, right is larger."
+  },
+  {
+    "que": "A 3-way partition helps when the array has...",
+    "options": [
+      "Many duplicates",
+      "Negative numbers",
+      "Few elements",
+      "Strings"
+    ],
+    "ans": "a",
+    "explain": "Equal keys are grouped and excluded from recursion."
+  },
+  {
+    "que": "Average extra space (recursion) of quick sort?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "b",
+    "explain": "Depth of a balanced recursion tree."
+  },
+  {
+    "que": "Which sorting algorithm does Arrays.sort(int[]) use?",
+    "options": [
+      "Merge sort",
+      "Dual-pivot quick sort",
+      "Heap sort",
+      "TimSort"
+    ],
+    "ans": "b",
+    "explain": "Primitives don't need stability."
+  },
+  {
+    "que": "Introsort switches to which algorithm when recursion is too deep?",
+    "options": [
+      "Bubble sort",
+      "Heap sort",
+      "Merge sort",
+      "Radix sort"
+    ],
+    "ans": "b",
+    "explain": "Guarantees O(n log n) worst case."
+  }
+]

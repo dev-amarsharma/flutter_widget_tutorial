@@ -1,0 +1,90 @@
+[
+  {
+    "que": "First non-repeated character in order is easiest with...",
+    "options": [
+      "HashMap",
+      "LinkedHashMap or a second pass over the string",
+      "TreeMap",
+      "Stack"
+    ],
+    "ans": "b",
+    "explain": "HashMap iteration order is not insertion order."
+  },
+  {
+    "que": "Counting subarrays with sum k (negatives allowed) uses...",
+    "options": [
+      "Sliding window",
+      "Prefix sums + hash map",
+      "Sorting",
+      "Binary search"
+    ],
+    "ans": "b",
+    "explain": "Look up how many earlier prefixes equal sum − k."
+  },
+  {
+    "que": "Why initialise prefixCount with {0: 1}?",
+    "options": [
+      "To avoid exceptions",
+      "To count subarrays starting at index 0",
+      "For performance",
+      "It is optional"
+    ],
+    "ans": "b",
+    "explain": "The empty prefix has sum 0."
+  },
+  {
+    "que": "Longest consecutive sequence of {100, 4, 200, 1, 3, 2}?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "ans": "c",
+    "explain": "1, 2, 3, 4."
+  },
+  {
+    "que": "Group anagrams uses as the map key...",
+    "options": [
+      "The word itself",
+      "The word's letters sorted",
+      "The word length",
+      "The first letter"
+    ],
+    "ans": "b",
+    "explain": "All anagrams share the sorted form."
+  },
+  {
+    "que": "Why is a char[] a bad HashMap key?",
+    "options": [
+      "It's too long",
+      "Arrays use identity equals/hashCode",
+      "Characters can't be hashed",
+      "It's immutable"
+    ],
+    "ans": "b",
+    "explain": "Two equal-content arrays are different keys."
+  },
+  {
+    "que": "Typical improvement hashing brings to pair-finding problems?",
+    "options": [
+      "O(n²) → O(n)",
+      "O(n) → O(1)",
+      "O(log n) → O(1)",
+      "None"
+    ],
+    "ans": "a",
+    "explain": "Remember seen values instead of rescanning."
+  },
+  {
+    "que": "Are \"egg\" and \"add\" isomorphic?",
+    "options": [
+      "Yes",
+      "No",
+      "Only case-insensitive",
+      "Undefined"
+    ],
+    "ans": "a",
+    "explain": "e→a, g→d consistently both ways."
+  }
+]

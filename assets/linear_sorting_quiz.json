@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Counting sort runs in...",
+    "options": [
+      "O(n log n)",
+      "O(n + k) where k is the key range",
+      "O(n²)",
+      "O(k log n)"
+    ],
+    "ans": "b",
+    "explain": "Count, prefix-sum, place."
+  },
+  {
+    "que": "Radix sort processes digits starting from the...",
+    "options": [
+      "Most significant (LSD variant)",
+      "Least significant (LSD)",
+      "Middle",
+      "Random digit"
+    ],
+    "ans": "b",
+    "explain": "LSD radix sort goes right to left."
+  },
+  {
+    "que": "Radix sort requires each per-digit sort to be...",
+    "options": [
+      "In-place",
+      "Stable",
+      "Recursive",
+      "Comparison-based"
+    ],
+    "ans": "b",
+    "explain": "Otherwise earlier digit orderings are lost."
+  },
+  {
+    "que": "Bucket sort is linear on average when input is...",
+    "options": [
+      "Sorted",
+      "Uniformly distributed",
+      "All equal",
+      "Negative"
+    ],
+    "ans": "b",
+    "explain": "Buckets then hold O(1) items each."
+  },
+  {
+    "que": "Why iterate backwards when placing elements in counting sort?",
+    "options": [
+      "Speed",
+      "Stability",
+      "To save memory",
+      "To handle negatives"
+    ],
+    "ans": "b",
+    "explain": "Later equal keys go to later positions."
+  },
+  {
+    "que": "Why don't these sorts violate the Ω(n log n) bound?",
+    "options": [
+      "They are approximate",
+      "They don't compare keys",
+      "They only work on sorted input",
+      "They use parallelism"
+    ],
+    "ans": "b",
+    "explain": "The bound applies to comparison sorts only."
+  },
+  {
+    "que": "When is counting sort a bad idea?",
+    "options": [
+      "Small range",
+      "Huge key range like 0..10⁹",
+      "Many duplicates",
+      "Integers"
+    ],
+    "ans": "b",
+    "explain": "The count array would be enormous."
+  },
+  {
+    "que": "Bucket sort's worst case with insertion-sorted buckets?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(1)"
+    ],
+    "ans": "c",
+    "explain": "Everything may fall into one bucket."
+  }
+]

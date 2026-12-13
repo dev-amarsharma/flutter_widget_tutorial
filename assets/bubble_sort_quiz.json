@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Bubble sort's worst-case time?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(2ⁿ)"
+    ],
+    "ans": "c",
+    "explain": "Reversed input needs n(n−1)/2 comparisons."
+  },
+  {
+    "que": "With an early-exit flag, bubble sort on sorted input is...",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(n log n)",
+      "O(n²)"
+    ],
+    "ans": "b",
+    "explain": "One pass with no swaps."
+  },
+  {
+    "que": "Is bubble sort stable?",
+    "options": [
+      "Yes, if it swaps only when strictly greater",
+      "No",
+      "Only for integers",
+      "Only when n is even"
+    ],
+    "ans": "a",
+    "explain": "Equal elements are never swapped."
+  },
+  {
+    "que": "After the first pass, which element is in its final position?",
+    "options": [
+      "The smallest",
+      "The largest",
+      "The middle",
+      "None"
+    ],
+    "ans": "b",
+    "explain": "It bubbles to the end."
+  },
+  {
+    "que": "Number of swaps bubble sort performs equals...",
+    "options": [
+      "n",
+      "The number of inversions",
+      "n log n",
+      "Always n²"
+    ],
+    "ans": "b",
+    "explain": "Each adjacent swap fixes exactly one inversion."
+  },
+  {
+    "que": "Extra space used by bubble sort?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "ans": "a",
+    "explain": "It sorts in place."
+  },
+  {
+    "que": "Cocktail shaker sort improves bubble sort by...",
+    "options": [
+      "Using recursion",
+      "Alternating pass directions",
+      "Using a heap",
+      "Sorting in parallel"
+    ],
+    "ans": "b",
+    "explain": "Small elements near the end move faster."
+  },
+  {
+    "que": "Swaps for [3, 2, 1]?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "6"
+    ],
+    "ans": "c",
+    "explain": "There are 3 inversions."
+  }
+]

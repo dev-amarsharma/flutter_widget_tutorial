@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Interpolation search chooses the probe position based on...",
+    "options": [
+      "The middle index",
+      "The key's value relative to the endpoints",
+      "Random choice",
+      "The previous probe only"
+    ],
+    "ans": "b",
+    "explain": "Proportional guess."
+  },
+  {
+    "que": "Average time on uniformly distributed data?",
+    "options": [
+      "O(1)",
+      "O(log log n)",
+      "O(log n)",
+      "O(n)"
+    ],
+    "ans": "b",
+    "explain": "Each probe shrinks the range dramatically."
+  },
+  {
+    "que": "Worst-case time of interpolation search?",
+    "options": [
+      "O(log n)",
+      "O(log log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "ans": "c",
+    "explain": "Skewed distributions can make each probe move one step."
+  },
+  {
+    "que": "Which guard prevents division by zero?",
+    "options": [
+      "lo <= hi",
+      "Checking a[hi] == a[lo]",
+      "key > 0",
+      "a.length > 1"
+    ],
+    "ans": "b",
+    "explain": "The denominator is a[hi] − a[lo]."
+  },
+  {
+    "que": "Exponential search first...",
+    "options": [
+      "Probes the middle",
+      "Doubles an index until it passes the key, then binary searches",
+      "Hashes the key",
+      "Scans linearly"
+    ],
+    "ans": "b",
+    "explain": "Finds a range in O(log i)."
+  },
+  {
+    "que": "Jump search with block size √n runs in...",
+    "options": [
+      "O(log n)",
+      "O(√n)",
+      "O(n)",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "√n jumps plus up to √n linear steps."
+  },
+  {
+    "que": "Why compute the probe with long arithmetic?",
+    "options": [
+      "Speed",
+      "The product can overflow int",
+      "Required by Java",
+      "To round correctly"
+    ],
+    "ans": "b",
+    "explain": "(key − a[lo]) × (hi − lo) may exceed 2³¹."
+  },
+  {
+    "que": "First probe for key 70 in [10, 20, ..., 100]?",
+    "options": [
+      "Index 4",
+      "Index 6",
+      "Index 5",
+      "Index 9"
+    ],
+    "ans": "b",
+    "explain": "(70 − 10) × 9 / 90 = 6."
+  }
+]

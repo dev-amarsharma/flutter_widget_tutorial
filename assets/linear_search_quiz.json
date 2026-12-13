@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Worst-case comparisons of linear search on n elements?",
+    "options": [
+      "1",
+      "log n",
+      "n",
+      "n²"
+    ],
+    "ans": "c",
+    "explain": "The key may be last or absent."
+  },
+  {
+    "que": "Average comparisons for a successful search at a random position?",
+    "options": [
+      "n",
+      "(n + 1)/2",
+      "log n",
+      "1"
+    ],
+    "ans": "b",
+    "explain": "Positions 1..n are equally likely."
+  },
+  {
+    "que": "In a sorted array, ordered linear search stops early when...",
+    "options": [
+      "It reaches the middle",
+      "It sees an element greater than the key",
+      "It finds a duplicate",
+      "Never"
+    ],
+    "ans": "b",
+    "explain": "The key cannot appear after that."
+  },
+  {
+    "que": "A sentinel in linear search removes...",
+    "options": [
+      "The need for a sorted array",
+      "The bounds check inside the loop",
+      "All comparisons",
+      "Extra memory"
+    ],
+    "ans": "b",
+    "explain": "The key is guaranteed to be found."
+  },
+  {
+    "que": "List.indexOf compares objects with...",
+    "options": [
+      "==",
+      "equals()",
+      "hashCode() only",
+      "compareTo()"
+    ],
+    "ans": "b",
+    "explain": "Override equals in your classes."
+  },
+  {
+    "que": "n linear searches over n items cost...",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "ans": "c",
+    "explain": "Sort once or use a hash set instead."
+  },
+  {
+    "que": "Move-to-front makes a list...",
+    "options": [
+      "Sorted",
+      "Self-organising: frequent items get faster",
+      "Smaller",
+      "Immutable"
+    ],
+    "ans": "b",
+    "explain": "Popular items migrate to the front."
+  },
+  {
+    "que": "Linear search works on...",
+    "options": [
+      "Sorted arrays only",
+      "Any list, sorted or not",
+      "Hash tables only",
+      "Trees only"
+    ],
+    "ans": "b",
+    "explain": "It needs no ordering."
+  }
+]

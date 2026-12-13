@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Median of medians guarantees selection in...",
+    "options": [
+      "O(n) worst case",
+      "O(n log n)",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "ans": "a",
+    "explain": "The pivot is always reasonably central."
+  },
+  {
+    "que": "Elements are split into groups of...",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "10"
+    ],
+    "ans": "c",
+    "explain": "Groups of 5 give a linear recurrence."
+  },
+  {
+    "que": "The recurrence for median of medians is...",
+    "options": [
+      "T(n/2) + n",
+      "T(n/5) + T(7n/10) + O(n)",
+      "2T(n/2) + n",
+      "T(n − 1) + n"
+    ],
+    "ans": "b",
+    "explain": "One recursion for the pivot, one for the larger side."
+  },
+  {
+    "que": "The chosen pivot is guaranteed to be greater than at least about...",
+    "options": [
+      "n/2 elements",
+      "3n/10 elements",
+      "n/10 elements",
+      "1 element"
+    ],
+    "ans": "b",
+    "explain": "Half of the groups contribute 3 elements each."
+  },
+  {
+    "que": "Why are groups of 3 not enough?",
+    "options": [
+      "Too slow to sort",
+      "The recurrence becomes O(n log n)",
+      "They don't have medians",
+      "They use too much memory"
+    ],
+    "ans": "b",
+    "explain": "n/3 + 2n/3 = n, no geometric shrink."
+  },
+  {
+    "que": "Why don't libraries always use median of medians?",
+    "options": [
+      "It is wrong",
+      "Large constant factor; randomised quickselect is faster on average",
+      "It needs O(n²) memory",
+      "It is not stable"
+    ],
+    "ans": "b",
+    "explain": "Introselect uses it only as a fallback."
+  },
+  {
+    "que": "Finding both min and max by comparing pairs needs about...",
+    "options": [
+      "2n comparisons",
+      "3n/2 comparisons",
+      "n log n",
+      "n comparisons"
+    ],
+    "ans": "b",
+    "explain": "Three comparisons per pair."
+  },
+  {
+    "que": "C++ std::nth_element typically uses...",
+    "options": [
+      "Heap sort",
+      "Introselect",
+      "Radix select",
+      "Linear search"
+    ],
+    "ans": "b",
+    "explain": "Quickselect with a worst-case fallback."
+  }
+]

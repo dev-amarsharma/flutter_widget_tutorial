@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Best way to find the single missing number in 1..n without overflow risk?",
+    "options": [
+      "Sum formula",
+      "XOR of all numbers and all elements",
+      "Sorting",
+      "Nested loops"
+    ],
+    "ans": "b",
+    "explain": "XOR pairs cancel and cannot overflow."
+  },
+  {
+    "que": "Boyer-Moore voting finds...",
+    "options": [
+      "The minimum",
+      "A majority element (> n/2)",
+      "Duplicates",
+      "The median"
+    ],
+    "ans": "b",
+    "explain": "Pairs of different elements cancel."
+  },
+  {
+    "que": "Two-sum on an unsorted array in O(n) uses...",
+    "options": [
+      "Sorting",
+      "A hash map of seen values",
+      "Binary search",
+      "A stack"
+    ],
+    "ans": "b",
+    "explain": "Look up target − a[i]."
+  },
+  {
+    "que": "Search in a rotated sorted array runs in...",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "One half is always sorted."
+  },
+  {
+    "que": "To find the first occurrence with binary search, after a match you...",
+    "options": [
+      "Return immediately",
+      "Record it and keep searching left",
+      "Search right",
+      "Restart"
+    ],
+    "ans": "b",
+    "explain": "An earlier match may exist."
+  },
+  {
+    "que": "Searching a row- and column-sorted m×n matrix from the top-right costs...",
+    "options": [
+      "O(mn)",
+      "O(m + n)",
+      "O(log mn)",
+      "O(m log n)"
+    ],
+    "ans": "b",
+    "explain": "Each step removes a row or a column."
+  },
+  {
+    "que": "Three-sum with sorting + two pointers costs...",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(n³)"
+    ],
+    "ans": "c",
+    "explain": "n starting points × linear scan."
+  },
+  {
+    "que": "XOR of all elements where every value appears twice except one gives...",
+    "options": [
+      "0",
+      "The unique element",
+      "The sum",
+      "The maximum"
+    ],
+    "ans": "b",
+    "explain": "x ^ x = 0."
+  }
+]

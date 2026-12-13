@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Binary search requires the data to be...",
+    "options": [
+      "Hashed",
+      "Sorted with random access",
+      "In a linked list",
+      "Unique"
+    ],
+    "ans": "b",
+    "explain": "It compares against the middle and discards half."
+  },
+  {
+    "que": "Time complexity of binary search?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "ans": "b",
+    "explain": "The range halves every step."
+  },
+  {
+    "que": "Why write `lo + (hi - lo) / 2`?",
+    "options": [
+      "It's faster",
+      "It avoids integer overflow",
+      "It rounds up",
+      "Style only"
+    ],
+    "ans": "b",
+    "explain": "lo + hi can exceed Integer.MAX_VALUE."
+  },
+  {
+    "que": "Arrays.binarySearch returns what when the key is absent?",
+    "options": [
+      "-1 always",
+      "-(insertion point) - 1",
+      "0",
+      "The nearest index"
+    ],
+    "ans": "b",
+    "explain": "Negative encodes where it would go."
+  },
+  {
+    "que": "lowerBound(a, key) returns...",
+    "options": [
+      "Last index ≤ key",
+      "First index with a[i] ≥ key",
+      "First index with a[i] > key",
+      "Any index of key"
+    ],
+    "ans": "b",
+    "explain": "The insertion point for key."
+  },
+  {
+    "que": "Number of occurrences of key in a sorted array equals...",
+    "options": [
+      "upperBound − lowerBound",
+      "lowerBound − upperBound",
+      "upperBound",
+      "n − lowerBound"
+    ],
+    "ans": "a",
+    "explain": "Size of the equal range."
+  },
+  {
+    "que": "Max comparisons for 1,000,000 sorted items?",
+    "options": [
+      "10",
+      "20",
+      "1000",
+      "500000"
+    ],
+    "ans": "b",
+    "explain": "log₂ 10⁶ ≈ 20."
+  },
+  {
+    "que": "'Binary search on the answer' requires the predicate to be...",
+    "options": [
+      "Random",
+      "Monotonic",
+      "Recursive",
+      "Constant"
+    ],
+    "ans": "b",
+    "explain": "All false then all true (or vice versa)."
+  }
+]

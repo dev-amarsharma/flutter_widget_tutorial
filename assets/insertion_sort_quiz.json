@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Insertion sort on already sorted input runs in...",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(n log n)",
+      "O(n²)"
+    ],
+    "ans": "b",
+    "explain": "Each element is compared once and stays."
+  },
+  {
+    "que": "Is insertion sort stable?",
+    "options": [
+      "Yes",
+      "No",
+      "Only with binary search",
+      "Only for small arrays"
+    ],
+    "ans": "a",
+    "explain": "Elements move past strictly greater ones only."
+  },
+  {
+    "que": "Insertion sort is used inside which hybrid algorithm?",
+    "options": [
+      "Heap sort",
+      "TimSort",
+      "Radix sort",
+      "Counting sort"
+    ],
+    "ans": "b",
+    "explain": "Small runs are sorted by insertion sort."
+  },
+  {
+    "que": "Binary insertion sort reduces...",
+    "options": [
+      "Shifts to O(n log n)",
+      "Comparisons to O(n log n), not shifts",
+      "Space to O(1)",
+      "Nothing"
+    ],
+    "ans": "b",
+    "explain": "Data movement is still quadratic."
+  },
+  {
+    "que": "Time on an array with k inversions?",
+    "options": [
+      "O(nk)",
+      "O(n + k)",
+      "O(k²)",
+      "O(n log k)"
+    ],
+    "ans": "b",
+    "explain": "Each shift removes one inversion."
+  },
+  {
+    "que": "Why is insertion sort called 'online'?",
+    "options": [
+      "It runs on the web",
+      "It can sort items as they arrive",
+      "It is parallel",
+      "It uses disk"
+    ],
+    "ans": "b",
+    "explain": "Each new item is inserted into the sorted prefix."
+  },
+  {
+    "que": "Shifts for [2, 3, 4, 5, 1]?",
+    "options": [
+      "1",
+      "4",
+      "5",
+      "10"
+    ],
+    "ans": "b",
+    "explain": "The 1 passes four elements."
+  },
+  {
+    "que": "Which condition keeps insertion sort stable?",
+    "options": [
+      "a[j] >= key",
+      "a[j] > key",
+      "a[j] < key",
+      "a[j] != key"
+    ],
+    "ans": "b",
+    "explain": "Stop at equal elements."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Selection sort's time on already sorted input?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(1)"
+    ],
+    "ans": "c",
+    "explain": "It still scans the whole suffix every time."
+  },
+  {
+    "que": "Maximum number of swaps selection sort performs?",
+    "options": [
+      "n²",
+      "n − 1",
+      "n log n",
+      "n/2"
+    ],
+    "ans": "b",
+    "explain": "At most one swap per position."
+  },
+  {
+    "que": "Is standard selection sort stable?",
+    "options": [
+      "Yes",
+      "No",
+      "Only for strings",
+      "Only for small n"
+    ],
+    "ans": "b",
+    "explain": "Long-distance swaps can reorder equal keys."
+  },
+  {
+    "que": "Each pass of selection sort...",
+    "options": [
+      "Swaps adjacent pairs",
+      "Finds the minimum of the unsorted part and swaps it into place",
+      "Inserts into a sorted prefix",
+      "Merges halves"
+    ],
+    "ans": "b",
+    "explain": "That is the 'selection'."
+  },
+  {
+    "que": "When is selection sort a reasonable choice?",
+    "options": [
+      "Huge datasets",
+      "When writes are very expensive",
+      "When stability is required",
+      "Nearly sorted data"
+    ],
+    "ans": "b",
+    "explain": "It minimises swaps."
+  },
+  {
+    "que": "Comparisons made by selection sort on n elements?",
+    "options": [
+      "n − 1",
+      "n(n − 1)/2",
+      "n log n",
+      "2n"
+    ],
+    "ans": "b",
+    "explain": "Always the same, regardless of input."
+  },
+  {
+    "que": "Extra space?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "ans": "a",
+    "explain": "In place."
+  },
+  {
+    "que": "Selection sort is the conceptual basis of...",
+    "options": [
+      "Merge sort",
+      "Heap sort",
+      "Radix sort",
+      "Shell sort"
+    ],
+    "ans": "b",
+    "explain": "Heap sort selects the max using a heap."
+  }
+]

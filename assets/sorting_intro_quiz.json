@@ -1,0 +1,90 @@
+[
+  {
+    "que": "A stable sort guarantees that...",
+    "options": [
+      "It never uses extra memory",
+      "Equal keys keep their original relative order",
+      "It runs in O(n log n)",
+      "It works on linked lists"
+    ],
+    "ans": "b",
+    "explain": "Stability is about ties."
+  },
+  {
+    "que": "Lower bound on worst-case comparisons for comparison sorts?",
+    "options": [
+      "Ω(n)",
+      "Ω(n log n)",
+      "Ω(n²)",
+      "Ω(log n)"
+    ],
+    "ans": "b",
+    "explain": "A decision tree with n! leaves has height ≥ log₂ n!."
+  },
+  {
+    "que": "Which sort is NOT stable (in its standard form)?",
+    "options": [
+      "Merge sort",
+      "Insertion sort",
+      "Quick sort",
+      "Bubble sort"
+    ],
+    "ans": "c",
+    "explain": "Partitioning can reorder equal keys."
+  },
+  {
+    "que": "What algorithm does Arrays.sort use for object arrays?",
+    "options": [
+      "Quick sort",
+      "TimSort (stable merge-insertion hybrid)",
+      "Heap sort",
+      "Bubble sort"
+    ],
+    "ans": "b",
+    "explain": "Objects need stability; TimSort provides it."
+  },
+  {
+    "que": "An in-place sort uses...",
+    "options": [
+      "O(n) extra memory",
+      "O(1) or O(log n) extra memory",
+      "A second array always",
+      "Disk storage"
+    ],
+    "ans": "b",
+    "explain": "Only small auxiliary space."
+  },
+  {
+    "que": "An adaptive sort is...",
+    "options": [
+      "Always O(n)",
+      "Faster on nearly sorted input",
+      "Parallel",
+      "Stable"
+    ],
+    "ans": "b",
+    "explain": "e.g. insertion sort is O(n) on sorted input."
+  },
+  {
+    "que": "Why is `return a - b;` a risky comparator?",
+    "options": [
+      "It sorts descending",
+      "Integer overflow for large values",
+      "It is not allowed",
+      "It is slow"
+    ],
+    "ans": "b",
+    "explain": "Use Integer.compare(a, b)."
+  },
+  {
+    "que": "Which sorts can beat O(n log n)?",
+    "options": [
+      "Heap sort",
+      "Counting and radix sort",
+      "Merge sort",
+      "Quick sort"
+    ],
+    "ans": "b",
+    "explain": "They do not compare keys."
+  }
+]

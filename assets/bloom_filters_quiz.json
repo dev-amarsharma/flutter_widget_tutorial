@@ -1,0 +1,90 @@
+[
+  {
+    "que": "A Bloom filter can produce...",
+    "options": [
+      "False negatives",
+      "False positives",
+      "Both",
+      "Neither"
+    ],
+    "ans": "b",
+    "explain": "It never misses an added item."
+  },
+  {
+    "que": "If any of the k bits for x is 0, then x is...",
+    "options": [
+      "Possibly in the set",
+      "Definitely not in the set",
+      "Definitely in the set",
+      "Deleted"
+    ],
+    "ans": "b",
+    "explain": "Adding x would have set all its bits."
+  },
+  {
+    "que": "Why can't a standard Bloom filter delete items?",
+    "options": [
+      "Bits are read-only",
+      "Clearing a bit may remove other items that share it",
+      "It has no hash functions",
+      "Deletion is O(n)"
+    ],
+    "ans": "b",
+    "explain": "Bits are shared between items."
+  },
+  {
+    "que": "Optimal number of hash functions k is about...",
+    "options": [
+      "m · n",
+      "(m/n) · ln 2",
+      "log n",
+      "1"
+    ],
+    "ans": "b",
+    "explain": "Balances bit density."
+  },
+  {
+    "que": "Bits per item for a 1% false positive rate?",
+    "options": [
+      "1",
+      "About 9.6",
+      "64",
+      "1000"
+    ],
+    "ans": "b",
+    "explain": "−ln(0.01)/(ln 2)² ≈ 9.6."
+  },
+  {
+    "que": "Which variant supports deletion?",
+    "options": [
+      "Counting Bloom filter",
+      "Linear Bloom filter",
+      "Sorted Bloom filter",
+      "None"
+    ],
+    "ans": "a",
+    "explain": "Counters can be decremented."
+  },
+  {
+    "que": "Query and insert cost?",
+    "options": [
+      "O(1)",
+      "O(k)",
+      "O(n)",
+      "O(m)"
+    ],
+    "ans": "b",
+    "explain": "k hash computations and bit operations."
+  },
+  {
+    "que": "A typical use of Bloom filters in databases is...",
+    "options": [
+      "Sorting rows",
+      "Skipping disk reads for keys that are definitely absent",
+      "Encrypting data",
+      "Joining tables"
+    ],
+    "ans": "b",
+    "explain": "Saves expensive I/O."
+  }
+]

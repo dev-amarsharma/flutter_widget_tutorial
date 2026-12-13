@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Quickselect's average time complexity?",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(n²)"
+    ],
+    "ans": "b",
+    "explain": "n + n/2 + n/4 + ... ≈ 2n."
+  },
+  {
+    "que": "Quickselect's worst case?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(2ⁿ)"
+    ],
+    "ans": "c",
+    "explain": "Consistently bad pivots."
+  },
+  {
+    "que": "How does quickselect differ from quick sort?",
+    "options": [
+      "It doesn't partition",
+      "It recurses into only one side",
+      "It uses merging",
+      "It needs extra memory"
+    ],
+    "ans": "b",
+    "explain": "Only the side containing k matters."
+  },
+  {
+    "que": "Median of {12, 3, 5, 7, 4, 19, 26}?",
+    "options": [
+      "5",
+      "7",
+      "12",
+      "4"
+    ],
+    "ans": "b",
+    "explain": "Sorted: 3 4 5 7 12 19 26."
+  },
+  {
+    "que": "The k-th largest of n elements is the ...-th smallest (0-based).",
+    "options": [
+      "k",
+      "n − k",
+      "n − k − 1",
+      "k − 1"
+    ],
+    "ans": "b",
+    "explain": "e.g. largest (k = 1) → index n − 1."
+  },
+  {
+    "que": "Selecting with a heap of size k costs...",
+    "options": [
+      "O(n)",
+      "O(n log k)",
+      "O(k log n)",
+      "O(nk)"
+    ],
+    "ans": "b",
+    "explain": "Each element costs O(log k)."
+  },
+  {
+    "que": "Getting the k smallest elements in sorted order efficiently costs...",
+    "options": [
+      "O(n log n)",
+      "O(n + k log k)",
+      "O(nk)",
+      "O(k)"
+    ],
+    "ans": "b",
+    "explain": "Quickselect, then sort k items."
+  },
+  {
+    "que": "Why randomise the pivot?",
+    "options": [
+      "To make it stable",
+      "To make the O(n²) worst case very unlikely",
+      "To use less memory",
+      "Java requires it"
+    ],
+    "ans": "b",
+    "explain": "No fixed input can force bad splits."
+  }
+]
