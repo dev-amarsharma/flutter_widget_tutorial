@@ -120,7 +120,7 @@ class _SplashScreenState extends State<SplashScreen>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'Kotlin Compose',
+                          'DSA in Java',
                           style: GlowText.display(size: 30),
                         ),
                         const SizedBox(height: 6),
@@ -214,6 +214,22 @@ class _LoadingDotsState extends State<_LoadingDots>
 class AppLogoPainter extends CustomPainter {
   AppLogoPainter({this.level = 1, this.star = 1, this.glow = 1});
 
+  // Tree node centres, as fractions of the logo size from its centre.
+  static const _treeNodes = <(double, double)>[
+    (0.0, -0.125),
+    (-0.105, -0.005),
+    (0.105, -0.005),
+    (-0.16, 0.115),
+    (-0.05, 0.115),
+    (0.05, 0.115),
+    (0.16, 0.115),
+  ];
+  static const _treeEdges = <(int, int)>[
+    (0, 1), (0, 2), (1, 3), (1, 4), (2, 5), (2, 6), //
+  ];
+  static const _searchPath = <(int, int)>[(0, 2), (2, 5)];
+  static const _searchHit = 5;
+
   final double level;
   final double star;
   final double glow;
@@ -251,31 +267,34 @@ class AppLogoPainter extends CustomPainter {
         );
       }
 
-      final w = s * 0.044, h = s * 0.1, o = s * 0.098, depth = s * 0.078;
-      Paint line(Color color) => paintFor(color)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round;
-      canvas.drawPath(
-        Path()
-          ..moveTo(c.dx - o, c.dy - h)
-          ..lineTo(c.dx - o - depth, c.dy)
-          ..lineTo(c.dx - o, c.dy + h),
-        line(GlowColors.mist),
-      );
-      canvas.drawPath(
-        Path()
-          ..moveTo(c.dx + o, c.dy - h)
-          ..lineTo(c.dx + o + depth, c.dy)
-          ..lineTo(c.dx + o, c.dy + h),
-        line(GlowColors.mist),
-      );
-      canvas.drawLine(
-        Offset(c.dx + s * 0.03, c.dy - h * 1.05),
-        Offset(c.dx - s * 0.03, c.dy + h * 1.05),
-        line(GlowColors.gold),
-      );
+      // Binary tree with a gold search path (root -> right -> left).
+      // Same geometry as docs/app_icon_generator.py.
+      final nodes = [
+        for (final (x, y) in _treeNodes) c + Offset(x * s, y * s),
+      ];
+      for (final (a, b) in _treeEdges) {
+        final onPath = _searchPath.contains((a, b));
+        canvas.drawLine(
+          nodes[a],
+          nodes[b],
+          paintFor(onPath ? GlowColors.gold : GlowColors.cyan)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = s * 0.02,
+        );
+      }
+      for (var i = 0; i < nodes.length; i++) {
+        final color = i == 0
+            ? GlowColors.glow
+            : i == _searchHit
+                ? GlowColors.gold
+                : GlowColors.mist;
+        canvas.drawCircle(
+          nodes[i],
+          s * (i == 0 ? 0.042 : 0.032),
+          paintFor(color),
+        );
+      }
+      canvas.drawCircle(nodes[0], s * 0.042 * 0.45, paintFor(GlowColors.mist));
 
       if (star > 0) {
         final sc = Offset(c.dx - ringR * 0.68, c.dy - ringR * 0.68);

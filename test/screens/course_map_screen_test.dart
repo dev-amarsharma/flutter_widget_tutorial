@@ -80,14 +80,14 @@ void main() {
 
     await tester.tap(find.text('Route'));
     await tester.pump(const Duration(seconds: 2));
-    await tester.tap(find.text('Kotlin Foundations').hitTestable().first);
+    await tester.tap(find.text('Algorithm Analysis').hitTestable().first);
     // The pushed page is offstage for its first frame, so pump a few.
     for (var i = 0; i < 4; i++) {
       await tester.pump(const Duration(milliseconds: 500));
     }
     expect(tester.takeException(), isNull);
     expect(find.text('MEMORY HOOK'), findsOneWidget);
-    expect(find.text('Basics'), findsOneWidget);
+    expect(find.text('What is DSA'), findsOneWidget);
 
     await tester.drag(find.byType(Scrollable).hitTestable().last, const Offset(0, -4000));
     await tester.pump(const Duration(seconds: 1));

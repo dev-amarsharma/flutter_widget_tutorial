@@ -454,8 +454,8 @@ class _BenefitList extends StatelessWidget {
         Icons.account_tree_rounded,
         GlowColors.glow,
         'All ${access.totalTrackCount} learning tracks',
-        '${access.proLessonCount} more lessons: data, architecture, '
-            'advanced Compose, testing, release and real projects',
+        '${access.proLessonCount} more lessons: trees, graphs, sorting, '
+            'hashing, strings, dynamic programming and more',
       ),
       (
         Icons.block_rounded,

@@ -21,7 +21,7 @@ The older `remove_ads` one-time product keeps working for people who bought
 it (it removes ads only, it does not unlock Pro). See
 `play_console_remove_ads_iap.md`.
 
-Package: `digimonk.compose.tutorial`
+Package: `digimonk.dsa.tutorial`
 
 ## 1. Subscriptions (monthly and yearly)
 

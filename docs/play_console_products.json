@@ -1,25 +1,25 @@
 {
   "_notes": [
-    "Google Play Developer API (androidpublisher v3) request bodies for every product the app sells. Package: digimonk.compose.tutorial.",
+    "Google Play Developer API (androidpublisher v3) request bodies for every product the app sells. Package: digimonk.dsa.tutorial.",
     "IDs must match `premium` in assets/app_config.json. Do not rename them.",
     "Prices are suggestions. Change them freely; the app shows whatever Play returns.",
-    "Subscriptions: POST https://androidpublisher.googleapis.com/androidpublisher/v3/applications/digimonk.compose.tutorial/subscriptions?productId=<productId>&regionsVersion.version=2022/02, then activate each base plan with POST .../subscriptions/<productId>/basePlans/<basePlanId>:activate.",
+    "Subscriptions: POST https://androidpublisher.googleapis.com/androidpublisher/v3/applications/digimonk.dsa.tutorial/subscriptions?productId=<productId>&regionsVersion.version=2022/02, then activate each base plan with POST .../subscriptions/<productId>/basePlans/<basePlanId>:activate.",
     "Free-trial offer: POST .../subscriptions/pro_yearly/basePlans/yearly/offers?offerId=free-trial-7d&regionsVersion.version=2022/02, then :activate it.",
-    "One-time products: POST .../applications/digimonk.compose.tutorial/inappproducts?autoConvertMissingPrices=true. defaultPrice must be in the developer account's default currency (INR assumed here).",
+    "One-time products: POST .../applications/digimonk.dsa.tutorial/inappproducts?autoConvertMissingPrices=true. defaultPrice must be in the developer account's default currency (INR assumed here).",
     "pro_day_pass is a normal one-time (managed) product in Play Console. The app consumes it after granting 24 hours of Pro, so it can be bought again. Do NOT mark it as non-consumable anywhere; there is no such setting for in-app products.",
     "Google Play subscriptions cannot be shorter than 1 week, which is why the 1-day plan is a one-time product.",
     "remove_ads already exists and is left unchanged."
   ],
-  "packageName": "digimonk.compose.tutorial",
+  "packageName": "digimonk.dsa.tutorial",
   "subscriptions": [
     {
-      "packageName": "digimonk.compose.tutorial",
+      "packageName": "digimonk.dsa.tutorial",
       "productId": "pro_monthly",
       "listings": [
         {
           "languageCode": "en-US",
           "title": "Pro Monthly",
-          "description": "All advanced Kotlin & Compose tracks, playground, no ads.",
+          "description": "All DSA tracks: trees, graphs, sorting, DP and more. No ads.",
           "benefits": [
             "Every advanced lesson and quiz",
             "Code playground",
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "packageName": "digimonk.compose.tutorial",
+      "packageName": "digimonk.dsa.tutorial",
       "productId": "pro_yearly",
       "listings": [
         {
@@ -109,7 +109,7 @@
   ],
   "subscriptionOffers": [
     {
-      "packageName": "digimonk.compose.tutorial",
+      "packageName": "digimonk.dsa.tutorial",
       "productId": "pro_yearly",
       "basePlanId": "yearly",
       "offerId": "free-trial-7d",
@@ -138,7 +138,7 @@
   ],
   "inAppProducts": [
     {
-      "packageName": "digimonk.compose.tutorial",
+      "packageName": "digimonk.dsa.tutorial",
       "sku": "pro_day_pass",
       "status": "active",
       "purchaseType": "managedUser",
@@ -155,7 +155,7 @@
       }
     },
     {
-      "packageName": "digimonk.compose.tutorial",
+      "packageName": "digimonk.dsa.tutorial",
       "sku": "pro_lifetime",
       "status": "active",
       "purchaseType": "managedUser",

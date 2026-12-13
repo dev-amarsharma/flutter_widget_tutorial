@@ -1,52 +1,59 @@
-# App Store Listing: Kotlin Compose Tutorial
+# App Store Listing: DSA in Java
 
 Use the following content for your Google Play Store listing.
 
 ## **App Name (30 characters max)**
-Kotlin Compose Tutorial
+DSA in Java: Learn Algorithms
 
 ## **Short Description (80 characters max)**
-Learn Kotlin and Jetpack Compose with structured lessons, quizzes, and progress.
+Data structures & algorithms in Java: lessons, mind maps, quizzes and progress.
 
 ## **Full Description (4000 characters max)**
-Build a stronger Android foundation with Kotlin Compose Tutorial, a structured learning app focused on Kotlin, Jetpack Compose, Android fundamentals, architecture, testing, and release readiness.
+Master data structures and algorithms with DSA in Java, a structured course that takes you from Big-O basics to graphs, dynamic programming and string algorithms, with clear Java code for every idea.
 
-The app organizes its curriculum into 10 guided learning tracks with 160+ published topics, so you can move from basics to advanced concepts without jumping between scattered resources.
+The curriculum is organised into 13 guided tracks and 94 lessons across 7 stages, with a visual course mind map that shows how every topic connects, so you always know what to learn next and why.
 
 What you can do inside the app:
-* Read structured lessons for Kotlin foundations, Compose UI, state management, navigation, Android core APIs, data and networking, architecture, testing, performance, and real project ideas.
-* Open topic pages with level, category, type, estimated reading time, prerequisites, and related topics.
-* Practice with topic quizzes and category-level quiz flows to test what you learned.
-* Track your study progress with mark-as-read status, saved quiz scores, reading completion, and average quiz performance.
-* Search and filter the catalog to find lessons quickly.
-* Continue learning from locally bundled lesson content even when you are away from a connection.
+* Read focused lessons with "why it matters", step-by-step explanations, complexity tables, common mistakes and a memorable one-line takeaway.
+* Study runnable Java examples with syntax highlighting: linked lists, stacks, heaps, AVL trees, Dijkstra, KMP, knapsack and many more.
+* Explore the course mind map: stages, tracks, modules and "bridges" that link related ideas (for example, recursion → dynamic programming).
+* Review each lesson's own mind map and practice question with a worked solution.
+* Test yourself with 750+ quiz questions, each with an explanation.
+* Track progress with read status, quiz scores, streaks and daily challenges.
+* Learn offline: all lessons are bundled in the app.
+
+Tracks:
+* Algorithm Analysis: Big-O, Ω, Θ, loop analysis, Master theorem, amortized analysis.
+* Recursion & Backtracking: recursion trees, N-Queens, subsets and permutations.
+* Arrays & Linked Lists: singly, doubly and circular lists, classic list problems.
+* Stacks & Queues: expression evaluation, monotonic stacks, deques, sliding windows.
+* Trees: traversals, BSTs, AVL, red-black and B-trees, expression trees.
+* Heaps & Disjoint Sets: priority queues, heap problems, union-find.
+* Graph Algorithms: BFS, DFS, topological sort, Dijkstra, Bellman-Ford, MSTs.
+* Sorting: bubble to quick sort, heap sort, counting and radix sort, comparisons.
+* Searching & Selection: binary search patterns, quickselect, median of medians.
+* Symbol Tables & Hashing: chaining, open addressing, Bloom filters.
+* String Algorithms: Rabin-Karp, KMP, Boyer-Moore, tries, suffix arrays.
+* Algorithm Design: greedy, divide and conquer, dynamic programming.
+* Complexity & Interview Tricks: P vs NP, bit manipulation, two pointers.
 
 Who this app is for:
-* Beginners starting Kotlin or Jetpack Compose.
-* Android developers refreshing fundamentals.
-* Interview candidates reviewing core Android and architecture concepts.
-* Learners who want a single mobile reference for study and self-testing.
+* Computer science students preparing for exams.
+* Developers preparing for coding interviews.
+* Java programmers who want solid algorithmic foundations.
+* Anyone who wants to think about problems like an engineer.
 
-Topics covered include:
-* Kotlin basics, collections, functions, generics, scope functions, and coroutines.
-* Compose UI elements, layouts, modifiers, theming, forms, dialogs, and navigation.
-* State, ViewModel, Flow, StateFlow, SharedFlow, and side effects.
-* Android permissions, intents, resources, build variants, and configuration changes.
-* Retrofit, Room, DataStore, pagination, offline-first patterns, and JSON handling.
-* MVVM, clean architecture, dependency injection, Hilt, modularization, and testing.
-* Performance profiling, startup optimization, Play Store release, analytics, and Crashlytics.
-
-If you want a practical Android learning companion with lessons, quizzes, and progress tracking in one place, Kotlin Compose Tutorial is built for that workflow.
+Start free with the first four tracks. Upgrade to Pro to unlock every track and remove ads.
 
 ---
 
 ## **Graphics Assets Requirements (For your reference)**
 
 *   **App Icon:** 512 x 512 px, 32-bit PNG. Ready to upload: `docs/play_store_icon_512.png`.
-*   **Feature Graphic:** 1024 x 500 px, JPG or 24-bit PNG.
+*   **Feature Graphic:** 1024 x 500 px, JPG or 24-bit PNG. Ready to upload: `assets/branding/play_store_banner.png`.
 *   **Phone Screenshots:** At least 2 screenshots (1080 x 1920 px recommended).
 *   **7-inch Tablet Screenshots:** At least 1 screenshot.
 *   **10-inch Tablet Screenshots:** At least 1 screenshot.
 
 ## **Keywords / Tags (Internal Use)**
-Kotlin, Jetpack Compose, Android Tutorial, Android Quiz, Kotlin Quiz, Learn Android, Learn Kotlin, Compose Tutorial, Mobile Development, Android Architecture.
+Data Structures, Algorithms, DSA, Java, Coding Interview, Big O, Dynamic Programming, Graph Algorithms, Sorting, Learn Programming, Computer Science.

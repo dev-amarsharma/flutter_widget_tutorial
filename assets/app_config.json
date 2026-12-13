@@ -1,10 +1,10 @@
 {
-  "appName": "Kotlin Compose Tutorial",
-  "materialAppTitle": "Kotlin Compose Tutorial",
-  "catalogTitle": "Kotlin Compose Tutorial",
-  "primaryTopic": "Android",
-  "description": "Learn Android compose with structured lessons, quizzes, and progress tracking.",
-  "playStoreUrl": "https://play.google.com/store/apps/details?id=digimonk.compose.tutorial",
+  "appName": "DSA in Java",
+  "materialAppTitle": "DSA in Java",
+  "catalogTitle": "Data Structures & Algorithms",
+  "primaryTopic": "DSA",
+  "description": "Learn data structures and algorithms in Java with structured lessons, mind maps, quizzes and progress tracking.",
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=digimonk.dsa.tutorial",
   "features": {
     "enableLegacyCatalogFallback": false
   },
@@ -17,10 +17,10 @@
     "dayPassHours": 24,
     "removeAdsProductId": "remove_ads",
     "freeTrackIds": [
-      "kotlin_foundations",
-      "compose_basics",
-      "state_and_navigation",
-      "android_core"
+      "foundations",
+      "recursion",
+      "linear_structures",
+      "stacks_queues"
     ],
     "freePreviewLessonsPerTrack": 1,
     "lockCodePlayground": true,
@@ -29,16 +29,16 @@
     "termsUrl": ""
   },
   "theme": {
-    "primary": "#EA2027",
+    "primary": "#0E7C9A",
     "onPrimary": "#FFFFFF",
-    "secondary": "#C41C22",
+    "secondary": "#0A5F78",
     "onSecondary": "#FFFFFF",
-    "background": "#FFF5F5",
-    "onBackground": "#1C1C1C",
-    "surface": "#FFE3E3",
-    "onSurface": "#1C1C1C",
-    "icon": "#C41C22",
-    "fabBackground": "#EA2027",
+    "background": "#F2FBFE",
+    "onBackground": "#10202A",
+    "surface": "#DDF3FA",
+    "onSurface": "#10202A",
+    "icon": "#0A5F78",
+    "fabBackground": "#0E7C9A",
     "fabForeground": "#FFFFFF"
   }
 }

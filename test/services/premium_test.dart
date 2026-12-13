@@ -18,7 +18,7 @@ void main() {
   setUpAll(() async {
     // The user has finished the first lesson only.
     SharedPreferences.setMockInitialValues({
-      'read_assets_list': ['kotlin_variables'],
+      'read_assets_list': ['dsa_intro'],
     });
     await performanceService.init();
     await appConfigService.loadConfig();
@@ -48,7 +48,7 @@ void main() {
       final c = appConfigService.config.premium;
       expect(c.enabled, isTrue);
       expect(c.proProductIds, {'pro_monthly', 'pro_yearly', 'pro_lifetime'});
-      expect(c.freeTrackIds, contains('kotlin_foundations'));
+      expect(c.freeTrackIds, contains('foundations'));
     });
 
     test('is off when the section is missing', () {
@@ -58,15 +58,15 @@ void main() {
 
   group('PremiumAccess', () {
     test('free tracks are never locked', () {
-      expect(premiumAccess.isProTrack('kotlin_foundations'), isFalse);
-      expect(premiumAccess.isTopicLocked(topicId: 'kotlin_variables'), isFalse);
-      expect(premiumAccess.isTopicLocked(topicId: 'suspend_functions'), isFalse);
+      expect(premiumAccess.isProTrack('foundations'), isFalse);
+      expect(premiumAccess.isTopicLocked(topicId: 'dsa_intro'), isFalse);
+      expect(premiumAccess.isTopicLocked(topicId: 'amortized_analysis'), isFalse);
     });
 
     test('first lesson of a Pro track is a free preview', () {
-      expect(premiumAccess.isProTrack('data_and_network'), isTrue);
-      expect(premiumAccess.isTopicLocked(topicId: 'coroutines_basics'), isFalse);
-      expect(premiumAccess.isTopicLocked(topicId: 'dispatcher_context'), isTrue);
+      expect(premiumAccess.isProTrack('trees'), isTrue);
+      expect(premiumAccess.isTopicLocked(topicId: 'tree_basics'), isFalse);
+      expect(premiumAccess.isTopicLocked(topicId: 'binary_trees'), isTrue);
     });
 
     test('lessons can be found by asset path', () {
@@ -79,7 +79,7 @@ void main() {
     test('any Pro plan unlocks everything; Remove ads does not', () async {
       await purchaseService.debugSetOwned({'remove_ads'});
       expect(purchaseService.adsRemoved.value, isTrue);
-      expect(premiumAccess.isTopicLocked(topicId: 'dispatcher_context'), isTrue);
+      expect(premiumAccess.isTopicLocked(topicId: 'binary_trees'), isTrue);
       expect(premiumAccess.isPlaygroundLocked, isTrue);
 
       for (final id in ['pro_monthly', 'pro_yearly', 'pro_lifetime']) {
@@ -87,7 +87,7 @@ void main() {
         expect(purchaseService.isPro.value, isTrue, reason: id);
         expect(purchaseService.adsRemoved.value, isTrue, reason: id);
         expect(
-          premiumAccess.isTopicLocked(topicId: 'dispatcher_context'),
+          premiumAccess.isTopicLocked(topicId: 'binary_trees'),
           isFalse,
           reason: id,
         );
@@ -161,7 +161,7 @@ void main() {
         purchaseService.passUntil,
         bought.add(const Duration(hours: 24)).copyWith(microsecond: 0),
       );
-      expect(premiumAccess.isTopicLocked(topicId: 'dispatcher_context'),
+      expect(premiumAccess.isTopicLocked(topicId: 'binary_trees'),
           isFalse);
     });
 
@@ -205,26 +205,26 @@ void main() {
 
   group('lesson order', () {
     test('a lesson opens only after its prerequisites', () {
-      expect(premiumAccess.missingPrerequisites(topicId: 'val_vs_var'),
+      expect(premiumAccess.missingPrerequisites(topicId: 'algorithms_intro'),
           isEmpty);
-      expect(premiumAccess.isOpen(topicId: 'val_vs_var'), isTrue);
+      expect(premiumAccess.isOpen(topicId: 'algorithms_intro'), isTrue);
       expect(
-        premiumAccess.missingPrerequisites(topicId: 'type_inference'),
-        ['val_vs_var'],
+        premiumAccess.missingPrerequisites(topicId: 'running_time_analysis'),
+        ['algorithms_intro'],
       );
-      expect(premiumAccess.isOpen(topicId: 'type_inference'), isFalse);
+      expect(premiumAccess.isOpen(topicId: 'running_time_analysis'), isFalse);
     });
 
     test('also applies when found by asset path', () {
       expect(
-        premiumAccess.isOpen(assetPath: 'assets/type_inference.md'),
+        premiumAccess.isOpen(assetPath: 'assets/running_time_analysis.md'),
         isFalse,
       );
     });
 
     test('Pro does not skip the order', () async {
       await purchaseService.debugSetOwned({'pro_lifetime'});
-      expect(premiumAccess.isOpen(topicId: 'type_inference'), isFalse);
+      expect(premiumAccess.isOpen(topicId: 'running_time_analysis'), isFalse);
     });
   });
 
@@ -244,10 +244,10 @@ void main() {
         CatalogSection(
           title: 's',
           items: [
-            item('kotlin_variables'), // finished
-            item('type_inference'), // waiting for val_vs_var
-            item('dispatcher_context'), // Pro
-            item('val_vs_var'), // the only open lesson
+            item('dsa_intro'), // finished
+            item('running_time_analysis'), // waiting for algorithms_intro
+            item('binary_trees'), // Pro
+            item('algorithms_intro'), // the only open lesson
           ],
         ),
       ];
@@ -261,7 +261,7 @@ void main() {
             assetPath: i.assetPath,
           ),
         );
-        expect(pick?.topicId, 'val_vs_var');
+        expect(pick?.topicId, 'algorithms_intro');
       }
     });
 
@@ -269,7 +269,7 @@ void main() {
       final sections = [
         CatalogSection(
           title: 's',
-          items: [item('dispatcher_context'), item('val_vs_var')],
+          items: [item('binary_trees'), item('algorithms_intro')],
         ),
       ];
       final none = await DailyChallengeService().loadQuestions(
@@ -327,7 +327,7 @@ void main() {
     });
 
     test('never stops inside a code block', () {
-      final lesson = '${'word ' * 130}\n\n```kotlin\nval a = 1\n\nval b = 2\n```'
+      final lesson = '${'word ' * 130}\n\n```java\nint a = 1;\n\nint b = 2;\n```'
           '\n\nafter\n\n${'tail ' * 200}';
       final preview = lessonPreview(lesson);
       expect('```'.allMatches(preview).length.isEven, isTrue);
