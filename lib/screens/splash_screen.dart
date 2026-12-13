@@ -120,7 +120,7 @@ class _SplashScreenState extends State<SplashScreen>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'DSA in Java',
+                          'Javagorithms',
                           style: GlowText.display(size: 30),
                         ),
                         const SizedBox(height: 6),

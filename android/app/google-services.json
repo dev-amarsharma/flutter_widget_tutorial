@@ -7,12 +7,33 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:323754460228:android:52cbf23d39f84393232811",
+        "mobilesdk_app_id": "1:323754460228:android:de18f668b4fb9f1b232811",
         "android_client_info": {
-          "package_name": "app.mantra.sloka"
+          "package_name": "app.digimonk.healthrecords"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "323754460228-90ldjvmr5q853l2a5l6p5fah8769ln0o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.digimonk.healthrecords",
+            "certificate_hash": "2dad6a449eba923c6a461485552d009e769e6043"
+          }
+        },
+        {
+          "client_id": "323754460228-bhalaebbtcm190cd7u0mlpkrbb797528.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.digimonk.healthrecords",
+            "certificate_hash": "3bedb5669d1d94094b96c50056b45e7a0046b4c0"
+          }
+        },
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
@@ -20,10 +41,102 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323754460228:android:38b20911ce72f07a232811",
+        "android_client_info": {
+          "package_name": "app.digimonk.tradingsimulator"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323754460228:android:52cbf23d39f84393232811",
+        "android_client_info": {
+          "package_name": "app.mantra.sloka"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       },
       "admob_app_id": "ca-app-pub-7287011693739626~5512622455"
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323754460228:android:7d99ef87e1c29893232811",
+        "android_client_info": {
+          "package_name": "com.amar.personalexpansemanager"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     },
     {
       "client_info": {
@@ -32,7 +145,12 @@
           "package_name": "digimonk.app.htmljs"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
@@ -40,7 +158,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
@@ -51,7 +174,12 @@
           "package_name": "digimonk.compose.tutorial"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
@@ -59,7 +187,41 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323754460228:android:645307ec38bf7e8c232811",
+        "android_client_info": {
+          "package_name": "digimonk.dsa.tutorial"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
@@ -70,7 +232,12 @@
           "package_name": "digimonk.flutter.tutorial"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
@@ -78,7 +245,86 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323754460228:android:1204c27b076c9d4c232811",
+        "android_client_info": {
+          "package_name": "digimonk.git.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323754460228:android:0107b544313cb932232811",
+        "android_client_info": {
+          "package_name": "digimonk.vocabs.collector"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "323754460228-63nj9kojv9vp8kbu7179gu003m5j81pt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "digimonk.vocabs.collector",
+            "certificate_hash": "3bedb5669d1d94094b96c50056b45e7a0046b4c0"
+          }
+        },
+        {
+          "client_id": "323754460228-84s45gaegrnktlg2d20b4sa93hcae3mc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "digimonk.vocabs.collector",
+            "certificate_hash": "2dad6a449eba923c6a461485552d009e769e6043"
+          }
+        },
+        {
+          "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbRoz4KI18fSs1LHkqs24_3wf03VBoto8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "323754460228-ro6e8ivkkquvvt642rf7209u3cf3gr9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

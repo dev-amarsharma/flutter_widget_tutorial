@@ -1,4 +1,4 @@
-"""Generates the DSA in Java app icon and store graphics.
+"""Generates the Javagorithms app icon and store graphics.
 
 Art: a glowing binary tree inside a "level" ring with a gold star, on the
 dark ocean-glow background. The highlighted gold path (root -> right ->
@@ -190,7 +190,7 @@ def font(name, size):
     return ImageFont.load_default()
 
 
-TITLE, SUBTITLE = 'DSA in Java', 'Data Structures & Algorithms'
+TITLE, SUBTITLE = 'Javagorithms', 'DSA in Java'
 CHIPS = ['94 lessons', '13 tracks', 'Mind maps', '750+ quiz questions']
 TAGLINE = 'LEARN  ·  PRACTICE  ·  LEVEL UP'
 
@@ -203,7 +203,7 @@ def banner(full):
     img.alpha_composite(icon, (70, 100))
     d = ImageDraw.Draw(img)
     x = 420
-    d.text((x, 108), TITLE, font=font('Inter-Bold.otf', 78), fill=MIST)
+    d.text((x, 108), TITLE, font=font('Inter-Bold.otf', 72), fill=MIST)
     d.text((x, 206), SUBTITLE, font=font('Inter-SemiBold.otf', 34), fill=GLOW)
     f = font('Inter-SemiBold.otf', 22)
     cx, cy = x, 280
@@ -248,7 +248,7 @@ def svg_banner():
         f'clip-path="url(#iconClip)">',
         icon,
         '  </g>',
-        f'  <text x="420" y="178" fill="#E6F8FF" font-family="Inter, sans-serif" font-size="78" '
+        f'  <text x="420" y="178" fill="#E6F8FF" font-family="Inter, sans-serif" font-size="72" '
         f'font-weight="700">{TITLE}</text>',
         f'  <text x="420" y="246" fill="#5CE1FF" font-family="Inter, sans-serif" font-size="34" '
         f'font-weight="600">{SUBTITLE.replace("&", "&amp;")}</text>',
