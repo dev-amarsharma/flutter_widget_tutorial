@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Unique paths in a grid (right/down) use dp[r][c] = ...",
+    "options": [
+      "dp[r−1][c] · dp[r][c−1]",
+      "dp[r−1][c] + dp[r][c−1]",
+      "max of neighbours",
+      "dp[r−1][c−1]"
+    ],
+    "ans": "b",
+    "explain": "Arrive from above or from the left."
+  },
+  {
+    "que": "Unique paths in an empty 3×3 grid?",
+    "options": [
+      "4",
+      "6",
+      "9",
+      "3"
+    ],
+    "ans": "b",
+    "explain": "C(4, 2) = 6."
+  },
+  {
+    "que": "Minimum path sum of {{1,3,1},{1,5,1},{4,2,1}}?",
+    "options": [
+      "5",
+      "7",
+      "8",
+      "9"
+    ],
+    "ans": "b",
+    "explain": "1→3→1→1→1."
+  },
+  {
+    "que": "Largest square DP takes...",
+    "options": [
+      "max of three neighbours",
+      "1 + min of three neighbours",
+      "sum of neighbours",
+      "diagonal only"
+    ],
+    "ans": "b",
+    "explain": "Limited by the smallest neighbouring square."
+  },
+  {
+    "que": "Matrix chain for dimensions {10, 30, 5, 60} costs at minimum...",
+    "options": [
+      "4500",
+      "27000",
+      "9000",
+      "1500"
+    ],
+    "ans": "a",
+    "explain": "(A1·A2)·A3 = 1500 + 3000."
+  },
+  {
+    "que": "Interval DP tables should be filled by...",
+    "options": [
+      "Row index",
+      "Increasing interval length",
+      "Random order",
+      "Column index"
+    ],
+    "ans": "b",
+    "explain": "Shorter intervals are needed first."
+  },
+  {
+    "que": "In Floyd-Warshall, the outermost loop must be...",
+    "options": [
+      "i",
+      "j",
+      "k (intermediate vertex)",
+      "Any"
+    ],
+    "ans": "c",
+    "explain": "Each phase allows one more intermediate vertex."
+  },
+  {
+    "que": "Floyd-Warshall runs in...",
+    "options": [
+      "O(V²)",
+      "O(V³)",
+      "O(E log V)",
+      "O(VE)"
+    ],
+    "ans": "b",
+    "explain": "Three nested loops over vertices."
+  }
+]

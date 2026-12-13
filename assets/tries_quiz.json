@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Searching a word of length L in a trie costs...",
+    "options": [
+      "O(log n)",
+      "O(L)",
+      "O(n)",
+      "O(L log n)"
+    ],
+    "ans": "b",
+    "explain": "Independent of the number of stored words."
+  },
+  {
+    "que": "Why do trie nodes need an 'end of word' flag?",
+    "options": [
+      "To save memory",
+      "So prefixes of longer words aren't mistaken for words",
+      "For sorting",
+      "For hashing"
+    ],
+    "ans": "b",
+    "explain": "\"car\" vs \"cart\"."
+  },
+  {
+    "que": "Which query is a trie's specialty?",
+    "options": [
+      "Range sums",
+      "Prefix search / autocomplete",
+      "Shortest path",
+      "Minimum element"
+    ],
+    "ans": "b",
+    "explain": "All words under a prefix node share it."
+  },
+  {
+    "que": "Main drawback of tries with array children?",
+    "options": [
+      "Slow lookups",
+      "High memory use",
+      "No prefix queries",
+      "Cannot store strings"
+    ],
+    "ans": "b",
+    "explain": "Most child slots are null."
+  },
+  {
+    "que": "A radix (Patricia) tree improves a trie by...",
+    "options": [
+      "Hashing nodes",
+      "Merging single-child chains into one edge",
+      "Sorting children",
+      "Adding parent pointers"
+    ],
+    "ans": "b",
+    "explain": "Fewer nodes, less memory."
+  },
+  {
+    "que": "Which algorithm uses a trie with failure links to find many patterns at once?",
+    "options": [
+      "KMP",
+      "Aho-Corasick",
+      "Rabin-Karp",
+      "Dijkstra"
+    ],
+    "ans": "b",
+    "explain": "It generalises KMP to a set of patterns."
+  },
+  {
+    "que": "DFS over a trie visits words in...",
+    "options": [
+      "Random order",
+      "Lexicographic order (with ordered children)",
+      "Insertion order",
+      "Length order"
+    ],
+    "ans": "b",
+    "explain": "Children are visited a to z."
+  },
+  {
+    "que": "Words with prefix \"ca\" among car, cat, cart, dog?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "ans": "c",
+    "explain": "car, cat, cart."
+  }
+]

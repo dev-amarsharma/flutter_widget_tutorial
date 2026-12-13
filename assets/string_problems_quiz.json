@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Best way to build a long string in a loop in Java?",
+    "options": [
+      "+= on String",
+      "StringBuilder",
+      "String.concat",
+      "String.format"
+    ],
+    "ans": "b",
+    "explain": "Avoids O(n²) copying."
+  },
+  {
+    "que": "Checking two lowercase strings for anagrams in O(n) uses...",
+    "options": [
+      "Sorting",
+      "An int[26] count array",
+      "A trie",
+      "Recursion"
+    ],
+    "ans": "b",
+    "explain": "Increment for one, decrement for the other."
+  },
+  {
+    "que": "Is \"erbottlewat\" a rotation of \"waterbottle\"?",
+    "options": [
+      "Yes",
+      "No",
+      "Only reversed",
+      "Undefined"
+    ],
+    "ans": "a",
+    "explain": "It appears inside \"waterbottlewaterbottle\"."
+  },
+  {
+    "que": "Longest substring without repeating characters in \"abcabcbb\"?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "8"
+    ],
+    "ans": "b",
+    "explain": "\"abc\"."
+  },
+  {
+    "que": "Expand-around-centre for the longest palindrome runs in...",
+    "options": [
+      "O(n)",
+      "O(n²)",
+      "O(n³)",
+      "O(n log n)"
+    ],
+    "ans": "b",
+    "explain": "Manacher's algorithm achieves O(n)."
+  },
+  {
+    "que": "Longest common prefix of {\"flower\", \"flow\", \"flight\"}?",
+    "options": [
+      "\"f\"",
+      "\"fl\"",
+      "\"flo\"",
+      "\"\""
+    ],
+    "ans": "b",
+    "explain": "They differ at the third character."
+  },
+  {
+    "que": "Run-length encoding of \"aaabccdddd\"?",
+    "options": [
+      "\"a3b1c2d4\"",
+      "\"3a1b2c4d\"",
+      "\"abcd\"",
+      "\"a3bc2d4\""
+    ],
+    "ans": "a",
+    "explain": "Character followed by its run length."
+  },
+  {
+    "que": "Why is `s1 == s2` wrong for comparing string contents?",
+    "options": [
+      "It's slower",
+      "It compares references, not characters",
+      "It ignores case",
+      "It throws"
+    ],
+    "ans": "b",
+    "explain": "Use equals()."
+  }
+]

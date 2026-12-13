@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Boyer-Moore compares the pattern...",
+    "options": [
+      "Left to right",
+      "Right to left",
+      "Middle out",
+      "Randomly"
+    ],
+    "ans": "b",
+    "explain": "A mismatch at the end enables big jumps."
+  },
+  {
+    "que": "If the mismatched text character does not occur in the pattern, the bad-character rule shifts...",
+    "options": [
+      "By 1",
+      "Past that character (up to m)",
+      "Back to start",
+      "By 2"
+    ],
+    "ans": "b",
+    "explain": "No alignment can match it."
+  },
+  {
+    "que": "Typical best-case time of Boyer-Moore?",
+    "options": [
+      "O(nm)",
+      "O(n)",
+      "O(n/m)",
+      "O(m)"
+    ],
+    "ans": "c",
+    "explain": "Sublinear: it skips characters."
+  },
+  {
+    "que": "Horspool shifts based on...",
+    "options": [
+      "The first window character",
+      "The last character of the current window",
+      "A hash",
+      "The good suffix only"
+    ],
+    "ans": "b",
+    "explain": "Simplified bad-character rule."
+  },
+  {
+    "que": "DFA-based matching processes each text character in...",
+    "options": [
+      "O(1)",
+      "O(m)",
+      "O(log m)",
+      "O(|Σ|)"
+    ],
+    "ans": "a",
+    "explain": "One table lookup per character."
+  },
+  {
+    "que": "Cost of building the matching DFA?",
+    "options": [
+      "O(m)",
+      "O(m·|Σ|)",
+      "O(n)",
+      "O(nm)"
+    ],
+    "ans": "b",
+    "explain": "A transition for every state and symbol."
+  },
+  {
+    "que": "Which matcher gets faster with longer patterns?",
+    "options": [
+      "Brute force",
+      "Boyer-Moore",
+      "KMP",
+      "Rabin-Karp"
+    ],
+    "ans": "b",
+    "explain": "Longer patterns allow longer jumps."
+  },
+  {
+    "que": "For streaming input where you cannot look back, choose...",
+    "options": [
+      "Boyer-Moore",
+      "KMP or a DFA",
+      "Suffix array",
+      "Brute force with substrings"
+    ],
+    "ans": "b",
+    "explain": "They consume the text strictly left to right."
+  }
+]

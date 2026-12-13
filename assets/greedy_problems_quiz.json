@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Minimum meeting rooms for {{0,30},{5,10},{15,20}}?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "ans": "b",
+    "explain": "At most two meetings overlap."
+  },
+  {
+    "que": "canJump({3,2,1,0,4}) returns...",
+    "options": [
+      "true",
+      "false",
+      "Exception",
+      "2"
+    ],
+    "ans": "b",
+    "explain": "Every path lands on the 0 at index 3."
+  },
+  {
+    "que": "Minimum jumps for {2,3,1,1,4}?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "ans": "b",
+    "explain": "0 → 1 → 4."
+  },
+  {
+    "que": "In the gas station problem, a solution exists iff...",
+    "options": [
+      "gas[0] ≥ cost[0]",
+      "Total gas ≥ total cost",
+      "Arrays are sorted",
+      "Always"
+    ],
+    "ans": "b",
+    "explain": "And the start is after the last negative point."
+  },
+  {
+    "que": "Minimum arrows for {{10,16},{2,8},{1,6},{7,12}}?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "ans": "b",
+    "explain": "Shoot at 6 and 12."
+  },
+  {
+    "que": "Job sequencing considers jobs in order of...",
+    "options": [
+      "Earliest deadline",
+      "Highest profit",
+      "Shortest duration",
+      "Index"
+    ],
+    "ans": "b",
+    "explain": "Then place each in the latest free slot."
+  },
+  {
+    "que": "Interval problems like 'max non-overlapping' sort by...",
+    "options": [
+      "Start",
+      "End",
+      "Length",
+      "Midpoint"
+    ],
+    "ans": "b",
+    "explain": "Earliest finish leaves the most room."
+  },
+  {
+    "que": "Why prefer Integer.compare over a - b in comparators?",
+    "options": [
+      "Readability only",
+      "a - b can overflow",
+      "Faster",
+      "Required by Java"
+    ],
+    "ans": "b",
+    "explain": "Large values flip the sign."
+  }
+]

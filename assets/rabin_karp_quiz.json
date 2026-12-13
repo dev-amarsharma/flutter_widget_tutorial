@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Rabin-Karp first compares...",
+    "options": [
+      "Characters right to left",
+      "Hash values of the window and pattern",
+      "Prefix tables",
+      "Suffix trees"
+    ],
+    "ans": "b",
+    "explain": "Characters are checked only on a hash match."
+  },
+  {
+    "que": "Updating the rolling hash for the next window costs...",
+    "options": [
+      "O(1)",
+      "O(m)",
+      "O(log m)",
+      "O(n)"
+    ],
+    "ans": "a",
+    "explain": "Remove one char, shift, add one char."
+  },
+  {
+    "que": "A spurious hit is...",
+    "options": [
+      "A real match",
+      "A hash match that is not a real match",
+      "A missed match",
+      "A negative hash"
+    ],
+    "ans": "b",
+    "explain": "Collisions require verification."
+  },
+  {
+    "que": "Expected time of Rabin-Karp?",
+    "options": [
+      "O(nm)",
+      "O(n + m)",
+      "O(n log m)",
+      "O(m²)"
+    ],
+    "ans": "b",
+    "explain": "Assuming few collisions with a large prime modulus."
+  },
+  {
+    "que": "Worst-case time?",
+    "options": [
+      "O(n)",
+      "O(n + m)",
+      "O(nm)",
+      "O(n²m)"
+    ],
+    "ans": "c",
+    "explain": "Every window could be a spurious hit."
+  },
+  {
+    "que": "Why add M before taking % after subtracting?",
+    "options": [
+      "To speed up",
+      "To keep the hash non-negative",
+      "To change the base",
+      "To avoid verification"
+    ],
+    "ans": "b",
+    "explain": "Java's % can return negatives."
+  },
+  {
+    "que": "Rabin-Karp is especially good for...",
+    "options": [
+      "Single short patterns",
+      "Searching many equal-length patterns at once",
+      "Sorting strings",
+      "Compressing text"
+    ],
+    "ans": "b",
+    "explain": "A set of pattern hashes is checked per window."
+  },
+  {
+    "que": "rabinKarp(\"abracadabra\", \"abra\") finds matches at...",
+    "options": [
+      "[0]",
+      "[0, 7]",
+      "[3, 7]",
+      "[0, 5]"
+    ],
+    "ans": "b",
+    "explain": "\"abra\" starts at 0 and 7."
+  }
+]

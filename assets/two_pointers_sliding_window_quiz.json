@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Pair with target sum in a sorted array using two pointers takes...",
+    "options": [
+      "O(n²)",
+      "O(n log n)",
+      "O(n)",
+      "O(1)"
+    ],
+    "ans": "c",
+    "explain": "Each step moves one pointer."
+  },
+  {
+    "que": "In 'container with most water', which pointer moves?",
+    "options": [
+      "Always left",
+      "The one at the shorter wall",
+      "The taller wall",
+      "Both"
+    ],
+    "ans": "b",
+    "explain": "Moving the taller can't increase the area."
+  },
+  {
+    "que": "Three-sum with sorting + two pointers runs in...",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(n³)"
+    ],
+    "ans": "c",
+    "explain": "n anchors × linear scan."
+  },
+  {
+    "que": "Fixed window sliding updates the sum by...",
+    "options": [
+      "Recomputing",
+      "Adding the new element and subtracting the one leaving",
+      "Sorting",
+      "Multiplying"
+    ],
+    "ans": "b",
+    "explain": "O(1) per step."
+  },
+  {
+    "que": "Smallest subarray with sum ≥ 7 in {2,3,1,2,4,3}?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "ans": "b",
+    "explain": "{4, 3}."
+  },
+  {
+    "que": "minWindow(\"ADOBECODEBANC\", \"ABC\")?",
+    "options": [
+      "\"ADOBEC\"",
+      "\"BANC\"",
+      "\"CODEBA\"",
+      "\"ABC\""
+    ],
+    "ans": "b",
+    "explain": "Shortest window containing A, B and C."
+  },
+  {
+    "que": "Why do variable sum windows fail with negative numbers?",
+    "options": [
+      "Overflow",
+      "Shrinking the window may increase the sum, so validity isn't monotonic",
+      "Java forbids it",
+      "They're slower"
+    ],
+    "ans": "b",
+    "explain": "Use prefix sums + hashing instead."
+  },
+  {
+    "que": "Subarrays with exactly k distinct = ...",
+    "options": [
+      "atMost(k) + atMost(k−1)",
+      "atMost(k) − atMost(k−1)",
+      "atMost(k) · 2",
+      "atMost(k+1)"
+    ],
+    "ans": "b",
+    "explain": "Classic subtraction trick."
+  }
+]

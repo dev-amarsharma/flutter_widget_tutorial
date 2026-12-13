@@ -1,0 +1,90 @@
+[
+  {
+    "que": "The three steps of divide and conquer are...",
+    "options": [
+      "Sort, search, merge",
+      "Divide, conquer, combine",
+      "Guess, check, undo",
+      "Hash, probe, store"
+    ],
+    "ans": "b",
+    "explain": "Split, solve recursively, merge results."
+  },
+  {
+    "que": "Merge sort's recurrence is...",
+    "options": [
+      "T(n/2) + O(1)",
+      "2T(n/2) + O(n)",
+      "3T(n/2) + O(n)",
+      "T(n−1) + O(n)"
+    ],
+    "ans": "b",
+    "explain": "Two halves plus a linear merge."
+  },
+  {
+    "que": "Exponentiation by squaring computes x^n in...",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(√n)",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "Halve the exponent each step."
+  },
+  {
+    "que": "Karatsuba multiplies n-digit numbers in about...",
+    "options": [
+      "O(n²)",
+      "O(n^1.585)",
+      "O(n log n)",
+      "O(n³)"
+    ],
+    "ans": "b",
+    "explain": "Three half-size multiplications."
+  },
+  {
+    "que": "Max subarray of {-2,1,-3,4,-1,2,1,-5,4}?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "ans": "c",
+    "explain": "4 + (−1) + 2 + 1."
+  },
+  {
+    "que": "Which Java framework supports parallel divide and conquer?",
+    "options": [
+      "JDBC",
+      "ForkJoinPool / RecursiveTask",
+      "Swing",
+      "Optional"
+    ],
+    "ans": "b",
+    "explain": "fork() one half, compute the other, join()."
+  },
+  {
+    "que": "T(n) = 2T(n/2) + O(1) solves to...",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(n²)"
+    ],
+    "ans": "b",
+    "explain": "Master theorem case 1."
+  },
+  {
+    "que": "Divide and conquer differs from DP because its subproblems are...",
+    "options": [
+      "Overlapping",
+      "Independent",
+      "Always size 1",
+      "Sorted"
+    ],
+    "ans": "b",
+    "explain": "DP is for overlapping subproblems."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Worst-case time of brute-force string matching?",
+    "options": [
+      "O(n)",
+      "O(n + m)",
+      "O((n − m + 1)·m)",
+      "O(log n)"
+    ],
+    "ans": "c",
+    "explain": "Each shift may compare up to m characters."
+  },
+  {
+    "que": "The last valid shift for text length n and pattern length m is...",
+    "options": [
+      "n",
+      "n − m",
+      "n − m − 1",
+      "m"
+    ],
+    "ans": "b",
+    "explain": "The pattern must fit inside the text."
+  },
+  {
+    "que": "Which algorithm never re-reads text characters?",
+    "options": [
+      "Brute force",
+      "KMP",
+      "Rabin-Karp",
+      "Bubble"
+    ],
+    "ans": "b",
+    "explain": "It uses a prefix function to shift smartly."
+  },
+  {
+    "que": "Which algorithm compares the pattern right to left and skips ahead?",
+    "options": [
+      "KMP",
+      "Boyer-Moore",
+      "Rabin-Karp",
+      "Brute force"
+    ],
+    "ans": "b",
+    "explain": "Bad-character and good-suffix rules."
+  },
+  {
+    "que": "Brute force on T = \"AAAAA\", P = \"AAB\" makes how many comparisons?",
+    "options": [
+      "5",
+      "9",
+      "15",
+      "3"
+    ],
+    "ans": "b",
+    "explain": "3 shifts × 3 comparisons."
+  },
+  {
+    "que": "Extra space of brute-force matching?",
+    "options": [
+      "O(1)",
+      "O(m)",
+      "O(n)",
+      "O(nm)"
+    ],
+    "ans": "a",
+    "explain": "Just two indices."
+  },
+  {
+    "que": "To answer many pattern queries on one fixed big text, it's best to...",
+    "options": [
+      "Run brute force each time",
+      "Build an index such as a suffix array",
+      "Sort the text",
+      "Use a stack"
+    ],
+    "ans": "b",
+    "explain": "Preprocess the text once."
+  },
+  {
+    "que": "Why avoid `t.substring(s, s+m).equals(p)` inside the loop?",
+    "options": [
+      "Incorrect results",
+      "It allocates a new string at every shift",
+      "Not allowed",
+      "It ignores case"
+    ],
+    "ans": "b",
+    "explain": "Extra O(m) allocation per shift."
+  }
+]

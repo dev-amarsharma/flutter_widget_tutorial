@@ -1,0 +1,90 @@
+[
+  {
+    "que": "NP stands for...",
+    "options": [
+      "Non-polynomial",
+      "Nondeterministic polynomial time",
+      "Not provable",
+      "Network problem"
+    ],
+    "ans": "b",
+    "explain": "Yes-answers are verifiable in polynomial time."
+  },
+  {
+    "que": "Which relationship is known to be true?",
+    "options": [
+      "P = NP",
+      "P ⊆ NP",
+      "NP ⊆ P",
+      "P and NP are disjoint"
+    ],
+    "ans": "b",
+    "explain": "Anything solvable fast is checkable fast."
+  },
+  {
+    "que": "An NP-complete problem is...",
+    "options": [
+      "In P",
+      "In NP and NP-hard",
+      "Undecidable",
+      "Only NP-hard"
+    ],
+    "ans": "b",
+    "explain": "The hardest problems inside NP."
+  },
+  {
+    "que": "The first problem proven NP-complete was...",
+    "options": [
+      "TSP",
+      "SAT (Cook-Levin)",
+      "Sorting",
+      "Knapsack"
+    ],
+    "ans": "b",
+    "explain": "Boolean satisfiability."
+  },
+  {
+    "que": "To prove X is NP-hard, reduce...",
+    "options": [
+      "X to a known NP-complete problem",
+      "A known NP-complete problem to X",
+      "X to sorting",
+      "Nothing"
+    ],
+    "ans": "b",
+    "explain": "X is then at least as hard."
+  },
+  {
+    "que": "The halting problem is...",
+    "options": [
+      "In P",
+      "NP-complete",
+      "Undecidable",
+      "Easy"
+    ],
+    "ans": "c",
+    "explain": "No algorithm solves it for all inputs."
+  },
+  {
+    "que": "Which is in P?",
+    "options": [
+      "3-SAT",
+      "Shortest path with non-negative weights",
+      "Hamiltonian cycle",
+      "Clique"
+    ],
+    "ans": "b",
+    "explain": "Dijkstra is polynomial."
+  },
+  {
+    "que": "A practical way to handle an NP-hard problem is...",
+    "options": [
+      "Give up",
+      "Approximation or heuristics",
+      "Use bubble sort",
+      "Increase RAM"
+    ],
+    "ans": "b",
+    "explain": "Or exact exponential algorithms for small inputs."
+  }
+]

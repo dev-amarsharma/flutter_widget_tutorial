@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Counting inversions efficiently uses a modified...",
+    "options": [
+      "Bubble sort",
+      "Merge sort",
+      "Heap sort",
+      "Radix sort"
+    ],
+    "ans": "b",
+    "explain": "Count while merging: O(n log n)."
+  },
+  {
+    "que": "Inversions in {8, 4, 2, 1}?",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "8"
+    ],
+    "ans": "c",
+    "explain": "Every pair is inverted: 4·3/2."
+  },
+  {
+    "que": "When merging, taking a[j] from the right half adds how many inversions?",
+    "options": [
+      "1",
+      "mid − i + 1 (remaining left elements)",
+      "j − mid",
+      "0"
+    ],
+    "ans": "b",
+    "explain": "All remaining left elements are larger."
+  },
+  {
+    "que": "Closest pair of points can be found in...",
+    "options": [
+      "O(n²) only",
+      "O(n log n)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "ans": "b",
+    "explain": "Divide by x, check a narrow strip."
+  },
+  {
+    "que": "In the closest-pair strip, each point is compared with...",
+    "options": [
+      "All points",
+      "A constant number of neighbours by y",
+      "Only one point",
+      "log n points"
+    ],
+    "ans": "b",
+    "explain": "At most about 7 points fit in a δ×2δ box."
+  },
+  {
+    "que": "To build a balanced BST from a sorted array, the root is...",
+    "options": [
+      "The first element",
+      "The middle element",
+      "The last element",
+      "The maximum"
+    ],
+    "ans": "b",
+    "explain": "Halves become the subtrees."
+  },
+  {
+    "que": "Why count inversions in a long?",
+    "options": [
+      "Faster",
+      "The count can reach n²/2 and overflow int",
+      "Required by merge",
+      "Negative values"
+    ],
+    "ans": "b",
+    "explain": "For n = 100,000 it's about 5·10⁹."
+  },
+  {
+    "que": "Median of two sorted arrays can be found in...",
+    "options": [
+      "O(m + n)",
+      "O(log min(m, n))",
+      "O(mn)",
+      "O(1)"
+    ],
+    "ans": "b",
+    "explain": "Binary search on the partition."
+  }
+]

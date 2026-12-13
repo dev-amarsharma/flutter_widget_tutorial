@@ -1,0 +1,90 @@
+[
+  {
+    "que": "0/1 knapsack for wt {10,20,30}, val {60,100,120}, W 50?",
+    "options": [
+      "160",
+      "180",
+      "220",
+      "240"
+    ],
+    "ans": "c",
+    "explain": "Take items 20 and 30."
+  },
+  {
+    "que": "In the 1D 0/1 knapsack, capacity is iterated...",
+    "options": [
+      "Forwards",
+      "Backwards",
+      "Randomly",
+      "Either way"
+    ],
+    "ans": "b",
+    "explain": "Prevents reusing an item."
+  },
+  {
+    "que": "Iterating capacity forwards solves...",
+    "options": [
+      "0/1 knapsack",
+      "Unbounded knapsack",
+      "Fractional knapsack",
+      "Nothing"
+    ],
+    "ans": "b",
+    "explain": "Items can be reused."
+  },
+  {
+    "que": "Time complexity of knapsack DP?",
+    "options": [
+      "O(n)",
+      "O(n·W)",
+      "O(2^n)",
+      "O(n log n)"
+    ],
+    "ans": "b",
+    "explain": "n items × W capacities."
+  },
+  {
+    "que": "Why is O(n·W) called pseudo-polynomial?",
+    "options": [
+      "It's exponential in n",
+      "W is a number; input size is log W bits",
+      "It uses recursion",
+      "It's randomized"
+    ],
+    "ans": "b",
+    "explain": "It's exponential in the input length."
+  },
+  {
+    "que": "canPartition({1, 5, 11, 5})?",
+    "options": [
+      "true",
+      "false",
+      "Error",
+      "Depends"
+    ],
+    "ans": "a",
+    "explain": "{11} and {1, 5, 5}."
+  },
+  {
+    "que": "Partition reduces to subset sum with target...",
+    "options": [
+      "total",
+      "total / 2",
+      "max element",
+      "0"
+    ],
+    "ans": "b",
+    "explain": "Requires an even total."
+  },
+  {
+    "que": "To recover chosen items, check whether...",
+    "options": [
+      "dp[i][w] == 0",
+      "dp[i][w] != dp[i−1][w]",
+      "w is even",
+      "val is max"
+    ],
+    "ans": "b",
+    "explain": "A change means item i was taken."
+  }
+]

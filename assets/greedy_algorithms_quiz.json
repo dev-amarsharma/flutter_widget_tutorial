@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Activity selection picks activities by...",
+    "options": [
+      "Earliest start",
+      "Shortest duration",
+      "Earliest finish",
+      "Latest start"
+    ],
+    "ans": "c",
+    "explain": "Leaves the most room for the rest."
+  },
+  {
+    "que": "Fractional knapsack is solved greedily by...",
+    "options": [
+      "Lightest first",
+      "Highest value first",
+      "Highest value/weight ratio first",
+      "Random order"
+    ],
+    "ans": "c",
+    "explain": "Fill with the best ratio, split the last item."
+  },
+  {
+    "que": "Fractional knapsack result for w={10,20,30}, v={60,100,120}, cap=50?",
+    "options": [
+      "220",
+      "240",
+      "160",
+      "280"
+    ],
+    "ans": "b",
+    "explain": "60 + 100 + 2/3·120 = 240."
+  },
+  {
+    "que": "Can 0/1 knapsack be solved by the ratio greedy?",
+    "options": [
+      "Yes, always",
+      "No, it needs DP",
+      "Only for 2 items",
+      "Only if sorted"
+    ],
+    "ans": "b",
+    "explain": "Items cannot be split."
+  },
+  {
+    "que": "Huffman coding repeatedly merges...",
+    "options": [
+      "The two most frequent nodes",
+      "The two least frequent nodes",
+      "Random nodes",
+      "Adjacent symbols"
+    ],
+    "ans": "b",
+    "explain": "Rare symbols get longer codes."
+  },
+  {
+    "que": "Total Huffman cost for frequencies {5, 9, 12, 13, 16, 45}?",
+    "options": [
+      "224",
+      "100",
+      "300",
+      "186"
+    ],
+    "ans": "a",
+    "explain": "Sum of all merge costs."
+  },
+  {
+    "que": "Standard technique to prove a greedy algorithm correct?",
+    "options": [
+      "Exchange argument",
+      "Pumping lemma",
+      "Master theorem",
+      "Amortized analysis"
+    ],
+    "ans": "a",
+    "explain": "Swap an optimal choice for the greedy one without loss."
+  },
+  {
+    "que": "Which is NOT a greedy algorithm?",
+    "options": [
+      "Kruskal",
+      "Prim",
+      "Floyd-Warshall",
+      "Dijkstra"
+    ],
+    "ans": "c",
+    "explain": "Floyd-Warshall is dynamic programming."
+  }
+]

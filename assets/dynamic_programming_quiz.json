@@ -1,0 +1,90 @@
+[
+  {
+    "que": "DP requires which two properties?",
+    "options": [
+      "Sorted input and recursion",
+      "Optimal substructure and overlapping subproblems",
+      "Greedy choice and hashing",
+      "Balance and order"
+    ],
+    "ans": "b",
+    "explain": "Without overlap, plain D&C is enough."
+  },
+  {
+    "que": "Memoization is...",
+    "options": [
+      "Bottom-up table filling",
+      "Top-down recursion with a cache",
+      "A sorting method",
+      "Greedy selection"
+    ],
+    "ans": "b",
+    "explain": "Compute each state once on demand."
+  },
+  {
+    "que": "Main risk of deep memoized recursion in Java?",
+    "options": [
+      "Wrong answers",
+      "StackOverflowError",
+      "Slow hashing",
+      "Garbage collection"
+    ],
+    "ans": "b",
+    "explain": "Tabulation avoids deep call stacks."
+  },
+  {
+    "que": "minCoins({1,3,4}, 6) returns...",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "−1"
+    ],
+    "ans": "b",
+    "explain": "3 + 3."
+  },
+  {
+    "que": "Number of ways to make 5 with coins {1,2,5} (combinations)?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "ans": "b",
+    "explain": "5, 2+2+1, 2+1+1+1, 1×5."
+  },
+  {
+    "que": "Time complexity of DP is typically...",
+    "options": [
+      "Number of states × work per state",
+      "Always O(n)",
+      "O(2^n)",
+      "O(log n)"
+    ],
+    "ans": "a",
+    "explain": "Each state is computed once."
+  },
+  {
+    "que": "In counting coin combinations, putting coins in the outer loop counts...",
+    "options": [
+      "Permutations",
+      "Combinations (each multiset once)",
+      "Nothing",
+      "Only one way"
+    ],
+    "ans": "b",
+    "explain": "Inner loop over coins would count orderings."
+  },
+  {
+    "que": "Ways to climb 5 stairs with steps of 1 or 2?",
+    "options": [
+      "5",
+      "8",
+      "13",
+      "10"
+    ],
+    "ans": "b",
+    "explain": "Fibonacci-like: 1, 1, 2, 3, 5, 8."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "A suffix tree for a text of length n has how many leaves?",
+    "options": [
+      "log n",
+      "n (one per suffix)",
+      "n²",
+      "26"
+    ],
+    "ans": "b",
+    "explain": "Each suffix ends at its own leaf."
+  },
+  {
+    "que": "Substring search with a suffix tree costs...",
+    "options": [
+      "O(n)",
+      "O(m) for a pattern of length m",
+      "O(n log n)",
+      "O(nm)"
+    ],
+    "ans": "b",
+    "explain": "Walk down the tree along the pattern."
+  },
+  {
+    "que": "A suffix array stores...",
+    "options": [
+      "All suffix strings",
+      "Starting positions of suffixes in sorted order",
+      "Hashes of suffixes",
+      "Prefix lengths only"
+    ],
+    "ans": "b",
+    "explain": "Compact integer array."
+  },
+  {
+    "que": "Suffix array of \"banana\"?",
+    "options": [
+      "[0, 1, 2, 3, 4, 5]",
+      "[5, 3, 1, 0, 4, 2]",
+      "[5, 4, 3, 2, 1, 0]",
+      "[1, 3, 5, 0, 2, 4]"
+    ],
+    "ans": "b",
+    "explain": "a, ana, anana, banana, na, nana."
+  },
+  {
+    "que": "The maximum value in the LCP array gives...",
+    "options": [
+      "The shortest suffix",
+      "The length of the longest repeated substring",
+      "The number of distinct characters",
+      "The text length"
+    ],
+    "ans": "b",
+    "explain": "Adjacent sorted suffixes share the longest prefixes."
+  },
+  {
+    "que": "Kasai's LCP construction runs in...",
+    "options": [
+      "O(n²)",
+      "O(n log n)",
+      "O(n)",
+      "O(n³)"
+    ],
+    "ans": "c",
+    "explain": "h decreases by at most one per step."
+  },
+  {
+    "que": "Pattern search on a suffix array with binary search costs...",
+    "options": [
+      "O(m)",
+      "O(m log n)",
+      "O(n)",
+      "O(log m)"
+    ],
+    "ans": "b",
+    "explain": "Each of log n steps compares up to m chars."
+  },
+  {
+    "que": "Why prefer suffix arrays over suffix trees in practice?",
+    "options": [
+      "Faster queries always",
+      "Much less memory and simpler code",
+      "They support more queries",
+      "No preprocessing"
+    ],
+    "ans": "b",
+    "explain": "Suffix trees have large constant factors."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Kadane's algorithm finds the maximum subarray in...",
+    "options": [
+      "O(n²)",
+      "O(n)",
+      "O(n log n)",
+      "O(log n)"
+    ],
+    "ans": "b",
+    "explain": "Extend or restart at each element."
+  },
+  {
+    "que": "LIS of {10, 9, 2, 5, 3, 7, 101, 18}?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "ans": "b",
+    "explain": "2, 3, 7, 18 (or 2, 5, 7, 101)."
+  },
+  {
+    "que": "The fastest standard LIS algorithm runs in...",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(2^n)"
+    ],
+    "ans": "b",
+    "explain": "tails array + binary search."
+  },
+  {
+    "que": "LCS of \"ABCBDAB\" and \"BDCABA\" has length...",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "ans": "b",
+    "explain": "For example \"BCBA\"."
+  },
+  {
+    "que": "Edit distance of \"kitten\" → \"sitting\"?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "ans": "b",
+    "explain": "k→s, e→i, insert g."
+  },
+  {
+    "que": "In LCS, when characters match, dp[i][j] = ...",
+    "options": [
+      "max(dp[i−1][j], dp[i][j−1])",
+      "dp[i−1][j−1] + 1",
+      "0",
+      "dp[i][j−1]"
+    ],
+    "ans": "b",
+    "explain": "Extend the diagonal."
+  },
+  {
+    "que": "A subsequence differs from a substring because...",
+    "options": [
+      "It must be contiguous",
+      "It may skip characters",
+      "It is always shorter",
+      "It is reversed"
+    ],
+    "ans": "b",
+    "explain": "Substrings are contiguous."
+  },
+  {
+    "que": "Space for LCS can be reduced to...",
+    "options": [
+      "O(1)",
+      "O(min(m, n))",
+      "O(mn)",
+      "O(m + n)²"
+    ],
+    "ans": "b",
+    "explain": "Only the previous row is needed for the length."
+  }
+]

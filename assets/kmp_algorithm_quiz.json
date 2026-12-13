@@ -1,0 +1,90 @@
+[
+  {
+    "que": "KMP's worst-case time is...",
+    "options": [
+      "O(nm)",
+      "O(n + m)",
+      "O(n log m)",
+      "O(m²)"
+    ],
+    "ans": "b",
+    "explain": "The text pointer never moves backwards."
+  },
+  {
+    "que": "lps[i] stores the length of the longest...",
+    "options": [
+      "Palindrome ending at i",
+      "Proper prefix of P[0..i] that is also its suffix",
+      "Repeated character run",
+      "Common subsequence"
+    ],
+    "ans": "b",
+    "explain": "Also called the failure or prefix function."
+  },
+  {
+    "que": "lps for \"ABAB\" is...",
+    "options": [
+      "0 0 1 2",
+      "0 1 2 3",
+      "0 0 0 0",
+      "1 2 3 4"
+    ],
+    "ans": "a",
+    "explain": "\"AB\" is both prefix and suffix of \"ABAB\"."
+  },
+  {
+    "que": "On a mismatch with j > 0, KMP sets...",
+    "options": [
+      "j = 0",
+      "j = lps[j − 1]",
+      "i = i − j",
+      "i = 0"
+    ],
+    "ans": "b",
+    "explain": "Reuse the matched border."
+  },
+  {
+    "que": "Building lps takes...",
+    "options": [
+      "O(1)",
+      "O(m)",
+      "O(m²)",
+      "O(n)"
+    ],
+    "ans": "b",
+    "explain": "Amortized linear."
+  },
+  {
+    "que": "Smallest period of \"abcabcabc\"?",
+    "options": [
+      "1",
+      "3",
+      "6",
+      "9"
+    ],
+    "ans": "b",
+    "explain": "n − lps[n−1] = 9 − 6 = 3."
+  },
+  {
+    "que": "After a full match, to find overlapping matches set...",
+    "options": [
+      "j = 0",
+      "j = lps[m − 1]",
+      "i = 0",
+      "j = m"
+    ],
+    "ans": "b",
+    "explain": "Continue from the longest border."
+  },
+  {
+    "que": "lps for \"AAACAAAA\"?",
+    "options": [
+      "0 1 2 0 1 2 3 3",
+      "0 1 2 3 4 5 6 7",
+      "0 0 0 0 1 2 3 4",
+      "0 1 2 0 1 2 3 4"
+    ],
+    "ans": "a",
+    "explain": "The final 'A' can only extend a border of length 2 to 3."
+  }
+]

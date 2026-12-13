@@ -1,0 +1,90 @@
+[
+  {
+    "que": "Which technique makes the locally best choice and never reconsiders it?",
+    "options": [
+      "Divide and conquer",
+      "Greedy",
+      "Dynamic programming",
+      "Backtracking"
+    ],
+    "ans": "b",
+    "explain": "Fast but requires a correctness proof."
+  },
+  {
+    "que": "Dynamic programming is useful when subproblems...",
+    "options": [
+      "Are independent",
+      "Overlap",
+      "Are always sorted",
+      "Are random"
+    ],
+    "ans": "b",
+    "explain": "Store answers to reuse them."
+  },
+  {
+    "que": "Merge sort is an example of...",
+    "options": [
+      "Greedy",
+      "Divide and conquer",
+      "DP",
+      "Backtracking"
+    ],
+    "ans": "b",
+    "explain": "Split, sort halves, merge."
+  },
+  {
+    "que": "Optimal substructure means...",
+    "options": [
+      "The input is sorted",
+      "An optimal solution contains optimal solutions to subproblems",
+      "Subproblems never repeat",
+      "The answer is unique"
+    ],
+    "ans": "b",
+    "explain": "Needed for greedy and DP."
+  },
+  {
+    "que": "Naive recursive Fibonacci runs in...",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(2^n)",
+      "O(n²)"
+    ],
+    "ans": "c",
+    "explain": "Subproblems are recomputed."
+  },
+  {
+    "que": "Generating all N-Queens placements suggests...",
+    "options": [
+      "Greedy",
+      "Backtracking",
+      "Binary search",
+      "Hashing"
+    ],
+    "ans": "b",
+    "explain": "Build, check constraints, undo."
+  },
+  {
+    "que": "Which property separates DP from divide and conquer?",
+    "options": [
+      "Optimal substructure",
+      "Overlapping subproblems",
+      "Recursion",
+      "Sorting"
+    ],
+    "ans": "b",
+    "explain": "D&C subproblems are independent."
+  },
+  {
+    "que": "Greedy coin change with coins {1, 3, 4} for amount 6 gives...",
+    "options": [
+      "2 coins (optimal)",
+      "3 coins (4+1+1), not optimal",
+      "1 coin",
+      "No solution"
+    ],
+    "ans": "b",
+    "explain": "Optimal is 3+3."
+  }
+]

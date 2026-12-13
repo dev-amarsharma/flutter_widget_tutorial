@@ -1,0 +1,90 @@
+[
+  {
+    "que": "How many child links does a TST node have?",
+    "options": [
+      "2",
+      "3",
+      "26",
+      "Variable"
+    ],
+    "ans": "b",
+    "explain": "lo, eq and hi."
+  },
+  {
+    "que": "When the key's character equals the node's character, a TST follows...",
+    "options": [
+      "lo",
+      "eq and moves to the next character",
+      "hi",
+      "The parent"
+    ],
+    "ans": "b",
+    "explain": "Equal means this character matched."
+  },
+  {
+    "que": "Main advantage of a TST over an R-way trie?",
+    "options": [
+      "Faster for all cases",
+      "Much less memory, works with large alphabets",
+      "No prefix support needed",
+      "Always balanced"
+    ],
+    "ans": "b",
+    "explain": "Three links per node instead of R."
+  },
+  {
+    "que": "Typical search cost in a TST for a key of length L among n keys?",
+    "options": [
+      "O(L)",
+      "O(L + log n)",
+      "O(n)",
+      "O(L · n)"
+    ],
+    "ans": "b",
+    "explain": "BST-style comparisons add a log factor."
+  },
+  {
+    "que": "What hurts TST performance?",
+    "options": [
+      "Random insertion order",
+      "Inserting keys in sorted order",
+      "Short keys",
+      "Unicode"
+    ],
+    "ans": "b",
+    "explain": "lo/hi chains become long like an unbalanced BST."
+  },
+  {
+    "que": "Do TSTs support prefix queries?",
+    "options": [
+      "No",
+      "Yes",
+      "Only with hashing",
+      "Only for numbers"
+    ],
+    "ans": "b",
+    "explain": "Walk to the prefix node, then collect via eq."
+  },
+  {
+    "que": "A BST of strings compares whole keys, costing per search about...",
+    "options": [
+      "O(L)",
+      "O(L · log n) character comparisons",
+      "O(1)",
+      "O(n)"
+    ],
+    "ans": "b",
+    "explain": "Each of log n comparisons may scan L characters."
+  },
+  {
+    "que": "Which handles Unicode keys best without huge memory?",
+    "options": [
+      "R-way trie with R = 65536",
+      "TST",
+      "Array of size 2^16",
+      "Bit vector"
+    ],
+    "ans": "b",
+    "explain": "TST nodes store one char and three links."
+  }
+]

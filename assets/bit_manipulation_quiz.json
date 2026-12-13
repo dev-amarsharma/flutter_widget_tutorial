@@ -1,0 +1,90 @@
+[
+  {
+    "que": "x & (x − 1) ...",
+    "options": [
+      "Sets the lowest bit",
+      "Clears the lowest set bit",
+      "Doubles x",
+      "Negates x"
+    ],
+    "ans": "b",
+    "explain": "Basis of Kernighan's bit count."
+  },
+  {
+    "que": "A positive x is a power of two iff...",
+    "options": [
+      "x % 2 == 0",
+      "(x & (x − 1)) == 0",
+      "x ^ 1 == 0",
+      "x >> 1 == 0"
+    ],
+    "ans": "b",
+    "explain": "Exactly one set bit."
+  },
+  {
+    "que": "XOR of {4, 1, 2, 1, 2}?",
+    "options": [
+      "0",
+      "4",
+      "1",
+      "2"
+    ],
+    "ans": "b",
+    "explain": "Pairs cancel out."
+  },
+  {
+    "que": "x & -x gives...",
+    "options": [
+      "The highest set bit",
+      "The lowest set bit",
+      "Zero",
+      "x squared"
+    ],
+    "ans": "b",
+    "explain": "Two's complement isolates it."
+  },
+  {
+    "que": "In Java, 1 << 32 (int) equals...",
+    "options": [
+      "0",
+      "1",
+      "2^32",
+      "Overflow error"
+    ],
+    "ans": "b",
+    "explain": "Shift distance is taken mod 32; use 1L."
+  },
+  {
+    "que": "Difference between >> and >>>?",
+    "options": [
+      "None",
+      ">> keeps the sign bit, >>> fills with zeros",
+      ">>> is faster",
+      ">> is for longs"
+    ],
+    "ans": "b",
+    "explain": "Matters for negative numbers."
+  },
+  {
+    "que": "`x & 1 == 0` in Java...",
+    "options": [
+      "Tests if x is even",
+      "Doesn't compile (precedence: x & (1 == 0))",
+      "Tests if x is odd",
+      "Always true"
+    ],
+    "ans": "b",
+    "explain": "== binds tighter than &; parenthesise."
+  },
+  {
+    "que": "Bitmask DP for TSP runs in...",
+    "options": [
+      "O(n!)",
+      "O(2^n · n²)",
+      "O(n³)",
+      "O(n log n)"
+    ],
+    "ans": "b",
+    "explain": "Feasible for n up to about 20."
+  }
+]
