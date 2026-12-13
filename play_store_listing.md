@@ -51,9 +51,11 @@ Start free with the first four tracks. Upgrade to Pro to unlock every track and 
 
 *   **App Icon:** 512 x 512 px, 32-bit PNG. Ready to upload: `docs/play_store_icon_512.png`.
 *   **Feature Graphic:** 1024 x 500 px, JPG or 24-bit PNG. Ready to upload: `assets/branding/play_store_banner.png`.
-*   **Phone Screenshots:** At least 2 screenshots (1080 x 1920 px recommended).
-*   **7-inch Tablet Screenshots:** At least 1 screenshot.
-*   **10-inch Tablet Screenshots:** At least 1 screenshot.
+*   **Phone Screenshots:** 8 ready, 1080 x 1920 JPG: `docs/store_screenshots/phone/` (upload in file order).
+*   **7-inch Tablet Screenshots:** 8 ready, 1260 x 2240 JPG: `docs/store_screenshots/tablet7/`.
+*   **10-inch Tablet Screenshots:** 8 ready, 1440 x 2560 JPG: `docs/store_screenshots/tablet10/`.
+
+Screenshot captions, in order: Master DSA in Java · The whole course as a mind map · Follow a guided route · Bite-size modules · Lessons that start with why · Real Java for every algorithm · 750+ quiz questions · Level up as you learn.
 
 ## **Keywords / Tags (Internal Use)**
 Data Structures, Algorithms, DSA, Java, Coding Interview, Big O, Dynamic Programming, Graph Algorithms, Sorting, Learn Programming, Computer Science.
