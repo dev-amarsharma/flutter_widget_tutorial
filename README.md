@@ -1,4 +1,4 @@
-# DSA in Java
+# Javagorithms: DSA in Java
 
 Flutter app for learning **data structures and algorithms**, with every example in **Java**: structured lessons, a course mind map, quizzes and progress tracking.
 
@@ -31,7 +31,7 @@ Lesson content is original writing, organised after the chapters of *Data Struct
 - Topic manifest (tracks, order, prerequisites): `assets/topics_manifest.json`
 - Lessons and quizzes: `assets/<topic_id>.md`, `assets/<topic_id>_quiz.json`
 - Branding and store graphics: `assets/branding/`, `docs/play_store_icon_512.png`
-- Store listing text: `play_store_listing.md`
+- Store listing text: `docs/store-listing.md`
 - Icon generator (launcher icons for every density, Play icon, feature graphic): `python3 docs/app_icon_generator.py`
 - Android package: `digimonk.dsa.tutorial`
 
@@ -39,4 +39,4 @@ Lesson content is original writing, organised after the chapters of *Data Struct
 
 - Register `digimonk.dsa.tutorial` in Firebase and replace `android/app/google-services.json` (the Google Services Gradle plugin needs a client for this package).
 - Create AdMob ad units for this app and update `lib/config/ad_config.dart` and the `APPLICATION_ID` in `AndroidManifest.xml`.
-- Create the in-app products listed in `docs/play_console_products.json` in Play Console.
+- Create the in-app products listed in `docs/play_console/` (see its README) in Play Console.

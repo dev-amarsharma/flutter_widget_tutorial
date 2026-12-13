@@ -1,0 +1,69 @@
+[
+  {
+    "productId": "pro_monthly",
+    "name": "Pro Monthly",
+    "description": "All DSA tracks: trees, graphs, sorting, DP and more. No ads.",
+    "benefits": [
+      "Every advanced lesson and quiz",
+      "Code playground",
+      "No ads",
+      "Instant quiz revives"
+    ],
+    "taxCategory": "Digital app sales",
+    "basePlans": [
+      {
+        "basePlanId": "monthly",
+        "type": "auto-renewing",
+        "billingPeriod": "P1M",
+        "basePrice": "INR 199",
+        "regionalPrices": { "US": "USD 2.99" },
+        "gracePeriod": "P7D",
+        "accountHold": "P30D",
+        "resubscribe": true,
+        "prorationMode": "charge-on-next-billing-date",
+        "status": "active",
+        "tags": ["pro", "monthly"],
+        "offers": []
+      }
+    ]
+  },
+  {
+    "productId": "pro_yearly",
+    "name": "Pro Yearly",
+    "description": "A full year of Pro: every track, playground, no ads.",
+    "benefits": [
+      "Every advanced lesson and quiz",
+      "Code playground",
+      "No ads",
+      "Best value: about 37% off monthly"
+    ],
+    "taxCategory": "Digital app sales",
+    "basePlans": [
+      {
+        "basePlanId": "yearly",
+        "type": "auto-renewing",
+        "billingPeriod": "P1Y",
+        "basePrice": "INR 1499",
+        "regionalPrices": { "US": "USD 19.99" },
+        "gracePeriod": "P14D",
+        "accountHold": "P30D",
+        "resubscribe": true,
+        "prorationMode": "charge-full-price-immediately",
+        "status": "active",
+        "tags": ["pro", "yearly"],
+        "offers": [
+          {
+            "offerId": "free-trial-7d",
+            "eligibility": "new-customer-acquisition",
+            "eligibilityRule": "Never had any subscription in this app",
+            "phases": [
+              { "type": "free-trial", "duration": "P7D" }
+            ],
+            "status": "active",
+            "tags": ["trial"]
+          }
+        ]
+      }
+    ]
+  }
+]

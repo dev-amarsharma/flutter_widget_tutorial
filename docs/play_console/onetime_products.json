@@ -1,0 +1,50 @@
+[
+  {
+    "productId": "pro_lifetime",
+    "name": "Pro Lifetime",
+    "description": "Unlock Pro forever with a single payment: every track, the code playground, no ads.",
+    "basePrice": "INR 2999",
+    "regionalPrices": { "US": "USD 39.99" },
+    "type": "buy",
+    "purchaseOptionId": "base-buy",
+    "taxCategory": "Digital app sales",
+    "status": "active",
+    "multiQuantity": false,
+    "tags": [
+      "pro",
+      "non-consumable"
+    ]
+  },
+  {
+    "productId": "pro_day_pass",
+    "name": "Pro Day Pass",
+    "description": "24 hours of full Pro access. One-time payment, no renewal. Buy again to add 24 hours.",
+    "basePrice": "INR 29",
+    "regionalPrices": { "US": "USD 0.99" },
+    "type": "buy",
+    "purchaseOptionId": "base-buy",
+    "taxCategory": "Digital app sales",
+    "status": "active",
+    "multiQuantity": false,
+    "tags": [
+      "pro",
+      "consumable"
+    ]
+  },
+  {
+    "productId": "remove_ads",
+    "name": "Remove Ads",
+    "description": "Removes ads from Javagorithms for good. One-time purchase, no subscription.",
+    "basePrice": "INR 149",
+    "regionalPrices": { "US": "USD 1.99" },
+    "type": "buy",
+    "purchaseOptionId": "base-buy",
+    "taxCategory": "Digital app sales",
+    "status": "active",
+    "multiQuantity": false,
+    "tags": [
+      "remove-ads",
+      "non-consumable"
+    ]
+  }
+]
