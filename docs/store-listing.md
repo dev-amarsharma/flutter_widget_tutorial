@@ -100,12 +100,12 @@ Start free with the first four tracks. Upgrade to Pro to unlock every track, the
 | Asset | Size | File |
 | --- | --- | --- |
 | App icon | 512 × 512 PNG | `docs/play_store_icon_512.png` |
-| Feature graphic | 1024 × 500 PNG | `assets/branding/play_store_banner.png` (source: `play_store_banner.svg`) |
+| Feature graphic | 1024 × 500 PNG | `docs/play_console/feature_graphic_1024x500.png` (app screens in phone frames; the simpler text-only version is `assets/branding/play_store_banner.png`) |
 | Phone screenshots | 8 × 1080 × 1920 JPG | `docs/store_screenshots/phone/` (upload in file order) |
 | 7-inch tablet screenshots | 8 × 1260 × 2240 JPG | `docs/store_screenshots/tablet7/` |
 | 10-inch tablet screenshots | 8 × 1440 × 2560 JPG | `docs/store_screenshots/tablet10/` |
 
-The icon and the feature graphic come from `docs/app_icon_generator.py`. The screenshots are real app screens rendered from the Flutter widgets with sample progress, framed with the captions above.
+The icon and the text-only banner come from `docs/app_icon_generator.py`. The screenshots are real app screens rendered from the Flutter widgets with sample progress, framed with the captions above.
 
 ## Keywords (internal, for copy and ASO)
 
