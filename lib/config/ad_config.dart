@@ -11,10 +11,10 @@ class AdConfig {
   // natively in AndroidManifest.xml (com.google.android.gms.ads.APPLICATION_ID),
   // not here. This class only holds ad *unit* IDs.
   static const String _bannerProd = 'ca-app-pub-7287011693739626/7721995078';
-  static const String _interstitialProd = 'ca-app-pub-7287011693739626/5357611990';
+  static const String _interstitialProd = 'ca-app-pub-7287011693739626/8676964033';
   static const String _appOpenProd = 'ca-app-pub-7287011693739626/8324630303';
   static const String _rewardedProd = 'ca-app-pub-7287011693739626/3072303627';
-  static const String _nativeProd = 'ca-app-pub-7287011693739626/4722104945';
+  static const String _nativeProd = 'ca-app-pub-7287011693739626/7885646606';
 
   // ── Public getters (test IDs in debug, production IDs in release) ────────
   static String get banner {
